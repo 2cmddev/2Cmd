@@ -103,14 +103,14 @@ Remove / 卸载：
 dsh plugin --profile web remove 2cmd-dsh
 ```
 
-- **Modes / 档位：** use the panel or `/twocmd off`, `lite`, `full` or `ultra`. Neither sends a message. Your choice takes effect with the next one. 可以点击面板，也可以输入 `/twocmd off`、`lite`、`full` 或 `ultra`。两种方式都不会发消息，选择随下一条消息生效。
+- **Modes / 档位：** click a mode in the panel: no message is sent, and your choice takes effect with the next one. You can also send `/2cmd off`, `/2cmd lite`, `/2cmd full` or `/2cmd ultra`: it takes effect at once, but uses a little of your quota for a one-line reply. 点击面板切换不会发消息，选择随下一条消息生效。也可以发送 `/2cmd off`、`/2cmd lite`、`/2cmd full` 或 `/2cmd ultra`，会立即生效，但 AI 会回复一句，消耗少量用量。
 - **Cost / 花费：** an estimate, not a bill, based on public API prices from [models.dev](https://models.dev). While you use the panel, prices refresh every 3 days; if that fails, the latest saved prices are used. `–` means a price is unknown. `≥` means a reply was stopped, so the real cost may be higher. 花费是估算，不是账单，按 [models.dev](https://models.dev) 的公开 API 价格计算。使用面板时，价格每 3 天更新一次；更新失败时，使用已有的最新价格。`–` 表示查不到价格；`≥` 表示有回复被停止，实际花费可能更高。
 - **Settings / 设置：** open DSH settings, then **2Cmd**, to choose one of 11 currencies or update prices now. Other currencies are converted from US dollars at the latest rate, including past costs. Rates update daily while in use: [Rates By Exchange Rate API](https://www.exchangerate-api.com). Price and rate downloads send no chats, model usage or account data. 在 DSH 设置里打开 **2Cmd**，可以选择 11 种货币，也可以立即更新价格。其他货币（包括以前的花费）都按最近的汇率从美元换算，使用时每天更新汇率。下载价格和汇率时，不会发送对话、模型用量或账号信息。
 - **Stats / 统计：** main chat only, without subagents. AI time leaves out time spent waiting for your answer or approval. 只算主对话，不含子任务。AI 用时不包括等你回答或确认权限的时间。
 - **Board / 看板：** data stays on this computer, in `~/.dsh/2cmd` (or your `DSH_HOME`). It keeps each session's title, folder name, model and stats, but no messages. Removing the plugin keeps this data. 数据只保存在本机的 `~/.dsh/2cmd`（或你设置的 `DSH_HOME`），只记录会话标题、文件夹名、模型和统计，不记录聊天内容。卸载后这些数据会保留。
 - **Not tested yet / 尚未测试：** recognition with DSH's own voice model, the Windows app, and other plugins that change the input box. DSH 官方语音模型的识别效果、Windows 桌面版，以及其他会改动输入框的插件。
 
-- **Panel buttons / 面板按钮：** choose them in DSH settings under **2Cmd**. Review and Audit put `/twocmd-review` or `/twocmd-audit` in the message box; add what to look at, then send. 在 DSH 设置的 **2Cmd** 页面选择。“审查”和“全审”会把 `/twocmd-review` 或 `/twocmd-audit` 放进输入框，补充要查什么后再发送。
+- **Panel buttons / 面板按钮：** choose them in DSH settings under **2Cmd**. Review and Audit put `/2cmd-review` or `/2cmd-audit` in the message box; add what to look at, then send. 在 DSH 设置的 **2Cmd** 页面选择。“审查”和“全审”会把 `/2cmd-review` 或 `/2cmd-audit` 放进输入框，补充要查什么后再发送。
 
 #### Voice input / 语音输入
 

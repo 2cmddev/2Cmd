@@ -59,7 +59,7 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   tempHome(t);
   t.mock.method(globalThis, 'fetch', async () => { throw new Error('offline'); });
   const on = {};
-  const commands = {};
+  const skills = {};
   const routes = {};
   const log = [];
   const sent = [];
@@ -71,11 +71,12 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   apply({
     agents: { get: id => ({ s: agent })[id] },
     connection: { fetch: { register: route => { routes[route.path] = route; } } },
-    inject() {}, // DSH's voice plugin is off
-    commands: { register: (definition) => {
-      assert.match(definition.name, /^[a-z][a-z0-9_-]*$/u, 'DSH rejects other command names and stops loading the plugin');
-      commands[definition.name] = definition;
-    } },
+    inject: (names, use) => { // DSH's voice plugin is off
+      if (names[0] === 'skills') use({ skills: { register: (skill) => {
+        assert.match(skill.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'DSH rejects other skill names');
+        skills[skill.name] = skill;
+      } } });
+    },
     on: (name, handler) => { on[name] = handler; },
   });
   const call = (body, type = 'application/json') => routes['/api/2cmd.session'].fetch(new Request('http://x/', { method: 'POST', headers: { 'content-type': type }, body: JSON.stringify(body) }));
@@ -112,19 +113,22 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   assert.deepEqual(await send(), ['user']);
   assert.equal((await pick('off')).resume, 'lite');
 
-  assert.match(commands.twocmd.handler({ agent, rawInput: ' ULTRA' }).text, /off → ultra/);
-  assert.equal(commands.twocmd.handler({ agent, rawInput: ' bad' }).kind, 'error');
-  assert.match(commands.twocmd.handler({ agent, rawInput: '' }).text, /ultra/);
-  assert.equal(sent.length, 0, 'the command sends nothing');
-  assert.deepEqual(await send(), ['user', 'ultra']);
+  const say = async text => commit(await step([{ ...user(), content: [{ type: 'text', text }] }]));
+  for (const text of ['/2cmd', '/2cmd bad', 'What does /2cmd lite do?', '/2cmd lite please', '/2cmd-review lite']) assert.deepEqual(await say(text), ['user'], text);
+  assert.deepEqual(await say(' /2cmd ULTRA\n'), ['user', 'ultra'], 'the typed level applies to its own message');
+  assert.equal((await call({ session: 's', mode: 'ultra' })).status, 200);
+  await pick('lite');
+  assert.deepEqual(await say('/2cmd ultra'), ['user'], 'typing the current level cancels a panel choice');
+  assert.equal((await pick('ultra')).pending, null);
+  assert.equal(sent.length, 0, 'the plugin sends nothing itself');
 
-  // The panel puts /twocmd-review in the box; Enter runs it with what the person added.
-  assert.equal(commands['twocmd-review'].handler({ agent, rawInput: ' only the login page' }).kind, 'success');
-  assert.equal(sent.length, 1);
-  assert.equal(sent[0].content[0].text, 'only the login page');
-  assert.match(commit(await step(sent)) && log.at(-1).data.content[0].text, /review/i);
-  commands['twocmd-audit'].handler({ agent, rawInput: '' });
-  assert.equal(sent[1].content[0].text, '2Cmd: audit');
+  // DSH loads these when the user types their names; the model never sees them otherwise.
+  assert.deepEqual(Object.keys(skills), ['2cmd', '2cmd-review', '2cmd-audit']);
+  for (const skill of Object.values(skills)) {
+    assert.ok(skill.description && skill.content && skill.source);
+    assert.deepEqual(skill.invocation, { modelInvocable: false, userInvocable: true });
+  }
+  assert.match(skills['2cmd-review'].content, /review/i);
 
   assert.equal((await call({ session: 'other', mode: 'full' })).status, 404);
   assert.equal((await call({ session: 's', mode: 'bad' })).status, 400);
@@ -139,7 +143,7 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   const saved = await (await settings({ buttons: custom })).json();
   assert.deepEqual(saved.buttons, [custom[0], { kind: 'review' }, { kind: 'none' }], 'DSH has no tool review, so that slot keeps its default');
   assert.equal(saved.currency, 'EUR', 'saving buttons keeps the currency');
-  assert.deepEqual((await (await call({ session: 's', mode: 'lite' })).json()).buttons.map(b => b.text), ['写脚本', '/twocmd-review', undefined]);
+  assert.deepEqual((await (await call({ session: 's', mode: 'lite' })).json()).buttons.map(b => b.text), ['写脚本', '/2cmd-review', undefined]);
   assert.equal((await settings({ currency: 'XXX' })).status, 400);
   assert.equal((await settings({ currency: 'EUR' }, 'text/plain')).status, 415);
 });

@@ -11,10 +11,15 @@ import { addSystemVoice } from './voice.js'
 const { strings: STRINGS, rules: RULES, skills: SKILLS } = JSON.parse(readFileSync(new URL('./bundle.json', import.meta.url), 'utf8'))
 
 export const name = '2cmd'
-export const inject = ['agents', 'commands', 'connection']
+export const inject = ['agents', 'connection']
 export const MODES = ['off', 'lite', 'full', 'ultra']
 const KIND = 'plugin:2cmd'
 const OFF = 'TWOCMD MODE OFF\n\nFrom this message on, do not use any 2Cmd rules loaded earlier in this session.'
+
+const COMMAND = `The 2Cmd plugin handles /2cmd. The only levels are ${MODES.join(', ')}.
+If the user's message is just /2cmd, with or without a level, reply with one short line in the user's language: the level now in use, or the valid levels if theirs is not one of them. Do nothing else. Otherwise, ignore this note and answer the message.`
+// The whole message must be the command, so a sentence that mentions it changes nothing.
+const typedMode = ({ content }) => MODES.find(mode => new RegExp(`^\\s*/2cmd\\s+${mode}\\s*$`, 'i').test(content.map(block => block.text ?? '').join('')))
 
 const modeIn = event => (event?.type === 'user/message' && event.data.source.kind === KIND ? event.data.source.mode : undefined)
 
@@ -26,7 +31,6 @@ const visibleMode = session => session.surface.nodes.map(seq => modeIn(session.e
 
 const message = (text, source) => ({ id: randomUUID(), role: 'user', content: [{ type: 'text', text }], source })
 const rules = mode => message(mode === 'off' ? OFF : RULES[mode], { kind: KIND, form: 'instructions', mode })
-const skill = id => message(SKILLS[id], { kind: KIND, form: 'instructions' })
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })
 
@@ -35,7 +39,6 @@ const isJson = request => request.headers.get('content-type')?.split(';', 1)[0].
 
 export function apply(ctx) {
   const pending = new Map() // session id -> mode picked but not sent yet
-  const actions = new Map() // message id -> the skill it asks for
 
   const currentMode = (session) => {
     const sent = sentMode(session)
@@ -67,10 +70,11 @@ export function apply(ctx) {
     const { session } = agent
     const current = currentMode(session)
     const prompts = messages.filter(entry => entry.source.kind === 'user')
+    const typed = prompts.map(typedMode).findLast(Boolean)
+    if (typed) pick(session, typed)
     const mode = prompts.length > 0 ? pending.get(session.id) ?? current : current
     const added = []
     if (mode !== current || (mode !== 'off' && visibleMode(session) !== mode)) added.push(rules(mode))
-    for (const { id } of prompts) if (actions.has(id)) added.push(skill(actions.get(id)))
     return added.length > 0 ? { ...decision, messages: [...decision.messages, ...added] } : decision
   })
 
@@ -78,7 +82,6 @@ export function apply(ctx) {
   ctx.on('session/event', (session, event) => {
     if (event.type === 'turn/end' || event.type === 'session/title') record(session)
     if (event.type !== 'user/message') return
-    actions.delete(event.data.id)
     if (modeIn(event) !== undefined && pending.get(session.id) === modeIn(event)) pending.delete(session.id)
   })
 
@@ -100,36 +103,14 @@ export function apply(ctx) {
   // DSH's voice plugin is optional, so this waits for it.
   ctx.inject(['speechToText'], addSystemVoice)
 
-  // Like the panel, the command sends nothing to the model.
-  // DSH command names must start with a letter, so they are twocmd here, not 2cmd.
-  ctx.commands.register({
-    name: 'twocmd',
-    description: '2Cmd mode: off, lite, full or ultra',
-    input: { hint: MODES.join(' | ') },
-    handler: ({ agent, rawInput }) => {
-      const mode = rawInput.trim().toLowerCase()
-      const { session } = agent
-      if (mode !== '' && !MODES.includes(mode)) return { kind: 'error', text: `/twocmd ${MODES.join(' | ')}` }
-      if (mode !== '') pick(session, mode)
-      const next = pending.get(session.id)
-      return { kind: 'success', text: next ? `2Cmd: ${currentMode(session)} → ${next} (next message)` : `2Cmd: ${currentMode(session)}` }
-    },
+  // DSH command names cannot start with a digit but skill names can, so /2cmd is a skill. DSH loads its text with the
+  // message, and only when the user types its name.
+  ctx.inject(['skills'], ({ skills }) => {
+    const add = (name, description, content) => skills.register({ name, description, content, source: 'bundled', invocation: { modelInvocable: false, userInvocable: true } })
+    add('2cmd', `2Cmd mode: ${MODES.join(', ')}`, COMMAND)
+    add('2cmd-review', '2Cmd review of this change', SKILLS.review)
+    add('2cmd-audit', '2Cmd review of the whole project', SKILLS.audit)
   })
-
-  // The panel buttons put these in the message box; pressing Enter runs them. Any words after the command go with it.
-  for (const id of Object.keys(SKILLS)) {
-    ctx.commands.register({
-      name: `twocmd-${id}`,
-      description: id === 'review' ? '2Cmd review of this change' : '2Cmd review of the whole project',
-      input: { hint: 'what to look at (optional)' },
-      handler: ({ agent, rawInput }) => {
-        const prompt = message(rawInput.trim() || `2Cmd: ${id}`, { kind: 'user' })
-        actions.set(prompt.id, id)
-        agent.followup(prompt)
-        return { kind: 'success' }
-      },
-    })
-  }
 
   // Use connection.fetch, not webServer: DSH 0.2.2-rc.5 lets webServer routes run without a login and ignores
   // `auth`. connection.fetch checks the request's origin and login, and only lets the owner through.

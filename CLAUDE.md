@@ -41,11 +41,11 @@
 | 环境变量 | `TWOCMD_*` |
 | 状态栏文字 | `[2CMD]`、`[2CMD:ULTRA]` |
 | DSH 插件 id | `2cmd-dsh` |
-| DSH 命令（必须以小写字母开头） | `/twocmd`、`/twocmd-review`、`/twocmd-audit` |
+| 用户输入的命令（所有工具） | 统一用 `/2cmd` 开头，不要用 `/twocmd` |
 
 “ponytail”只允许出现在致谢里（README 顶部和末尾、LICENSE、帮助里的 original 链接、benchmarks 里指向原仓库 issue 的链接），以及“如果装过 ponytail 请先停用”这类说明里。改完以后运行 `grep -rni ponytail . --exclude-dir=node_modules` 检查一遍。
 
-已经验证过：Claude Code 接受以数字开头的插件名和命令名（`claude plugin validate` 能通过）。DSH 的命令名必须符合 `^[a-z][a-z0-9_-]*$`，用 `2cmd` 会让插件加载到一半就停下，面板不显示，所以 DSH 里改用 `twocmd`。其他工具还没在真机上试过。支持新工具时，先查它的命名规则，再把规则写进测试。
+已经验证过：Claude Code 接受以数字开头的插件名和命令名（`claude plugin validate` 能通过）。DSH 的命令名不能以数字开头，用 `commands.register` 注册 `2cmd` 会让插件加载到一半就停下。但 DSH 的技能名可以，所以 `/2cmd`、`/2cmd-review`、`/2cmd-audit` 都用 `skills.register` 注册。面板切换模式不发消息；手动发送 `/2cmd ultra` 由 `agent/pre-step` 识别，会用掉一次简短的模型回复。其他工具还没在真机上试过。支持新工具时，先查它的命名规则，再把规则写进测试。
 
 ## 设计原则：复用宿主自己的 UI
 
@@ -109,8 +109,13 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 - [ ] 本地的 `local-history` 分支是旧历史备份，只留在本机，不要推送。推送时只推 `main`，不要用 `--all` 或 `--mirror`。
 - [ ] npm 包名 `@twocmd/2cmd` 还没定，scope 也没注册。定下来之前不要推 `v*` 标签，否则会触发 npm 发布。首次发布前，还要在 npm 上配置 Trusted Publishing。
 - [ ] 想法（先不做）：“派活”。“全审”用得少的话，换成“派活 ▾”下拉菜单，列出装了 2Cmd 的其他工具（比如 Claude 桌面端派给 DSH 或 Codex）。最简单的路线：被派的工具有命令行的（`codex exec`、`claude -p`），直接调用；没有的，就从一个本地收件箱（例如 `~/.2cmd/inbox/`）里读任务。
-- [ ] 第四个模式“找对标”（方案已写好，**等用户确认后再写代码**）：
-  - 模式 id 用 `scout`，命令是 `/2cmd scout`（DSH 是 `/twocmd scout`）。简体中文叫“找对标”，英文叫 Scout，其他语言用“找参考”的正常意思。英文不用 Benchmark，会和跑分测试混淆。默认模式还是 `full`。
+- [ ] “找对标”先用现成的 `find-skills`（vercel-labs/skills，MIT），**先不开发第四个模式**。这是用户的提议，已查过原文：
+  - 它找的是能装给 AI 用的技能，不负责找可以参考的开源项目、网页设计和产品。找参考项目时，可以看 ECC 的 `search-first`（MIT）；做界面设计时，可以看 `refero-design`（MIT，另外要看 Refero 服务本身的使用条件）。
+  - 先用面板已有的自定义按钮试，不写新代码。试用后发现确实缺什么，再补什么。
+  - `find-skills` 安装其他技能时，默认命令带 `-g -y`（装到全局，并跳过确认）。要求 AI 只推荐、不安装；安装前先看原文、脚本和许可证，再由用户确认。
+  - 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。
+- [ ] 备用方案：第四个模式“找对标”（**暂停**，试用后确实需要，而且用户确认了，才写代码）：
+  - 模式 id 用 `scout`，命令是 `/2cmd scout`。简体中文叫“找对标”，英文叫 Scout，其他语言用“找参考”的正常意思。英文不用 Benchmark，会和跑分测试混淆。默认模式还是 `full`。
   - 什么时候找：做新功能、新页面或选技术方案时才找。改 bug、改文字、小改动不找，直接按“唱反调”做。用户说不用找，就不找。
   - 去哪里找：先看自己的项目，有能直接复用的就不上网；没有再找 GitHub；只有做界面时才看设计资源网站。
   - 找到后：最多列 3 个，写清楚链接、值得借鉴什么、许可证、最近更新时间、适不适合，并推荐一个。然后**停下来等用户选**，选之前不改代码。
