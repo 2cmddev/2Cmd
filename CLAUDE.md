@@ -123,4 +123,11 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 找技能时，优先用已安装的 `find-skills`（vercel-labs/skills，MIT），只用它的搜索步骤，不用它的安装步骤（默认带 `-g -y`，会装到全局并跳过确认）。没装也能用，会直接去网上找。
   - 找对标需要联网搜索，各工具要自己开启，有些会收费。不能搜索、又没有参考可列时，AI 先停下来，让用户选择去开启，还是不看参考直接做。DSH 自带 `web_search`，在设置的“网页搜索与获取”里选服务、计费方式和密钥。
   - 没有内置设计资源网站清单。以后要加的话，先逐个确认能打开、使用条件清楚。
+- [ ] Codex 桌面版面板（2026-12-01 只做了调研，**方案等用户确认后再写代码**）。桌面版是 ChatGPT.app（`com.openai.codex`），查的是 26.1120.50957：
+  - 没有在输入框上方放面板的官方接口（openai/codex#51138 还开着）。社区的 codex-usage-bar 靠改官方程序实现，会换掉应用签名，macOS 上部分桌面工具用不了，而且每次更新都要重新适配；还有项目开调试端口注入代码。**这两种都不用。**
+  - 官方的 Plugin Extensions（developers.openai.com/plugins/build/extensions，规范和 SDK 在 openai/mcp-extensions，Apache-2.0）支持 `thread` 入口，用户可以在对话的侧边面板里打开 MCP 应用，每个对话一个。规范写明桌面版支持，本机程序里也有 `thread` 入口的定义，但还没实测。
+  - 能用上的接口：`ui/message` 带 `send: false`，只填进输入框，不发送；`openai/settings`，用 Codex 自带的设置控件。界面是我们自己的网页，颜色要跟着宿主主题走。
+  - **先验证**：面板能不能知道当前是哪个对话（切换模式要和钩子里的会话对上）、本机 MCP 服务的面板能不能打开、点按钮会不会消耗用量。验证不过就不做面板，只保留命令。
+  - 终端版有实验性的状态栏入口（`tui_extensions_statusline`，默认关闭），先不做。
+  - 以后做“派活”时，参考 claude-codex-coop（MIT，双向调用，macOS 还没在真机验证）和 OpenAI 的 codex-plugin-cc，先看许可证和权限做法。
 - [ ] 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。
