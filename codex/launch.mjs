@@ -4,6 +4,7 @@
 // While this runs, this program can see and control the Codex window, so it is never started for you.
 import { spawn, spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { answer } from './data.mjs'
 import { addScript, connect } from './pipe.mjs'
 
@@ -19,7 +20,7 @@ if (spawnSync('/usr/bin/codesign', ['--verify', '--strict', '-R', OPENAI, APP]).
 if (spawnSync('/usr/bin/pgrep', ['-f', `^${APP}/Contents/MacOS/`]).status === 0) stop('Quit Codex (Cmd+Q) first, then run this again. 请先按 Cmd+Q 完全退出 Codex，再运行一次。')
 
 const executable = spawnSync('/usr/bin/defaults', ['read', `${APP}/Contents/Info`, 'CFBundleExecutable'], { encoding: 'utf8' }).stdout.trim()
-const env = { PATH: '/usr/bin:/bin:/usr/sbin:/sbin' }
+const env = { PATH: `/usr/bin:/bin:/usr/sbin:/sbin:${dirname(process.execPath)}` } // 2Cmd's hooks need node
 for (const key of ['HOME', 'USER', 'LOGNAME', 'SHELL', 'TMPDIR', 'LANG', 'SSH_AUTH_SOCK', 'CODEX_HOME']) if (process.env[key]) env[key] = process.env[key]
 
 // The connection uses two private pipes. The app's own output is dropped, since it could hold private text.
