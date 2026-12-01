@@ -101,6 +101,11 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   await page(`document.querySelector('main').style.paddingBottom = '16px'; dispatchEvent(new Event('resize'))`);
   await until(`getComputedStyle(document.querySelector('#box')).marginBottom === '18px'`);
 
+  // The stripes of the mode in use move.
+  const stripes = `getComputedStyle(document.querySelector('[data-key=full]')).backgroundPosition`;
+  const first = await page(stripes);
+  await until(`${stripes} !== ${JSON.stringify(first)}`, 'the stripes move');
+
   // Hover text, and the reason when the plugin has not run here yet
   const tip = `getComputedStyle(document.querySelector('[data-key=scout]'), '::after')`;
   assert.equal(await page(`${tip}.visibility`), 'hidden');

@@ -24,10 +24,10 @@
 .twocmd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:30px}
 .twocmd-modes{display:flex;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent)}
 .twocmd-mode{padding:0 10px!important}
-.twocmd-mode[aria-pressed=true]{--stripe:light-dark(rgba(255,255,255,.28),rgba(0,0,0,.22));font-weight:600;background:repeating-linear-gradient(45deg,transparent 0 10px,var(--stripe) 10px 20px) 0 0/28.284px 100%,color-mix(in srgb,var(--mode) 55%,transparent)!important}
+.twocmd-mode[aria-pressed=true]{--stripe:light-dark(rgba(255,255,255,.28),rgba(0,0,0,.22));font-weight:600;background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--stripe) 10px 20px);background-size:28.284px 100%;background-color:color-mix(in srgb,var(--mode) 55%,transparent)!important} /* no !important on the position: it would stop the animation */
 .twocmd-mode[data-live=true]{animation:twocmd-flow 1.6s linear infinite}
 .twocmd [data-mode=lite]{--mode:#45a16b}.twocmd [data-mode=full]{--mode:#598ad9}.twocmd [data-mode=ultra]{--mode:#d97757}.twocmd [data-mode=scout]{--mode:#9a73d9}
-@keyframes twocmd-flow{to{background-position:28.284px 0,0 0}}
+@keyframes twocmd-flow{to{background-position:28.284px 0}}
 @media(prefers-reduced-motion:reduce){.twocmd-mode{animation:none!important}}
 .twocmd-note{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twocmd-end{display:flex;margin-left:auto}
