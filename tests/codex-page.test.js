@@ -43,7 +43,7 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   const { answer } = await import('../codex/data.mjs');
   // A CI server has no mouse, so Chrome would leave out everything shown on hover.
   const mouse = '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4';
-  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-sandbox', mouse, `--user-data-dir=${path.join(home, 'profile')}`, '--lang=zh-CN', '--window-size=1000,700', 'about:blank'],
+  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-sandbox', mouse, `--user-data-dir=${path.join(home, 'profile')}`, '--window-size=1000,700', 'about:blank'],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const exited = new Promise(resolve => app.on('exit', resolve));
   t.after(async () => {
@@ -61,7 +61,8 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
     source: `(${read('page.js')})(${JSON.stringify({ css: read('panel.css'), protocol: 'file:' })})`,
     answer: (request) => {
       calls.push(request);
-      return answer(request, { system: async (...args) => { system.push(args); } });
+      // Chinese whatever the server's language, since the checks below read the texts.
+      return answer({ ...request, language: 'zh-CN' }, { system: async (...args) => { system.push(args); } });
     },
   });
 
