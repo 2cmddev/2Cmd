@@ -112,7 +112,7 @@ const CSS = `:root{color-scheme:dark;--bg:#060606;--panel:#0c0c0c;--card:linear-
 .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
 .side{border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:10px;font:600 15px/1 ${MONO_CSS};padding:0 10px 24px}
-.logo{width:28px;height:32px;flex:none}.logo svg{width:100%;height:100%;display:block}
+.logo{width:28px;height:28px;flex:none}.logo svg{width:100%;height:100%;display:block}
 .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:6px 10px}
 .nav-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--muted);font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer;text-align:left}
 .nav-item .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -567,8 +567,8 @@ const card = (t: Strings) => `<svg id="card" xmlns="http://www.w3.org/2000/svg" 
 <defs>${PALETTE.map((c, i) => `<linearGradient id="cf${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".55"/></linearGradient>`).join('')}<filter id="cglow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter><radialGradient id="chalo" cx=".62" cy=".8" r=".6"><stop offset="0" stop-color="#5fe08a" stop-opacity=".16"/><stop offset="1" stop-color="#5fe08a" stop-opacity="0"/></radialGradient></defs>
 <rect width="1200" height="630" fill="#070707"/><rect width="1200" height="630" fill="url(#chalo)"/>
 <g id="c-stream"></g><rect y="600" width="1200" height="30" fill="#070707"/>
-<use href="#pt-logo" x="72" y="62" width="48" height="55"/>
-<text x="134" y="98" font-family="${MONO}" font-size="28" font-weight="600" fill="#f3f2ee">2cmd</text>
+<use href="#pt-logo" x="72" y="64" width="48" height="48"/>
+<text x="134" y="98" font-family="${MONO}" font-size="28" font-weight="600" fill="#f3f2ee">2Cmd</text>
 <text id="c-scope" x="1128" y="98" text-anchor="end" font-size="20" fill="#8d8b84"></text>
 <text x="72" y="196" font-size="22" fill="#8d8b84">${esc(t.time)}</text><text id="c-time" x="66" y="292" font-family="${MONO}" font-size="104" font-weight="600" letter-spacing="-5" fill="#f3f2ee"></text>
 ${cardStat(172, esc(t.cost), 'c-cost')}${cardStat(228, esc(t.tokens), 'c-tokens')}${cardStat(284, esc(t.sessions), 'c-sessions')}
@@ -580,8 +580,8 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c').
 // Dark, light, system: CSS shows the icon of the current choice.
 const THEME_BUTTON = '<button type="button" class="theme" id="theme" data-choice="dark"><svg class="i-system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="i-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>'
 
-// The tab icon: the same face, centred on a square canvas.
-const FAVICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 0 1241 1241"><g fill="#1d1c1a">${LOGO_PATHS}</g></svg>`)}`
+// The tab icon.
+const FAVICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VIEWBOX}">${LOGO_PATHS}</svg>`)}`
 
 const SEARCH_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
@@ -591,9 +591,9 @@ export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 
   const seg = (attr: string, items: [string, string][], on: string) =>
     items.map(([value, label]) => `<button type="button" data-${attr}="${value}"${value === on ? ' class="on"' : ''}>${label}</button>`).join('')
   return `<!doctype html><html lang="${lang}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2Cmd · ${esc(t.board)}</title><link rel="icon" href="${FAVICON}"><style>${CSS}</style></head>
-<body><svg class="sprite" aria-hidden="true" focusable="false"><symbol id="pt-logo" viewBox="${LOGO_VIEWBOX}"><g fill="#1d1c1a">${LOGO_PATHS}</g></symbol></svg>
+<body><svg class="sprite" aria-hidden="true" focusable="false"><symbol id="pt-logo" viewBox="${LOGO_VIEWBOX}">${LOGO_PATHS}</symbol></svg>
 <div class="app">
-<aside class="side"><div class="brand"><span class="logo"><svg viewBox="${LOGO_VIEWBOX}" aria-hidden="true"><use href="#pt-logo"/></svg></span>2cmd</div><div class="side-label">${esc(t.projects)}</div><nav id="projects"></nav>${settings ? `<button type="button" class="nav-item btn-open" id="btn-open">${esc(t.btnTitle)}</button>` : ''}<div class="side-foot"><div class="foot-text">${esc(t.localBoard)}<br>${esc(day(now))}</div><span class="foot-sep"></span>${THEME_BUTTON}</div></aside>
+<aside class="side"><div class="brand"><span class="logo"><svg viewBox="${LOGO_VIEWBOX}" aria-hidden="true"><use href="#pt-logo"/></svg></span>2Cmd</div><div class="side-label">${esc(t.projects)}</div><nav id="projects"></nav>${settings ? `<button type="button" class="nav-item btn-open" id="btn-open">${esc(t.btnTitle)}</button>` : ''}<div class="side-foot"><div class="foot-text">${esc(t.localBoard)}<br>${esc(day(now))}</div><span class="foot-sep"></span>${THEME_BUTTON}</div></aside>
 <main>
 <div class="top"><div><div class="crumb">${esc(t.board)} / <b id="crumb"></b></div><h1 id="title"></h1><p id="subtitle"></p></div>
 <div class="actions"><div class="seg" role="group" aria-label="${esc(t.period)}">${seg('period', [['7', esc(days(7))], ['30', esc(days(30))], ['90', esc(days(90))], ['0', esc(t.all)]], '30')}</div><button type="button" class="btn" id="share">${esc(t.share)}</button></div></div>

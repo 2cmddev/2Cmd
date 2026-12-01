@@ -29,7 +29,7 @@
 - 不发版本：版本号保持 0.0.1，不打标签，不建 Release，不发布 npm。
 - 仓库保持私有。
 - README 先不设计、不重写，以后和用户慢慢做。只有内容出错，或者用户要求时才改。
-- Logo 由用户设计，先做纯文字的，还没定稿。定稿前不要换图。
+- 正式 logo 由用户决定，还没定稿。现在临时用 G4，用户没确认前不要再换。
 
 ## 命名规则（不能出现 ponytail）
 
@@ -99,12 +99,12 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 
 ## 待办
 
-- [ ] 新 logo（用户在设计纯文字版）：`assets/avatar.webp` 和面板里的 `LOGO_PATHS` 还是 ponytail 的形象。
+- [ ] 正式 logo 还没定。现在临时用 G4（黑底、白色的 2 加彩色箭头）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 用的是同一个图形，换图标时两个要一起改。改完重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128），再运行 `node --no-warnings dsh/build.mjs`。`assets/` 里没用到的旧图，先列清单给用户确认再删。
 - [ ] `2cmd-gain` 技能和 benchmarks 里的数据是在原版 ponytail 上测的，需要重新测，或者把它们去掉。
 - [ ] 在真实的 Claude 桌面端看一下 promptBorder 边框的效果。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。
 - [ ] README（开发阶段先不做）：正文还基本是原版的结构，以后按 2Cmd 的定位重写。
-- [ ] `2cmddev/2Cmd` 目前是私有仓库。换好 logo 后，先问用户再公开。公开前要再检查一遍完整的提交历史：早期提交里还有以前的项目名，需要先清理。清理要强制推送，先问用户。待办里的产品计划也要先移出仓库。
+- [ ] `2cmddev/2Cmd` 目前是私有仓库。正式 logo 定稿后，先问用户再公开。公开前要再检查一遍完整的提交历史：早期提交里还有以前的项目名，需要先清理。清理要强制推送，先问用户。待办里的产品计划也要先移出仓库。
 - [ ] 本地的 `local-history` 分支是旧历史备份，只留在本机，不要推送。推送时只推 `main`，不要用 `--all` 或 `--mirror`。
 - [ ] npm 包名 `@twocmd/2cmd` 还没定，scope 也没注册。定下来之前不要推 `v*` 标签，否则会触发 npm 发布。首次发布前，还要在 npm 上配置 Trusted Publishing。
 - [ ] 想法（先不做）：“派活”。“全审”用得少的话，换成“派活 ▾”下拉菜单，列出装了 2Cmd 的其他工具（比如 Claude 桌面端派给 DSH 或 Codex）。最简单的路线：被派的工具有命令行的（`codex exec`、`claude -p`），直接调用；没有的，就从一个本地收件箱（例如 `~/.2cmd/inbox/`）里读任务。

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/avatar.webp" width="240" alt="2Cmd">
+  <img src="assets/icon.svg" width="160" alt="2Cmd">
 </p>
 
 <h1 align="center">2Cmd</h1>
