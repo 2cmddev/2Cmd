@@ -120,6 +120,10 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   await pick('lite');
   assert.deepEqual(await say('/2cmd ultra'), ['user'], 'typing the current level cancels a panel choice');
   assert.equal((await pick('ultra')).pending, null);
+  await pick('scout');
+  const scouted = await step([user()]);
+  assert.match(scouted.messages.at(-1).content[0].text, /find-skills/);
+  assert.deepEqual(commit(scouted), ['user', 'scout']);
   assert.equal(sent.length, 0, 'the plugin sends nothing itself');
 
   // DSH loads these when the user types their names; the model never sees them otherwise.

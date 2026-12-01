@@ -353,12 +353,12 @@ test("/2cmd autocompletes modes, commands and default <mode>", () => {
   const complete = (prefix) => commands.get("2cmd").getArgumentCompletions(prefix);
 
   assert.deepEqual(complete("").map((item) => item.value),
-    ["off", "lite", "full", "ultra", "status", "default off", "default lite", "default full", "default ultra"]);
+    ["off", "lite", "full", "ultra", "scout", "status", "default off", "default lite", "default full", "default ultra", "default scout"]);
   assert.deepEqual(complete("fu").map((item) => item.value), ["full"]);
-  assert.deepEqual(complete("default ").map((item) => item.value), ["default off", "default lite", "default full", "default ultra"]);
+  assert.deepEqual(complete("default ").map((item) => item.value), ["default off", "default lite", "default full", "default ultra", "default scout"]);
   assert.deepEqual(complete("default l").map((item) => item.value), ["default lite"]);
   assert.deepEqual(complete("default").map((item) => item.value),
-    ["default off", "default lite", "default full", "default ultra"], "never a bare default: Enter would submit it without a mode");
+    ["default off", "default lite", "default full", "default ultra", "default scout"], "never a bare default: Enter would submit it without a mode");
   assert.equal(complete("status x"), null, "no command takes a second word after status");
   assert.equal(complete("lite x"), null);
   assert.equal(complete("bogus"), null, "nothing matches an unknown prefix");

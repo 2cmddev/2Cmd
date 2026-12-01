@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 DEFAULT_MODE = "full"
-RUNTIME_MODES = {"off", "lite", "full", "ultra"}
+RUNTIME_MODES = {"off", "lite", "full", "ultra", "scout"}
 SKILL_COMMANDS = {
     "2cmd-review": "Review the current diff or provided target: bugs, security, load, missing tests, speed, and what to cut.",
     "2cmd-audit": "Audit the whole repo: bugs, security, load, missing tests, speed, and what to cut.",
@@ -182,12 +182,12 @@ def _handle_mode_command(raw_args: str) -> str:
         # Bare /2cmd switches 2cmd on, or reports the level when it already is (#639).
         mode = _current_mode or _default_mode()
         if mode != "off":
-            return f"2Cmd mode: {mode}. Use `/2cmd lite|full|ultra|off`."
+            return f"2Cmd mode: {mode}. Use `/2cmd lite|full|ultra|scout|off`."
         _current_mode = "full" if _default_mode() == "off" else _default_mode()
         return f"2Cmd mode set to {_current_mode}."
     mode = _normalize_runtime_mode(arg)
     if not mode:
-        return "Usage: /2cmd [lite|full|ultra|off]"
+        return "Usage: /2cmd [lite|full|ultra|scout|off]"
     _current_mode = mode
     return f"2Cmd mode set to {mode}."
 
@@ -220,8 +220,8 @@ def register(ctx: Any) -> None:
     ctx.register_command(
         "2cmd",
         _handle_mode_command,
-        description="Set 2Cmd lazy senior dev mode: lite, full, ultra, or off.",
-        args_hint="[lite|full|ultra|off]",
+        description="Set 2Cmd lazy senior dev mode: lite, full, ultra, scout, or off.",
+        args_hint="[lite|full|ultra|scout|off]",
     )
     for command, description in SKILL_COMMANDS.items():
         ctx.register_command(

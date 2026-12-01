@@ -83,7 +83,7 @@ Execution environment (client, 3.20.17):
   (`TWOCMD_DEFAULT_MODE`, then `config.json`, then `full`) and
   injects `TWOCMD MODE ACTIVE — level: <level>` followed by the ruleset filtered
   to that level. Default `off`: no flag, no output.
-- `/2cmd lite|full|ultra` sent as a plain message: the flag changes and the
+- `/2cmd lite|full|ultra|scout` sent as a plain message: the flag changes and the
   turn receives `TWOCMD MODE CHANGED — level: <level>` plus that level's ruleset
   (about 5,300 characters, under the inline cap). Cursor has no `/2cmd`
   command to load the skill body, so the hook carries it. `@2cmd` and

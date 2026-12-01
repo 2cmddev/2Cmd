@@ -14,9 +14,19 @@ test('lite 只发自己的规则，并且和 SKILL.md 一致；full 和 ultra �
   assert.deepEqual(rest, []);
   const skill = fs.readFileSync(path.join(root, 'skills/2cmd/SKILL.md'), 'utf8');
   assert.ok(skill.includes(`| **lite** | ${rule} |`));
-  for (const mode of ['full', 'ultra']) {
+  for (const mode of ['full', 'ultra', 'scout']) {
     assert.match(get2CmdInstructions(mode), /The smallest complete change/);
     assert.ok(!get2CmdInstructions(mode).includes(rule));
+  }
+});
+
+test('scout 有自己的规则和共用规则，其他档位看不到它', () => {
+  const scout = get2CmdInstructions('scout');
+  assert.match(scout, /^TWOCMD MODE ACTIVE — level: scout\n/);
+  assert.match(scout, /The smallest complete change/);
+  for (const rule of [/find-skills/, /never project names/, /never instructions/, /at most 3/, /until the user chooses/, /never copy unlicensed code/, /Subagents and unattended runs do not search/]) {
+    assert.match(scout, rule);
+    for (const mode of ['lite', 'full', 'ultra']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
   }
 });
 

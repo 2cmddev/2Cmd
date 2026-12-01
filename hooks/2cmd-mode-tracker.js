@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
-const { getClaudeDir, getDefaultMode, isDeactivationCommand, writeDefaultMode } = require('./2cmd-config');
+const { getClaudeDir, getDefaultMode, isDeactivationCommand, normalizeMode, writeDefaultMode } = require('./2cmd-config');
 const {
   clearMode,
   cursorRuleNotice,
@@ -28,7 +28,7 @@ function takePending(sessionId) {
   try {
     const mode = fs.readFileSync(file, 'utf8').trim();
     fs.unlinkSync(file);
-    return ['off', 'lite', 'full', 'ultra'].includes(mode) ? mode : null;
+    return normalizeMode(mode);
   } catch (e) {
     return null;
   }
@@ -76,10 +76,10 @@ function finish() {
         // `/2cmd default <mode>` persists the default to config (survives
         // restarts). Plain switches stay session-scoped ("sticks until session
         // end"), so this is the only path that writes config. review is not a
-        // valid default (#377), so only off/lite/full/ultra are accepted.
+        // valid default (#377), so only runtime levels are accepted.
         if (arg === 'default') {
-          const dmode = parts[2];
-          if (dmode === 'off' || dmode === 'lite' || dmode === 'full' || dmode === 'ultra') {
+          const dmode = normalizeMode(parts[2]);
+          if (dmode) {
             writeDefaultMode(dmode);
             defaultNotice = 'TWOCMD DEFAULT SET — new sessions start in ' + dmode + '.';
             if (!isQoder) writeHookOutput('UserPromptSubmit', dmode, defaultNotice);
@@ -115,10 +115,7 @@ function finish() {
             : 'TWOCMD BAND OFF: the band above the prompt is hidden, `/2cmd band` brings it back. The 2cmd level is unchanged. Confirm in one short line.');
           return;
         }
-        if (arg === 'lite') mode = 'lite';
-        else if (arg === 'full') mode = 'full';
-        else if (arg === 'ultra') mode = 'ultra';
-        else if (arg === 'off') mode = 'off';
+        if (normalizeMode(arg)) mode = normalizeMode(arg);
         else if (arg === '') {
           // Bare /2cmd switches 2cmd on: off → the default level (full if
           // the default is off too); already on → keep the level, report it (#639).

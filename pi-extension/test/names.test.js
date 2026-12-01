@@ -14,7 +14,7 @@ test("Pi mode names match the panel's 11 language packs", () => {
   assert.deepEqual(Object.keys(MODE_NAMES).sort(), languages.sort());
   for (const language of languages) {
     const pack = readFileSync(new URL(`${language}.ts`, packs), "utf8");
-    for (const [mode, key] of [["off", "modeOff"], ["lite", "lite"], ["full", "full"], ["ultra", "ultra"]]) {
+    for (const [mode, key] of [["off", "modeOff"], ["lite", "lite"], ["full", "full"], ["ultra", "ultra"], ["scout", "scout"]]) {
       assert.equal(MODE_NAMES[language][mode], JSON.parse(pack.match(new RegExp(`^  ${key}: (".*"),$`, "m"))[1]));
     }
   }

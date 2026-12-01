@@ -47,10 +47,10 @@ import {
   webhookRequest,
 } from './metrics'
 
-const LEVELS = ['off', 'lite', 'full', 'ultra']
+const LEVELS = ['off', 'lite', 'full', 'ultra', 'scout']
 const MODES = LEVELS.slice(1)
 // 主题色，只在支持按钮文字颜色的界面生效，桌面端的颜色画在 switchSvg 里；ultra 用橙色（claude），红色会让人以为出错。
-const LEVEL_COLORS: Record<string, string> = { off: 'inactive', lite: 'success', full: 'suggestion', ultra: 'claude' }
+const LEVEL_COLORS: Record<string, string> = { off: 'inactive', lite: 'success', full: 'suggestion', ultra: 'claude', scout: 'autoAccept' }
 const EMPTY: Band = {
   level: 'off',
   pending: '',
@@ -252,13 +252,14 @@ async function start($: EngineInterface): Promise<Map<string, string>> {
 export const register: Register = (on, options) => {
   const loc = locale(options.language)
   const { t, widths } = loc
-  const names: Record<string, string> = { off: t.modeOff, lite: t.lite, full: t.full, ultra: t.ultra }
+  const names: Record<string, string> = { off: t.modeOff, lite: t.lite, full: t.full, ultra: t.ultra, scout: t.scout }
   const tips: Record<string, string> = {
     on: t.tipOn,
     off: t.tipOff,
     lite: t.tipLite,
     full: t.tipFull,
     ultra: t.tipUltra,
+    scout: t.tipScout,
     level: t.tipLevel,
     copy: t.tipCopy,
     review: t.tipReview,
@@ -639,7 +640,7 @@ export const register: Register = (on, options) => {
           {shown === 'off'
             ? tip('on', <Button key="power" plain label={t.turnOn} onPress={() => setLevel(b.lastLevel)} />)
             : tip('off', <Button key="power" plain label={t.turnOff} onPress={() => setLevel('off')} />)}
-          {/* 三选一：桌面端在按钮下面垫一张滑块底图，按钮大小不变；其他界面保持原样。 */}
+          {/* 四选一：桌面端在按钮下面垫一张滑块底图，按钮大小不变；其他界面保持原样。 */}
           <Box
             key="levels"
             flexDirection="row"

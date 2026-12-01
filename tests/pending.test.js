@@ -71,6 +71,17 @@ test('输入的切换命令优先；查询档位不影响选择', (t) => {
   assert.ok(!fs.existsSync(s.file('s1')));
 });
 
+test('找对标可以在面板选择、用命令切换，也能设为默认', (t) => {
+  const s = setup(t);
+  s.choose('s1', 'scout');
+  assert.match(s.send('s1', '继续'), /level: scout/);
+  assert.equal(s.level(), 'scout');
+  s.send('s1', '/2cmd full');
+  s.send('s1', '/2cmd scout');
+  assert.equal(s.level(), 'scout');
+  assert.match(s.send('s1', '/2cmd default scout'), /new sessions start in scout/);
+});
+
 test('审查命令也会让选择生效', (t) => {
   const s = setup(t);
   s.choose('s1', 'ultra');

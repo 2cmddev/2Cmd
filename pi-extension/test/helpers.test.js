@@ -22,6 +22,7 @@ test("parse2CmdCommand falls back to full when invoked bare and default is off",
 
 test("parse2CmdCommand parses modes, status, and default subcommand", () => {
   assert.deepEqual(parse2CmdCommand("ultra", "full"), { type: "set-mode", mode: "ultra" });
+  assert.deepEqual(parse2CmdCommand("scout", "full"), { type: "set-mode", mode: "scout" });
   assert.deepEqual(parse2CmdCommand("status", "full"), { type: "status" });
   assert.deepEqual(parse2CmdCommand("default lite", "full"), { type: "set-default", mode: "lite" });
 });

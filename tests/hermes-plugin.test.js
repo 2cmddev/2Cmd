@@ -388,7 +388,7 @@ test('Hermes mode filter stays in lockstep with the JS filter on the real skill 
   // on skills/2cmd/SKILL.md instead of trusting the two implementations to
   // stay in sync by hand.
   const body = fs.readFileSync(path.join(root, 'skills', '2cmd', 'SKILL.md'), 'utf8');
-  for (const mode of ['lite', 'full', 'ultra']) {
+  for (const mode of ['lite', 'full', 'ultra', 'scout']) {
     const jsFiltered = filterSkillBodyForMode(body, mode);
     const pyFiltered = python(String.raw`
 import importlib.util, json

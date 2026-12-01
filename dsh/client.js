@@ -31,10 +31,11 @@ window.__ModuleLoader__.load({ id: '2cmd-dsh', factory: require => {
 .pt-thumb::before{content:"";position:absolute;inset:0 0 0 -28.284px;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.5) 10px 20px)}
 .pt-thumb[data-live=true]::before{animation:pt-flow 1.6s linear infinite}
 .pt-chip .pt-thumb{width:100%}.pt-chip>span:not([class]){position:relative}
-.pt-thumb[data-mode=lite]{background:#45a16b}.pt-thumb[data-mode=full]{background:#598ad9}.pt-thumb[data-mode=ultra]{background:#d97757}
+.pt-thumb[data-mode=lite]{background:#45a16b}.pt-thumb[data-mode=full]{background:#598ad9}.pt-thumb[data-mode=ultra]{background:#d97757}.pt-thumb[data-mode=scout]{background:#9a73d9}
 body[data-ds-dark-theme] .pt-switch{background:rgba(255,255,255,.06)}
 body[data-ds-dark-theme] .pt-thumb::before{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(0,0,0,.4) 10px 20px)}
 .pt-note{color:var(--dsw-alias-label-caption);font-size:12px}
+.pt-switch+.pt-note{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px;padding:8px 0 4px;border-top:1px solid var(--dsw-alias-border-l2)}
 .pt-stats>div{min-width:0;padding:0 12px;border-left:1px solid var(--dsw-alias-border-l2)}
 .pt-stats>div:first-child{padding-left:0;border-left:0}
@@ -158,7 +159,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     }
     return h('div', { ref: root, className: 'pt-switch', role: 'radiogroup', 'aria-label': '2Cmd', onKeyDown },
       box && h(Stripes, { mode, live, style: box, className: `pt-thumb${move ? ' pt-move' : ''}` }),
-      [['lite', t.tipLite], ['full', t.tipFull], ['ultra', t.tipUltra]].map(([id, tip]) => h(Button, {
+      [['lite', t.tipLite], ['full', t.tipFull], ['ultra', t.tipUltra], ['scout', t.tipScout]].map(([id, tip]) => h(Button, {
         key: id, tip, role: 'radio', 'aria-checked': mode === id, tabIndex: mode === id || (mode === 'off' && id === 'lite') ? 0 : -1, onClick: () => onPick(id),
       }, t[id])))
   }
@@ -274,7 +275,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
         open
           ? h(Switch, { mode, live, t, onPick: id => id !== mode && act({ mode: id }) })
           : h(Button, { className: 'pt-chip', tip: t.tipLevel, onClick: () => setOpen(true) }, mode !== 'off' && h(Stripes, { mode, live }), h('span', null, mode === 'off' ? t.modeOff : t[mode])),
-        h('span', { className: 'pt-note', role: 'status' }, note || (live ? '' : t.pending)),
+        h('span', { className: 'pt-note', role: 'status', title: note || (live ? '' : t.pending) }, note || (live ? '' : t.pending)),
         !open && h('span', { className: 'pt-note' }, `${t.cost} ${cells[0][1]} · ${t.cache} ${cells[2][1]} · ${t.time} ${cells[3][1]}`),
         h('div', { className: 'pt-end' },
           open && state.buttons.map((button, i) => button.kind === 'none' ? null : h(Button, {

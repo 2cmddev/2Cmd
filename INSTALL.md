@@ -87,7 +87,7 @@ Run from a checkout instead (the plugin reuses `hooks/` and `skills/`):
 { "plugins": ["./.opencode/plugins"] }
 ```
 
-Injects the ruleset every turn at the active level; adds the `/2cmd` commands (see [Commands](README.md#commands)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/off` levels.
+Injects the ruleset every turn at the active level; adds the `/2cmd` commands (see [Commands](README.md#commands)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/scout/off` levels.
 
 The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of the checkout's `.opencode/plugins` directory. A `plugins` entry must name a **directory**, not a file: OpenCode 2 rejects a path to `2cmd.mjs` with `configured plugin path must be a directory`. Opening this repo in OpenCode 2 needs no entry at all: it loads `.opencode/plugins/index.js` on its own.
 
@@ -110,7 +110,7 @@ Qwen Code installs the same extension: `qwen extensions install 2cmddev/2Cmd:2cm
 
 Qoder auto-loads `AGENTS.md` from the repo root as always-on context, so running 2cmd from a checkout works with zero setup. For per-project rules, copy [`.qoder/rules/2cmd.md`](.qoder/rules/2cmd.md) into your project's `.qoder/rules/`. The six 2cmd skills (`/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`) are available via Qoder's Skill system; the plugin manifest at [`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json) points at the `skills/` directory.
 
-For full plugin-tier support (automatic mode activation + ruleset injection on every prompt), install 2cmd as a Qoder plugin (`qodercli plugins install <path-to-2cmd>`): the manifest loads [`hooks/qoder-hooks.json`](hooks/qoder-hooks.json) and Qoder fills in `${QODER_PLUGIN_ROOT}`. Without the plugin, copy those hooks into your `.qoder/settings.json` and replace `${QODER_PLUGIN_ROOT}` with the path to your 2cmd checkout. Qoder's `UserPromptSubmit` hook activates the default mode on first prompt and injects the ruleset every turn; `PreToolUse` with `task|Task` matcher injects the ruleset into subagents. Level switches (`/2cmd lite|full|ultra|off`) work automatically.
+For full plugin-tier support (automatic mode activation + ruleset injection on every prompt), install 2cmd as a Qoder plugin (`qodercli plugins install <path-to-2cmd>`): the manifest loads [`hooks/qoder-hooks.json`](hooks/qoder-hooks.json) and Qoder fills in `${QODER_PLUGIN_ROOT}`. Without the plugin, copy those hooks into your `.qoder/settings.json` and replace `${QODER_PLUGIN_ROOT}` with the path to your 2cmd checkout. Qoder's `UserPromptSubmit` hook activates the default mode on first prompt and injects the ruleset every turn; `PreToolUse` with `task|Task` matcher injects the ruleset into subagents. Level switches (`/2cmd lite|full|ultra|scout|off`) work automatically.
 
 ## Antigravity CLI
 
@@ -168,7 +168,7 @@ Enable the plugin (off by default): `/plugins` → Plugins → Space on `2cmd`, 
 enabled = ["2cmd"]
 ```
 
-Start a new session (or reload plugins). Skills show as `/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`. Verify with `grok inspect`. Grok can auto-invoke 2cmd for coding tasks from its skill description; use `/2cmd` (or `/2cmd lite`, `/2cmd full`, `/2cmd ultra`) when activation needs to be explicit. Grok lifecycle hooks are not used because their SessionStart output cannot inject instructions.
+Start a new session (or reload plugins). Skills show as `/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`. Verify with `grok inspect`. Grok can auto-invoke 2cmd for coding tasks from its skill description; use `/2cmd` (or `/2cmd lite`, `/2cmd full`, `/2cmd ultra`, `/2cmd scout`) when activation needs to be explicit. Grok lifecycle hooks are not used because their SessionStart output cannot inject instructions.
 
 `AGENTS.md` still works instruction-only from a checkout without the plugin.
 
@@ -191,7 +191,7 @@ Merges two native hooks into `~/.cursor/hooks.json` (add `--project` to write `<
 
 ## Settings
 
-Set the level for every new session with the `TWOCMD_DEFAULT_MODE` env var (`lite`/`full`/`ultra`/`off`), or a `defaultMode` field in `~/.config/2cmd/config.json` (`%APPDATA%\2cmd\config.json` on Windows). The default is `full`.
+Set the level for every new session with the `TWOCMD_DEFAULT_MODE` env var (`lite`/`full`/`ultra`/`scout`/`off`), or a `defaultMode` field in `~/.config/2cmd/config.json` (`%APPDATA%\2cmd\config.json` on Windows). The default is `full`.
 
 While active, the ruleset is also injected into every subagent spawned via the Agent tool. To scope that to specific agent types (say, keep it off read-only search agents), set the `TWOCMD_SUBAGENT_MATCHER` env var to a regex tested against the subagent's `agent_type`. It is unanchored and case-insensitive: `explore|general` matches either, `^general$` is exact, and plugin agent types look like `plugin:name`. Unset means inject into every subagent (the default); an invalid regex, or a subagent whose type the platform doesn't report, also falls back to injecting.
 

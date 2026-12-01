@@ -94,7 +94,7 @@ export default function twoCmdExtension(pi) {
       c.ui.setStatus("2cmd", undefined);
       return;
     }
-    const levelIcons = { lite: "🌿", full: "⚡", ultra: "🔥" };
+    const levelIcons = { lite: "🌿", full: "⚡", ultra: "🔥", scout: "🔭" };
     const icon = levelIcons[currentMode] || "";
     const label = names[currentMode] ?? currentMode;
     const indicator = isActive ? theme.fg("accent", "●") : theme.fg("dim", "○");

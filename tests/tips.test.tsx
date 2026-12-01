@@ -66,7 +66,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await ui.find({ key: 'level' }))?.text).toBe('停用')
   expect(await ui.find({ key: 'track' })).toBeUndefined()
   await ui.press({ key: 'details' })
-  await check(['on', 'lite', 'full', 'ultra', 'copy', 'review', 'audit', 'board', 'collapse'])
+  await check(['on', 'lite', 'full', 'ultra', 'scout', 'copy', 'review', 'audit', 'board', 'collapse'])
   for (const [key, label] of [['copy', '复制'], ['review', '审查'], ['audit', '全审'], ['board', '看板'], ['details', '收起']]) {
     expect((await ui.find({ key }))?.props.label).toBe(label)
   }
@@ -94,7 +94,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await track())?.alt).toBe('下条消息生效: 不造车')
   expect(await power()).toBe('停用')
   expect(await waiting()).toBe(true)
-  await check(['off', 'lite', 'full', 'ultra', 'copy', 'review', 'audit', 'board', 'collapse'])
+  await check(['off', 'lite', 'full', 'ultra', 'scout', 'copy', 'review', 'audit', 'board', 'collapse'])
 
   // AI 完成当前这一轮，不会让面板跳回旧档位。
   await $.turn.complete({ answer: '', durationMs: 1000 } as never)
@@ -121,7 +121,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   await ui.redraw(props)
   expect((await track())?.source).toBe(switchSvg(1, 1))
   await ui.press({ key: 'level-ultra' })
-  for (const [level, color] of [['lite', 'success'], ['full', 'suggestion'], ['ultra', 'claude']]) {
+  for (const [level, color] of [['lite', 'success'], ['full', 'suggestion'], ['ultra', 'claude'], ['scout', 'autoAccept']]) {
     const button = await ui.find({ key: `level-${level}` })
     const text = button?.children[0] as any
     expect(text.props.color).toBe(color)
@@ -153,7 +153,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect(chipSvg(2, true)).toContain('1.6s linear infinite')
 
   // 只有启用时才有滑块和流动斜纹；刚启用时直接出现，不从别处滑过来；支持减少动态效果。
-  for (const level of [-1, 0, 1, 2]) {
+  for (const level of [-1, 0, 1, 2, 3]) {
     expect(switchSvg(level, level).includes('1.6s linear infinite')).toBe(level >= 0)
     expect(switchSvg(level, level).includes('class="k"')).toBe(level >= 0)
     expect(switchSvg(level, level)).not.toContain('stroke')
@@ -173,7 +173,7 @@ test('11 种语言的文字和占位符齐全，未知语言显示英文', () =>
   for (const language of LANGUAGES) {
     const { t, widths } = locale(language)
     expect(Object.keys(t)).toEqual(Object.keys(en))
-    expect(widths.length).toBe(3)
+    expect(widths.length).toBe(4)
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
       expect(t[key].trim().length > 0).toBe(true)
       expect(holes(t[key])).toEqual(holes(en[key]))
@@ -198,7 +198,7 @@ for (const language of [undefined, ...LANGUAGES]) {
     const ui = await $.ui.mount({ plugin: '2cmd', surface: 'desktop', component: 'AbovePrompt', props })
     expect((await ui.find({ key: 'level' }))?.text).toBe(t.modeOff)
     await ui.press({ key: 'details' })
-    for (const [key, label] of [['power', t.turnOn], ['level-lite', t.lite], ['level-full', t.full], ['level-ultra', t.ultra], ['copy', t.copy], ['review', t.review], ['audit', t.audit], ['board', t.board], ['details', t.collapse]]) {
+    for (const [key, label] of [['power', t.turnOn], ['level-lite', t.lite], ['level-full', t.full], ['level-ultra', t.ultra], ['level-scout', t.scout], ['copy', t.copy], ['review', t.review], ['audit', t.audit], ['board', t.board], ['details', t.collapse]]) {
       expect((await ui.find({ key }))?.props.label).toBe(label)
     }
     const svgs = (await ui.findAll({ type: 'Svg' })).map(x => x.props)

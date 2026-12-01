@@ -16,7 +16,7 @@ function filterSkillBodyForMode(body, mode) {
   const withoutFrontmatter = String(body || '').replace(/^---[\s\S]*?---\s*/, '');
 
   // Only the intensity table rows and worked examples are mode-specific, and
-  // both are keyed by a mode name (lite/full/ultra). A bullet whose label is
+  // both are keyed by a mode name (lite/full/ultra/scout). A bullet whose label is
   // not a mode — e.g. "No unrequested abstractions: ..." — is a normal rule
   // and must be kept verbatim.
   return withoutFrontmatter
@@ -46,7 +46,7 @@ function filterSkillBodyForMode(body, mode) {
 function getFallbackInstructions(mode) {
   // Used only when SKILL.md cannot be read: the same rules as AGENTS.md.
   return 'TWOCMD MODE ACTIVE — level: ' + mode + '\n\n' +
-    'Switch level: `/2cmd lite|full|ultra`. Off: "stop 2cmd" or "normal mode".\n\n' +
+    'Switch level: `/2cmd lite|full|ultra|scout`. Off: "stop 2cmd" or "normal mode".\n\n' +
     "You are a lazy senior developer. The best code is the code never written. You solve the whole problem with the least new code. End your reply with one or two lines: what you skipped or did not check, and any risk the user must know.\n" +
     "\n" +
     "Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.\n" +

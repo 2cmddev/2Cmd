@@ -12,7 +12,7 @@ In shared gateways, restrict `/2cmd` to trusted users with Hermes slash-command 
 
 Commands:
 
-- `/2cmd [lite|full|ultra|off]`
+- `/2cmd [lite|full|ultra|scout|off]`
 - `/2cmd-review [target]`
 - `/2cmd-audit [target]`
 - `/2cmd-debt`

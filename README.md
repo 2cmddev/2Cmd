@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Your AI's second in command: it reuses before it builds, and says so when work is not needed.</strong><br>
-  Three modes, a panel in your agent app, 11 languages.
+  Four modes, a panel in your agent app, 11 languages.
 </p>
 
 <p align="center">
   <strong>AI 的二当家：能复用就不重写，没必要的活直接说。</strong><br>
-  马后炮、不造车、唱反调，三种性格，一个面板，11 种语言。
+  马后炮、不造车、唱反调、找对标，四种性格，一个面板，11 种语言。
 </p>
 
 > 2Cmd (two commander) is an independent product. Parts of its code come from [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert (MIT). Thank you. 2Cmd 是独立的产品，部分代码来自 ponytail（MIT 许可），向原作者致谢。
@@ -24,19 +24,19 @@ The panel and board come in **11 languages**. Pick yours when you install: repla
 
 面板和看板支持 **11 种语言**。安装时就能选择：把最后一条安装命令里的 `en` 换成下表中的代码。
 
-| Language | Code | Modes: `lite` / `full` / `ultra` |
+| Language | Code | Modes: `lite` / `full` / `ultra` / `scout` |
 |---|---|---|
-| English (default) | `en` | Hindsight / Reuse First / Pushback |
-| 简体中文 | `zh-Hans` | 马后炮 / 不造车 / 唱反调 |
-| 繁體中文 | `zh-Hant` | 馬後炮 / 不造輪子 / 唱反調 |
-| 日本語 | `ja` | 後出し / 再利用優先 / ツッコミ |
-| 한국어 | `ko` | 뒷북 / 재사용 우선 / 딴지 |
-| Español | `es` | Repaso / Reutilizar / Réplica |
-| Français | `fr` | Après-coup / Réutiliser / Objection |
-| Deutsch | `de` | Rückblick / Nachnutzen / Einspruch |
-| Português | `pt` | Revisão / Reusar / Objeção |
-| Русский | `ru` | Итог / Готовое / Спор |
-| Tiếng Việt | `vi` | Góp ý sau / Tái sử dụng / Phản biện |
+| English (default) | `en` | Hindsight / Reuse First / Pushback / Scout |
+| 简体中文 | `zh-Hans` | 马后炮 / 不造车 / 唱反调 / 找对标 |
+| 繁體中文 | `zh-Hant` | 馬後炮 / 不造輪子 / 唱反調 / 找參考 |
+| 日本語 | `ja` | 後出し / 再利用優先 / ツッコミ / 参考探し |
+| 한국어 | `ko` | 뒷북 / 재사용 우선 / 딴지 / 참고 찾기 |
+| Español | `es` | Repaso / Reutilizar / Réplica / Explorar |
+| Français | `fr` | Après-coup / Réutiliser / Objection / Repérage |
+| Deutsch | `de` | Rückblick / Nachnutzen / Einspruch / Vorbilder |
+| Português | `pt` | Revisão / Reusar / Objeção / Explorar |
+| Русский | `ru` | Итог / Готовое / Спор / Примеры |
+| Tiếng Việt | `vi` | Góp ý sau / Tái sử dụng / Phản biện / Tham khảo |
 
 **Change it later / 以后想换语言：** run the install command again with another code, then fully quit and reopen Claude. You don't need to uninstall. 换一个代码，再运行一次安装命令，然后完全退出 Claude 再打开，不用卸载。
 
@@ -103,7 +103,7 @@ Remove / 卸载：
 dsh plugin --profile web remove 2cmd-dsh
 ```
 
-- **Modes / 档位：** click a mode in the panel: no message is sent, and your choice takes effect with the next one. You can also send `/2cmd off`, `/2cmd lite`, `/2cmd full` or `/2cmd ultra`: it takes effect at once, but uses a little of your quota for a one-line reply. 点击面板切换不会发消息，选择随下一条消息生效。也可以发送 `/2cmd off`、`/2cmd lite`、`/2cmd full` 或 `/2cmd ultra`，会立即生效，但 AI 会回复一句，消耗少量用量。
+- **Modes / 档位：** click a mode in the panel: no message is sent, and your choice takes effect with the next one. You can also send `/2cmd off`, `/2cmd lite`, `/2cmd full`, `/2cmd ultra` or `/2cmd scout`: it takes effect at once, but uses a little of your quota for a one-line reply. 点击面板切换不会发消息，选择随下一条消息生效。也可以发送 `/2cmd off`、`/2cmd lite`、`/2cmd full`、`/2cmd ultra` 或 `/2cmd scout`，会立即生效，但 AI 会回复一句，消耗少量用量。
 - **Cost / 花费：** an estimate, not a bill, based on public API prices from [models.dev](https://models.dev). While you use the panel, prices refresh every 3 days; if that fails, the latest saved prices are used. `–` means a price is unknown. `≥` means a reply was stopped, so the real cost may be higher. 花费是估算，不是账单，按 [models.dev](https://models.dev) 的公开 API 价格计算。使用面板时，价格每 3 天更新一次；更新失败时，使用已有的最新价格。`–` 表示查不到价格；`≥` 表示有回复被停止，实际花费可能更高。
 - **Settings / 设置：** open DSH settings, then **2Cmd**, to choose one of 11 currencies or update prices now. Other currencies are converted from US dollars at the latest rate, including past costs. Rates update daily while in use: [Rates By Exchange Rate API](https://www.exchangerate-api.com). Price and rate downloads send no chats, model usage or account data. 在 DSH 设置里打开 **2Cmd**，可以选择 11 种货币，也可以立即更新价格。其他货币（包括以前的花费）都按最近的汇率从美元换算，使用时每天更新汇率。下载价格和汇率时，不会发送对话、模型用量或账号信息。
 - **Stats / 统计：** main chat only, without subagents. AI time leaves out time spent waiting for your answer or approval. 只算主对话，不含子任务。AI 用时不包括等你回答或确认权限的时间。
@@ -154,7 +154,8 @@ A full plugin that gives your AI agent a set of written rules. They are guidance
 |---|---|---|
 | **Hindsight** | `/2cmd lite` | Works as usual, then suggests improvements |
 | **Reuse First** (default) | `/2cmd full` | Reuses existing code first and writes new code only when needed |
-| **Pushback** | `/2cmd ultra` | Questions needless work before starting, then works as 2Cmd. You decide what to cut. |
+| **Pushback** | `/2cmd ultra` | Questions needless work before starting, then works as Reuse First. You decide what to cut. |
+| **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references, and builds after you choose |
 | **Off** | `/2cmd off` | Works as usual, without the rules, in this chat |
 
 A mode picked in the panel takes effect with your next message. A typed command is sent and takes effect right away.
@@ -199,7 +200,7 @@ claude plugin update 2cmd@2cmd
 ### 有什么不同
 
 - **先换档，下句生效：** 点击档位不会自动发消息，选择会随你的下一条消息生效。斜纹静止表示等待生效，流动表示已生效。
-- **滑动切换：** 三个档位三种颜色，“停用 / 启用”是独立开关，启用时恢复停用前的档位。
+- **滑动切换：** 四个档位四种颜色，“停用 / 启用”是独立开关，启用时恢复停用前的档位。
 - **一句话说明：** 鼠标停在按钮上，就能看懂它的作用。
 - **按钮自己选，点了不发送：** “审查”和“全审”会把命令放进输入框，你可以补充要查什么，再自己发送。看板和收起前面的三个按钮，可以设为复制、2Cmd 审查或全审、Claude Code 自带的 `/code-review`、自己写的一句话，也可以不显示。在看板的**面板按钮**页面设置，它会生成一条 `/2cmd-buttons` 命令，粘贴到 Claude Code 里发送即可，不会发给 AI，也不用 Token。
 - **11 种语言：** 面板和看板都支持。
@@ -210,6 +211,7 @@ claude plugin update 2cmd@2cmd
 | **马后炮** | `/2cmd lite` | AI 执行完工作后，再提建议 |
 | **不造车**（默认） | `/2cmd full` | 优先复用现成代码，必要时才会写新代码 |
 | **唱反调** | `/2cmd ultra` | 开工前，先指出没必要的，其余同不造车。砍不砍由你决定 |
+| **找对标** | `/2cmd scout` | 外部借鉴：做新功能、新页面或选技术前，最多列 3 个参考，你选好再开工 |
 | **停用** | `/2cmd off` | 本对话停用规则，AI 照常写代码 |
 
 在面板上选择档位，会随下一条消息生效；直接输入命令，会立即发送并生效。

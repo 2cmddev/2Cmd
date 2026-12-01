@@ -12,7 +12,7 @@ const { strings: STRINGS, rules: RULES, skills: SKILLS } = JSON.parse(readFileSy
 
 export const name = '2cmd'
 export const inject = ['agents', 'connection']
-export const MODES = ['off', 'lite', 'full', 'ultra']
+export const MODES = ['off', 'lite', 'full', 'ultra', 'scout']
 const KIND = 'plugin:2cmd'
 const OFF = 'TWOCMD MODE OFF\n\nFrom this message on, do not use any 2Cmd rules loaded earlier in this session.'
 
