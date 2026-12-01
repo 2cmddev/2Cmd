@@ -58,12 +58,14 @@ def _plugin_dir(name):
     (e.g. C:\\Users\\<you>\\...) made the 2cmd/caveman arms unreproducible off that box.
     Order: env override -> latest version dir under ~/.claude/plugins/cache -> clear error.
     Resolved per-arm at use-site so a missing caveman install can't block a 2cmd-only run."""
-    env = os.environ.get(f"{name.upper()}_PLUGIN_DIR")
+    # Env var names cannot start with a digit: 2cmd -> TWOCMD_PLUGIN_DIR, 2cmd2 -> TWOCMD2_PLUGIN_DIR.
+    var = name.upper().replace("2CMD", "TWOCMD", 1) + "_PLUGIN_DIR"
+    env = os.environ.get(var)
     if env: return env
     base = PLUGIN_CACHE / name / name
     versions = sorted(p for p in base.glob("*") if p.is_dir()) if base.exists() else []
     if not versions:
-        sys.exit(f"{name} plugin dir not found under {base}; install the plugin or set {name.upper()}_PLUGIN_DIR")
+        sys.exit(f"{name} plugin dir not found under {base}; install the plugin or set {var}")
     return str(versions[-1])                    # latest version dir; not pinned to one machine's hash
 
 CELL_TIMEOUT = 300  # seconds per cell; a hung agent is force-killed (process tree) so the pool can't freeze
