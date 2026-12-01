@@ -58,6 +58,12 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
       const width = [...text.children[0].children[0]].reduce((n: number, c: any) => n + (c < '\u0080' ? 0.5 : 1), 0)
       expect(width <= 23).toBe(true)
     }
+    // 悬停时，没选中的档位显示自己的颜色；选中的保留条纹，其他按钮不变。
+    const colors: Record<string, string> = { lite: '#45a16b80', full: '#598ad980', ultra: '#d9775780', scout: '#9a73d980' }
+    for (const id of ids) {
+      const picked = at(`level-${id}`)?.props.plain === true && at(`level-${id}`)?.props.dimColor !== true
+      expect(at(`tip-${id}`).hover).toEqual(id in colors && !picked ? { backgroundColor: colors[id] } : undefined)
+    }
     // 桌面端的说明浮在面板外，不能再留空行。
     expect(at('tips')).toBeUndefined()
   }

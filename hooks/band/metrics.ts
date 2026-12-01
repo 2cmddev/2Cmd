@@ -148,7 +148,7 @@ export function metricsSvg(cols: Col[], turnCosts: number[], width = 720): strin
 
 // 桌面端按钮不支持文字颜色，所以颜色画在底图上：绿、蓝、珊瑚橙、紫，对应 lite、full、ultra、scout。
 // 四种颜色的亮度相近；太亮会让按钮上的浅色文字看不清。
-const SWITCH_COLORS = ['#45a16b', '#598ad9', '#d97757', '#9a73d9']
+export const SWITCH_COLORS = ['#45a16b', '#598ad9', '#d97757', '#9a73d9']
 
 // 按钮宽度 = 语言包里量好的文字宽度 + 左右共 20 像素边距。
 const slots = (widths: number[]) => widths.map(w => w + 20)

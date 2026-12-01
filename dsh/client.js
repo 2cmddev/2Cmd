@@ -45,7 +45,7 @@ body[data-ds-dark-theme] .pt-thumb::before{background:repeating-linear-gradient(
 .pt-end .pt-tip{left:auto;right:0;transform:none}
 .pt-bar>:first-child .pt-tip,.pt-switch button:nth-of-type(1) .pt-tip{left:0;transform:none}
 .pt-bar button:focus-visible .pt-tip{opacity:1;visibility:visible}
-@media(hover:hover){.pt-bar button:hover:not(:disabled){color:var(--dsw-alias-label-primary)}.pt-end button:hover:not(:disabled),.pt-bar>button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.pt-bar button:hover .pt-tip{opacity:1;visibility:visible;transition:opacity .1s .3s,visibility 0s .3s}}
+@media(hover:hover){.pt-switch button[data-mode=lite]{--pt-mode:#45a16b}.pt-switch button[data-mode=full]{--pt-mode:#598ad9}.pt-switch button[data-mode=ultra]{--pt-mode:#d97757}.pt-switch button[data-mode=scout]{--pt-mode:#9a73d9}.pt-switch button[aria-checked=false]:hover:not(:disabled){background:color-mix(in srgb,var(--pt-mode) 50%,transparent)}.pt-bar button:hover:not(:disabled){color:var(--dsw-alias-label-primary)}.pt-end button:hover:not(:disabled),.pt-bar>button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.pt-bar button:hover .pt-tip{opacity:1;visibility:visible;transition:opacity .1s .3s,visibility 0s .3s}}
 .pt-board{width:min(1400px,94vw);height:92vh;max-width:none;max-height:none;padding:0;border:0;border-radius:14px;overflow:hidden;background:#060606;font:13px/20px var(--dsw-font-family)}
 .pt-row{display:flex;align-items:center;gap:8px;padding:16px 0;border-bottom:.5px solid var(--dsw-alias-border-l2);font:14px/22px var(--dsw-font-family);color:var(--dsw-alias-label-primary)}
 .pt-row:last-child{border-bottom:0}
@@ -160,7 +160,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     return h('div', { ref: root, className: 'pt-switch', role: 'radiogroup', 'aria-label': '2Cmd', onKeyDown },
       box && h(Stripes, { mode, live, style: box, className: `pt-thumb${move ? ' pt-move' : ''}` }),
       [['lite', t.tipLite], ['full', t.tipFull], ['ultra', t.tipUltra], ['scout', t.tipScout]].map(([id, tip]) => h(Button, {
-        key: id, tip, role: 'radio', 'aria-checked': mode === id, tabIndex: mode === id || (mode === 'off' && id === 'lite') ? 0 : -1, onClick: () => onPick(id),
+        key: id, tip, 'data-mode': id, role: 'radio', 'aria-checked': mode === id, tabIndex: mode === id || (mode === 'off' && id === 'lite') ? 0 : -1, onClick: () => onPick(id),
       }, t[id])))
   }
 

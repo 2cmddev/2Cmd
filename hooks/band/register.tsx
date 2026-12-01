@@ -12,6 +12,7 @@ import {
   GREP_DEFS,
   NO_CACHE,
   NO_TOKENS,
+  SWITCH_COLORS,
   addCache,
   addTokens,
   addedLines,
@@ -490,8 +491,10 @@ export const register: Register = (on, options) => {
     const stack = (mine: NonNullable<typeof below>) => frame(below ? <Box flexDirection="column">{mine}{below}</Box> : mine)
 
     // 桌面端自己决定说明卡片的位置和宽度，不占行；下面的定位只用于其他界面，并为它们预留两行。
+    // 未选中的档位悬停时显示自己的颜色，和滑块一样半透明（80）；选中的不加，免得盖住条纹。终端里悬停本来就会反色。
+    const tint = (id: string) => (e.surface === 'desktop' && MODES.includes(id) && id !== shown ? { hover: { backgroundColor: `${SWITCH_COLORS[MODES.indexOf(id)]}80` } } : {})
     const tip = (id: string, button: any) => (
-      <Box key={`tip-${id}`}>
+      <Box key={`tip-${id}`} {...tint(id)}>
         {button}
         <Box
           position="absolute"

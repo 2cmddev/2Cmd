@@ -112,6 +112,7 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   const spot = await page(`(() => { const r = document.querySelector('[data-key=scout]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })()`);
   await browser.ask('Input.dispatchMouseEvent', { type: 'mouseMoved', ...spot }, sessionId);
   await until(`${tip}.visibility === 'visible' && ${tip}.content.length > 5`);
+  assert.match(await page(`getComputedStyle(document.querySelector('[data-key=scout]')).backgroundColor`), /0\.60\d* 0\.45\d* 0\.85\d* \/ 0\.55/, 'hover shows the mode colour');
   await browser.ask('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 }, sessionId);
   const liveFile = path.join(home, '2cmd', 'live', `${ID}.json`);
   const live = fs.readFileSync(liveFile);
