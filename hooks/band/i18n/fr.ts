@@ -19,7 +19,7 @@ export const fr: Strings = {
   tipLite: "L’IA termine, puis suggère des idées",
   tipFull: "Réutilise d’abord, code neuf si besoin",
   tipUltra: "Questionne l’inutile, puis comme Réutiliser",
-  tipScout: "Cherche des idées ailleurs, à vous de choisir",
+  tipScout: "Des idées au choix (recherche web requise)",
   tipLevel: "État actuel, cliquez pour en changer",
   tipCopy: "Copie les stats de la tâche, sans tokens",
   btnCopied: "Copié",

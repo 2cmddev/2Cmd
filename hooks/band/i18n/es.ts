@@ -19,7 +19,7 @@ export const es: Strings = {
   tipLite: "La IA termina y luego sugiere mejoras",
   tipFull: "Reutiliza primero, código nuevo si hace falta",
   tipUltra: "Cuestiona lo innecesario; luego, Reutilizar",
-  tipScout: "Busca ideas externas y tú eliges",
+  tipScout: "Busca ideas fuera (requiere búsqueda web)",
   tipLevel: "Estado actual, clic para abrir y cambiar",
   tipCopy: "Copia los datos de la tarea, sin tokens",
   btnCopied: "Copiado",

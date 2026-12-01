@@ -19,7 +19,7 @@ Reply in the user's language, including reports and their headings. Keep code, c
 | **Lite** | `/2cmd lite` | Works as usual, without the rules, then suggests improvements. You decide. |
 | **Full** | `/2cmd` | The smallest complete change, a check where the logic needs one, and a reply that names what was skipped and any risk. Default. |
 | **Ultra** | `/2cmd ultra` | Also questions the request and pushes back before building. |
-| **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references and waits for the user to choose. |
+| **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references and waits for the user to choose. Needs web search. |
 
 Level sticks until changed or session end.
 

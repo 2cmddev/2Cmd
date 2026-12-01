@@ -19,7 +19,7 @@ export const vi: Strings = {
   tipLite: "AI làm xong rồi mới góp ý",
   tipFull: "Ưu tiên dùng lại, chỉ viết mới khi cần",
   tipUltra: "Chỉ ra phần thừa, rồi như Tái sử dụng",
-  tipScout: "Tìm ý tưởng bên ngoài để bạn chọn",
+  tipScout: "Chọn ý tưởng bên ngoài (cần tìm kiếm web)",
   tipLevel: "Trạng thái hiện tại, bấm để mở và đổi",
   tipCopy: "Chép số liệu tác vụ, không tốn token",
   btnCopied: "Đã sao chép",

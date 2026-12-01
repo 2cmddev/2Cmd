@@ -19,7 +19,7 @@ export const zhHant: Strings = {
   tipLite: "AI 完成工作後，再提建議",
   tipFull: "優先重用現有程式碼，必要時才寫新的",
   tipUltra: "開工前先指出沒必要的，其餘同不造輪子",
-  tipScout: "動手前找外部參考，你選好再開工",
+  tipScout: "先找外部參考，你選好再開工（需網路搜尋）",
   tipLevel: "目前狀態，點擊展開後可切換",
   tipCopy: "複製目前任務的統計，不用 Token",
   btnCopied: "已複製",

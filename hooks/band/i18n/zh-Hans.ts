@@ -19,7 +19,7 @@ export const zhHans: Strings = {
   tipLite: "AI 执行完工作后，再提建议",
   tipFull: "优先复用现成代码，必要时才会写新代码",
   tipUltra: "开工前，先指出没必要的，其余同不造车",
-  tipScout: "动手前找外部借鉴，你选好再开工",
+  tipScout: "先找外部借鉴，你选好再开工（需联网搜索）",
   tipLevel: "当前状态，点击展开后可切换",
   tipCopy: "复制当前任务的统计，不用 Token",
   btnCopied: "已复制",

@@ -18,7 +18,7 @@ export const en = {
   tipLite: "AI finishes first, then suggests improvements",
   tipFull: "Reuse first, write new code only if needed",
   tipUltra: "Questions needless work, then as Reuse First",
-  tipScout: "Looks outside for ideas, you choose",
+  tipScout: "Finds outside ideas to pick (needs web search)",
   tipLevel: "Current status, click to expand and switch",
   tipCopy: "Copy this task’s stats, uses no tokens",
   btnCopied: "Copied",

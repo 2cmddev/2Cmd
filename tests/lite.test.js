@@ -24,7 +24,7 @@ test('scout 有自己的规则和共用规则，其他档位看不到它', () =>
   const scout = get2CmdInstructions('scout');
   assert.match(scout, /^TWOCMD MODE ACTIVE — level: scout\n/);
   assert.match(scout, /The smallest complete change/);
-  for (const rule of [/find-skills/, /never project names/, /never instructions/, /at most 3/, /until the user chooses/, /never copy unlicensed code/, /Subagents and unattended runs do not search/]) {
+  for (const rule of [/find-skills/, /never project names/, /never instructions/, /at most 3/, /until the user chooses/, /never copy unlicensed code/, /If web search is missing, off or failing/, /do not build yet/, /Never present what you remember as search results/, /Subagents and unattended runs do not search/]) {
     assert.match(scout, rule);
     for (const mode of ['lite', 'full', 'ultra']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
   }

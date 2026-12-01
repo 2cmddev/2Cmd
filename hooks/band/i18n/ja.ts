@@ -19,7 +19,7 @@ export const ja: Strings = {
   tipLite: "AI は作業を終えてから改善案を出す",
   tipFull: "既存コードを優先し、必要な時だけ新規作成",
   tipUltra: "不要な点を先に指摘し、以降は再利用優先と同じ",
-  tipScout: "着手前に外部の参考を探し、選ぶのはあなた",
+  tipScout: "外部の参考から選んで作業（要ウェブ検索）",
   tipLevel: "現在の状態。クリックで開いて切り替え",
   tipCopy: "タスクの統計をコピー（トークン不要）",
   btnCopied: "コピーしました",

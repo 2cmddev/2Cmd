@@ -19,7 +19,7 @@ export const de: Strings = {
   tipLite: "KI arbeitet erst, dann kommen Vorschläge",
   tipFull: "Erst wiederverwenden, dann neu schreiben",
   tipUltra: "Hinterfragt Unnötiges, dann wie Nachnutzen",
-  tipScout: "Sucht externe Vorbilder zur Auswahl",
+  tipScout: "Externe Ideen zur Wahl (Websuche nötig)",
   tipLevel: "Aktueller Status, zum Wechseln klicken",
   tipCopy: "Aufgabendaten kopieren, ohne Tokens",
   btnCopied: "Kopiert",

@@ -155,7 +155,7 @@ A full plugin that gives your AI agent a set of written rules. They are guidance
 | **Hindsight** | `/2cmd lite` | Works as usual, then suggests improvements |
 | **Reuse First** (default) | `/2cmd full` | Reuses existing code first and writes new code only when needed |
 | **Pushback** | `/2cmd ultra` | Questions needless work before starting, then works as Reuse First. You decide what to cut. |
-| **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references, and builds after you choose |
+| **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references, and builds after you choose. Needs web search: turn it on in your tool. Some tools charge for it. |
 | **Off** | `/2cmd off` | Works as usual, without the rules, in this chat |
 
 A mode picked in the panel takes effect with your next message. A typed command is sent and takes effect right away.
@@ -211,7 +211,7 @@ claude plugin update 2cmd@2cmd
 | **马后炮** | `/2cmd lite` | AI 执行完工作后，再提建议 |
 | **不造车**（默认） | `/2cmd full` | 优先复用现成代码，必要时才会写新代码 |
 | **唱反调** | `/2cmd ultra` | 开工前，先指出没必要的，其余同不造车。砍不砍由你决定 |
-| **找对标** | `/2cmd scout` | 外部借鉴：做新功能、新页面或选技术前，最多列 3 个参考，你选好再开工 |
+| **找对标** | `/2cmd scout` | 外部借鉴：做新功能、新页面或选技术前，最多列 3 个参考，你选好再开工。需要先在所用的工具里开启联网搜索，有些工具会另外收费 |
 | **停用** | `/2cmd off` | 本对话停用规则，AI 照常写代码 |
 
 在面板上选择档位，会随下一条消息生效；直接输入命令，会立即发送并生效。
