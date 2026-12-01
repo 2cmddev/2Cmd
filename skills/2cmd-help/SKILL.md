@@ -1,0 +1,80 @@
+---
+name: 2cmd-help
+description: >
+  Quick reference for 2cmd levels, skills and commands. One-shot display.
+  Use for /2cmd-help, "2cmd help", "how do I use 2cmd".
+---
+
+# 2Cmd Help
+
+Display this reference card when invoked. One-shot, do NOT change mode,
+write flag files, or persist anything.
+
+Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.
+
+## Levels
+
+| Level | Trigger | What change |
+|-------|---------|-------------|
+| **Lite** | `/2cmd lite` | Works as usual, without the rules, then suggests improvements. You decide. |
+| **Full** | `/2cmd` | The smallest complete change, a check where the logic needs one, and a reply that names what was skipped and any risk. Default. |
+| **Ultra** | `/2cmd ultra` | Also questions the request and pushes back before building. |
+
+Level sticks until changed or session end.
+
+## Skills
+
+| Skill | Trigger | What it does |
+|-------|---------|--------------|
+| **2cmd** | `/2cmd` | Lazy mode itself: least new code, clear replies that name skipped work and risks. |
+| **2cmd-review** | `/2cmd-review` | Quality review of a diff: bugs, security, load, missing tests, speed, what to cut. Each finding says what goes wrong and how to fix it. |
+| **2cmd-audit** | `/2cmd-audit` | The same quality review for the whole repo, ranked. |
+| **2cmd-debt** | `/2cmd-debt` | Harvest `shortcut:` comments into a tracked ledger. |
+| **2cmd-gain** | `/2cmd-gain` | Measured-impact scoreboard: less code, less cost, more speed. |
+| **2cmd-help** | `/2cmd-help` | This card. |
+
+In Codex CLI and the IDE extension, invoke skills with `$2cmd:2cmd`,
+`$2cmd:2cmd-review`, or `$2cmd:2cmd-help`. Claude Code and OpenCode use the
+slash-command forms above (OpenCode ships all six as slash commands).
+
+## Deactivate
+
+Say "stop 2cmd" or "normal mode". Resume anytime with `/2cmd`.
+`/2cmd off` also works.
+
+## Band (Claude Code)
+
+`/2cmd band` hides the band above the prompt, the same command brings it back.
+`/2cmd band on` and `/2cmd band off` set it directly. The level stays.
+`/2cmd band import` adds your past Claude Code sessions (cost, agent time, tokens) to the board.
+
+## Configure Default Mode
+
+Default mode = `full`, auto-active every session. Change it:
+
+**Environment variable** (highest priority):
+```bash
+export TWOCMD_DEFAULT_MODE=ultra
+```
+
+**Config file** (`~/.config/2cmd/config.json`, Windows: `%APPDATA%\2cmd\config.json`):
+```json
+{ "defaultMode": "lite" }
+```
+
+Set `"off"` to disable auto-activation on session start, activate manually
+with `/2cmd` when wanted.
+
+Resolution: env var > config file > `full`.
+
+## Update
+
+This is 2Cmd. Run `claude plugin marketplace update 2cmd`, then `claude plugin update 2cmd@2cmd`, and restart Claude Code.
+
+## Language
+
+The panel and board come in 11 languages. Change `language` in the plugin's settings, then restart Claude Code.
+
+## More
+
+Full docs + examples: https://github.com/2cmddev/2Cmd (original: https://github.com/DietrichGebert/ponytail)

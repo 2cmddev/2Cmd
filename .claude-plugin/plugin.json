@@ -1,0 +1,59 @@
+{
+  "name": "2cmd",
+  "version": "0.0.1",
+  "description": "2Cmd (unofficial): less unnecessary code, reuse first, with a better panel in 11 languages. Do not enable it together with the official 2Cmd. 让 AI 少写多余代码，支持 11 种语言。",
+  "author": {
+    "name": "2cmddev",
+    "url": "https://github.com/2cmddev"
+  },
+  "hooks": [
+    "./hooks/claude-codex-hooks.json",
+    "./hooks/claude-band.json"
+  ],
+  "types": "./hooks/band/types.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of the panel and board. / 面板和看板的语言。",
+      "options": [
+        "en",
+        "zh-Hans",
+        "zh-Hant",
+        "ja",
+        "ko",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "ru",
+        "vi"
+      ],
+      "default": "en"
+    },
+    "ledger": {
+      "type": "boolean",
+      "title": "Task board",
+      "description": "After every turn, write this task's row (cost, turns, agent time, tokens, reuse, tests) to ~/.config/2cmd/band/<project>.csv for the board.",
+      "default": true
+    },
+    "webhookUrl": {
+      "type": "string",
+      "title": "Webhook URL",
+      "description": "Optional: an https address that gets this task's row as JSON after every turn (a team board, n8n, a sheet script). Empty: nothing leaves this machine.",
+      "default": ""
+    },
+    "webhookToken": {
+      "type": "string",
+      "title": "Webhook token",
+      "sensitive": true,
+      "description": "Optional: sent to the webhook as a Bearer token. Kept in the system keychain, never in a settings file or a repo."
+    },
+    "sendNames": {
+      "type": "boolean",
+      "title": "Send task names",
+      "default": true,
+      "description": "Send each task's name (its name in the Claude Code sidebar, or its first prompt) to the webhook. Off: the board shows the task without a name."
+    }
+  }
+}

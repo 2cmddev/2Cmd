@@ -1,0 +1,21 @@
+name: 2cmd
+version: 0.0.1
+description: Lazy senior dev mode for Hermes Agent, always-on context, bundled skills, and slash commands.
+author: 2cmddev
+provides_hooks:
+  - pre_llm_call
+  - pre_gateway_dispatch
+provides_commands:
+  - 2cmd
+  - 2cmd-review
+  - 2cmd-audit
+  - 2cmd-debt
+  - 2cmd-gain
+  - 2cmd-help
+provides_skills:
+  - 2cmd
+  - 2cmd-review
+  - 2cmd-audit
+  - 2cmd-debt
+  - 2cmd-gain
+  - 2cmd-help

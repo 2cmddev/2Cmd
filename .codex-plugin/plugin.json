@@ -1,0 +1,32 @@
+{
+  "name": "2cmd",
+  "version": "0.0.1",
+  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "author": {
+    "name": "2cmddev",
+    "url": "https://github.com/2cmddev"
+  },
+  "homepage": "https://github.com/2cmddev/2Cmd",
+  "repository": "https://github.com/2cmddev/2Cmd",
+  "license": "MIT",
+  "keywords": ["yagni", "minimalism", "code-review", "productivity"],
+  "skills": "./skills/",
+  "hooks": "./hooks/claude-codex-hooks.json",
+  "interface": {
+    "displayName": "2Cmd",
+    "shortDescription": "Lazy senior developer mode",
+    "longDescription": "Prefer YAGNI, the standard library, native platform features, and the smallest correct implementation.",
+    "developerName": "2cmddev",
+    "category": "Productivity",
+    "capabilities": ["Instructions", "Lifecycle hooks"],
+    "websiteURL": "https://github.com/2cmddev/2Cmd",
+    "defaultPrompt": [
+      "Use 2Cmd mode for this task.",
+      "Review this diff for over-engineering.",
+      "Find the smallest correct implementation."
+    ],
+    "brandColor": "#111111",
+    "composerIcon": "./assets/codex-icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "2cmd-dsh",
+  "version": "0.0.1",
+  "description": "2Cmd panel for DeepSeek Harness: modes, stats, a one-line composer and optional voice input.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["*.js", "bundle.json", "prices.json", "cordis.patch.yml", "LICENSE"],
+  "keywords": ["dsh-plugin", "2cmd"],
+  "repository": { "type": "git", "url": "git+https://github.com/2cmddev/2Cmd.git", "directory": "dsh" },
+  "engines": { "node": ">=24.9", "dsh": ">=0.2.2-rc.5 <0.3.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-settings"]
+    }
+  }
+}

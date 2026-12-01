@@ -1,0 +1,21 @@
+{
+  "name": "2cmd",
+  "interface": {
+    "displayName": "2Cmd"
+  },
+  "plugins": [
+    {
+      "name": "2cmd",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/2cmddev/2Cmd.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

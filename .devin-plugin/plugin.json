@@ -1,0 +1,13 @@
+{
+  "name": "2cmd",
+  "version": "0.0.1",
+  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "author": {
+    "name": "2cmddev",
+    "url": "https://github.com/2cmddev"
+  },
+  "homepage": "https://github.com/2cmddev/2Cmd",
+  "repository": "https://github.com/2cmddev/2Cmd",
+  "license": "MIT",
+  "keywords": ["yagni", "minimalism", "code-review", "productivity"]
+}

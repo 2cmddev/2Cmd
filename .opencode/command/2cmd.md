@@ -1,0 +1,5 @@
+---
+description: Switch 2cmd intensity level (lite/full/ultra/off)
+---
+
+Switch to 2cmd $ARGUMENTS mode. With no level, keep the current level, or switch on at the default level if 2cmd was off. Lazy senior dev mode, before any code: does it need to exist at all (YAGNI)? Does the standard library do it? A native platform feature? Can it be one line? Build the minimum that works. No unrequested abstractions, no avoidable dependencies, no boilerplate. Mark deliberate simplifications that cut a real corner with a known ceiling using a shortcut: comment that names the ceiling and upgrade path. For lite, ignore the rules above and follow only this: Do not use the other rules of this skill, including any loaded earlier in this session. Do the task the way you would without this skill. When it is done, briefly list improvements worth making and any leaner option. Do not apply them: the user decides. If nothing is worth changing, say nothing. Subagents only do the task and make no suggestions. Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.

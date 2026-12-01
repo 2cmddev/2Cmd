@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "node \"TWOCMD_DIR/hooks/2cmd-activate.js\"",
+        "timeout": 15
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node \"TWOCMD_DIR/hooks/2cmd-mode-tracker.js\"",
+        "timeout": 15
+      }
+    ]
+  }
+}
