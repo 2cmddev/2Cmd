@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
+const opts = { skip: Number(process.versions.node.split('.')[0]) < 24 }; // like the DSH code it uses
 const ID = '019a0000-0000-7000-8000-00000000000a';
 const OTHER = '019a0000-0000-7000-8000-00000000000b';
 const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-codex-panel-')));
@@ -39,7 +40,7 @@ function live(id, data) {
   fs.writeFileSync(path.join(home, '2cmd', 'live', `${id}.json`), JSON.stringify(data));
 }
 
-test('统计只取 Token、模型和时间，重复的不算，新增内容接着读', async () => {
+test('统计只取 Token、模型和时间，重复的不算，新增内容接着读', opts, async () => {
   const { createReader } = await import('../codex/stats.mjs');
   const { statsOf } = await import('../dsh/stats.js');
   const file = write();
@@ -58,7 +59,7 @@ test('统计只取 Token、模型和时间，重复的不算，新增内容接�
   assert.equal(statsOf(read(file)).turns, 1, 'a replaced file is read from the start');
 });
 
-test('只读 Codex 自己文件夹里、属于当前对话的记录', async () => {
+test('只读 Codex 自己文件夹里、属于当前对话的记录', opts, async () => {
   const { recordPath } = await import('../codex/stats.mjs');
   const file = write();
   assert.equal(recordPath(file, ID, home), file);
@@ -72,7 +73,7 @@ test('只读 Codex 自己文件夹里、属于当前对话的记录', async () =
   for (const bad of [undefined, 5, '', path.join(home, 'sessions', `no-${ID}.jsonl`)]) assert.equal(recordPath(bad, ID, home), undefined);
 });
 
-test('面板的模式、复制、看板和设置都能用，其他请求一律拒绝', async (t) => {
+test('面板的模式、复制、看板和设置都能用，其他请求一律拒绝', opts, async (t) => {
   t.mock.method(globalThis, 'fetch', async () => { throw new Error('offline'); });
   const { answer } = await import('../codex/data.mjs');
   const calls = [];

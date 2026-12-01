@@ -7,6 +7,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 
+const oldNode = Number(process.versions.node.split('.')[0]) < 24;
 const chrome = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(file => file && fs.existsSync(file));
 const ID = '019a0000-0000-7000-8000-00000000000c';
 
@@ -29,7 +30,7 @@ main{position:fixed;left:60px;right:8px;bottom:0;padding-bottom:16px;overflow:hi
 <div class="t" data-composer-trailing-controls><div><div><button data-composer-navigation-target="reasoning">模型</button></div><button data-composer-voice-start>语音</button></div></div>
 </div></div></div></div></div></main></body></html>`;
 
-test('面板、设置、左侧按钮和单行布局在真实浏览器里能用', { skip: !chrome && 'needs Chrome', timeout: 90000 }, async (t) => {
+test('面板、设置、左侧按钮和单行布局在真实浏览器里能用', { skip: (oldNode && 'needs Node 24, like the DSH code it uses') || (!chrome && 'needs Chrome'), timeout: 90000 }, async (t) => {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-codex-page-')));
   process.env.CODEX_HOME = home;
   t.mock.method(globalThis, 'fetch', () => Promise.reject(new Error('offline test')));

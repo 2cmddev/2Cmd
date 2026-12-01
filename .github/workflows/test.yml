@@ -35,13 +35,13 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # The DSH plugin needs a newer Node than the rest, so `npm test` skips its tests above.
+      # The DSH plugin, and the Codex panel that shares its code, need a newer Node than the rest, so `npm test` skips their tests above.
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
 
-      - name: Run DeepSeek Harness plugin tests
-        run: node --test tests/dsh.test.js
+      - name: Run DeepSeek Harness plugin and Codex panel tests
+        run: node --test tests/dsh.test.js tests/codex-panel.test.js tests/codex-page.test.js
 
       - name: Run benchmark selftest
         run: python3 benchmarks/agentic/run.py --selftest
