@@ -20,17 +20,17 @@ const { RUNTIME_MODES, normalizeMode } = createRequire(import.meta.url)('../hook
 const { strings: STRINGS } = JSON.parse(readFileSync(new URL('../dsh/bundle.json', import.meta.url), 'utf8').replaceAll('DeepSeek Harness', 'Codex'))
 // Shown until the plugin has run in a conversation; without it, modes and stats do nothing.
 const WAITING = {
-  en: 'Trust the 2Cmd hooks (Settings > Hooks, or /hooks in the Codex CLI), then send a message',
-  'zh-Hans': '请先信任 2Cmd 的钩子（设置 → Hooks，或在 Codex 终端版输入 /hooks），再发一条消息',
-  'zh-Hant': '請先信任 2Cmd 的 hooks（設定 → Hooks，或在 Codex 終端版輸入 /hooks），再傳送一則訊息',
-  ja: '2Cmd のフックを信頼してから（設定 → Hooks、または Codex CLI で /hooks）、メッセージを送信してください',
-  ko: '2Cmd 훅을 신뢰한 후(설정 → Hooks 또는 Codex CLI에서 /hooks) 메시지를 보내세요',
-  es: 'Confía en los hooks de 2Cmd (Ajustes > Hooks, o /hooks en la CLI de Codex) y envía un mensaje',
-  fr: 'Approuvez les hooks 2Cmd (Paramètres > Hooks, ou /hooks dans la CLI Codex), puis envoyez un message',
-  de: 'Vertraue den 2Cmd-Hooks (Einstellungen > Hooks oder /hooks in der Codex-CLI) und sende dann eine Nachricht',
-  pt: 'Confie nos hooks do 2Cmd (Configurações > Hooks, ou /hooks na CLI do Codex) e envie uma mensagem',
-  ru: 'Разрешите хуки 2Cmd (Настройки > Hooks или /hooks в Codex CLI), затем отправьте сообщение',
-  vi: 'Hãy tin cậy các hook của 2Cmd (Cài đặt > Hooks, hoặc /hooks trong Codex CLI), rồi gửi một tin nhắn',
+  en: 'Send a message to start. Still empty? Trust the 2Cmd hooks',
+  'zh-Hans': '发消息后显示；没有就检查钩子是否已信任',
+  'zh-Hant': '傳送訊息後顯示；沒有就檢查 hooks 是否已信任',
+  ja: 'メッセージ送信後に表示。出ない場合はフックの信頼を確認',
+  ko: '메시지를 보내면 표시됩니다. 없으면 훅 신뢰를 확인하세요',
+  es: 'Envía un mensaje. ¿Sigue vacío? Confía en los hooks',
+  fr: 'Envoyez un message. Toujours vide ? Approuvez les hooks',
+  de: 'Nachricht senden. Noch leer? Den Hooks vertrauen',
+  pt: 'Envie uma mensagem. Continua vazio? Confie nos hooks',
+  ru: 'Отправьте сообщение. Всё ещё пусто? Разрешите хуки',
+  vi: 'Hãy gửi một tin nhắn. Vẫn trống? Hãy tin cậy các hook',
 }
 const ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/
 
