@@ -24,6 +24,7 @@ const VERSION_FILES = [
   '.devin-plugin/plugin.json',   // Devin CLI plugin
   '.github/plugin/plugin.json',  // Copilot plugin
   '.qoder-plugin/plugin.json',   // Qoder plugin
+  '.zcode-plugin/plugin.json',   // ZCode plugin
   'gemini-extension.json',       // Gemini CLI extension
   'package.json',                // pi-package / repo root
   'dsh/package.json',            // DeepSeek Harness plugin

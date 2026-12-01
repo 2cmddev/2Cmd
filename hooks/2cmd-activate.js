@@ -20,6 +20,7 @@ const {
   isCodex,
   isCopilot,
   isCursor,
+  isZCode,
   readMode,
   sessionMode,
   setMode,
@@ -74,7 +75,7 @@ function activate(mode) {
   } catch (e) { /* no map */ }
 
   // 3. Detect missing statusline config — nudge Claude to help set it up
-  if (!isCodex && !isCopilot && !isCursor && !isCodeBuddy) try {
+  if (!isCodex && !isCopilot && !isCursor && !isCodeBuddy && !isZCode) try {
     const isWindows = process.platform === 'win32';
     let statusCommand = null;
     if (fs.existsSync(settingsPath)) {

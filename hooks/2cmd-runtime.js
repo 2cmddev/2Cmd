@@ -24,13 +24,16 @@ const isQoder = !isCopilot && !isCodex && Boolean(process.env.QODER_SESSION_ID);
 // CodeBuddy (#854) loads the Claude-format plugin and sets CLAUDE_PLUGIN_ROOT
 // too, but adds CODEBUDDY_PLUGIN_ROOT only for its own plugin hook processes.
 const isCodeBuddy = !isCopilot && !isCodex && !isQoder && Boolean(process.env.CODEBUDDY_PLUGIN_ROOT);
+// ZCode also sets the CLAUDE_* aliases, but ZCODE_PLUGIN_ROOT only for plugin hooks.
+// It reads JSON stdout only, so raw Claude-style text would be dropped.
+const isZCode = !isCopilot && !isCodex && !isQoder && !isCodeBuddy && Boolean(process.env.ZCODE_PLUGIN_ROOT);
 // Cursor (#817): CURSOR_VERSION is set only in the environment Cursor builds
 // for hook processes (Cursor 3.20.17 assigns it in exactly one place, the hook
 // env builder), so it never leaks into a Claude Code session running inside
 // Cursor's terminal. Cursor also sets it when it runs a Claude-format plugin's
 // hooks next to CLAUDE_PLUGIN_ROOT, and it needs Cursor-shaped JSON either
 // way, so this check comes after the hosts with their own data dirs.
-const isCursor = !isCopilot && !isCodex && !isQoder && !isCodeBuddy && Boolean(process.env.CURSOR_VERSION);
+const isCursor = !isCopilot && !isCodex && !isQoder && !isCodeBuddy && !isZCode && Boolean(process.env.CURSOR_VERSION);
 
 let stateDir = getClaudeDir();
 if (isCodex) stateDir = process.env.PLUGIN_DATA;
@@ -40,6 +43,7 @@ if (isCopilot) stateDir = process.env.COPILOT_PLUGIN_DATA || getClaudeDir();
 if (isQoder) stateDir = getQoderDir();
 if (isCodeBuddy) stateDir = process.env.CODEBUDDY_CONFIG_DIR || path.join(os.homedir(), '.codebuddy');
 if (isCursor) stateDir = path.join(os.homedir(), '.cursor');
+if (isZCode) stateDir = process.env.ZCODE_PLUGIN_DATA || path.join(os.homedir(), '.zcode', '2cmd');
 
 const statePath = path.join(stateDir, STATE_FILE);
 
@@ -168,7 +172,7 @@ function writeHookOutput(event, mode, context = '') {
     writeOut(JSON.stringify(output));
     return;
   }
-  if (isQoder || isCodeBuddy) {
+  if (isQoder || isCodeBuddy || isZCode) {
     // Qoder: hookSpecificOutput JSON, same shape as Codex minus systemMessage.
     // UserPromptSubmit additionalContext is injected into the Agent's conversation.
     // CodeBuddy would take raw stdout too, but also echoes it into the chat.
@@ -214,6 +218,7 @@ module.exports = {
   isCopilot,
   isCursor,
   isQoder,
+  isZCode,
   readMode,
   sessionMode,
   setMode,

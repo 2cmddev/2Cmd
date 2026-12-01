@@ -95,6 +95,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 - `.devin-plugin`
 - `.github/plugin`
 - `.qoder-plugin`
+- `.zcode-plugin`
 - `gemini-extension.json`
 - `package.json`
 - `plugin.yaml`
@@ -123,6 +124,11 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 找技能时，优先用已安装的 `find-skills`（vercel-labs/skills，MIT），只用它的搜索步骤，不用它的安装步骤（默认带 `-g -y`，会装到全局并跳过确认）。没装也能用，会直接去网上找。
   - 找对标需要联网搜索，各工具要自己开启，有些会收费。不能搜索、又没有参考可列时，AI 先停下来，让用户选择去开启，还是不看参考直接做。DSH 自带 `web_search`，在设置的“网页搜索与获取”里选服务、计费方式和密钥。
   - 没有内置设计资源网站清单。以后要加的话，先逐个确认能打开、使用条件清楚。
+- [ ] ZCode（智谱开源的桌面端，Apache-2.0，源码在 zai-org/ZCode）：`.zcode-plugin/plugin.json` 加 `hooks/zcode-hooks.json`，ZCode 会优先读它，市场清单沿用 `.claude-plugin/marketplace.json`。钩子靠 `ZCODE_PLUGIN_ROOT` 认出 ZCode（它也设 `CLAUDE_*`，不能当成 Claude Code），模式存在插件数据目录 `ZCODE_PLUGIN_DATA`。ZCode 只读 JSON 输出，纯文本会被丢掉。它没有子代理启动事件，所以子代理拿不到规则。钩子收到的 `transcript_path` 是只有本条消息的临时文件，花费和 Token 拿不到。插件钩子不用单独信任，启用插件就算信任。
+  - 已做：`tests/zcode-plugin.test.js` 按 ZCode 的方式跑两个钩子；ZCode 自带的命令行 `plugins validate` 通过，装上后列出 2 个钩子和 6 个技能。
+  - **ZCode 自带的命令行（`/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs`）不认 `ZCODE_DATA_BASE_DIR`**，`plugins install/enable/marketplace` 会直接改用户真实的 `~/.zcode`。2026-12-01 误装过一次，已卸载并删掉残留。除了 `plugins validate`，这些命令都要先问用户。
+  - 还没在真机上试：会话开始时规则是否生效、`/2cmd ultra` 等命令、技能在 ZCode 里叫 `/2cmd` 还是 `/2cmd:2cmd`、找不到 `node` 时怎样。
+  - 侧栏面板（下一步）：官方 UI 插件用 MCP Apps，面板在对话旁边（清单里的 `ui.surfaces`），只支持桌面端的本地工作区。说明见 ZCode 仓库的 `UI_PLUGIN.md`。不改 ZCode 本身，主仓库也只收协作者的 PR。
 - [ ] Codex 官方侧边面板（2026-12-01 的临时测试面板 `2cmd-panel-test` 已装进真正的 Codex，用户还没确认能不能打开，测完要卸载；正式版改用下一条的增强版）。桌面版是 ChatGPT.app（`com.openai.codex`），查的是 26.1120.50957：
   - 没有在输入框上方放面板的官方接口（openai/codex#51138 还开着）。社区的 codex-usage-bar 靠改官方程序实现，会换掉应用签名，macOS 上部分桌面工具用不了，而且每次更新都要重新适配；**不改官方程序文件。** 还有项目开调试端口注入代码，见下面的“输入框上方面板和单行输入框”。
   - 官方的 Plugin Extensions（developers.openai.com/plugins/build/extensions，规范和 SDK 在 openai/mcp-extensions，Apache-2.0）支持 `thread` 入口，用户可以在对话的侧边面板里打开 MCP 应用，每个对话一个。规范写明桌面版支持，本机程序里也有 `thread` 入口的定义，但还没实测。
