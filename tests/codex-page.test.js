@@ -13,7 +13,7 @@ const ID = '019a0000-0000-7000-8000-00000000000c';
 const mock = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>
 p{margin:0}body{margin:0;font:14px sans-serif;background:#181818;color:#eee}button{height:28px;border:0;background:none;color:inherit;font:inherit}
 aside{position:fixed;inset:0 auto 0 0;width:52px}nav>div{display:flex;flex-direction:column}nav button{width:36px;height:36px}
-main{position:fixed;left:60px;right:8px;bottom:12px}.s{border-radius:20px;background:#303030}
+main{position:fixed;left:60px;right:8px;bottom:0;padding-bottom:16px;overflow:hidden auto}#drop{display:flex;flex-direction:column}.s{border-radius:20px;background:#303030}
 .g{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i i" "l t";padding:8px;row-gap:8px}
 .i{grid-area:i}[data-composer-input]{min-height:44px}.l{grid-area:l;display:flex}.t{grid-area:t;display:flex;justify-content:flex-end}.t>div{display:flex}
 </style><body>
@@ -91,6 +91,29 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
     end: r('[data-composer-navigation-target=reasoning]').bottom, window: innerHeight } })()`);
   assert.ok(layout.height <= 48, JSON.stringify(layout));
   assert.ok(layout.permission >= layout.bottom && layout.model >= layout.bottom && layout.end <= layout.window, JSON.stringify(layout));
+
+  // The row under the box uses Codex's empty strip, but is never cut off.
+  assert.ok(layout.window - layout.end >= 4 && layout.window - layout.end <= 8, JSON.stringify(layout));
+  const below = () => page(`document.querySelector('main').getBoundingClientRect().bottom - document.querySelector('[data-composer-navigation-target=permissions]').getBoundingClientRect().bottom`);
+  await page(`document.querySelector('main').style.paddingBottom = '0'; dispatchEvent(new Event('resize'))`);
+  await until(`getComputedStyle(document.querySelector('#box')).marginBottom === '30px'`);
+  assert.ok(await below() >= 0);
+  await page(`document.querySelector('main').style.paddingBottom = '16px'; dispatchEvent(new Event('resize'))`);
+  await until(`getComputedStyle(document.querySelector('#box')).marginBottom === '18px'`);
+
+  // Hover text, and the reason when the plugin has not run here yet
+  const tip = `getComputedStyle(document.querySelector('[data-key=scout]'), '::after')`;
+  assert.equal(await page(`${tip}.visibility`), 'hidden');
+  const spot = await page(`(() => { const r = document.querySelector('[data-key=scout]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })()`);
+  await browser.ask('Input.dispatchMouseEvent', { type: 'mouseMoved', ...spot }, sessionId);
+  await until(`${tip}.visibility === 'visible' && ${tip}.content.length > 5`);
+  await browser.ask('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 }, sessionId);
+  const liveFile = path.join(home, '2cmd', 'live', `${ID}.json`);
+  const live = fs.readFileSync(liveFile);
+  fs.rmSync(liveFile);
+  await until(`document.querySelector('.twocmd-note').textContent.includes('信任')`);
+  fs.writeFileSync(liveFile, live);
+  await until(`document.querySelector('.twocmd-note').textContent === ''`);
 
   // Modes
   await key('ultra');

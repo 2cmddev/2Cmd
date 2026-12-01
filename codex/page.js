@@ -33,7 +33,7 @@
     return node
   }
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole)
-  const button = (label, title, onclick, more) => el('button', { type: 'button', title, onclick, ...more }, label)
+  const button = (label, tip, onclick, more) => el('button', { type: 'button', 'data-tip': tip, 'aria-description': tip, onclick, ...more }, label)
   const visible = node => node.getClientRects().length > 0
   let t
   let pack
@@ -55,10 +55,23 @@
       && below.every(x => x.width > 0 && x.top >= b.bottom - 1 && x.bottom <= innerHeight + 1 && x.left >= b.left - 1 && x.right <= b.right + 1)
       && (below.length < 2 || below[0].right <= below[1].left)
   }
-  const arrange = (box) => {
+  // The row under the box also uses the empty strip Codex keeps at the bottom of the window, if nothing would cut it off there.
+  const spare = (root) => {
+    let end = innerHeight
+    for (let node = root; node && node !== document.body; node = node.parentElement) {
+      const { overflowY, contain } = getComputedStyle(node)
+      if (visible(node) && (overflowY !== 'visible' || /paint|strict|content/.test(contain))) end = Math.min(end, node.getBoundingClientRect().bottom)
+    }
+    const gap = end - root.getBoundingClientRect().bottom
+    return gap <= 24 ? Math.max(0, Math.round(gap) - 4) : 0 // more than that is not just an empty strip
+  }
+  const arrange = (box, root) => {
     const parts = unfit.has(box) ? undefined : partsOf(box)
     if (!parts) return box.removeAttribute('data-twocmd')
-    box.setAttribute('data-twocmd', 'on') // reading sizes below applies it first, so a bad layout is never painted
+    // Reading sizes applies each step at once, before anything is painted, so a bad layout never shows.
+    box.setAttribute('data-twocmd', 'on')
+    box.style.setProperty('--twocmd-spare', '0px') // measured without the last result, so it cannot jump back and forth
+    box.style.setProperty('--twocmd-spare', `${spare(root)}px`)
     if (fits(box, parts)) return undefined
     unfit.add(box)
     return box.removeAttribute('data-twocmd')
@@ -121,7 +134,7 @@
       const focused = node.contains(document.activeElement) ? document.activeElement.dataset.key : undefined
       const mode = state.pending ?? state.mode
       const live = !state.pending
-      const status = note || (live ? '' : t.pending)
+      const status = note || (state.mode ? (live ? '' : t.pending) : t.waiting)
       const labels = { copy: t.copy, review: t.review, audit: t.audit }
       const tips = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
       const modeTips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
@@ -273,7 +286,7 @@
       const root = box.closest('[data-composer-placement]')
       if (!root || !visible(box) || !box.querySelector('[data-codex-composer]')) continue
       place(root, box)
-      arrange(box)
+      arrange(box, root)
     }
   }
   let queued = false
