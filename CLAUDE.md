@@ -135,6 +135,11 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 它公开了拓展接口：`composer.above`（输入框上方）等位置，主题还能自带 CSS。没找到现成的单行输入框，可能可以用自定义 CSS 实现，还没试过。
   - 风险：调试端口开着时，本机其他程序也可能连上并控制 Codex；拓展没有沙箱；Codex 更新后界面可能失效。它还有供应商和账号相关的功能，跟 2Cmd 无关，不研究也不用。
   - 做拓展前，先弄清 AGPL 对拓展的要求。它必须是可选项，默认还是用官方侧边面板。
+  - **不要对 Codex 做逆向分析**：OpenAI 使用条款不允许逆向工程、反编译或试图找出源代码（法律另有规定的除外）。2026-12-01 调研时直接搜索过程序包里的代码，之后停止。不用 REA（morluto/rea，MIT）分析 Codex，上面来自程序包的结论也不要当成开发依据。以后只看官方文档、openai/codex 公开源码、其他项目的公开资料，以及正常运行时的界面。改界面本身是否符合条款也没有确认，发布前要先弄清楚。
+  - Claude 能在输入框上方放面板，是因为官方提供了 `AbovePrompt`；Codex 没找到对应的官方位置。
+  - b-nnett/codex-plusplus（MIT，和上面的 AGPL 项目同名，但不是同一个）的拓展能加样式、改页面，但它会修改并重新签名 Codex 程序，用户要有自己的 Apple Developer ID，README 写明已检查的版本是 26.1007.71326。**不作为 2Cmd 的方案。**
+  - Wangnov/Codex-App-Manager 用 CDP 换皮肤，不改程序文件，还公开了输入框的兼容说明（`docs/composer-compatibility.md`）：可以用 `[data-composer-surface-variant][data-composer-layout]` 加实际编辑区来定位输入框，不要依赖每次构建都会变的类名。使用它的代码前，先查许可证。
+  - 没找到现成的单行输入框。要做的话，得先由用户明确同意，再做临时实验：优先用管道连接，不开放端口，只读输入框的结构和尺寸，不读聊天内容；管道不能用就停止。
   - 终端版有实验性的状态栏入口（`tui_extensions_statusline`，默认关闭），先不做。
   - 以后做“派活”时，参考 claude-codex-coop（MIT，双向调用，macOS 还没在真机验证）和 OpenAI 的 codex-plugin-cc，先看许可证和权限做法。
 - [ ] 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。
