@@ -83,7 +83,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 1. `hooks/2cmd-config.js` 的 `RUNTIME_MODES` 是 JS 共用的列表，Claude、Codex、Cursor、OpenCode、Pi 等都用它。`__init__.py`（Hermes）、`dsh/index.js`、`dsh/build.mjs`、`dsh/client.js` 和 `hooks/band/register.tsx` 各有一份，要一起改。
 2. 规则写在 `skills/2cmd/SKILL.md` 的 Levels 表格里，一个模式一行，其他模式不会收到这一行。
 3. 11 个语言包要加名字和说明，`pi-extension/names.js` 要一致。按钮宽度用浏览器 canvas 按 `14px -apple-system` 测量，写进 `hooks/band/i18n/index.ts`。
-4. 颜色：Claude 用宿主主题色（`LEVEL_COLORS`），滑块和悬停颜色在 `hooks/band/metrics.ts`（`SWITCH_COLORS`）、`dsh/client.js`（滑块和悬停各一处）和 `codex/panel.css`。没选中的模式悬停时，显示和滑块一样的半透明颜色；Claude 里不要用“悬停才显示的绝对定位 Box”当背景，桌面端会把它当成说明卡片。
+4. 颜色：Claude 用宿主主题色（`LEVEL_COLORS`），滑块和悬停颜色在 `hooks/band/metrics.ts`（`SWITCH_COLORS`）、`dsh/client.js`和 `codex/panel.css`。没选中的模式悬停时，Codex 和 DSH 显示和选中时一样会动的斜纹（文字不加粗，免得按钮晃动），Claude 只能显示半透明的纯色；Claude 里不要用“悬停才显示的绝对定位 Box”当背景，桌面端会把它当成说明卡片。
 5. 面板要检查 11 种语言，出现“下条消息生效”时也只能占一行。
 
 ## 版本号
