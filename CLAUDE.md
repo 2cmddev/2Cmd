@@ -39,6 +39,7 @@
 | 品牌显示名 | `2Cmd` |
 | JS 标识符（不能以数字开头） | `twoCmd`、`TwoCmd`，或者用 `obj['2cmd']` |
 | 环境变量 | `TWOCMD_*` |
+| 状态栏文字 | `[2CMD]`、`[2CMD:ULTRA]` |
 | DSH 插件 id | `2cmd-dsh` |
 | DSH 命令（必须以小写字母开头） | `/twocmd`、`/twocmd-review`、`/twocmd-audit` |
 
@@ -99,7 +100,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 
 ## 待办
 
-- [ ] 正式 logo 还没定。现在临时用 G4（黑底、白色的 2 加彩色箭头）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 用的是同一个图形，换图标时两个要一起改。改完重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128），再运行 `node --no-warnings dsh/build.mjs`。`assets/` 里没用到的旧图，先列清单给用户确认再删。
+- [ ] 正式 logo 还没定。现在临时用 G4（黑底、白色的 2 加彩色箭头）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 用的是同一个图形，换图标时两个要一起改。改完重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128），再运行 `node --no-warnings dsh/build.mjs`。
 - [ ] `2cmd-gain` 技能和 benchmarks 里的数据是在原版 ponytail 上测的，需要重新测，或者把它们去掉。
 - [ ] 在真实的 Claude 桌面端看一下 promptBorder 边框的效果。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。

@@ -148,7 +148,7 @@ function activate(mode) {
           '"statusLine": { "type": "command", "command": ' + JSON.stringify(command) + ' }';
         output += "\n\n" +
           "STATUSLINE SETUP NEEDED: The 2cmd plugin includes a statusline badge showing active mode " +
-          "(e.g. [TWOCMD], [TWOCMD:ULTRA]). It is not configured yet. " +
+          "(e.g. [2CMD], [2CMD:ULTRA]). It is not configured yet. " +
           "To enable, add this to " + settingsPath + ": " +
           statusLineSnippet + " " +
           "Proactively offer to set this up for the user on first interaction.";

@@ -12,7 +12,7 @@ color=108
 [ "$mode" = "ultra" ] && color=173
 
 if [ -z "$mode" ] || [ "$mode" = "full" ]; then
-    printf '\033[38;5;%sm[TWOCMD]\033[0m' "$color"
+    printf '\033[38;5;%sm[2CMD]\033[0m' "$color"
 else
-    printf '\033[38;5;%sm[TWOCMD:%s]\033[0m' "$color" "$(printf '%s' "$mode" | tr '[:lower:]' '[:upper:]')"
+    printf '\033[38;5;%sm[2CMD:%s]\033[0m' "$color" "$(printf '%s' "$mode" | tr '[:lower:]' '[:upper:]')"
 fi
