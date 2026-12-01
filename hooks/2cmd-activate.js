@@ -21,7 +21,9 @@ const {
   isCopilot,
   isCursor,
   readMode,
+  sessionMode,
   setMode,
+  useSession,
   writeHookOutput,
 } = require('./2cmd-runtime');
 
@@ -187,10 +189,14 @@ function finish() {
   let source = '';
   try {
     // Strip UTF-8 BOM some shells prepend when piping (breaks JSON.parse)
-    source = JSON.parse(input.replace(/^\uFEFF/, '')).source;
+    const data = JSON.parse(input.replace(/^\uFEFF/, ''));
+    source = data.source;
+    useSession(data);
   } catch (e) {
     // No payload, or an unparseable one: treat it as a fresh session
   }
+  // A Codex conversation opened again keeps the mode it was left in. Other hosts have no saved mode here.
+  if (source === 'resume' && sessionMode()) return activate(sessionMode());
   activate(source === 'compact' ? (readMode() || 'off') : getDefaultMode());
 }
 

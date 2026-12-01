@@ -4,10 +4,11 @@
 export type ButtonKind = 'copy' | 'review' | 'audit' | 'tool' | 'prompt' | 'none'
 export type PanelButton = { kind: ButtonKind; label?: string; text?: string }
 
-/** Each host's skill commands; `tool` is the host's own code review, which DSH does not have. */
+/** Each host's skill commands; `tool` is the host's own code review, which DSH and Codex do not have. */
 export const COMMANDS = {
   claude: { review: '/2cmd:2cmd-review', audit: '/2cmd:2cmd-audit', tool: '/code-review' },
   dsh: { review: '/2cmd-review', audit: '/2cmd-audit' },
+  codex: { review: '$2cmd:2cmd-review', audit: '$2cmd:2cmd-audit' },
 } as const
 export type Host = keyof typeof COMMANDS
 

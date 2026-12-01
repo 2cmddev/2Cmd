@@ -1,0 +1,304 @@
+(config) => {
+  // Runs apart from Codex's own scripts. It finds Codex's parts by their data-* attributes, and changes nothing it does not recognise.
+  if (window !== window.top || location.protocol !== config.protocol || globalThis.twoCmdReply) return
+
+  const MODES = ['lite', 'full', 'ultra', 'scout']
+  const KINDS = ['copy', 'review', 'audit', 'prompt', 'none']
+  const ICON = '<svg viewBox="0 0 106 106" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-width="17" d="M12 37V34a20 20 0 0 1 40 0c0 12-7 20-15 28L12 88h44"/><path stroke-width="14" d="M70 32L90 53L70 74"/></svg>'
+
+  let next = 0
+  const waiting = new Map()
+  globalThis.twoCmdReply = (n, { result, error }) => {
+    const request = waiting.get(n)
+    waiting.delete(n)
+    if (error) request?.reject(new Error('2cmd'))
+    else request?.resolve(result)
+  }
+  const ask = (op, more) => new Promise((resolve, reject) => {
+    const n = ++next
+    waiting.set(n, { resolve, reject })
+    setTimeout(() => { if (waiting.delete(n)) reject(new Error('2cmd')) }, 45000)
+    globalThis.twoCmdCall(JSON.stringify({ n, request: { op, language: navigator.language, ...more } }))
+  })
+
+  const el = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag)
+    for (const [key, value] of Object.entries(props)) {
+      if (value === undefined || value === false) continue
+      if (key.startsWith('on')) node.addEventListener(key.slice(2), value)
+      else if (key in node && !key.includes('-')) node[key] = value
+      else node.setAttribute(key, value)
+    }
+    node.append(...children.filter(child => child !== undefined && child !== false && child !== ''))
+    return node
+  }
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole)
+  const button = (label, title, onclick, more) => el('button', { type: 'button', title, onclick, ...more }, label)
+  const visible = node => node.getClientRects().length > 0
+  let t
+  let pack
+
+  // ---- One-line message box ----
+
+  const unfit = new WeakSet() // boxes the layout did not fit; tried again when the window changes size
+  const partsOf = (box) => {
+    const grid = box.querySelector('[data-composer-footer-responsive]')
+    const part = name => grid?.querySelector(`:scope > [${name}]`)
+    const parts = { left: part('data-composer-leading-controls'), input: part('data-composer-layout'), right: part('data-composer-trailing-controls') }
+    return box.getAttribute('data-composer-layout') === 'multiline' && grid?.children.length === 3 && parts.left && parts.input && parts.right ? parts : undefined
+  }
+  const fits = (box, { left, input, right }) => {
+    const [b, l, i, r] = [box, left, input, right].map(node => node.getBoundingClientRect())
+    const below = ['permissions', 'reasoning'].map(name => box.querySelector(`[data-composer-navigation-target=${name}]`)).filter(node => node && visible(node)).map(node => node.getBoundingClientRect())
+    return l.left >= b.left - 1 && l.right <= i.left + 1 && i.right <= r.left + 1 && r.right <= b.right + 1 && i.width >= 60
+      && Math.abs(l.bottom - r.bottom) < 6 && Math.max(i.bottom, r.bottom) <= b.bottom + 1
+      && below.every(x => x.width > 0 && x.top >= b.bottom - 1 && x.bottom <= innerHeight + 1 && x.left >= b.left - 1 && x.right <= b.right + 1)
+      && (below.length < 2 || below[0].right <= below[1].left)
+  }
+  const arrange = (box) => {
+    const parts = unfit.has(box) ? undefined : partsOf(box)
+    if (!parts) return box.removeAttribute('data-twocmd')
+    box.setAttribute('data-twocmd', 'on') // reading sizes below applies it first, so a bad layout is never painted
+    if (fits(box, parts)) return undefined
+    unfit.add(box)
+    return box.removeAttribute('data-twocmd')
+  }
+
+  // ---- Panel ----
+
+  const panels = new Map() // the area around one message box -> its panel
+
+  // Puts text in the message box without sending it. The draft is only looked at here and never leaves the page.
+  function put(root, text, commands) {
+    const editor = [...root.querySelectorAll('[data-codex-composer][contenteditable=true]')].find(visible)
+    if (!editor) return false
+    editor.focus()
+    if (!text.startsWith('$')) return document.execCommand('insertText', false, text)
+    const draft = editor.textContent.trimStart()
+    if (draft.startsWith(text)) return true
+    const first = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT).nextNode()
+    const old = first && commands.find(command => first.data.startsWith(command)) // another command is replaced, not stacked
+    const range = document.createRange()
+    if (old) {
+      range.setStart(first, 0)
+      range.setEnd(first, old.length)
+    } else {
+      range.selectNodeContents(editor)
+      range.collapse(true)
+    }
+    const selection = getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    return document.execCommand('insertText', false, old ? text : `${text} `)
+  }
+
+  function createPanel(root, id) {
+    const node = el('section', { className: 'twocmd twocmd-panel', 'aria-label': '2Cmd' })
+    let state
+    let open = true
+    let note = ''
+    let latest = 0
+    let noteTimer
+    const say = (text) => {
+      note = text
+      clearTimeout(noteTimer)
+      noteTimer = setTimeout(() => { note = ''; draw() }, 3000)
+      draw()
+    }
+    // Only the newest reply counts, so a slow one cannot undo a newer choice.
+    const sync = async (op = 'state', more = {}) => {
+      const n = ++latest
+      const reply = await ask(op, { id, ...more })
+      if (n !== latest || JSON.stringify(reply) === JSON.stringify(state)) return
+      state = reply
+      draw()
+    }
+    const pick = mode => sync('mode', { mode }).catch(() => say(t.saveFail))
+    const toggle = () => { open = !open; draw() }
+
+    function draw() {
+      if (!state) return
+      const focused = node.contains(document.activeElement) ? document.activeElement.dataset.key : undefined
+      const mode = state.pending ?? state.mode
+      const live = !state.pending
+      const status = note || (live ? '' : t.pending)
+      const labels = { copy: t.copy, review: t.review, audit: t.audit }
+      const tips = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
+      const modeTips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
+      const commands = state.buttons.map(item => item.text).filter(text => text?.startsWith('$'))
+      const use = item => (item.kind === 'copy'
+        ? ask('copy', { id }).then(() => say(t.copied), () => say(t.settingsFailed))
+        : say(put(root, item.text, commands) ? t.filled : t.voiceInsert))
+      const bar = el('div', { className: 'twocmd-bar' },
+        open && (mode === 'off'
+          ? button(t.turnOn, t.tipOn, () => pick(state.resume), { 'data-key': 'power' })
+          : button(t.turnOff, t.tipOff, () => pick('off'), { 'data-key': 'power' })),
+        open
+          ? el('div', { className: 'twocmd-modes', role: 'group', 'aria-label': t.mode }, ...MODES.map(m => button(t[m], modeTips[m], () => m !== mode && pick(m),
+            { className: 'twocmd-mode', 'data-key': m, 'data-mode': m, 'data-live': String(live), 'aria-pressed': String(m === mode) })))
+          : button(mode === 'off' || !mode ? t.modeOff : t[mode], t.tipLevel, toggle, { className: 'twocmd-mode', 'data-key': 'chip', 'data-mode': mode, 'data-live': String(live), 'aria-pressed': String(Boolean(mode) && mode !== 'off') }),
+        el('small', { className: 'twocmd-note', role: 'status', title: status }, status || (open ? '' : [0, 2, 3].map(i => state.cells[i].slice(0, 2).join(' ')).join(' · '))),
+        el('div', { className: 'twocmd-end' },
+          ...(open ? state.buttons.flatMap((item, i) => (item.kind === 'none' ? [] : [button(item.kind === 'prompt' ? item.label : labels[item.kind], item.kind === 'prompt' ? item.text.slice(0, 80) : tips[item.kind], () => use(item), { 'data-key': `b${i}` })])) : []),
+          open && button(t.board, t.tipBoard, () => ask('board').catch(() => say(t.boardFail)), { 'data-key': 'board' }),
+          button(open ? t.collapse : t.expand, open ? t.tipCollapse : t.tipExpand, toggle, { 'data-key': 'toggle', 'aria-expanded': String(open) })))
+      node.replaceChildren(bar, ...(open ? [el('div', { className: 'twocmd-stats' }, ...state.cells.map(([label, value, sub]) => el('div', {}, el('small', {}, label), el('strong', {}, value), el('small', { title: sub }, sub || ' '))))] : []))
+      if (focused) node.querySelector(`[data-key="${focused}"]`)?.focus()
+    }
+    sync().catch(() => {})
+    return { id, node, sync }
+  }
+
+  function place(root, box) {
+    // Absent on the new-conversation page, where there is nothing to switch yet.
+    const id = root.querySelector('[data-above-composer-conversation-id]')?.getAttribute('data-above-composer-conversation-id')
+    let panel = panels.get(root)
+    if (panel && panel.id !== id) {
+      panel.node.remove()
+      panels.delete(root)
+      panel = undefined
+    }
+    if (!id) return
+    if (!panel) panels.set(root, panel = createPanel(root, id))
+    let anchor = box
+    while (anchor.parentElement && anchor.parentElement !== root) anchor = anchor.parentElement
+    if (anchor.previousElementSibling !== panel.node) anchor.before(panel.node)
+  }
+
+  // ---- Settings, opened from Codex's left menu ----
+
+  // Codex's own background, as a solid colour, whatever way it is written.
+  function colours() {
+    const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    for (let node = document.querySelector('[data-app-navigation-rail]') ?? document.body; node; node = node.parentElement) {
+      canvas.clearRect(0, 0, 1, 1)
+      canvas.fillStyle = getComputedStyle(node).backgroundColor
+      canvas.fillRect(0, 0, 1, 1)
+      const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data
+      if (a > 250) return r * 0.3 + g * 0.6 + b * 0.1 < 128 ? { colorScheme: 'dark', background: `rgb(${r},${g},${b})`, color: '#f2f2f2' } : { colorScheme: 'light', background: `rgb(${r},${g},${b})`, color: '#1a1a1a' }
+    }
+    return { background: 'Canvas', color: 'CanvasText' }
+  }
+
+  async function openSettings() {
+    if (document.querySelector('.twocmd-settings')) return
+    const dialog = el('dialog', { className: 'twocmd twocmd-settings', 'aria-label': '2Cmd', onclose: () => dialog.remove(), onclick: event => event.target === dialog && dialog.close() })
+    Object.assign(dialog.style, colours())
+    const close = button(t.close, t.close, () => dialog.close())
+    dialog.append(el('h2', {}, '2Cmd', close))
+    document.body.append(dialog)
+    dialog.showModal()
+
+    const currencyName = code => `${new Intl.DisplayNames([pack], { type: 'currency' }).of(code)} (${code})`
+    const date = ms => new Intl.DateTimeFormat(pack, { dateStyle: 'medium' }).format(ms)
+    const row = (title, notes, ...controls) => el('div', { className: 'twocmd-row' }, el('div', {}, title, ...notes.filter(Boolean).map(text => el('small', {}, text))), ...controls)
+    const choice = (label, value, options, onchange) => {
+      const select = el('select', { 'aria-label': label, onchange: () => onchange(select.value) }, ...options.map(([id, name]) => el('option', { value: id, selected: id === value }, name)))
+      return select
+    }
+    const status = el('small', { role: 'status' })
+
+    async function change(body) {
+      for (const control of dialog.querySelectorAll('button,select,input,textarea')) if (control !== close) control.disabled = true
+      status.textContent = body.refresh ? t.updating : ''
+      let text
+      try {
+        const data = await ask('change', { change: body })
+        text = body.refresh ? (data.failed ? t.updateFailed : t.updateDone) : body.buttons ? t.btnApplied : ''
+        draw(data)
+        for (const panel of panels.values()) panel.sync().catch(() => {})
+      } catch {
+        text = t.settingsFailed
+        for (const control of dialog.querySelectorAll('button,select,input,textarea')) control.disabled = false
+      }
+      status.textContent = text
+    }
+
+    function buttonRow(data, item, index) {
+      const label = fill(t.btnSlot, { n: index + 1 })
+      const names = { copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
+      const save = value => change({ buttons: data.buttons.map((old, i) => (i === index ? value : old)) })
+      const name = el('input', { value: item.label ?? '', maxLength: 8, placeholder: t.btnName, 'aria-label': t.btnName })
+      const text = el('textarea', { value: item.text ?? '', maxLength: 4000, rows: 2, placeholder: t.btnText, 'aria-label': t.btnText })
+      const custom = el('div', { className: 'twocmd-custom', hidden: item.kind !== 'prompt' }, name, text, button(t.btnSave, t.btnSave, () => {
+        if (!name.value.trim() || !text.value.trim()) status.textContent = t.btnInvalid
+        else save({ kind: 'prompt', label: name.value.trim(), text: text.value.trim() })
+      }))
+      custom.style.display = custom.hidden ? 'none' : ''
+      return el('div', { className: 'twocmd-row' }, el('div', {}, label, custom), choice(label, item.kind, KINDS.map(kind => [kind, names[kind]]), (kind) => {
+        if (kind === 'prompt') custom.style.display = ''
+        else save({ kind })
+      }))
+    }
+
+    function draw(data) {
+      dialog.replaceChildren(dialog.firstElementChild,
+        row(t.currency, [data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) }),
+          data.currency !== 'USD' && 'Rates By Exchange Rate API: https://www.exchangerate-api.com'], // the free rates require this
+        choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
+        row(t.priceTitle, [fill(t.priceNote, { n: data.models, d: date(data.pricesUpdated) })], button(t.updateNow, t.updateNow, () => change({ refresh: true }))),
+        row(t.btnTitle, [t.btnNote]),
+        ...data.buttons.map((item, i) => buttonRow(data, item, i)),
+        status)
+    }
+    try {
+      draw(await ask('settings'))
+    } catch {
+      dialog.append(el('p', {}, t.settingsFailed))
+    }
+  }
+
+  function addMenuButton() {
+    const list = document.querySelector('nav[data-app-navigation-rail]')?.firstElementChild
+    const like = list && [...list.children].filter(node => node.tagName === 'BUTTON' && !node.hasAttribute('data-twocmd-menu')).at(-1)
+    if (!like || list.querySelector('[data-twocmd-menu]')) return
+    // Same classes and look as the button before it.
+    const item = el('button', { type: 'button', className: like.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: openSettings })
+    for (const name of ['data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size']) if (like.hasAttribute(name)) item.setAttribute(name, like.getAttribute(name))
+    const inner = el('span', { className: like.firstElementChild?.className ?? '' })
+    inner.innerHTML = ICON
+    item.append(inner)
+    like.after(item)
+  }
+
+  // ---- Keeps up with Codex redrawing its page ----
+
+  function scan() {
+    for (const [root, panel] of panels) if (!root.isConnected) {
+      panel.node.remove()
+      panels.delete(root)
+    }
+    addMenuButton()
+    for (const box of document.querySelectorAll('[data-composer-surface-variant][data-composer-layout]')) {
+      const root = box.closest('[data-composer-placement]')
+      if (!root || !visible(box) || !box.querySelector('[data-codex-composer]')) continue
+      place(root, box)
+      arrange(box)
+    }
+  }
+  let queued = false
+  const later = () => {
+    if (queued) return
+    queued = true
+    setTimeout(() => {
+      queued = false
+      try { scan() } catch { for (const box of document.querySelectorAll('[data-twocmd]')) box.removeAttribute('data-twocmd') }
+    }, 100)
+  }
+
+  async function start() {
+    ({ t, pack } = await ask('start'))
+    document.head.append(el('style', {}, config.css))
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-composer-layout', 'data-above-composer-conversation-id'] })
+    addEventListener('resize', () => {
+      for (const box of document.querySelectorAll('[data-composer-surface-variant]')) unfit.delete(box)
+      later()
+    })
+    setInterval(() => {
+      if (document.visibilityState === 'visible') for (const panel of panels.values()) if (visible(panel.node) || !panel.node.firstChild) panel.sync().catch(() => {})
+    }, 2000)
+    later()
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => { start().catch(() => {}) }, { once: true })
+  else start().catch(() => {})
+}

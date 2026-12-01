@@ -123,14 +123,23 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 找技能时，优先用已安装的 `find-skills`（vercel-labs/skills，MIT），只用它的搜索步骤，不用它的安装步骤（默认带 `-g -y`，会装到全局并跳过确认）。没装也能用，会直接去网上找。
   - 找对标需要联网搜索，各工具要自己开启，有些会收费。不能搜索、又没有参考可列时，AI 先停下来，让用户选择去开启，还是不看参考直接做。DSH 自带 `web_search`，在设置的“网页搜索与获取”里选服务、计费方式和密钥。
   - 没有内置设计资源网站清单。以后要加的话，先逐个确认能打开、使用条件清楚。
-- [ ] Codex 桌面版面板（2026-12-01 已做临时测试面板，还没装进真正的 Codex，**正式代码要等用户确认后再写**）。桌面版是 ChatGPT.app（`com.openai.codex`），查的是 26.1120.50957：
+- [ ] Codex 官方侧边面板（2026-12-01 的临时测试面板 `2cmd-panel-test` 已装进真正的 Codex，用户还没确认能不能打开，测完要卸载；正式版改用下一条的增强版）。桌面版是 ChatGPT.app（`com.openai.codex`），查的是 26.1120.50957：
   - 没有在输入框上方放面板的官方接口（openai/codex#51138 还开着）。社区的 codex-usage-bar 靠改官方程序实现，会换掉应用签名，macOS 上部分桌面工具用不了，而且每次更新都要重新适配；**不改官方程序文件。** 还有项目开调试端口注入代码，见下面的“输入框上方面板和单行输入框”。
   - 官方的 Plugin Extensions（developers.openai.com/plugins/build/extensions，规范和 SDK 在 openai/mcp-extensions，Apache-2.0）支持 `thread` 入口，用户可以在对话的侧边面板里打开 MCP 应用，每个对话一个。规范写明桌面版支持，本机程序里也有 `thread` 入口的定义，但还没实测。
   - 能用上的接口：`ui/message` 带 `send: false`，只填进输入框，不发送；`openai/settings`，用 Codex 自带的设置控件。界面是我们自己的网页，颜色要跟着宿主主题走。
   - 已验证（用 Codex 自带的 app-server 和临时 `CODEX_HOME`，没有调用 AI）：本机插件能安装，`thread` 入口和面板页面能读到；直接调用工具时按桌面版的方式带上 `_meta.threadId`，插件能收到，两个对话的选择不会混。本机桌面程序的代码也会加上这个字段。面板在浏览器里模拟过深色、浅色和点击，“审查”带的是 `send: false`；宿主不支持时按钮停用。
   - 还要在真正的 Codex 里看：侧边面板能不能打开、桌面版是不是真的带上 `threadId`、文字会不会只填进输入框、点按钮会不会消耗用量。正式版还要确认它和钩子里的 `session_id` 一样（源码显示主对话一样，子任务可能不同）。对不上就不在面板里放模式按钮。
   - 两个工具都设成 `visibility: ["app"]`，AI 看不到，也不占上下文。按钮用的工具不要关联界面，免得每点一次就打开一个面板。
-- [ ] Codex 输入框上方面板和单行输入框（只做了调研，用户想要这个效果，方案还没定）：
+- [ ] Codex 增强版（`codex/`，用户 2026-12-01 确认开发）：单行输入框，权限和模型移到框下面，对话里在框上方放面板，左侧菜单加 2Cmd 设置按钮。可选，不会自动启动，只支持 macOS。**还没在真正的 Codex 里试过这版代码**，之前试过的只是单行布局和占位面板。
+  - 启动：先按 Cmd+Q 退出 Codex，再运行 `node codex/launch.mjs`，窗口要一直开着。按平常方式打开 Codex，就是原来的界面。Codex 里还要装 2Cmd 插件并信任钩子，模式和用量才有效。
+  - 结构：`launch.mjs` 检查签名后打开 Codex；`pipe.mjs` 是管道连接（`--remote-debugging-pipe`，**不开端口，不行就停，不要改用端口**）；`page.js` 和 `panel.css` 是界面，在隔离环境里运行；`data.mjs` 只接受固定的几种请求；`stats.mjs` 只从对话记录里取时间、模型和 Token 数。设置、价格、看板和文字都用 `dsh/` 里的现成代码。
+  - 数据放在 `${CODEX_HOME:-~/.codex}/2cmd/`：钩子把每个对话的模式和记录位置写进 `live/<对话 id>.json`，面板选的模式放在 `pending/`，发下一条消息时生效。
+  - 只靠 `data-*` 属性找位置，不用每次构建都会变的类名。套用单行布局后马上检查位置，不合适就恢复原样。新建对话页没有对话 id，只有单行输入框，没有面板。审查、全审和自定义按钮只填文字，不发送；草稿不离开页面。
+  - 必须开 `Runtime.enable`，不开就收不到面板的请求（无头 Chrome 里试过）。它也会带来页面日志，收到就丢掉，不要记录。
+  - 风险：运行期间，启动程序能看到并控制 Codex 窗口；关掉它，Codex 也会退出；Codex 更新后界面可能对不上。“AI 用时”可能包含等待批准的时间。
+  - 测试：`tests/codex-page.test.js` 用无头 Chrome 和模拟页跑完整流程，没装 Chrome 就跳过（可用 `CHROME_PATH` 指定）。模拟页不能代替真机。
+  - 真机还要试：长文字、附件、语音、正在回复时、窄窗口、深色和浅色、权限和模型菜单、输入框填字、钩子的 `session_id` 是否和界面上的对话 id 一致。
+  - 下面是调研记录：
   - CodexPlusPlus（BigPizzaV3，AGPL-3.0）给 Codex 打开调试端口，把脚本注入界面，不改官方程序文件。**只能研究公开接口和做法，不能复制它的代码。**
   - 它公开了拓展接口：`composer.above`（输入框上方）等位置，主题还能自带 CSS。没找到现成的单行输入框，可能可以用自定义 CSS 实现，还没试过。
   - 风险：调试端口开着时，本机其他程序也可能连上并控制 Codex；拓展没有沙箱；Codex 更新后界面可能失效。它还有供应商和账号相关的功能，跟 2Cmd 无关，不研究也不用。
@@ -139,7 +148,6 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - Claude 能在输入框上方放面板，是因为官方提供了 `AbovePrompt`；Codex 没找到对应的官方位置。
   - b-nnett/codex-plusplus（MIT，和上面的 AGPL 项目同名，但不是同一个）的拓展能加样式、改页面，但它会修改并重新签名 Codex 程序，用户要有自己的 Apple Developer ID，README 写明已检查的版本是 26.1007.71326。**不作为 2Cmd 的方案。**
   - Wangnov/Codex-App-Manager 用 CDP 换皮肤，不改程序文件，还公开了输入框的兼容说明（`docs/composer-compatibility.md`）：可以用 `[data-composer-surface-variant][data-composer-layout]` 加实际编辑区来定位输入框，不要依赖每次构建都会变的类名。使用它的代码前，先查许可证。
-  - 没找到现成的单行输入框。要做的话，得先由用户明确同意，再做临时实验：优先用管道连接，不开放端口，只读输入框的结构和尺寸，不读聊天内容；管道不能用就停止。
   - 终端版有实验性的状态栏入口（`tui_extensions_statusline`，默认关闭），先不做。
   - 以后做“派活”时，参考 claude-codex-coop（MIT，双向调用，macOS 还没在真机验证）和 OpenAI 的 codex-plugin-cc，先看许可证和权限做法。
 - [ ] 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。

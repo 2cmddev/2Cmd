@@ -1,0 +1,147 @@
+// Runs the real pipe, page script and data layer in headless Chrome, on a mock page with Codex's data-* attributes.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { pathToFileURL } = require('node:url');
+
+const chrome = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(file => file && fs.existsSync(file));
+const ID = '019a0000-0000-7000-8000-00000000000c';
+
+const mock = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>
+p{margin:0}body{margin:0;font:14px sans-serif;background:#181818;color:#eee}button{height:28px;border:0;background:none;color:inherit;font:inherit}
+aside{position:fixed;inset:0 auto 0 0;width:52px}nav>div{display:flex;flex-direction:column}nav button{width:36px;height:36px}
+main{position:fixed;left:60px;right:8px;bottom:12px}.s{border-radius:20px;background:#303030}
+.g{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i i" "l t";padding:8px;row-gap:8px}
+.i{grid-area:i}[data-composer-input]{min-height:44px}.l{grid-area:l;display:flex}.t{grid-area:t;display:flex;justify-content:flex-end}.t>div{display:flex}
+</style><body>
+<aside data-app-shell-left-panel-appearance><nav data-app-navigation-rail><div><div></div>
+<button class="rail" data-color="ghost" data-size="lg" data-sidebar-destination="home" data-state="open"><span class="in"><svg width="20" height="20"></svg></span></button>
+<button class="rail" data-color="ghost" data-size="lg" data-sidebar-destination="last" data-state="closed"><span class="in"><svg width="20" height="20"></svg></span></button>
+<div id="line"></div></div></nav></aside>
+<main><div id="root" data-codex-composer-root data-composer-placement="thread"><div id="id" data-above-composer-conversation-id="${ID}"></div>
+<div id="drop" data-codex-composer-reference-drop-target><div><div class="s" id="box" data-composer-surface-variant="default" data-composer-layout="multiline">
+<div data-composer-attachments></div><div class="g" data-composer-footer-responsive>
+<div class="i" data-composer-layout="multiline"><div data-composer-input><div data-composer-input-layout><div id="editor" data-codex-composer contenteditable="true"><p><br></p></div></div></div></div>
+<div class="l" data-composer-leading-controls><button data-composer-navigation-target="add-context">+</button><button data-composer-navigation-target="permissions">权限</button></div>
+<div class="t" data-composer-trailing-controls><div><div><button data-composer-navigation-target="reasoning">模型</button></div><button data-composer-voice-start>语音</button></div></div>
+</div></div></div></div></div></main></body></html>`;
+
+test('面板、设置、左侧按钮和单行布局在真实浏览器里能用', { skip: !chrome && 'needs Chrome', timeout: 90000 }, async (t) => {
+  const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-codex-page-')));
+  process.env.CODEX_HOME = home;
+  t.mock.method(globalThis, 'fetch', () => Promise.reject(new Error('offline test')));
+  fs.mkdirSync(path.join(home, '2cmd', 'live'), { recursive: true });
+  fs.writeFileSync(path.join(home, '2cmd', 'live', `${ID}.json`), JSON.stringify({ mode: 'full', cwd: '/w' }));
+  fs.writeFileSync(path.join(home, 'mock.html'), mock);
+  const url = pathToFileURL(path.join(home, 'mock.html')).href;
+
+  const { connect, addScript } = await import('../codex/pipe.mjs');
+  const { answer } = await import('../codex/data.mjs');
+  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-sandbox', `--user-data-dir=${path.join(home, 'profile')}`, '--lang=zh-CN', '--window-size=1000,700', 'about:blank'],
+    { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  const exited = new Promise(resolve => app.on('exit', resolve));
+  t.after(async () => {
+    app.kill();
+    await exited;
+    fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  });
+
+  const browser = connect(app.stdio[3], app.stdio[4]);
+  const read = name => fs.readFileSync(path.join(__dirname, '..', 'codex', name), 'utf8');
+  const calls = [];
+  const system = [];
+  await addScript(browser, {
+    allow: address => address === url,
+    source: `(${read('page.js')})(${JSON.stringify({ css: read('panel.css'), protocol: 'file:' })})`,
+    answer: (request) => {
+      calls.push(request);
+      return answer(request, { system: async (...args) => { system.push(args); } });
+    },
+  });
+
+  // A second, separate connection to the page stands in for the user.
+  const { targetId } = await browser.ask('Target.createTarget', { url });
+  const { sessionId } = await browser.ask('Target.attachToTarget', { targetId, flatten: true });
+  const page = async (expression) => {
+    const { result, exceptionDetails } = await browser.ask('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId);
+    assert.ok(!exceptionDetails, `${expression}: ${exceptionDetails?.exception?.description}`);
+    return result.value;
+  };
+  const until = async (expression, what = expression) => {
+    for (let i = 0; i < 80; i++) {
+      if (await page(expression)) return;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    assert.fail(`never true: ${what}`);
+  };
+  const click = text => page(`[...document.querySelectorAll('.twocmd button')].find(b => b.textContent === ${JSON.stringify(text)}).click()`);
+  const key = name => page(`document.querySelector('.twocmd-panel [data-key=${name}]').click()`);
+
+  await until(`document.querySelectorAll('.twocmd-stats>div').length === 4`);
+  assert.equal(await page('typeof twoCmdCall + typeof twoCmdReply'), 'undefinedundefined', 'the page itself cannot call 2Cmd');
+  assert.equal(await page(`document.querySelector('#drop').previousElementSibling.className`), 'twocmd twocmd-panel');
+
+  // One line, with permission and model under the box.
+  await until(`document.querySelector('#box').dataset.twocmd === 'on'`);
+  const layout = await page(`(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return {
+    height: r('#box').height, bottom: r('#box').bottom, permission: r('[data-composer-navigation-target=permissions]').top, model: r('[data-composer-navigation-target=reasoning]').top,
+    end: r('[data-composer-navigation-target=reasoning]').bottom, window: innerHeight } })()`);
+  assert.ok(layout.height <= 48, JSON.stringify(layout));
+  assert.ok(layout.permission >= layout.bottom && layout.model >= layout.bottom && layout.end <= layout.window, JSON.stringify(layout));
+
+  // Modes
+  await key('ultra');
+  await until(`document.querySelector('[data-key=ultra]').getAttribute('aria-pressed') === 'true'`);
+  assert.equal(fs.readFileSync(path.join(home, '2cmd', 'pending', ID), 'utf8'), 'ultra');
+  await key('power');
+  await until(`document.querySelector('[data-key=ultra]').getAttribute('aria-pressed') === 'false'`);
+  assert.equal(fs.readFileSync(path.join(home, '2cmd', 'pending', ID), 'utf8'), 'off');
+  await key('full');
+  await until(`document.querySelector('[data-key=full]').dataset.live === 'true'`);
+
+  // Copy and board
+  await key('b0');
+  await key('board');
+  for (let i = 0; i < 50 && system.length < 2; i++) await new Promise(resolve => setTimeout(resolve, 100));
+  assert.deepEqual(system.map(([file]) => file).sort(), ['/usr/bin/open', '/usr/bin/pbcopy']);
+
+  // Review and audit only fill the box: a draft is kept and commands do not stack.
+  await page(`window.sent = 0; document.addEventListener('keydown', () => sent++); document.querySelector('#editor').innerHTML = '<p>DRAFT</p>'`);
+  await key('b1');
+  assert.equal(await page(`document.querySelector('#editor').textContent.replace(/\\u00a0/g, ' ')`), '$2cmd:2cmd-review DRAFT');
+  await key('b2');
+  await key('b2');
+  assert.equal(await page(`document.querySelector('#editor').textContent.replace(/\\u00a0/g, ' ')`), '$2cmd:2cmd-audit DRAFT');
+  assert.equal(await page('sent'), 0);
+  assert.ok(!JSON.stringify(calls).includes('DRAFT'), 'the draft never leaves the page');
+
+  // Fold and unfold
+  await key('toggle');
+  assert.equal(await page(`document.querySelector('.twocmd-stats') === null && !!document.querySelector('[data-key=chip]')`), true);
+  await key('toggle');
+
+  // Left menu and settings
+  assert.equal(await page(`(() => { const b = document.querySelector('[data-twocmd-menu]'); return [b.nextElementSibling.id, b.className, b.dataset.size, b.hasAttribute('data-sidebar-destination'), b.hasAttribute('data-state')].join() })()`), 'line,rail,lg,false,false');
+  await page(`document.querySelector('[data-twocmd-menu]').click()`);
+  await until(`document.querySelectorAll('.twocmd-row').length === 6`);
+  await page(`(() => { const s = document.querySelectorAll('.twocmd-settings select')[1]; s.value = 'none'; s.dispatchEvent(new Event('change')) })()`);
+  await until(`!document.querySelector('.twocmd-panel [data-key=b0]')`, 'the removed button leaves the panel');
+  await page(`(() => { const s = document.querySelectorAll('.twocmd-settings select')[1]; s.value = 'prompt'; s.dispatchEvent(new Event('change'));
+    const c = s.closest('.twocmd-row').querySelector('.twocmd-custom'); c.querySelector('input').value = '<b>x'; c.querySelector('textarea').value = 'hello'; c.querySelector('button').click() })()`);
+  await until(`document.querySelector('.twocmd-panel [data-key=b0]')?.textContent === '<b>x'`, 'custom button, shown as plain text');
+  await click('关闭');
+  await until(`!document.querySelector('.twocmd-settings')`);
+
+  // Codex redraws its page: the menu button comes back once, and the panel follows the conversation.
+  await page(`document.querySelector('[data-twocmd-menu]').remove(); document.querySelector('.twocmd-panel').remove()`);
+  await until(`document.querySelectorAll('[data-twocmd-menu]').length === 1 && document.querySelectorAll('.twocmd-panel').length === 1`);
+  await page(`document.querySelector('#id').removeAttribute('data-above-composer-conversation-id')`);
+  await until(`!document.querySelector('.twocmd-panel') && document.querySelector('#box').dataset.twocmd === 'on'`, 'home page: one line, no panel');
+
+  // A layout that does not fit goes back to Codex's own.
+  await page(`document.querySelector('[data-composer-navigation-target=permissions]').style.cssText = 'width:2000px'; document.querySelector('#box').setAttribute('data-composer-layout', 'other'); document.querySelector('#box').setAttribute('data-composer-layout', 'multiline')`);
+  await until(`!document.querySelector('#box').hasAttribute('data-twocmd')`);
+});

@@ -1,9 +1,10 @@
-// Files in DSH's own folder: settings, board data, and cached prices and rates.
+// Files in the host's own folder (DSH's, unless TWOCMD_DATA names another): settings, board data, and cached prices and rates.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 
 export const pathOf = (...parts) => {
+  if (process.env.TWOCMD_DATA) return join(process.env.TWOCMD_DATA, ...parts)
   const home = process.env.DSH_HOME?.trim() || join(homedir(), '.dsh')
   return join(home.replace(/^~(?=$|[\\/])/, homedir()), '2cmd', ...parts)
 }

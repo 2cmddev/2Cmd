@@ -3,9 +3,10 @@ import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { boardHtml, buttonText, normalizeButtons } from './board.js'
 import { readTasks, saveTask } from './ledger.js'
-import { CURRENCIES, chooseCurrency, chosenCurrency, money, prices, rates, refreshWhenDue } from './market.js'
+import { money, refreshWhenDue } from './market.js'
+import { changeSettings, settingsFor } from './settings.js'
 import { statsOf } from './stats.js'
-import { readSettings, saveSettings } from './store.js'
+import { readSettings } from './store.js'
 import { addSystemVoice } from './voice.js'
 
 const { strings: STRINGS, rules: RULES, skills: SKILLS } = JSON.parse(readFileSync(new URL('./bundle.json', import.meta.url), 'utf8'))
@@ -142,31 +143,10 @@ export function apply(ctx) {
     methods: ['GET', 'POST'],
     requestBody: 'buffered',
     fetch: async (request) => {
-      let failed = false
-      if (request.method === 'POST') {
-        if (!isJson(request)) return json({}, 415)
-        const body = await request.json().catch(() => undefined)
-        if (Array.isArray(body?.buttons)) saveSettings({ buttons: normalizeButtons(body.buttons, 'dsh') })
-        else if (CURRENCIES.includes(body?.currency)) {
-          chooseCurrency(body.currency)
-          if (body.currency !== 'USD') await rates.refresh()
-        } else if (body?.refresh === true) {
-          const updates = [prices.refresh(true)]
-          if (chosenCurrency() !== 'USD') updates.push(rates.refresh(true))
-          failed = (await Promise.all(updates)).includes(false)
-        } else return json({}, 400)
-      }
-      const { data, updated } = prices.current()
-      return json({
-        currency: chosenCurrency(),
-        currencies: CURRENCIES,
-        buttons: normalizeButtons(readSettings().buttons, 'dsh'),
-        shown: money().currency,
-        ratesUpdated: rates.current()?.updated ?? null,
-        models: Object.keys(data).length,
-        pricesUpdated: updated,
-        failed,
-      })
+      if (request.method !== 'POST') return json(settingsFor('dsh'))
+      if (!isJson(request)) return json({}, 415)
+      const changed = await changeSettings(await request.json().catch(() => undefined), 'dsh')
+      return changed ? json(changed) : json({}, 400)
     },
   })
 

@@ -7,6 +7,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const { getClaudeDir, getDefaultMode, isDeactivationCommand, normalizeMode, writeDefaultMode } = require('./2cmd-config');
 const {
+  codexData,
   clearMode,
   cursorRuleNotice,
   cursorRulePath,
@@ -18,13 +19,14 @@ const {
   readMode,
   setMode,
   writeHookOutput,
+  useSession,
 } = require('./2cmd-runtime');
 const { get2CmdInstructions } = require('./2cmd-instructions');
 
 // 面板上选好、等下条消息生效的档位（见 band/register.tsx）。读到后就删除，只生效一次。
 function takePending(sessionId) {
   if (typeof sessionId !== 'string' || !/^[\w-]+$/.test(sessionId)) return null;
-  const file = path.join(getClaudeDir(), '2cmd-pending', sessionId);
+  const file = isCodex ? path.join(codexData, 'pending', sessionId) : path.join(getClaudeDir(), '2cmd-pending', sessionId);
   try {
     const mode = fs.readFileSync(file, 'utf8').trim();
     fs.unlinkSync(file);
@@ -44,6 +46,7 @@ function finish() {
     // Strip UTF-8 BOM some shells prepend when piping (breaks JSON.parse)
     const data = JSON.parse(input.replace(/^\uFEFF/, ''));
     const prompt = (data.prompt || '').trim().toLowerCase();
+    useSession(data);
 
     // Cursor with the always-on rule in the workspace: no hook can change or
     // switch off a rule, so answer the command with the notice instead of

@@ -11,17 +11,19 @@
 // "^general$" is exact. Unset means inject into every subagent, as before.
 
 const { get2CmdInstructions } = require('./2cmd-instructions');
-const { readMode, writeHookOutput } = require('./2cmd-runtime');
+const { isCodex, readMode, useSession, writeHookOutput } = require('./2cmd-runtime');
 const vm = require('vm');
 
-const mode = readMode();
+let mode = readMode();
 
-// Absent flag or off → 2cmd isn't active; inject nothing.
-if (!mode || mode === 'off') {
+// Absent flag or off → 2cmd isn't active; inject nothing. In Codex the conversation's own mode decides, and
+// it is only known once stdin has been read.
+if (!isCodex && (!mode || mode === 'off')) {
   process.exit(0);
 }
 
 function inject() {
+  if (!mode || mode === 'off') return;
   try {
     writeHookOutput('SubagentStart', mode, get2CmdInstructions(mode));
   } catch (e) {
@@ -43,7 +45,7 @@ try {
 // the PowerShell `if {}` wrapper can swallow the piped JSON so stdin 'end' never
 // fires (#443); the default path must not wait on stdin or it would stall every
 // subagent spawn.
-if (!matcherRe) {
+if (!matcherRe && !isCodex) {
   inject();
   process.exit(0);
 }
@@ -61,7 +63,10 @@ function finish() {
   let agentType = '';
   try {
     // Strip UTF-8 BOM some shells prepend when piping (breaks JSON.parse)
-    agentType = String(JSON.parse(input.replace(/^\uFEFF/, '')).agent_type || '').trim();
+    const data = JSON.parse(input.replace(/^\uFEFF/, ''));
+    agentType = String(data.agent_type || '').trim();
+    useSession(data);
+    mode = readMode();
   } catch (e) {
     // Unparseable payload — fall through and inject to be safe.
   }
@@ -70,7 +75,7 @@ function finish() {
   // Run it under a vm timeout; a timeout fails open like every other doubt.
   let matches = true;
   try {
-    if (agentType) {
+    if (matcherRe && agentType) {
       matches = vm.runInNewContext('re.test(s)', { re: matcherRe, s: agentType }, { timeout: 100 });
     }
   } catch (e) {

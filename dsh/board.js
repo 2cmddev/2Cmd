@@ -9,10 +9,11 @@ export const LOGO_PATHS = '<defs><clipPath id="pt-cut"><rect x="-10" y="-10" wid
 
 
 
-/** Each host's skill commands; `tool` is the host's own code review, which DSH does not have. */
+/** Each host's skill commands; `tool` is the host's own code review, which DSH and Codex do not have. */
 export const COMMANDS = {
   claude: { review: '/2cmd:2cmd-review', audit: '/2cmd:2cmd-audit', tool: '/code-review' },
   dsh: { review: '/2cmd-review', audit: '/2cmd-audit' },
+  codex: { review: '$2cmd:2cmd-review', audit: '$2cmd:2cmd-audit' },
 }
 
 

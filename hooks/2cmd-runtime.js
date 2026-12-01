@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { createHash } = require('crypto');
-const { getClaudeDir, getQoderDir } = require('./2cmd-config');
+const { getClaudeDir, getQoderDir, normalizeMode } = require('./2cmd-config');
 
 const STATE_FILE = '.2cmd-active';
 
@@ -56,8 +56,43 @@ const projectStatePath = projectDir
     createHash('sha256').update(path.normalize(projectDir)).digest('hex'))
   : null;
 
+// Codex gives its hooks no project dir, so its live mode is kept per conversation. The optional desktop panel
+// (codex/) reads these files and leaves its choices in `pending` next to them.
+const codexData = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), '2cmd');
+let session = null; // { file, mode, transcript, cwd }
+
+function saveSession(mode) {
+  if (!session) return;
+  session.mode = mode;
+  const { file, ...info } = session;
+  const temporary = file + '.' + process.pid + '.tmp';
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(temporary, JSON.stringify(info), { mode: 0o600 });
+  fs.renameSync(temporary, file); // the panel never reads half a file
+}
+
+// Call with the hook's input before reading or changing the mode. Other hosts are unaffected.
+function useSession(data) {
+  if (!isCodex || !data || typeof data.session_id !== 'string' || !/^[\w-]{1,100}$/.test(data.session_id)) return;
+  const file = path.join(codexData, 'live', data.session_id + '.json');
+  let saved = {};
+  try { saved = JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch (e) { /* a new conversation */ }
+  session = { file, mode: saved.mode, transcript: saved.transcript, cwd: saved.cwd };
+  // A subagent shares its parent's session_id but has a record of its own.
+  if (data.agent_id) return;
+  if (typeof data.cwd === 'string') session.cwd = data.cwd;
+  if (typeof data.transcript_path === 'string') session.transcript = data.transcript_path;
+  if (saved.mode && (session.transcript !== saved.transcript || session.cwd !== saved.cwd)) {
+    try { saveSession(saved.mode); } catch (e) { /* only the panel needs it */ }
+  }
+}
+
+// The mode saved for this conversation, including 'off'. Null when there is none.
+const sessionMode = () => (session && normalizeMode(session.mode)) || null;
+
 // The shared flag is still written, for the statusline and project-less hosts.
 function setMode(mode) {
+  saveSession(mode);
   for (const file of [projectStatePath, statePath]) {
     if (!file) continue;
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -66,6 +101,7 @@ function setMode(mode) {
 }
 
 function clearMode() {
+  try { saveSession('off'); } catch (e) {}
   for (const file of [projectStatePath, statePath]) {
     if (file) try { fs.unlinkSync(file); } catch (e) {}
   }
@@ -73,6 +109,7 @@ function clearMode() {
 
 // Live mode written by activate/mode-tracker. Absent flag = 2cmd off.
 function readMode() {
+  if (sessionMode()) return sessionMode() === 'off' ? null : sessionMode();
   try {
     return fs.readFileSync(projectStatePath || statePath, 'utf8').trim() || null;
   } catch (e) {
@@ -169,6 +206,7 @@ function writeHookOutput(event, mode, context = '') {
 
 module.exports = {
   clearMode,
+  codexData,
   cursorRuleNotice,
   cursorRulePath,
   isCodeBuddy,
@@ -177,6 +215,8 @@ module.exports = {
   isCursor,
   isQoder,
   readMode,
+  sessionMode,
   setMode,
+  useSession,
   writeHookOutput,
 };
