@@ -101,6 +101,9 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   await page(`document.querySelector('main').style.paddingBottom = '16px'; dispatchEvent(new Event('resize'))`);
   await until(`getComputedStyle(document.querySelector('#box')).marginBottom === '18px'`);
 
+  // A small gap keeps the hovered colour apart from the mode in use.
+  assert.equal(await page(`(() => { const r = k => document.querySelector('[data-key=' + k + ']').getBoundingClientRect(); return Math.round(r('ultra').left - r('full').right) })()`), 2);
+
   // The stripes of the mode in use move.
   const stripes = `getComputedStyle(document.querySelector('[data-key=full]')).backgroundPosition`;
   const first = await page(stripes);

@@ -169,6 +169,8 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect(switchSvg(-1, 2)).not.toContain('@keyframes s')
   expect(switchSvg(0, 2)).toContain('@keyframes s')
   for (const svg of [switchSvg(-1, -1), switchSvg(2, -1), switchSvg(-1, 0)]) expect(svg).not.toContain('NaN')
+  // 滑块比按钮左右各窄 1 像素。
+  expect(switchSvg(0, 0)).toContain(`x="1" width="${(widths[0] ?? 0) + 18}"`)
   await ui.unmount()
 })
 

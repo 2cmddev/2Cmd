@@ -23,7 +23,7 @@ window.__ModuleLoader__.load({ id: '2cmd-dsh', factory: require => {
 .pt-bar button:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}
 .pt-bar button:disabled{opacity:.5;cursor:default}
 .pt-end{display:flex;margin-left:auto}
-.pt-switch{position:relative;display:flex;border-radius:7px;background:rgba(0,0,0,.06)}
+.pt-switch{position:relative;display:flex;gap:2px;border-radius:7px;background:rgba(0,0,0,.06)}
 .pt-switch button,.pt-chip{padding:0 10px!important}
 .pt-switch button[aria-checked=true],.pt-chip{color:var(--dsw-alias-label-primary)!important;font-weight:600!important}
 .pt-thumb{position:absolute;inset:0 auto 0 0;overflow:hidden;border-radius:7px;opacity:.5;pointer-events:none}

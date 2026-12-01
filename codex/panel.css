@@ -22,7 +22,7 @@
 
 .twocmd-panel{width:100%;margin:0 0 6px;padding:6px 10px;border-radius:18px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:13px;line-height:20px;user-select:none}
 .twocmd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:30px}
-.twocmd-modes{display:flex;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent)}
+.twocmd-modes{display:flex;gap:2px;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent)}
 .twocmd-mode{padding:0 10px!important}
 .twocmd-mode[aria-pressed=true]{--stripe:light-dark(rgba(255,255,255,.28),rgba(0,0,0,.22));font-weight:600;background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--stripe) 10px 20px);background-size:28.284px 100%;background-color:color-mix(in srgb,var(--mode) 55%,transparent)!important} /* no !important on the position: it would stop the animation */
 .twocmd-mode[data-live=true]{animation:twocmd-flow 1.6s linear infinite}

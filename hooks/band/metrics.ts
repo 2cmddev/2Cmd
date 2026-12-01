@@ -172,8 +172,9 @@ function stripedSvg(width: number, color: string | undefined, rect: string, live
 export function switchSvg(widths: number[], from: number, to: number, live = true): string {
   const total = switchWidth(widths)
   const left = (i: number) => slots(widths).slice(0, i).reduce((a, b) => a + b, 0)
-  const thumb = (i: number) => slots(widths)[i] ?? 0
-  const rect = `class="k" x="${left(to)}" width="${thumb(to)}" height="${SWITCH_HEIGHT}" rx="7"`
+  // 滑块左右各收 1 像素，和旁边按钮的悬停颜色隔开；按钮本身不动。
+  const thumb = (i: number) => (slots(widths)[i] ?? 2) - 2
+  const rect = `class="k" x="${left(to) + 1}" width="${thumb(to)}" height="${SWITCH_HEIGHT}" rx="7"`
   const slide = from < 0 || to < 0 || from === to ? '' : `@keyframes s{from{transform:translateX(${left(from) - left(to)}px);width:${thumb(from)}px}}.k{animation:s .2s ease-out}`
   return stripedSvg(total, SWITCH_COLORS[to], rect, live, slide, `<rect class="t" width="${total}" height="${SWITCH_HEIGHT}" rx="7"/>`)
 }
