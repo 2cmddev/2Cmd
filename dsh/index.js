@@ -101,14 +101,15 @@ export function apply(ctx) {
   ctx.inject(['speechToText'], addSystemVoice)
 
   // Like the panel, the command sends nothing to the model.
+  // DSH command names must start with a letter, so they are twocmd here, not 2cmd.
   ctx.commands.register({
-    name: '2cmd',
+    name: 'twocmd',
     description: '2Cmd mode: off, lite, full or ultra',
     input: { hint: MODES.join(' | ') },
     handler: ({ agent, rawInput }) => {
       const mode = rawInput.trim().toLowerCase()
       const { session } = agent
-      if (mode !== '' && !MODES.includes(mode)) return { kind: 'error', text: `/2cmd ${MODES.join(' | ')}` }
+      if (mode !== '' && !MODES.includes(mode)) return { kind: 'error', text: `/twocmd ${MODES.join(' | ')}` }
       if (mode !== '') pick(session, mode)
       const next = pending.get(session.id)
       return { kind: 'success', text: next ? `2Cmd: ${currentMode(session)} → ${next} (next message)` : `2Cmd: ${currentMode(session)}` }
@@ -118,7 +119,7 @@ export function apply(ctx) {
   // The panel buttons put these in the message box; pressing Enter runs them. Any words after the command go with it.
   for (const id of Object.keys(SKILLS)) {
     ctx.commands.register({
-      name: `2cmd-${id}`,
+      name: `twocmd-${id}`,
       description: id === 'review' ? '2Cmd review of this change' : '2Cmd review of the whole project',
       input: { hint: 'what to look at (optional)' },
       handler: ({ agent, rawInput }) => {

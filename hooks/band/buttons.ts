@@ -7,7 +7,8 @@ export type PanelButton = { kind: ButtonKind; label?: string; text?: string }
 /** Each host's skill commands; `tool` is the host's own code review, which DSH does not have. */
 export const COMMANDS = {
   claude: { review: '/2cmd:2cmd-review', audit: '/2cmd:2cmd-audit', tool: '/code-review' },
-  dsh: { review: '/2cmd-review', audit: '/2cmd-audit' },
+  // DSH command names must start with a letter.
+  dsh: { review: '/twocmd-review', audit: '/twocmd-audit' },
 } as const
 export type Host = keyof typeof COMMANDS
 

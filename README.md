@@ -1,4 +1,5 @@
 <p align="center">
+  <img src="assets/avatar.webp" width="240" alt="2Cmd">
 </p>
 
 <h1 align="center">2Cmd</h1>
@@ -13,7 +14,7 @@
   马后炮、不造车、唱反调，三种性格，一个面板，11 种语言。
 </p>
 
-> 2Cmd (two commander) started as a fork of [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert. 2Cmd 源自 ponytail，向原作者致谢。
+> 2Cmd (two commander) is an independent product. Parts of its code come from [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert (MIT). Thank you. 2Cmd 是独立的产品，部分代码来自 ponytail（MIT 许可），向原作者致谢。
 
 <p align="center"><a href="#english">English</a> · <a href="#中文">中文</a> · <a href="#languages--语言">11 Languages / 11 种语言</a></p>
 
@@ -102,14 +103,14 @@ Remove / 卸载：
 dsh plugin --profile web remove 2cmd-dsh
 ```
 
-- **Modes / 档位：** use the panel or `/2cmd off`, `lite`, `full` or `ultra`. Neither sends a message. Your choice takes effect with the next one. 可以点击面板，也可以输入 `/2cmd off`、`lite`、`full` 或 `ultra`。两种方式都不会发消息，选择随下一条消息生效。
+- **Modes / 档位：** use the panel or `/twocmd off`, `lite`, `full` or `ultra`. Neither sends a message. Your choice takes effect with the next one. 可以点击面板，也可以输入 `/twocmd off`、`lite`、`full` 或 `ultra`。两种方式都不会发消息，选择随下一条消息生效。
 - **Cost / 花费：** an estimate, not a bill, based on public API prices from [models.dev](https://models.dev). While you use the panel, prices refresh every 3 days; if that fails, the latest saved prices are used. `–` means a price is unknown. `≥` means a reply was stopped, so the real cost may be higher. 花费是估算，不是账单，按 [models.dev](https://models.dev) 的公开 API 价格计算。使用面板时，价格每 3 天更新一次；更新失败时，使用已有的最新价格。`–` 表示查不到价格；`≥` 表示有回复被停止，实际花费可能更高。
 - **Settings / 设置：** open DSH settings, then **2Cmd**, to choose one of 11 currencies or update prices now. Other currencies are converted from US dollars at the latest rate, including past costs. Rates update daily while in use: [Rates By Exchange Rate API](https://www.exchangerate-api.com). Price and rate downloads send no chats, model usage or account data. 在 DSH 设置里打开 **2Cmd**，可以选择 11 种货币，也可以立即更新价格。其他货币（包括以前的花费）都按最近的汇率从美元换算，使用时每天更新汇率。下载价格和汇率时，不会发送对话、模型用量或账号信息。
 - **Stats / 统计：** main chat only, without subagents. AI time leaves out time spent waiting for your answer or approval. 只算主对话，不含子任务。AI 用时不包括等你回答或确认权限的时间。
 - **Board / 看板：** data stays on this computer, in `~/.dsh/2cmd` (or your `DSH_HOME`). It keeps each session's title, folder name, model and stats, but no messages. Removing the plugin keeps this data. 数据只保存在本机的 `~/.dsh/2cmd`（或你设置的 `DSH_HOME`），只记录会话标题、文件夹名、模型和统计，不记录聊天内容。卸载后这些数据会保留。
 - **Not tested yet / 尚未测试：** recognition with DSH's own voice model, the Windows app, and other plugins that change the input box. DSH 官方语音模型的识别效果、Windows 桌面版，以及其他会改动输入框的插件。
 
-- **Panel buttons / 面板按钮：** choose them in DSH settings under **2Cmd**. Review and Audit put `/2cmd-review` or `/2cmd-audit` in the message box; add what to look at, then send. 在 DSH 设置的 **2Cmd** 页面选择。“审查”和“全审”会把 `/2cmd-review` 或 `/2cmd-audit` 放进输入框，补充要查什么后再发送。
+- **Panel buttons / 面板按钮：** choose them in DSH settings under **2Cmd**. Review and Audit put `/twocmd-review` or `/twocmd-audit` in the message box; add what to look at, then send. 在 DSH 设置的 **2Cmd** 页面选择。“审查”和“全审”会把 `/twocmd-review` 或 `/twocmd-audit` 放进输入框，补充要查什么后再发送。
 
 #### Voice input / 语音输入
 
@@ -162,7 +163,7 @@ A mode picked in the panel takes effect with your next message. A typed command 
 
 The panel needs **Claude Code 2.1.290 or later** and works best in the desktop app. The terminal version has no slider or animation and has not been fully tested. See [other tools](#other-tools--其他工具) for DeepSeek Harness, Pi and the rest.
 
-This is a **full plugin, not an add-on**. Do not enable it together with ponytail, or the rules load twice: disable those first. Then run these two commands. Replace `en` with your [language code](#languages--语言):
+This is a **full plugin, not an add-on**. Do not enable it together with ponytail, or the rules load twice: disable it first. Then run these two commands. Replace `en` with your [language code](#languages--语言):
 
 ```bash
 claude plugin marketplace add 2cmddev/2Cmd
@@ -217,7 +218,7 @@ claude plugin update 2cmd@2cmd
 
 面板需要 **Claude Code 2.1.290 或更高版本**，推荐使用桌面端。终端版没有滑块和动画，还没有完整测试。DeepSeek Harness、Pi 等工具请看[其他工具](#other-tools--其他工具)。
 
-这是**完整插件，不是附加组件**。请不要和 ponytail 同时启用，否则规则会重复加载，请先停用它们。然后依次运行下面两条命令。简体中文用 `zh-Hans`，其他语言请换成[对应的代码](#languages--语言)：
+这是**完整插件，不是附加组件**。请不要和 ponytail 同时启用，否则规则会重复加载，请先停用它。然后依次运行下面两条命令。简体中文用 `zh-Hans`，其他语言请换成[对应的代码](#languages--语言)：
 
 ```bash
 claude plugin marketplace add 2cmddev/2Cmd
@@ -248,4 +249,4 @@ claude plugin update 2cmd@2cmd
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 DietrichGebert and 2Cmd contributors. 2Cmd started as a fork of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — thank you. 2Cmd 源自 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)，向原作者致谢。Benchmark figures in this repository were measured on the original project, not on 2Cmd.
+[MIT](LICENSE). Copyright (c) 2026 DietrichGebert and 2Cmd contributors. 2Cmd is an independent product. Parts of its code come from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — thank you. 2Cmd 是独立的产品，部分代码来自 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)，向原作者致谢。Benchmark figures in this repository were measured on the original project, not on 2Cmd.
