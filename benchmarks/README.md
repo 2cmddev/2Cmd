@@ -1,5 +1,7 @@
 # Benchmark
 
+> These figures were measured on the earlier project that some of 2Cmd's code comes from, not on 2Cmd. In these files, "2Cmd" and its version numbers mean that earlier project. 2Cmd itself has not been benchmarked.
+
 ## Current numbers: 2Cmd 5 (2026-10-07)
 
 The headline benchmark is the [agentic benchmark](agentic/): a headless Claude Code session per task, the same agent with and without the skill, scored on what it leaves behind. 39 tasks, Opus 5.5, 5 runs each, 2Cmd 5, the previous 2Cmd (v4.13) and no skill in one interleaved run.

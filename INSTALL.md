@@ -87,7 +87,7 @@ Run from a checkout instead (the plugin reuses `hooks/` and `skills/`):
 { "plugins": ["./.opencode/plugins"] }
 ```
 
-Injects the ruleset every turn at the active level; adds the `/2cmd` commands (see [Commands](README.md#commands)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/scout/off` levels.
+Injects the ruleset every turn at the active level; adds the `/2cmd` commands (see [Commands](skills/2cmd-help/SKILL.md)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/scout/off` levels.
 
 The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of the checkout's `.opencode/plugins` directory. A `plugins` entry must name a **directory**, not a file: OpenCode 2 rejects a path to `2cmd.mjs` with `configured plugin path must be a directory`. Opening this repo in OpenCode 2 needs no entry at all: it loads `.opencode/plugins/index.js` on its own.
 

@@ -78,4 +78,4 @@ The panel and board come in 11 languages. Change `language` in the plugin's sett
 
 ## More
 
-Full docs + examples: https://github.com/2cmddev/2Cmd (original: https://github.com/DietrichGebert/ponytail)
+Full docs + examples: https://github.com/2cmddev/2Cmd

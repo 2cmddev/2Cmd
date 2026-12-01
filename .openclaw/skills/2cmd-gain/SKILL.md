@@ -10,18 +10,18 @@ license: MIT
 Display this scoreboard when invoked. One-shot: do NOT change mode, write flag
 files, or persist anything.
 
-The figures are the published agentic benchmark of 2Cmd 5: headless Claude
+The figures are the published agentic benchmark of that earlier project: headless Claude
 Code (Opus 5.5, default effort) on 39 tasks (feature tickets in a real FastAPI +
 React repo, bug fixes, security and privacy cases, small apps), 5 runs each,
 against the same agent without the skill. 18 of the tasks have hidden checks
 for correctness and safety. Each figure is the geometric mean of the per-task
 medians. They are measured, not computed from the current repo.
-Source: `benchmarks/results/2026-10-07-agentic.md` and the README.
+Source: `benchmarks/results/2026-10-07-agentic.md` and `benchmarks/README.md`.
 
 Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.
 
-These figures are for the original 2Cmd. 2Cmd changes `lite` and has not
-been benchmarked, so always say this with the scoreboard.
+These figures were measured on the earlier project that some of 2Cmd's code
+comes from, not on 2Cmd, which has not been benchmarked. Always say this first.
 
 ## Scoreboard
 

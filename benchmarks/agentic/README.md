@@ -1,5 +1,7 @@
 # Agentic benchmark
 
+> These figures were measured on the earlier project that some of 2Cmd's code comes from, not on 2Cmd. In these files, "2Cmd" and its version numbers mean that earlier project. 2Cmd itself has not been benchmarked.
+
 The single-shot benchmark (`../promptfooconfig.yaml`) measures one prompt, one completion.
 A fair critique ([#126](https://github.com/DietrichGebert/ponytail/issues/126)) is that this
 does not reflect how a coding agent is actually used, and that counting lines of a

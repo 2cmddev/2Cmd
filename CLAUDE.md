@@ -30,7 +30,7 @@
 
 - 不发版本：版本号保持 0.0.1，不打标签，不建 Release，不发布 npm。
 - 仓库保持私有。
-- README 先不设计、不重写，以后和用户慢慢做。只有内容出错，或者用户要求时才改。
+- README 目前是简短版：图标、介绍、四个模式、命令、开发状态和许可证。以后和用户慢慢写，不要自己加长。旧版的安装、DSH 和语音说明可以用 `git show d0337d5:README.md` 查看。
 - 正式 logo 由用户决定，还没定稿。现在临时用 G4，用户没确认前不要再换。
 
 ## 命名规则（不能出现 ponytail）
@@ -45,7 +45,7 @@
 | DSH 插件 id | `2cmd-dsh` |
 | 用户输入的命令（所有工具） | 统一用 `/2cmd` 开头，不要用 `/twocmd` |
 
-“ponytail”只允许出现在致谢里（README 顶部和末尾、LICENSE、帮助里的 original 链接、benchmarks 里指向原仓库 issue 的链接），以及“如果装过 ponytail 请先停用”这类说明里。改完以后运行 `grep -rni ponytail . --exclude-dir=node_modules` 检查一遍。
+“ponytail”只允许出现在致谢里（`LICENSE` 和 `dsh/LICENSE` 的版权声明只写作者名）、benchmarks 里指向原仓库 issue 的链接和这份交接文档里。README 不提 fork 和原项目。改完以后运行 `grep -rni ponytail . --exclude-dir=node_modules` 检查一遍。
 
 已经验证过：Claude Code 接受以数字开头的插件名和命令名（`claude plugin validate` 能通过）。DSH 的命令名不能以数字开头，用 `commands.register` 注册 `2cmd` 会让插件加载到一半就停下。但 DSH 的技能名可以，所以 `/2cmd`、`/2cmd-review`、`/2cmd-audit` 都用 `skills.register` 注册。面板切换模式不发消息；手动发送 `/2cmd ultra` 由 `agent/pre-step` 识别，会用掉一次简短的模型回复。其他工具还没在真机上试过。支持新工具时，先查它的命名规则，再把规则写进测试。
 
@@ -102,7 +102,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 
 ## 提交规则
 
-- 仓库里不能出现维护者的真名、个人账号、私人邮箱和以前的项目名。代码、文档、图片、文件名、提交信息都算，对外只用 2Cmd、2cmddev 和 hello@2cmd.dev。原作者 DietrichGebert 的版权和致谢要保留。
+- 仓库里不能出现维护者的真名、个人账号、私人邮箱、以前的项目名和维护者的其他产品名（注释里也不行）。代码、文档、图片、文件名、提交信息都算，对外只用 2Cmd、2cmddev 和 hello@2cmd.dev。原作者 DietrichGebert 的版权和致谢要保留。
 - 每次提交的作者和提交者都写 `Claude <noreply@anthropic.com>`，不要用本机的 git 身份，用 `GIT_AUTHOR_*` / `GIT_COMMITTER_*` 环境变量设置。
 - 提交信息末尾加 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
 - 用户说了才提交、推送。推送前检查改动和提交信息里有没有名字、私人路径、邮箱、密钥。
@@ -114,8 +114,8 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 - [ ] `2cmd-gain` 技能和 benchmarks 里的数据是在原版 ponytail 上测的，需要重新测，或者把它们去掉。
 - [ ] 在真实的 Claude 桌面端看一下 promptBorder 边框的效果。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。
-- [ ] README（开发阶段先不做）：正文还基本是原版的结构，以后按 2Cmd 的定位重写。
-- [ ] `2cmddev/2Cmd` 目前是私有仓库。正式 logo 定稿后，先问用户再公开。公开前要再检查一遍完整的提交历史：早期提交里还有以前的项目名，需要先清理。清理要强制推送，先问用户。待办里的产品计划也要先移出仓库。
+- [ ] README（开发阶段先不做）：现在是简短版，以后按 2Cmd 的定位写完整版。正式发布前，安装、DSH 和语音说明要补回来。
+- [ ] `2cmddev/2Cmd` 目前是私有仓库。正式 logo 定稿后，先问用户再公开。公开前要再检查一遍完整的提交历史：早期提交里还有以前的项目名和维护者的其他产品名，需要先清理。清理要强制推送，先问用户。待办里的产品计划也要先移出仓库。
 - [ ] 本地的 `local-history` 分支是旧历史备份，只留在本机，不要推送。推送时只推 `main`，不要用 `--all` 或 `--mirror`。
 - [ ] npm 包名 `@twocmd/2cmd` 还没定，scope 也没注册。定下来之前不要推 `v*` 标签，否则会触发 npm 发布。首次发布前，还要在 npm 上配置 Trusted Publishing。
 - [ ] 想法（先不做）：“派活”。“全审”用得少的话，换成“派活 ▾”下拉菜单，列出装了 2Cmd 的其他工具（比如 Claude 桌面端派给 DSH 或 Codex）。最简单的路线：被派的工具有命令行的（`codex exec`、`claude -p`），直接调用；没有的，就从一个本地收件箱（例如 `~/.2cmd/inbox/`）里读任务。
