@@ -128,6 +128,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 没有内置设计资源网站清单。以后要加的话，先逐个确认能打开、使用条件清楚。
 - [ ] WorkBuddy AI（腾讯，国际版，5.11.7，`com.workbuddy.workbuddy-ai`，数据在 `~/.workbuddy-ai`；本机没找到国内版 WorkBuddy，`~/.workbuddy` 只剩少量文件）：插件系统和 CodeBuddy 一样（`installed_plugins.json`、`known_marketplaces.json`、`cache/`、`data/`），它自带插件的钩子用 `${CODEBUDDY_PLUGIN_ROOT}`。2026-12-01 加了 `.codebuddy-plugin/plugin.json`（文档说它优先，`.workbuddy-plugin`、`.claude-plugin` 是兼容的）和 `hooks/codebuddy-hooks.json`（SessionStart、UserPromptSubmit、SubagentStart）。清单里不放 `userConfig`，WorkBuddy 会严格检查。模式改存 `CODEBUDDY_PLUGIN_DATA`（插件数据目录，更新后保留），不和 CodeBuddy 命令行共用 `~/.codebuddy`；设了 `CODEBUDDY_CONFIG_DIR` 时仍以它为准。CodeBuddy 也改读这份清单，不再加载 Claude 专用的 band。
   - 没有命令行：本机的 `codebuddy`（2.187）是另一套插件系统，用的是 `~/.codebuddy`。安装要用户在 WorkBuddy AI 的插件页点“+”添加插件源。
+  - **更新（版本号不变时）**：先把仓库同步到 `~/.workbuddy-ai/2cmd-marketplace/plugins/2cmd`，在“套件 → 2cmd → ⋯ → 刷新”，再在 2cmd 卡片“⋯ → 卸载”。卸载**不删** `~/.workbuddy-ai/plugins/cache/2cmd`，同版本重装会沿用旧文件，所以要确认已卸载后删掉这个文件夹，再点“安装”。装完核对 `cache/2cmd/2cmd/0.0.1` 和仓库一致。界面有时不刷新，退出重开就好。
   - 没做面板：程序不开源，也没找到它的服务条款，先只做模式和命令。
   - 测试：`tests/workbuddy-plugin.test.js`。
   - 2026-12-01 真机（WorkBuddy AI 5.11.7）：在“技能 → 套件 → +（添加市场）”填本地路径 `~/.workbuddy-ai/2cmd-marketplace`（要保留），然后安装、启用。对话开始的钩子运行了，记成 full，存到 `~/.workbuddy-ai`（它传的 `CODEBUDDY_CONFIG_DIR` 就是这个目录，所以没碰 `~/.codebuddy`）。**发消息的钩子不运行**：发 `/2cmd ultra` 和直接打字 “stop 2cmd” 后记录都没变。所以 `/2cmd ultra` 只能靠技能在当前对话里生效，不会记住；打字切换无效；每个新对话从默认档开始。子代理钩子没测。
@@ -169,6 +170,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 还要在真正的 Codex 里看：侧边面板能不能打开、桌面版是不是真的带上 `threadId`、文字会不会只填进输入框、点按钮会不会消耗用量。正式版还要确认它和钩子里的 `session_id` 一样（源码显示主对话一样，子任务可能不同）。对不上就不在面板里放模式按钮。
   - 两个工具都设成 `visibility: ["app"]`，AI 看不到，也不占上下文。按钮用的工具不要关联界面，免得每点一次就打开一个面板。
 - [ ] Codex 增强版（`codex/`，用户 2026-12-01 确认开发）：单行输入框，权限和模型移到框下面，对话里在框上方放面板，左侧菜单加 2Cmd 设置按钮。可选，不会自动启动，只支持 macOS。2026-12-01 已在真正的 Codex 里显示出面板和数据，还有一些操作没试（见下面）。
+  - 更新插件：同步 `~/.codex/2cmd-marketplace/plugins/2cmd`，再运行 Codex 自带命令行的 `plugin add 2cmd@2cmd`。钩子脚本一变，3 个钩子就变成 `trust=modified`，要用户自己重新信任（终端版 `/hooks` 或启动时的提示），不要替用户写 `trusted_hash`。
   - 启动：先按 Cmd+Q 退出 Codex，再双击 `codex/2Cmd Codex.command`（桌面可以放一个快捷方式，也可以运行 `node codex/launch.mjs`，用 Node 24 测过）。打开的终端窗口要一直开着。用户 2026-12-01 试过双击，反馈没问题。没有做成单独的 App，免得系统把麦克风、文件等权限算到我们的 App 上。**测试它时不要真的运行**，Codex 没开时会直接打开 Codex；只清空 `PATH` 也拦不住，zsh 会从 `~/.zshenv` 找回 Node。按平常方式打开 Codex，就是原来的界面。Codex 里还要装 2Cmd 插件并信任钩子，模式和用量才有效。
   - 结构：`launch.mjs` 检查签名后打开 Codex；`pipe.mjs` 是管道连接（`--remote-debugging-pipe`，**不开端口，不行就停，不要改用端口**）；`page.js` 和 `panel.css` 是界面，在隔离环境里运行；`data.mjs` 只接受固定的几种请求；`stats.mjs` 只从对话记录里取时间、模型和 Token 数。设置、价格、看板和文字都用 `dsh/` 里的现成代码。
   - 数据放在 `${CODEX_HOME:-~/.codex}/2cmd/`：钩子把每个对话的模式和记录位置写进 `live/<对话 id>.json`，面板选的模式放在 `pending/`，发下一条消息时生效。
