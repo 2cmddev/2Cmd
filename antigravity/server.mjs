@@ -89,9 +89,14 @@ class RpcError extends Error { constructor(code, message) { super(message); this
 const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 
 async function handle(method, params = {}) {
-  if (method === 'initialize') {
+  // server/discover is the newer way to ask the same thing before initialize.
+  if (method === 'initialize' || method === 'server/discover') {
+    const ui = params.capabilities?.extensions?.['io.modelcontextprotocol/ui']
+    log(`client ${params.protocolVersion ?? '-'} capabilities: ${Object.keys(params.capabilities ?? {}).join(',') || '-'}; extensions: ${Object.keys(params.capabilities?.extensions ?? {}).join(',') || '-'}; ui mimeTypes: ${(ui?.mimeTypes ?? []).join(',') || '-'}`)
     return { protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
-      capabilities: { tools: {}, resources: {} }, serverInfo: { name: '2cmd', title: '2Cmd', version: '0.0.1' } }
+      // The MCP Apps extension, declared as the spec's capability negotiation describes.
+      capabilities: { tools: {}, resources: {}, extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: ['text/html;profile=mcp-app'] } } },
+      serverInfo: { name: '2cmd', title: '2Cmd', version: '0.0.1' } }
   }
   if (method === 'ping') return {}
   if (method === 'tools/list') return { tools: TOOLS }
