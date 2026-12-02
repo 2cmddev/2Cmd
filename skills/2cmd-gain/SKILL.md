@@ -11,18 +11,15 @@ description: >
 Display this scoreboard when invoked. One-shot: do NOT change mode, write flag
 files, or persist anything.
 
-The figures are the published agentic benchmark of that earlier project: headless Claude
-Code (Opus 5.5, default effort) on 39 tasks (feature tickets in a real FastAPI +
-React repo, bug fixes, security and privacy cases, small apps), 5 runs each,
-against the same agent without the skill. 18 of the tasks have hidden checks
-for correctness and safety. Each figure is the geometric mean of the per-task
-medians. They are measured, not computed from the current repo.
-Source: `benchmarks/results/2026-10-07-agentic.md` and `benchmarks/README.md`.
+The figures are 2Cmd's agentic benchmark: headless Claude Code (Opus 5.5,
+default effort) on 32 tasks (bug fixes, security and privacy cases, changes that
+must reach every caller, small apps), 3 runs each, against the same agent
+without the skill. 18 of the tasks have hidden checks for correctness and
+safety. Each figure is the geometric mean of the per-task medians. They are
+measured, not computed from the current repo.
+Source: `benchmarks/results/2026-12-02-agentic-2cmd.md`.
 
 Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.
-
-These figures were measured on the earlier project that some of 2Cmd's code
-comes from, not on 2Cmd, which has not been benchmarked. Always say this first.
 
 ## Scoreboard
 
@@ -30,15 +27,14 @@ Render plain ASCII bars. The bar length shows 2cmd as a share of the
 no-skill baseline; the label carries the exact figure:
 
 ```
-  2cmd gain           benchmark · 39 tasks × 5 runs · Opus 5.5
+  2cmd gain           benchmark · 32 tasks × 3 runs · Opus 5.5
 
   no-skill        ████████████████████  100%
-  Lines of code   █████████···········   47%   ▼ 53%
-  Output tokens   ███████████·········   55%   ▼ 45%
-  Cost            ███████████████·····   74%   ▼ 26%
-  Time            ████████████········   59%   ▼ 41%
-  Hidden checks passed   97%  (no-skill 96%)
-  Tests where the logic needs one   98%  (no-skill 68%)
+  Lines of code   ████████············   42%   ▼ 58%
+  Output tokens   ██████████··········   50%   ▼ 50%
+  Cost            ██████████████······   70%   ▼ 30%
+  Time            ███████████·········   56%   ▼ 44%
+  Hidden checks passed   100%  (no-skill 96%)
 
   This repo:  /2cmd-debt  (shortcuts you deferred)
               /2cmd-audit (what's still cuttable)
