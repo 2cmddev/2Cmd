@@ -4,7 +4,7 @@
 
   const MODES = ['lite', 'full', 'ultra', 'scout']
   const KINDS = ['copy', 'review', 'audit', 'prompt', 'none']
-  const ICON = '<svg viewBox="0 0 106 106" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-width="17" d="M12 37V34a20 20 0 0 1 40 0c0 12-7 20-15 28L12 88h44"/><path stroke-width="14" d="M70 32L90 53L70 74"/></svg>'
+  const ICON = '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
 
   let next = 0
   const waiting = new Map()

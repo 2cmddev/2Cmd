@@ -31,7 +31,7 @@
 - 不发版本：版本号保持 0.0.1，不打标签，不建 Release，不发布 npm。
 - 仓库保持私有。
 - README 目前是简短版：图标、介绍、四个模式、命令、开发状态和许可证。以后和用户慢慢写，不要自己加长。旧版的安装、DSH 和语音说明可以用 `git show d0337d5:README.md` 查看。
-- 正式 logo 由用户决定，还没定稿。现在临时用 G4，用户没确认前不要再换。
+- 正式 logo 是用户 2026-12-01 选定的 A：深色圆角方块里一个白色的 2 加一个彩色（琥珀、珊瑚到紫）的 `>`，线条圆头，意思是“2 号指挥官”加命令行提示符。没有用户同意不要再换。
 
 ## 命名规则（不能出现 ponytail）
 
@@ -113,7 +113,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 
 ## 待办
 
-- [ ] 正式 logo 还没定。现在临时用 G4（黑底、白色的 2 加彩色箭头）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 用的是同一个图形，换图标时两个要一起改。改完重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128），再运行 `node --no-warnings dsh/build.mjs`。
+- [x] 正式 logo（2026-12-01 用户选了 A，由临时的 G4 精修而来）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 和 `codex/page.js` 的菜单小图标用同一个图形，改图标时三处一起改，再重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128，圆角外透明），并运行 `node --no-warnings dsh/build.mjs`。另外比较过的方向：B 双军衔 `>>`（像快进键）、C 一笔 2⌘（像 e2，小尺寸糊）、D `[2]>`（太挤）。
 - [ ] `2cmd-gain` 技能和 benchmarks 里的数据是在原版 ponytail 上测的，需要重新测，或者把它们去掉。
 - [ ] 在真实的 Claude 桌面端看一下 promptBorder 边框的效果。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。
