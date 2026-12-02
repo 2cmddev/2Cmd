@@ -67,6 +67,10 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
     fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   });
   const browser = connect(app.stdio[3], app.stdio[4]);
+  // Chrome can take a while to start on a busy CI runner: wait for it, as the launchers do.
+  let ready = false;
+  for (const end = Date.now() + 60000; !ready && Date.now() < end;) ready = await browser.ask('Browser.getVersion', {}, undefined, 5000).then(() => true, () => false);
+  assert.ok(ready, 'Chrome did not start');
   const { targetId } = await browser.ask('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await browser.ask('Target.attachToTarget', { targetId, flatten: true });
   await browser.ask('Runtime.enable', {}, sessionId);
