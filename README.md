@@ -20,11 +20,17 @@
 
 ## 实测 / Measured
 
-同一个模型（Opus 5.5）、同样 44 个编程任务，和不装插件相比 / Same model, same 44 coding tasks, against no plugin:
+同一个模型（Opus 5.5），每个任务跑 3 遍，2Cmd 和不装插件相比 / Same model (Opus 5.5), 3 runs per task, 2Cmd as a share of no plugin:
 
-| 代码行数 / Code | 输出 Token / Output tokens | 花费 / Cost | 用时 / Time | 隐藏检查 / Hidden checks |
-|--:|--:|--:|--:|--:|
-| **−62%** | **−54%** | **−35%** | **−48%** | **100%**（不装插件 96% / no plugin 96%） |
+| 2Cmd ÷ 不装插件 / 2Cmd ÷ no plugin | 全部 44 个任务 / All 44 tasks | 只看 12 个模板任务 / 12 template tasks |
+|---|--:|--:|
+| 代码行数 / Lines of code | **38%**（少 62% / −62%） | 29% |
+| 输出 Token / Output tokens | **46%**（少 54% / −54%） | 37% |
+| 花费 / Cost | **65%**（少 35% / −35%） | 54% |
+| 用时 / Time | **52%**（少 48% / −48%） | 43% |
+| 隐藏检查（代码对不对、安不安全）/ Hidden checks (correct and safe) | **100%**（不装插件 96% / no plugin 96%） | – |
+
+模板任务是在一个真实的 FastAPI + React 项目里加功能。 / The template tasks add features to a real FastAPI + React repo.
 
 例子和测法 / Examples and method：[docs/showcase.md](docs/showcase.md)
 
