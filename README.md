@@ -54,4 +54,9 @@ Click a tool for the full steps. Copilot CLI, Gemini CLI, OpenCode, Cursor and 2
 
 正在开发，还没有正式发布。 / In development, not released yet.
 
+## 致谢 / Credits
+
+2Cmd 最初基于 DietrichGebert 的 [ponytail](https://github.com/DietrichGebert/ponytail)（MIT）开发，感谢原作者。原作者的版权声明保留在 [LICENSE](LICENSE) 里。<br>
+2Cmd started from [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert (MIT). Thanks to its author; the original copyright notice is kept in [LICENSE](LICENSE).
+
 [MIT](LICENSE)

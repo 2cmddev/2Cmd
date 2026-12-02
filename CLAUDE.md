@@ -45,7 +45,7 @@
 | DSH 插件 id | `2cmd-dsh` |
 | 用户输入的命令（所有工具） | 统一用 `/2cmd` 开头，不要用 `/twocmd` |
 
-“ponytail”只允许出现在致谢里（`LICENSE` 和 `dsh/LICENSE` 的版权声明只写作者名）、benchmarks 里指向原仓库 issue 的链接和这份交接文档里。README 不提 fork 和原项目。改完以后运行 `grep -rni ponytail . --exclude-dir=node_modules` 检查一遍。
+“ponytail”只允许出现在致谢里（README 末尾的“致谢 / Credits”，以及 `LICENSE` 和 `dsh/LICENSE` 里保留的原作者版权声明）、benchmarks 里指向原仓库 issue 的链接和这份交接文档里。用户 2026-12-02 要求像 Kilo 致谢 OpenCode 那样写明出处，免得被说当成自己的；除了致谢，README 其他地方不提原项目。改完以后运行 `grep -rni ponytail . --exclude-dir=node_modules` 检查一遍。
 
 已经验证过：Claude Code 接受以数字开头的插件名和命令名（`claude plugin validate` 能通过）。DSH 的命令名不能以数字开头，用 `commands.register` 注册 `2cmd` 会让插件加载到一半就停下。但 DSH 的技能名可以，所以 `/2cmd`、`/2cmd-review`、`/2cmd-audit` 都用 `skills.register` 注册。面板切换模式不发消息；手动发送 `/2cmd ultra` 由 `agent/pre-step` 识别，会用掉一次简短的模型回复。其他工具还没在真机上试过。支持新工具时，先查它的命名规则，再把规则写进测试。
 
