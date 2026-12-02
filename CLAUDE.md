@@ -97,6 +97,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 - `.qoder-plugin`
 - `.zcode-plugin`
 - `.antigravity-plugin`
+- `.codebuddy-plugin`
 - `gemini-extension.json`
 - `package.json`
 - `plugin.yaml`
@@ -125,6 +126,10 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 找技能时，优先用已安装的 `find-skills`（vercel-labs/skills，MIT），只用它的搜索步骤，不用它的安装步骤（默认带 `-g -y`，会装到全局并跳过确认）。没装也能用，会直接去网上找。
   - 找对标需要联网搜索，各工具要自己开启，有些会收费。不能搜索、又没有参考可列时，AI 先停下来，让用户选择去开启，还是不看参考直接做。DSH 自带 `web_search`，在设置的“网页搜索与获取”里选服务、计费方式和密钥。
   - 没有内置设计资源网站清单。以后要加的话，先逐个确认能打开、使用条件清楚。
+- [ ] WorkBuddy AI（腾讯，国际版，5.11.7，`com.workbuddy.workbuddy-ai`，数据在 `~/.workbuddy-ai`；本机没找到国内版 WorkBuddy，`~/.workbuddy` 只剩少量文件）：插件系统和 CodeBuddy 一样（`installed_plugins.json`、`known_marketplaces.json`、`cache/`、`data/`），它自带插件的钩子用 `${CODEBUDDY_PLUGIN_ROOT}`。2026-12-01 加了 `.codebuddy-plugin/plugin.json`（文档说它优先，`.workbuddy-plugin`、`.claude-plugin` 是兼容的）和 `hooks/codebuddy-hooks.json`（SessionStart、UserPromptSubmit、SubagentStart）。清单里不放 `userConfig`，WorkBuddy 会严格检查。模式改存 `CODEBUDDY_PLUGIN_DATA`（插件数据目录，更新后保留），不和 CodeBuddy 命令行共用 `~/.codebuddy`；设了 `CODEBUDDY_CONFIG_DIR` 时仍以它为准。CodeBuddy 也改读这份清单，不再加载 Claude 专用的 band。
+  - 没有命令行：本机的 `codebuddy`（2.187）是另一套插件系统，用的是 `~/.codebuddy`。安装要用户在 WorkBuddy AI 的插件页点“+”添加插件源。
+  - 没做面板：程序不开源，也没找到它的服务条款，先只做模式和命令。
+  - 测试：`tests/workbuddy-plugin.test.js`。还没在真机上试。
 - [ ] Antigravity（Google，2026-12-01 开始做）：`.antigravity-plugin/plugin.json`（Antigravity 优先读它；根目录的 `plugin.json` 和 Grok 共用，不要往里加字段）加根目录 `hooks.json`（Antigravity 的格式：按分组写、不带 `hooks` 外层，命令在插件目录里运行，所以写 `node ./hooks/...`）。`hooks/2cmd-antigravity.js` 把 Antigravity 的输入转给现有的 `2cmd-activate.js` 和 `2cmd-mode-tracker.js`（环境变量 `TWOCMD_HOST=antigravity`），再把结果转成 `injectSteps`。
   - Antigravity 没有“用户发消息”事件，只有 `PreInvocation`（每次调用模型前，一轮里可能好几次），而且加进去的内容会一直留在对话里。所以每条消息只看一次（`~/.gemini/2cmd/seen/<对话>` 记着上一条消息的哈希，不存原文），只有开头和切换模式时才加规则。同一句话连发两次，第二次不处理，因为模式没变，不影响结果。
   - 模式按对话存在 `~/.gemini/2cmd/live/`。它可能给钩子设 `PLUGIN_DATA`，所以 runtime 先排除 Antigravity 再认 Codex。

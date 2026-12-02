@@ -44,7 +44,8 @@ if (isCodex) stateDir = process.env.PLUGIN_DATA;
 // getClaudeDir() rather than building a path from undefined.
 if (isCopilot) stateDir = process.env.COPILOT_PLUGIN_DATA || getClaudeDir();
 if (isQoder) stateDir = getQoderDir();
-if (isCodeBuddy) stateDir = process.env.CODEBUDDY_CONFIG_DIR || path.join(os.homedir(), '.codebuddy');
+// The plugin's own data folder keeps WorkBuddy's modes apart from the CodeBuddy CLI's, which shares ~/.codebuddy.
+if (isCodeBuddy) stateDir = process.env.CODEBUDDY_CONFIG_DIR || process.env.CODEBUDDY_PLUGIN_DATA || path.join(os.homedir(), '.codebuddy');
 if (isCursor) stateDir = path.join(os.homedir(), '.cursor');
 if (isZCode) stateDir = process.env.ZCODE_PLUGIN_DATA || path.join(os.homedir(), '.zcode', '2cmd');
 // Antigravity's App, CLI and IDE share ~/.gemini; its plugin folder is read-only.

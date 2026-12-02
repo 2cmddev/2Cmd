@@ -16,7 +16,11 @@ The Claude Code and Codex plugins (and the Cursor hooks) run two tiny Node.js li
 
 Same steps in the Claude Code Desktop app's Code tab: type the two `/plugin` commands above into the prompt box, or click the **+** button next to it, choose **Plugins** → **Add plugin** to browse your configured marketplaces, and manage marketplaces from **Customize** in the sidebar.
 
-CodeBuddy installs the same plugin with the same two `/plugin` commands and switches levels with `/2cmd ultra` and so on; it has no subagent injection.
+CodeBuddy installs the same plugin with the same two `/plugin` commands and switches levels with `/2cmd ultra` and so on. It reads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json) first, so it gets the skills and three hooks (start, level switch, subagents), and keeps the level in the plugin's own data folder.
+
+## WorkBuddy
+
+WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hooks that start each conversation at the default level and switch it with `/2cmd ultra` and so on. `node` must be on PATH.
 
 ## Codex
 
