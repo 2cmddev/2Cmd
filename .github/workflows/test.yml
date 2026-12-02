@@ -42,7 +42,7 @@ jobs:
 
       # One file at a time: several headless Chromes starting together time out on a busy runner.
       - name: Run DeepSeek Harness plugin, Codex, ZCode and Antigravity panel tests
-        run: node --test --test-concurrency=1 tests/dsh.test.js tests/codex-panel.test.js tests/codex-page.test.js tests/zcode-page.test.js tests/antigravity-panel.test.js
+        run: node --test --test-concurrency=1 tests/dsh.test.js tests/codex-panel.test.js tests/codex-page.test.js tests/zcode-page.test.js tests/antigravity-panel.test.js tests/measure.test.js
 
       - name: Run benchmark selftest
         run: python3 benchmarks/agentic/run.py --selftest
