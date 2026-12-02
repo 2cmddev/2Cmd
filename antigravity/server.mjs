@@ -1,6 +1,6 @@
 // 2Cmd's side panel for the Antigravity App: a small MCP server (stdio) that serves the panel page and answers it.
 // Started by Antigravity from mcp_config.json at the plugin root. Its tools are for the panel, not the model.
-import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
+import { appendFileSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -113,15 +113,28 @@ async function handle(method, params = {}) {
   throw new RpcError(-32601, 'Method not found')
 }
 
+// shortcut: a log of request names, kept while the panel is checked in the real app; remove once it works there.
+let logged = 0
+function log(text) {
+  if (logged++ > 200) return
+  try {
+    mkdirSync(data, { recursive: true, mode: 0o700 })
+    appendFileSync(join(data, 'panel-log.txt'), `${new Date().toISOString()} ${text}\n`, { mode: 0o600 })
+  } catch { /* only for checking */ }
+}
+log('server started')
+
 const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)
 createInterface({ input: process.stdin }).on('line', async (line) => {
   if (line.trim() === '') return
   let request
   try { request = JSON.parse(line) } catch { return send({ id: null, error: { code: -32700, message: 'Parse error' } }) }
+  log(`${String(request?.method).slice(0, 60)}${request?.params?.name ? ` ${String(request.params.name).slice(0, 30)}` : ''}${request?.params?.arguments?.request?.op ? ` ${String(request.params.arguments.request.op).slice(0, 20)}` : ''}`)
   if (request?.id === undefined || typeof request.method !== 'string') return // a notification or a reply
   try {
     send({ id: request.id, result: await handle(request.method, request.params) })
   } catch (error) {
+    log(`error ${error instanceof RpcError ? error.code : error?.name}`)
     send({ id: request.id, error: { code: error instanceof RpcError ? error.code : -32603, message: error instanceof RpcError ? error.message : 'Internal error' } })
   }
 })

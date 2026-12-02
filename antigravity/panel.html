@@ -37,9 +37,11 @@ const ask = (method, params) => new Promise((resolve, reject) => {
   waiting.set(id, { resolve, reject, timer })
   post({ id, method, params })
 })
+// shortcut: shows each step until the panel draws, while it is checked in the real app.
+const step = text => { if (!t) document.getElementById('status').textContent = `2Cmd: ${text}` }
 async function server(request) {
   const reply = await ask('tools/call', { name: 'answer', arguments: { request: { language: navigator.language, ...request } } })
-  if (reply?.isError || !reply?.structuredContent) throw new Error('2cmd')
+  if (reply?.isError || !reply?.structuredContent) throw new Error(reply?.isError ? 'the tool answered with an error' : 'no data in the answer')
   return reply.structuredContent
 }
 
@@ -51,7 +53,7 @@ window.addEventListener('message', (event) => {
     if (!request) return
     waiting.delete(id)
     clearTimeout(request.timer)
-    return error ? request.reject(new Error('2cmd')) : request.resolve(result)
+    return error ? request.reject(new Error(`${error.code ?? ''} ${String(error.message ?? '').slice(0, 120)}`)) : request.resolve(result)
   }
   if (method === 'ui/notifications/host-context-changed') theme(params)
   if (id !== undefined) post(method === 'ping' || method === 'ui/resource-teardown' ? { id, result: {} } : { id, error: { code: -32601, message: 'Method not found' } })
@@ -117,14 +119,20 @@ function draw() {
   if (focused) panel.querySelector(`[data-key="${focused}"]`)?.focus()
 }
 
-ask('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: '2cmd', version: '0.0.1' }, appCapabilities: {} }).then(async (result) => {
+step('connecting')
+ask('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: '2cmd', version: '0.0.1' }, appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] } }).then(async (result) => {
   theme(result?.hostContext)
   post({ method: 'ui/notifications/initialized' })
-  ;({ result: { t, pack } } = await server({ op: 'start' }))
+  step(`connected; host offers: ${Object.keys(result?.hostCapabilities ?? {}).join(', ') || 'nothing'}; asking 2Cmd`)
+  try {
+    ;({ result: { t, pack } } = await server({ op: 'start' }))
+  } catch (error) {
+    return step(`connected, but the call to 2Cmd failed: ${error.message}`)
+  }
   draw()
   await refresh().catch(() => {})
   setInterval(() => { if (document.visibilityState === 'visible' && busy === 0) refresh().catch(() => {}) }, 2000)
-}, () => { document.getElementById('status').textContent = '2Cmd: could not connect' })
+}, (error) => step(`could not connect: ${error.message}`))
 </script>
 </body>
 </html>
