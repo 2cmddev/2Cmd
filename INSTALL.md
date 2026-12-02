@@ -20,7 +20,7 @@ CodeBuddy installs the same plugin with the same two `/plugin` commands and swit
 
 ## WorkBuddy
 
-WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hooks that start each conversation at the default level and switch it with `/2cmd ultra` and so on. `node` must be on PATH.
+WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. In WorkBuddy AI the marketplace is added under **Skills → Bundles → +**. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hook that starts each conversation at the default level. WorkBuddy AI's desktop app (tested with 5.11.7) does not run the prompt hook, so `/2cmd ultra` works through the skill for that conversation only, and typed switches such as `stop 2cmd` do nothing. `node` must be on PATH.
 
 ## Codex
 
