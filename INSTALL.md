@@ -118,13 +118,13 @@ Qoder auto-loads `AGENTS.md` from the repo root as always-on context, so running
 
 For full plugin-tier support (automatic mode activation + ruleset injection on every prompt), install 2cmd as a Qoder plugin (`qodercli plugins install <path-to-2cmd>`): the manifest loads [`hooks/qoder-hooks.json`](hooks/qoder-hooks.json) and Qoder fills in `${QODER_PLUGIN_ROOT}`. Without the plugin, copy those hooks into your `.qoder/settings.json` and replace `${QODER_PLUGIN_ROOT}` with the path to your 2cmd checkout. Qoder's `UserPromptSubmit` hook activates the default mode on first prompt and injects the ruleset every turn; `PreToolUse` with `task|Task` matcher injects the ruleset into subagents. Level switches (`/2cmd lite|full|ultra|scout|off`) work automatically.
 
-## Antigravity CLI
+## Antigravity
 
 ```bash
 agy plugin install https://github.com/2cmddev/2Cmd
 ```
 
-Installs the six skills, and Antigravity turns the `/2cmd` commands into skills as well, so you [call them as slash commands](https://www.antigravity.google/docs/skills#slash-command-conversion) such as `/2cmd-review`. No lifecycle hooks, so levels don't persist. For the always-on ruleset, copy [`AGENTS.md`](AGENTS.md) into your project; Antigravity [reads it as workspace rules](https://www.antigravity.google/docs/rules). Install verified with Antigravity CLI 1.3.3.
+The same install covers the Antigravity app, CLI and IDE. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json): the six skills, called as slash commands such as `/2cmd-review`, and two hooks from [`hooks.json`](hooks.json) (`SessionStart` and `PreInvocation`, through `hooks/2cmd-antigravity.js`). They start each conversation at the default level and switch it with `/2cmd ultra`, `/2cmd off` and so on. Antigravity keeps every added rule in the conversation, so the rules go in only at the start and when the level changes. The level is kept per conversation in `~/.gemini/2cmd`. No hook reaches subagents, so they do not get the rules. `node` must be on PATH.
 
 ## Hermes Agent
 

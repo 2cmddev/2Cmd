@@ -1,0 +1,10 @@
+{
+  "2cmd": {
+    "SessionStart": [
+      { "type": "command", "command": "node ./hooks/2cmd-antigravity.js", "timeout": 15 }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "node ./hooks/2cmd-antigravity.js", "timeout": 15 }
+    ]
+  }
+}

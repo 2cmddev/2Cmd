@@ -10,6 +10,7 @@ const {
   clearMode,
   cursorRuleNotice,
   cursorRulePath,
+  isAntigravity,
   isCodeBuddy,
   isCodex,
   isCopilot,
@@ -95,7 +96,7 @@ function finish() {
         // `/2cmd band [on|off]` shows or hides the band above the Claude Code
         // prompt (hooks/band reads this flag). It outlives the session; absent = shown.
         // Other hosts have no band, so there the word stays an unknown argument.
-        if (arg === 'band' && !isCopilot && !isCodex && !isQoder && !isCodeBuddy && !isCursor && !isZCode) {
+        if (arg === 'band' && !isCopilot && !isCodex && !isQoder && !isCodeBuddy && !isCursor && !isZCode && !isAntigravity) {
           // `/2cmd band import`: past sessions into the board, in the background, so the prompt
           // is answered right away while the transcripts are read. Detached, it outlives this hook's
           // process.exit below.
@@ -158,7 +159,7 @@ function finish() {
           writeHookOutput(
             'UserPromptSubmit',
             mode,
-            (isCodex || isCursor || isZCode) ? header + '\n\n' + get2CmdInstructions(mode) : header,
+            (isCodex || isCursor || isZCode || isAntigravity) ? header + '\n\n' + get2CmdInstructions(mode) : header,
           );
         }
       } else if (mode === 'off') {

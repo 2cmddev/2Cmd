@@ -17,23 +17,26 @@ function isVsCodeCopilotRoot(pluginRoot) {
     pluginRoot.toLowerCase().includes('.vscode');
 }
 
-const isCopilot = Boolean(process.env.COPILOT_PLUGIN_DATA) ||
-  isVsCodeCopilotRoot(process.env.CLAUDE_PLUGIN_ROOT);
-const isCodex = !isCopilot && Boolean(process.env.PLUGIN_DATA);
-const isQoder = !isCopilot && !isCodex && Boolean(process.env.QODER_SESSION_ID);
+// Antigravity: set by hooks/2cmd-antigravity.js, which runs these hooks for it and turns their output into injectSteps.
+const isAntigravity = process.env.TWOCMD_HOST === 'antigravity';
+const isCopilot = !isAntigravity && (Boolean(process.env.COPILOT_PLUGIN_DATA) ||
+  isVsCodeCopilotRoot(process.env.CLAUDE_PLUGIN_ROOT));
+// Antigravity may also set PLUGIN_DATA, so it is ruled out before Codex.
+const isCodex = !isAntigravity && !isCopilot && Boolean(process.env.PLUGIN_DATA);
+const isQoder = !isAntigravity && !isCopilot && !isCodex && Boolean(process.env.QODER_SESSION_ID);
 // CodeBuddy (#854) loads the Claude-format plugin and sets CLAUDE_PLUGIN_ROOT
 // too, but adds CODEBUDDY_PLUGIN_ROOT only for its own plugin hook processes.
-const isCodeBuddy = !isCopilot && !isCodex && !isQoder && Boolean(process.env.CODEBUDDY_PLUGIN_ROOT);
+const isCodeBuddy = !isAntigravity && !isCopilot && !isCodex && !isQoder && Boolean(process.env.CODEBUDDY_PLUGIN_ROOT);
 // ZCode also sets the CLAUDE_* aliases, but ZCODE_PLUGIN_ROOT only for plugin hooks.
 // It reads JSON stdout only, so raw Claude-style text would be dropped.
-const isZCode = !isCopilot && !isCodex && !isQoder && !isCodeBuddy && Boolean(process.env.ZCODE_PLUGIN_ROOT);
+const isZCode = !isAntigravity && !isCopilot && !isCodex && !isQoder && !isCodeBuddy && Boolean(process.env.ZCODE_PLUGIN_ROOT);
 // Cursor (#817): CURSOR_VERSION is set only in the environment Cursor builds
 // for hook processes (Cursor 3.20.17 assigns it in exactly one place, the hook
 // env builder), so it never leaks into a Claude Code session running inside
 // Cursor's terminal. Cursor also sets it when it runs a Claude-format plugin's
 // hooks next to CLAUDE_PLUGIN_ROOT, and it needs Cursor-shaped JSON either
 // way, so this check comes after the hosts with their own data dirs.
-const isCursor = !isCopilot && !isCodex && !isQoder && !isCodeBuddy && !isZCode && Boolean(process.env.CURSOR_VERSION);
+const isCursor = !isAntigravity && !isCopilot && !isCodex && !isQoder && !isCodeBuddy && !isZCode && Boolean(process.env.CURSOR_VERSION);
 
 let stateDir = getClaudeDir();
 if (isCodex) stateDir = process.env.PLUGIN_DATA;
@@ -44,6 +47,9 @@ if (isQoder) stateDir = getQoderDir();
 if (isCodeBuddy) stateDir = process.env.CODEBUDDY_CONFIG_DIR || path.join(os.homedir(), '.codebuddy');
 if (isCursor) stateDir = path.join(os.homedir(), '.cursor');
 if (isZCode) stateDir = process.env.ZCODE_PLUGIN_DATA || path.join(os.homedir(), '.zcode', '2cmd');
+// Antigravity's App, CLI and IDE share ~/.gemini; its plugin folder is read-only.
+const antigravityData = path.join(os.homedir(), '.gemini', '2cmd');
+if (isAntigravity) stateDir = antigravityData;
 
 const statePath = path.join(stateDir, STATE_FILE);
 
@@ -65,7 +71,7 @@ const projectStatePath = projectDir
 const codexData = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), '2cmd');
 // ZCode's optional panel (zcode/) works the same way, from a fixed folder it can find without the plugin's id.
 const zcodeData = path.join(os.homedir(), '.zcode', '2cmd');
-const sessionData = isCodex ? codexData : isZCode ? zcodeData : null;
+const sessionData = isCodex ? codexData : isZCode ? zcodeData : isAntigravity ? antigravityData : null;
 let session = null; // { file, mode, transcript, cwd }
 
 function saveSession(mode) {
@@ -175,7 +181,7 @@ function writeHookOutput(event, mode, context = '') {
     writeOut(JSON.stringify(output));
     return;
   }
-  if (isQoder || isCodeBuddy || isZCode) {
+  if (isQoder || isCodeBuddy || isZCode || isAntigravity) {
     // Qoder: hookSpecificOutput JSON, same shape as Codex minus systemMessage.
     // UserPromptSubmit additionalContext is injected into the Agent's conversation.
     // CodeBuddy would take raw stdout too, but also echoes it into the chat.
@@ -221,6 +227,7 @@ module.exports = {
   isCodex,
   isCopilot,
   isCursor,
+  isAntigravity,
   isQoder,
   isZCode,
   readMode,

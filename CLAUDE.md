@@ -96,6 +96,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 - `.github/plugin`
 - `.qoder-plugin`
 - `.zcode-plugin`
+- `.antigravity-plugin`
 - `gemini-extension.json`
 - `package.json`
 - `plugin.yaml`
@@ -124,6 +125,11 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 找技能时，优先用已安装的 `find-skills`（vercel-labs/skills，MIT），只用它的搜索步骤，不用它的安装步骤（默认带 `-g -y`，会装到全局并跳过确认）。没装也能用，会直接去网上找。
   - 找对标需要联网搜索，各工具要自己开启，有些会收费。不能搜索、又没有参考可列时，AI 先停下来，让用户选择去开启，还是不看参考直接做。DSH 自带 `web_search`，在设置的“网页搜索与获取”里选服务、计费方式和密钥。
   - 没有内置设计资源网站清单。以后要加的话，先逐个确认能打开、使用条件清楚。
+- [ ] Antigravity（Google，2026-12-01 开始做）：`.antigravity-plugin/plugin.json`（Antigravity 优先读它；根目录的 `plugin.json` 和 Grok 共用，不要往里加字段）加根目录 `hooks.json`（Antigravity 的格式：按分组写、不带 `hooks` 外层，命令在插件目录里运行，所以写 `node ./hooks/...`）。`hooks/2cmd-antigravity.js` 把 Antigravity 的输入转给现有的 `2cmd-activate.js` 和 `2cmd-mode-tracker.js`（环境变量 `TWOCMD_HOST=antigravity`），再把结果转成 `injectSteps`。
+  - Antigravity 没有“用户发消息”事件，只有 `PreInvocation`（每次调用模型前，一轮里可能好几次），而且加进去的内容会一直留在对话里。所以每条消息只看一次（`~/.gemini/2cmd/seen/<对话>` 记着上一条消息的哈希，不存原文），只有开头和切换模式时才加规则。同一句话连发两次，第二次不处理，因为模式没变，不影响结果。
+  - 模式按对话存在 `~/.gemini/2cmd/live/`。它可能给钩子设 `PLUGIN_DATA`，所以 runtime 先排除 Antigravity 再认 Codex。
+  - 条款禁止“修改或绕过运行时”，**不做 Codex/ZCode 那种增强版**。面板以后用官方的 MCP Apps 侧栏（`aux_pane`，2.34 起）。
+  - 已做：`agy plugin validate` 通过（识别到 6 个技能、1 组钩子）；`tests/antigravity-plugin.test.js`。没在真机上试：钩子能不能拿到 `node`、`/2cmd ultra` 到了钩子里 `lastUserInput` 是不是原文、`invocationNum` 是按轮还是按对话算、加进去的规则用户看不看得到、插件钩子要不要用户确认。
 - [ ] ZCode（智谱开源的桌面端，Apache-2.0，源码在 zai-org/ZCode）：`.zcode-plugin/plugin.json` 加 `hooks/zcode-hooks.json`，ZCode 会优先读它，市场清单沿用 `.claude-plugin/marketplace.json`。钩子靠 `ZCODE_PLUGIN_ROOT` 认出 ZCode（它也设 `CLAUDE_*`，不能当成 Claude Code），模式存在插件数据目录 `ZCODE_PLUGIN_DATA`。ZCode 只读 JSON 输出，纯文本会被丢掉。它没有子代理启动事件，所以子代理拿不到规则。钩子收到的 `transcript_path` 是只有本条消息的临时文件，花费和 Token 拿不到。插件钩子不用单独信任，启用插件就算信任。
   - 已做：`tests/zcode-plugin.test.js` 按 ZCode 的方式跑两个钩子；ZCode 自带的命令行 `plugins validate` 通过，装上后列出 2 个钩子和 6 个技能。
   - **ZCode 自带的命令行（`/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs`）不认 `ZCODE_DATA_BASE_DIR`**，`plugins install/enable/marketplace` 会直接改用户真实的 `~/.zcode`。2026-12-01 误装过一次，已卸载并删掉残留。除了 `plugins validate`，这些命令都要先问用户。
