@@ -20,18 +20,21 @@
 
 ## 支持的工具 / Supported tools
 
-| 工具 / Tool | 怎么添加 / How to add | 入口 / Where to use it |
+| 工具 / Tool | 添加 / Add | 入口 / Use |
 |---|---|---|
-| Claude Code（终端和桌面端 Code 标签 / terminal and desktop Code tab） | 先发 `/plugin marketplace add 2cmddev/2Cmd`，再发 `/plugin install 2cmd@2cmd` / send these two commands one at a time | 输入框上方的 2Cmd 面板，或输入 `/2cmd ultra` 等命令 / the 2Cmd band above the prompt, or type `/2cmd ultra` and so on |
-| Codex（终端和桌面端 / CLI and desktop） | `codex plugin marketplace add 2cmddev/2Cmd`，再 `codex plugin add 2cmd@2cmd`；运行 `codex`，在 `/hooks` 里信任钩子 / then trust the hooks in `/hooks` | 输入 `/2cmd ultra` 等命令；增强版：退出 Codex，双击 `codex/2Cmd Codex.command`，得到单行输入框和上方面板 / enhanced: quit Codex and double-click it for a one-line box with the panel above |
-| ZCode | 插件 → 添加 → 添加插件市场，填 `2cmddev/2Cmd`，安装并启用 **2cmd** / Plugins → Add → Add plugin marketplace | 输入 `/2cmd ultra` 等命令；增强版：退出 ZCode，双击 `zcode/2Cmd ZCode.command` / enhanced: quit ZCode and double-click it |
-| Antigravity（应用、CLI、IDE / app, CLI, IDE） | `agy plugin install https://github.com/2cmddev/2Cmd` | 输入 `/2cmd ultra`、`/2cmd-review` 等命令 / type the commands |
-| WorkBuddy / CodeBuddy | 插件 → + → 添加 `2cmddev/2Cmd` 市场，安装 **2cmd** / Plugins → + → add the marketplace | 输入 `/2cmd ultra` 等命令 / type the commands |
-| WorkBuddy AI | 技能 → 套件 → +，添加 `2cmddev/2Cmd`，安装 **2cmd** / Skills → Bundles → + | `/2cmd ultra` 只对当前对话有效 / applies to that conversation only |
-| DeepSeek Harness (DSH) | 按 Cmd+Q 退出 DSH，运行 `dsh plugin --profile desktop add "git+https://github.com/2cmddev/2Cmd.git#main&path:/dsh"`（桌面版的 `dsh` 在 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/`；网页版把 `desktop` 换成 `web`）/ quit DSH first; for the web version use `web` | 发出第一条消息后，输入框上方出现面板，输入框变成单行 / after the first message: the panel above a one-line box |
+| [Claude Code](INSTALL.md#claude-code)<br><sub>终端 · 桌面 / CLI · desktop</sub> | `/plugin install` | 面板 · `/2cmd` |
+| [Codex](INSTALL.md#codex)<br><sub>终端 · 桌面 / CLI · desktop</sub> | `codex plugin add` | `/2cmd` · 增强版面板 ✦ |
+| [ZCode](INSTALL.md#zcode) | 插件 → 添加插件市场 | `/2cmd` · 增强版面板 ✦ |
+| [Antigravity](INSTALL.md#antigravity)<br><sub>应用 · CLI · IDE</sub> | `agy plugin install` | `/2cmd` |
+| [WorkBuddy · CodeBuddy](INSTALL.md#workbuddy) | 插件 → + | `/2cmd` |
+| [WorkBuddy AI](INSTALL.md#workbuddy) | 技能 → 套件 → + | `/2cmd`（单个对话 / per chat） |
+| [DeepSeek Harness](INSTALL.md#deepseek-harness-dsh) | `dsh plugin add` | 面板 · `/2cmd` |
 
-装好后开一个新对话。另外还支持 Copilot CLI、Gemini CLI、OpenCode、Cursor 等 20 多个工具，见 [INSTALL.md](INSTALL.md)。需要 `node`。
-Start a new conversation after installing. Copilot CLI, Gemini CLI, OpenCode, Cursor and 20-odd more: [INSTALL.md](INSTALL.md). Needs `node`.
+✦ 增强版（macOS）：退出应用，双击 `codex/2Cmd Codex.command` 或 `zcode/2Cmd ZCode.command`，得到单行输入框和上方的 2Cmd 面板。<br>
+✦ Enhanced (macOS): quit the app and double-click the `.command` file for a one-line box with the 2Cmd panel above it.
+
+点工具名看完整步骤。还支持 Copilot CLI、Gemini CLI、OpenCode、Cursor 等 20 多个工具，见 [INSTALL.md](INSTALL.md)。<br>
+Click a tool for the full steps. Copilot CLI, Gemini CLI, OpenCode, Cursor and 20-odd more: [INSTALL.md](INSTALL.md).
 
 ## 实测 / Measured
 

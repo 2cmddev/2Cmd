@@ -22,6 +22,32 @@ CodeBuddy installs the same plugin with the same two `/plugin` commands and swit
 
 WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. In WorkBuddy AI the marketplace is added under **Skills → Bundles → +**. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hook that starts each conversation at the default level. WorkBuddy AI's desktop app (tested with 5.11.7) does not run the prompt hook, so `/2cmd ultra` works through the skill for that conversation only, and typed switches such as `stop 2cmd` do nothing. `node` must be on PATH.
 
+## DeepSeek Harness (DSH)
+
+Needs DSH 0.2.2-rc.5 or a later 0.2 version, and Node 24.9+.
+
+**Desktop app on macOS:** pnpm is included. Open DSH once, quit it fully (Cmd+Q), run this, then reopen it:
+
+```bash
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "git+https://github.com/2cmddev/2Cmd.git#main&path:/dsh"
+```
+
+**Web version:** install [pnpm](https://pnpm.io/installation), run this, then restart DSH (for another profile, replace `web` with its name):
+
+```bash
+dsh plugin --profile web add "git+https://github.com/2cmddev/2Cmd.git#main&path:/dsh"
+```
+
+The panel and a one-line message box appear after the first message; the new-session page keeps DSH's own look. Click a mode in the panel to switch without sending a message, or send `/2cmd ultra` and so on. Settings (currency, panel buttons, voice channel) are in DSH settings under **2Cmd**. The board keeps each session's title, folder, model and stats in `~/.dsh/2cmd` (or `DSH_HOME`), never the messages.
+
+Optional voice input: turn on **Voice Input** under DSH's **Plugins**; the microphone sits left of the send button and the text is never sent for you. For recognition on the Mac itself (macOS 13+), build the helper with Apple's command line tools, then restart DSH:
+
+```bash
+./dsh/voice-helper/build.sh ~/.dsh/2cmd/voice
+```
+
+The helper you build is for your own Mac only; it is not signed for sharing.
+
 ## Codex
 
 ```bash
@@ -32,6 +58,8 @@ codex plugin add 2cmd@2cmd
 Run `codex` and open `/hooks`, review and trust its two lifecycle hooks, and start a new thread.
 
 This same install also covers the Codex desktop app: restart the app after installing and it picks up the plugin.
+
+Optional, macOS: quit Codex and double-click `codex/2Cmd Codex.command` to open it with a one-line message box and the 2Cmd panel above it. Keep the Terminal window open; open Codex the usual way to go back to its own look.
 
 ## GitHub Copilot CLI
 
@@ -238,6 +266,7 @@ Jules (Google) reads `AGENTS.md` from the repository root, which this repo ships
 | Claude Code | `/plugin remove 2cmd` |
 | Codex | `codex plugin remove 2cmd` |
 | Devin CLI | `devin plugins remove 2cmd` |
+| DSH (quit it first) | `dsh plugin --profile desktop remove 2cmd-dsh` (`web` for the web version) |
 | Grok Build | `grok plugin uninstall 2cmd` |
 | Pi agent | `pi uninstall 2cmd` |
 | Kimi Code | `/plugins` in Kimi Code, then remove 2cmd |
