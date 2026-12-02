@@ -135,7 +135,9 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 每个对话的模式在 `~/.zcode/2cmd/live/`，面板的选择在 `~/.zcode/2cmd/pending/`，设置和看板也在 `~/.zcode/2cmd/`。
   - 统计从 ZCode 的 `~/.zcode/cli/db/db.sqlite` 只读取 `turn_usage` 和 `model_usage` 的时间、模型和 Token 数，不读存对话的表。`input_tokens` 已含缓存命中部分（实测 `provider_total = input + output`），推理 Token 算在输出里。需要 Node 22.5 以上的 `node:sqlite`，没有就不显示统计。等审批的时间算进了 AI 用时。
   - 审查和全审按钮填 `/2cmd-review`、`/2cmd-audit`。ZCode 里插件技能的斜杠命令写法还没在真机上确认。
-  - 测试：`tests/zcode-page.test.js`（无界面 Chrome，按实测结构做的模拟页面）。还没在真机上看：正式版的面板、切换模式、按钮填字、设置、看板、长文字、附件、语音、窄窗口、浅色主题、分屏。
+  - 2026-12-01 真机调整：面板改用 ZCode 输入框自己的底色、边框和阴影（`--color-input` 等变量，跟着主题变），否则对话文字会从半透明面板后面透出来；框下面那一行借用底部原有的空白；新建任务页保持 ZCode 原样（用户要求），开始任务后才变单行；编辑区不加内边距，因为 ZCode 的提示文字贴在编辑区顶部。用户看过收起状态的面板（模式条纹、花费、缓存命中率、AI 用时），反馈“正常了”。
+  - 启动器按进程名（`pgrep -x ZCode`）检查 ZCode 是否在运行：ZCode 会改写自己的命令行，按路径匹配找不到它，第二个 ZCode 会直接退出。
+  - 测试：`tests/zcode-page.test.js`（无界面 Chrome，按实测结构做的模拟页面）。还没在真机上看：展开的面板、切换模式后下条消息生效、审查和全审填字（`/2cmd-review` 在 ZCode 里能不能用）、设置、看板、长文字、附件、语音、窄窗口、分屏。
 - [ ] Codex 官方侧边面板（2026-12-01 的临时测试面板 `2cmd-panel-test` 已装进真正的 Codex，用户还没确认能不能打开，测完要卸载；正式版改用下一条的增强版）。桌面版是 ChatGPT.app（`com.openai.codex`），查的是 26.1120.50957：
   - 没有在输入框上方放面板的官方接口（openai/codex#51138 还开着）。社区的 codex-usage-bar 靠改官方程序实现，会换掉应用签名，macOS 上部分桌面工具用不了，而且每次更新都要重新适配；**不改官方程序文件。** 还有项目开调试端口注入代码，见下面的“输入框上方面板和单行输入框”。
   - 官方的 Plugin Extensions（developers.openai.com/plugins/build/extensions，规范和 SDK 在 openai/mcp-extensions，Apache-2.0）支持 `thread` 入口，用户可以在对话的侧边面板里打开 MCP 应用，每个对话一个。规范写明桌面版支持，本机程序里也有 `thread` 入口的定义，但还没实测。

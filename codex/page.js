@@ -41,7 +41,7 @@
   // ---- One-line message box ----
 
   const unfit = new WeakSet() // boxes the layout did not fit; tried again when the window changes size
-  // The row under the box also uses the empty strip Codex keeps at the bottom of the window, if nothing would cut it off there.
+  // The row under the box also uses the empty strip the app keeps at the bottom of the window, if nothing would cut it off there.
   const spare = (root) => {
     let end = innerHeight
     for (let node = root; node && node !== document.body; node = node.parentElement) {
@@ -109,7 +109,8 @@
         return box.getAttribute('data-composer-layout') === 'stacked' && parts.left && parts.input && parts.right && parts.input.querySelector('[contenteditable=true]') ? parts : undefined
       },
       moved: box => [box.querySelector('[data-testid=chat-mode-select-trigger]'), box.querySelector('[data-testid=chat-model-select-trigger]')],
-      spare: false,
+      spare: true,
+      chatOnly: true, // the new-task page keeps ZCode's own box
       editor: root => [...root.querySelectorAll('[data-testid=v4-composer-input] [contenteditable=true], [contenteditable=true][data-testid=v4-composer-input]')].find(visible),
       command: '/',
       menu: () => {
@@ -123,7 +124,7 @@
   const host = HOSTS[config.host ?? 'codex']
 
   const arrange = (box, root) => {
-    const parts = unfit.has(box) ? undefined : host.parts(box)
+    const parts = unfit.has(box) || (host.chatOnly && !host.id(root)) ? undefined : host.parts(box)
     if (!parts) return box.removeAttribute('data-twocmd')
     // Reading sizes applies each step at once, before anything is painted, so a bad layout never shows.
     box.setAttribute('data-twocmd', host.flag)

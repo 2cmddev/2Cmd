@@ -13,11 +13,11 @@ const chrome = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Conten
 const ID = 'sess_019a0000-0000-7000-8000-00000000000c';
 
 const mock = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>
-body{margin:0;font:14px sans-serif;background:#181818;color:#eee}button{height:28px;border:0;background:none;color:inherit;font:inherit}
+.relative{position:relative}body{margin:0;font:14px sans-serif;background:#181818;color:#eee}button{height:28px;border:0;background:none;color:inherit;font:inherit}
 aside{position:fixed;inset:0 auto 0 0;width:250px}aside button{display:flex;gap:8px;align-items:center}svg{width:16px;height:16px}
 #pane{position:fixed;left:260px;right:8px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px}
 #box{position:relative;display:flex;flex-direction:column;gap:12px;padding:12px;overflow:hidden;border-radius:16px;background:#303030}
-#editor{min-height:40px}.tb{display:flex;align-items:flex-end;gap:12px}
+#editor{min-height:40px;max-height:160px;overflow-y:auto}.tb{display:flex;align-items:flex-end;gap:12px}
 [data-composer-leading-actions]{display:flex;flex:1;min-width:0}[data-composer-trailing-actions]{margin-left:auto;display:flex}[data-composer-trailing-actions]>div{display:flex}
 </style><body>
 <aside data-testid="sidebar"><div data-testid="sidebar-primary-navigation"><div data-testid="task-new-button"></div><button>自动化</button>
@@ -25,7 +25,7 @@ aside{position:fixed;inset:0 auto 0 0;width:250px}aside button{display:flex;gap:
 <div id="pane" data-session-pane-root data-session-id="${ID}"><div id="timeline"></div>
 <div data-testid="v4-composer"><input class="hidden" hidden><div id="surface"><form class="relative"><div></div>
 <div id="box" data-composer-layout="stacked">
-<div style="display:contents"><div class="relative"><div class="relative"><div id="editor" contenteditable="true" data-testid="v4-composer-input"></div></div></div></div>
+<div style="display:contents"><div class="relative"><div class="relative"><div id="editor" contenteditable="true" data-testid="v4-composer-input" style="line-height:20px"><p style="margin:0"><br></p></div><div id="hint" style="position:absolute;left:0;top:0;line-height:20px">提出后续修改要求</div></div></div></div>
 <div class="tb"><div data-composer-leading-actions><div style="display:flex"><button data-testid="chat-attachment-button">+</button><button data-testid="chat-mode-select-trigger">完全访问</button></div></div>
 <div data-composer-trailing-actions><div><span style="display:flex"><button data-testid="chat-model-select-trigger">模型</button></span><span><button data-testid="v4-composer-voice-input">语音</button></span><button data-testid="v4-composer-send">发送</button></div></div></div>
 </div></form></div></div></div></body></html>`;
@@ -107,6 +107,9 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   assert.ok(layout.height <= 48, JSON.stringify(layout));
   assert.ok(layout.mode >= layout.bottom && layout.model >= layout.bottom, JSON.stringify(layout));
   assert.ok(layout.add <= layout.editor && layout.editorRight <= layout.send, JSON.stringify(layout));
+  // The text line sits in the middle of the row, level with the buttons (ZCode pins its placeholder to the editor's top).
+  const middle = await page(`(() => { const m = s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + r.height / 2 }; return Math.max(Math.abs(m('#editor') - m('[data-testid=v4-composer-send]')), Math.abs(m('#hint') - m('[data-testid=v4-composer-send]'))) })()`);
+  assert.ok(Math.abs(middle) <= 1, String(middle) + await page(`JSON.stringify(['#box','#editor','#hint','[data-testid=v4-composer-send]','#editor>p'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [s, r.top, r.height] }))`));
 
   // A mode picked on the panel waits in ZCode's 2Cmd folder for the next message.
   await page(`document.querySelector('.twocmd-panel [data-key=ultra]').click()`);
@@ -124,8 +127,15 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   await until(`document.querySelector('.twocmd-settings')?.open === true`);
   await page(`document.querySelector('.twocmd-settings').close()`);
 
-  // The new-task page keeps the one-line box but gets no panel.
+  // The panel is drawn like ZCode's box, in its colour: ZCode's message area floats over the conversation.
+  await page(`document.documentElement.style.setProperty('--color-input', 'rgb(43, 43, 43)')`);
+  assert.equal(await page(`getComputedStyle(document.querySelector('.twocmd-panel')).backgroundColor`), 'rgb(43, 43, 43)');
+
+  // The row under the box uses ZCode's empty strip at the bottom, but is never cut off.
+  const gap = await page(`innerHeight - document.querySelector('[data-testid=chat-mode-select-trigger]').getBoundingClientRect().bottom`);
+  assert.ok(gap >= 0 && gap <= 8, String(gap));
+
+  // The new-task page keeps ZCode's own box, with no panel.
   await page(`document.querySelector('#timeline').dataset.testid = 'chat-empty'; document.querySelector('#pane').append(document.createElement('i'))`);
-  await until(`!document.querySelector('.twocmd-panel')`, 'the panel goes away on the new-task page');
-  assert.equal(await page(`document.querySelector('#box').dataset.twocmd`), 'zcode');
+  await until(`!document.querySelector('.twocmd-panel') && !document.querySelector('#box').hasAttribute('data-twocmd')`, 'new-task page: ZCode\'s own look');
 });

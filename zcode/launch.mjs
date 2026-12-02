@@ -18,19 +18,20 @@ const stop = (text) => {
 
 if (process.platform !== 'darwin') stop('2Cmd for ZCode only works on macOS for now. 目前只支持 macOS。')
 if (spawnSync('/usr/bin/codesign', ['--verify', '--strict', '-R', ZCODE, APP]).status !== 0) stop(`${APP} is missing or is not the signed ZCode. 没找到 ${APP}，或者它不是官方签名的版本。`)
-if (spawnSync('/usr/bin/pgrep', ['-f', `^${APP}/Contents/MacOS/`]).status === 0) stop('Quit ZCode (Cmd+Q) first, then run this again. 请先按 Cmd+Q 完全退出 ZCode，再运行一次。')
-
 const executable = spawnSync('/usr/bin/defaults', ['read', `${APP}/Contents/Info`, 'CFBundleExecutable'], { encoding: 'utf8' }).stdout.trim()
+// By process name: ZCode rewrites its command line, so a path match misses it. A second ZCode would just quit.
+const quitFirst = 'Quit ZCode (Cmd+Q) first, then run this again. 请先按 Cmd+Q 完全退出 ZCode，再运行一次。'
+if (spawnSync('/usr/bin/pgrep', ['-x', executable]).status === 0) stop(quitFirst)
 const env = { PATH: `/usr/bin:/bin:/usr/sbin:/sbin:${dirname(process.execPath)}` } // 2Cmd's hooks need node
 for (const key of ['HOME', 'USER', 'LOGNAME', 'SHELL', 'TMPDIR', 'LANG', 'SSH_AUTH_SOCK']) if (process.env[key]) env[key] = process.env[key]
 
 // The connection uses two private pipes. The app's own output is dropped, since it could hold private text.
 const app = spawn(`${APP}/Contents/MacOS/${executable}`, ['--remote-debugging-pipe'], { env, detached: true, stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] })
 app.on('error', error => stop(`Could not open ZCode: ${error.code}. 无法打开 ZCode。`))
-app.on('exit', () => process.exit(0))
+let connected = false
+app.on('exit', () => (connected ? process.exit(0) : stop(`ZCode closed right away. If it was still open, quit it (Cmd+Q) and run this again. ZCode 刚打开就关了；如果它之前还开着，请先按 Cmd+Q 退出再试。`)))
 const browser = connect(app.stdio[3], app.stdio[4])
 
-let connected = false
 for (const end = Date.now() + 20000; !connected && Date.now() < end;) connected = await browser.ask('Browser.getVersion', {}, undefined, 4000).then(() => true, () => false)
 if (!connected) {
   app.unref()
