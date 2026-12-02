@@ -128,7 +128,14 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 已做：`tests/zcode-plugin.test.js` 按 ZCode 的方式跑两个钩子；ZCode 自带的命令行 `plugins validate` 通过，装上后列出 2 个钩子和 6 个技能。
   - **ZCode 自带的命令行（`/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs`）不认 `ZCODE_DATA_BASE_DIR`**，`plugins install/enable/marketplace` 会直接改用户真实的 `~/.zcode`。2026-12-01 误装过一次，已卸载并删掉残留。除了 `plugins validate`，这些命令都要先问用户。
   - 还没在真机上试：会话开始时规则是否生效、`/2cmd ultra` 等命令、技能在 ZCode 里叫 `/2cmd` 还是 `/2cmd:2cmd`、找不到 `node` 时怎样。
-  - 侧栏面板（下一步）：官方 UI 插件用 MCP Apps，面板在对话旁边（清单里的 `ui.surfaces`），只支持桌面端的本地工作区。说明见 ZCode 仓库的 `UI_PLUGIN.md`。不改 ZCode 本身，主仓库也只收协作者的 PR。
+  - 2026-12-01 用户在真机上试过：插件已装（插件源 `~/.zcode/2cmd-marketplace`，要保留；装之前的设置备份在 `~/.zcode/backup-2cmd-20261201-164948`），规则生效（回复带“跳过……风险”收尾，数据目录里记的是 full）。
+  - 官方扩展接口（ZCode 仓库 `docs/plugins/extension-host.md`）有输入框工具栏的状态位（`composer.status`）、左侧菜单（`nav.primary`）、侧栏视图和会话、上下文、生成速度这些能力，但没有输入框上方的位置，也不能改成单行。用户选了“两条都做”：先做增强版（下一条），以后再用官方接口做人人可用的版本（工具栏显示模式、侧栏放面板、左侧菜单放设置）。
+- [ ] ZCode 增强版（`zcode/`，和 Codex 增强版共用 `codex/page.js`、`codex/panel.css`、`codex/pipe.mjs`、`codex/answer.mjs`）：单行输入框，“完全访问”和模型移到框下面，对话里在框上方放面板，新建任务页只改单行、不放面板（用户要求），左侧菜单“插件市场”下面加 2Cmd 设置。启动：先退出 ZCode，双击 `zcode/2Cmd ZCode.command`（或 `node zcode/launch.mjs`）。**测试时不要真的运行**，原因同 Codex。
+  - 2026-12-01 试验：ZCode 4.1.2 支持 `--remote-debugging-pipe`。主进程另外监听 `127.0.0.1` 上的一个端口，请求 `/json/version` 返回 404，不是调试端口，应是 ZCode 自己的服务；正常启动时是否也有，还没核对。页面是 `file://…/app.asar/out/renderer/index.html`，正式版保留了 `data-testid`，所以按它们定位（`v4-composer`、`chat-mode-select-trigger`、`chat-model-select-trigger`、`plugin-store-sidebar-open`）。当前会话在 `[data-session-pane-root]` 的 `data-session-id`（`sess_<uuid>`），和钩子的 `session_id` 是同一个；新建任务页有 `[data-testid=chat-empty]`。用户看了试验的单行和假面板，反馈成功。
+  - 每个对话的模式在 `~/.zcode/2cmd/live/`，面板的选择在 `~/.zcode/2cmd/pending/`，设置和看板也在 `~/.zcode/2cmd/`。
+  - 统计从 ZCode 的 `~/.zcode/cli/db/db.sqlite` 只读取 `turn_usage` 和 `model_usage` 的时间、模型和 Token 数，不读存对话的表。`input_tokens` 已含缓存命中部分（实测 `provider_total = input + output`），推理 Token 算在输出里。需要 Node 22.5 以上的 `node:sqlite`，没有就不显示统计。等审批的时间算进了 AI 用时。
+  - 审查和全审按钮填 `/2cmd-review`、`/2cmd-audit`。ZCode 里插件技能的斜杠命令写法还没在真机上确认。
+  - 测试：`tests/zcode-page.test.js`（无界面 Chrome，按实测结构做的模拟页面）。还没在真机上看：正式版的面板、切换模式、按钮填字、设置、看板、长文字、附件、语音、窄窗口、浅色主题、分屏。
 - [ ] Codex 官方侧边面板（2026-12-01 的临时测试面板 `2cmd-panel-test` 已装进真正的 Codex，用户还没确认能不能打开，测完要卸载；正式版改用下一条的增强版）。桌面版是 ChatGPT.app（`com.openai.codex`），查的是 26.1120.50957：
   - 没有在输入框上方放面板的官方接口（openai/codex#51138 还开着）。社区的 codex-usage-bar 靠改官方程序实现，会换掉应用签名，macOS 上部分桌面工具用不了，而且每次更新都要重新适配；**不改官方程序文件。** 还有项目开调试端口注入代码，见下面的“输入框上方面板和单行输入框”。
   - 官方的 Plugin Extensions（developers.openai.com/plugins/build/extensions，规范和 SDK 在 openai/mcp-extensions，Apache-2.0）支持 `thread` 入口，用户可以在对话的侧边面板里打开 MCP 应用，每个对话一个。规范写明桌面版支持，本机程序里也有 `thread` 入口的定义，但还没实测。

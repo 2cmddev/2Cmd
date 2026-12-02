@@ -110,6 +110,8 @@ Qwen Code installs the same extension: `qwen extensions install 2cmddev/2Cmd:2cm
 
 In ZCode, open **Plugins → Add → Add plugin marketplace**, enter `2cmddev/2Cmd` (or the path of a local checkout), then install and enable **2cmd** and start a new session. ZCode loads [`.zcode-plugin/plugin.json`](.zcode-plugin/plugin.json): the six skills and two hooks (`SessionStart`, `UserPromptSubmit`) that set the mode and switch it with `/2cmd ultra` and so on. The mode is kept in the plugin's own data folder. ZCode has no subagent-start hook, so subagents do not get the rules. `node` must be on PATH.
 
+Optional, macOS: quit ZCode and double-click `zcode/2Cmd ZCode.command` to open it with a one-line message box and the 2Cmd panel above it (Node 22.5+ for the usage stats). Keep the Terminal window open; open ZCode the usual way to go back to its own look.
+
 ## Qoder
 
 Qoder auto-loads `AGENTS.md` from the repo root as always-on context, so running 2cmd from a checkout works with zero setup. For per-project rules, copy [`.qoder/rules/2cmd.md`](.qoder/rules/2cmd.md) into your project's `.qoder/rules/`. The six 2cmd skills (`/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`) are available via Qoder's Skill system; the plugin manifest at [`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json) points at the `skills/` directory.

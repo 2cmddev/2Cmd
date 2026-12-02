@@ -63,6 +63,9 @@ const projectStatePath = projectDir
 // Codex gives its hooks no project dir, so its live mode is kept per conversation. The optional desktop panel
 // (codex/) reads these files and leaves its choices in `pending` next to them.
 const codexData = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), '2cmd');
+// ZCode's optional panel (zcode/) works the same way, from a fixed folder it can find without the plugin's id.
+const zcodeData = path.join(os.homedir(), '.zcode', '2cmd');
+const sessionData = isCodex ? codexData : isZCode ? zcodeData : null;
 let session = null; // { file, mode, transcript, cwd }
 
 function saveSession(mode) {
@@ -77,8 +80,8 @@ function saveSession(mode) {
 
 // Call with the hook's input before reading or changing the mode. Other hosts are unaffected.
 function useSession(data) {
-  if (!isCodex || !data || typeof data.session_id !== 'string' || !/^[\w-]{1,100}$/.test(data.session_id)) return;
-  const file = path.join(codexData, 'live', data.session_id + '.json');
+  if (!sessionData || !data || typeof data.session_id !== 'string' || !/^[\w-]{1,100}$/.test(data.session_id)) return;
+  const file = path.join(sessionData, 'live', data.session_id + '.json');
   let saved = {};
   try { saved = JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch (e) { /* a new conversation */ }
   session = { file, mode: saved.mode, transcript: saved.transcript, cwd: saved.cwd };
@@ -211,6 +214,7 @@ function writeHookOutput(event, mode, context = '') {
 module.exports = {
   clearMode,
   codexData,
+  sessionData,
   cursorRuleNotice,
   cursorRulePath,
   isCodeBuddy,

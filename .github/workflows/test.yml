@@ -40,8 +40,8 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Run DeepSeek Harness plugin and Codex panel tests
-        run: node --test tests/dsh.test.js tests/codex-panel.test.js tests/codex-page.test.js
+      - name: Run DeepSeek Harness plugin, Codex and ZCode panel tests
+        run: node --test tests/dsh.test.js tests/codex-panel.test.js tests/codex-page.test.js tests/zcode-page.test.js
 
       - name: Run benchmark selftest
         run: python3 benchmarks/agentic/run.py --selftest

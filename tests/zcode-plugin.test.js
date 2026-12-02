@@ -58,5 +58,16 @@ test('start and switch modes, kept in the plugin data folder', () => {
     assert.match(context, /lazy senior developer/i, 'the new level brings its rules');
     assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), mode);
   }
+
+  // Each conversation's mode is kept where the optional panel (zcode/) reads it, and a mode picked there
+  // takes effect with the next message, bringing its rules.
+  const sessions = path.join(home, '.zcode', '2cmd');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sessions, 'live', 's1.json'), 'utf8')).mode, 'scout');
+  fs.mkdirSync(path.join(sessions, 'pending'), { recursive: true });
+  fs.writeFileSync(path.join(sessions, 'pending', 's1'), 'lite');
+  context = runHook('UserPromptSubmit', env, { ...base, hook_event_name: 'UserPromptSubmit', prompt: 'fix the bug' });
+  assert.match(context, /TWOCMD MODE CHANGED — level: lite/);
+  assert.equal(fs.existsSync(path.join(sessions, 'pending', 's1')), false, 'a choice applies once');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sessions, 'live', 's1.json'), 'utf8')).mode, 'lite');
   fs.rmSync(home, { recursive: true, force: true });
 });

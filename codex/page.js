@@ -1,5 +1,5 @@
 (config) => {
-  // Runs apart from Codex's own scripts. It finds Codex's parts by their data-* attributes, and changes nothing it does not recognise.
+  // Runs apart from the app's own scripts (Codex or ZCode). It finds the app's parts by their data-* attributes, and changes nothing it does not recognise.
   if (window !== window.top || location.protocol !== config.protocol || globalThis.twoCmdReply) return
 
   const MODES = ['lite', 'full', 'ultra', 'scout']
@@ -41,20 +41,6 @@
   // ---- One-line message box ----
 
   const unfit = new WeakSet() // boxes the layout did not fit; tried again when the window changes size
-  const partsOf = (box) => {
-    const grid = box.querySelector('[data-composer-footer-responsive]')
-    const part = name => grid?.querySelector(`:scope > [${name}]`)
-    const parts = { left: part('data-composer-leading-controls'), input: part('data-composer-layout'), right: part('data-composer-trailing-controls') }
-    return box.getAttribute('data-composer-layout') === 'multiline' && grid?.children.length === 3 && parts.left && parts.input && parts.right ? parts : undefined
-  }
-  const fits = (box, { left, input, right }) => {
-    const [b, l, i, r] = [box, left, input, right].map(node => node.getBoundingClientRect())
-    const below = ['permissions', 'reasoning'].map(name => box.querySelector(`[data-composer-navigation-target=${name}]`)).filter(node => node && visible(node)).map(node => node.getBoundingClientRect())
-    return l.left >= b.left - 1 && l.right <= i.left + 1 && i.right <= r.left + 1 && r.right <= b.right + 1 && i.width >= 60
-      && Math.abs(l.bottom - r.bottom) < 6 && Math.max(i.bottom, r.bottom) <= b.bottom + 1
-      && below.every(x => x.width > 0 && x.top >= b.bottom - 1 && x.bottom <= innerHeight + 1 && x.left >= b.left - 1 && x.right <= b.right + 1)
-      && (below.length < 2 || below[0].right <= below[1].left)
-  }
   // The row under the box also uses the empty strip Codex keeps at the bottom of the window, if nothing would cut it off there.
   const spare = (root) => {
     let end = innerHeight
@@ -65,14 +51,87 @@
     const gap = end - root.getBoundingClientRect().bottom
     return gap <= 24 ? Math.max(0, Math.round(gap) - 4) : 0 // more than that is not just an empty strip
   }
+  // The controls moved under the box must stay inside it and the window, side by side.
+  const below = (box, nodes) => {
+    const b = box.getBoundingClientRect()
+    const rects = nodes.filter(node => node && visible(node)).map(node => node.getBoundingClientRect())
+    return rects.every(x => x.width > 0 && x.top >= b.bottom - 1 && x.bottom <= innerHeight + 1 && x.left >= b.left - 1 && x.right <= b.right + 1)
+      && (rects.length < 2 || rects[0].right <= rects[1].left)
+  }
+  const inRow = (box, { left, input, right }) => {
+    const [b, l, i, r] = [box, left, input, right].map(node => node.getBoundingClientRect())
+    return l.left >= b.left - 1 && l.right <= i.left + 1 && i.right <= r.left + 1 && r.right <= b.right + 1 && i.width >= 60
+      && Math.abs(l.bottom - r.bottom) < 6 && Math.max(i.bottom, r.bottom) <= b.bottom + 1
+  }
+
+  // Each app's parts, found by the attributes it puts on them. Anything else is left alone.
+  const HOSTS = {
+    codex: {
+      flag: 'on',
+      watch: ['data-composer-layout', 'data-above-composer-conversation-id'],
+      boxes: () => [...document.querySelectorAll('[data-composer-surface-variant][data-composer-layout]')].flatMap((box) => {
+        const root = box.closest('[data-composer-placement]')
+        return root && box.querySelector('[data-codex-composer]') ? [{ box, root }] : []
+      }),
+      // Absent on the new-conversation page, where there is nothing to switch yet.
+      id: root => root.querySelector('[data-above-composer-conversation-id]')?.getAttribute('data-above-composer-conversation-id'),
+      parts: (box) => {
+        const grid = box.querySelector('[data-composer-footer-responsive]')
+        const part = name => grid?.querySelector(`:scope > [${name}]`)
+        const parts = { left: part('data-composer-leading-controls'), input: part('data-composer-layout'), right: part('data-composer-trailing-controls') }
+        return box.getAttribute('data-composer-layout') === 'multiline' && grid?.children.length === 3 && parts.left && parts.input && parts.right ? parts : undefined
+      },
+      moved: box => ['permissions', 'reasoning'].map(name => box.querySelector(`[data-composer-navigation-target=${name}]`)),
+      spare: true,
+      editor: root => [...root.querySelectorAll('[data-codex-composer][contenteditable=true]')].find(visible),
+      command: '$',
+      menu: () => {
+        const list = document.querySelector('nav[data-app-navigation-rail]')?.firstElementChild
+        return list && { list, like: [...list.children].filter(node => node.tagName === 'BUTTON' && !node.hasAttribute('data-twocmd-menu')).at(-1) }
+      },
+      rail: '[data-app-navigation-rail]',
+    },
+    zcode: {
+      flag: 'zcode',
+      watch: ['data-session-id', 'data-composer-layout'],
+      boxes: () => [...document.querySelectorAll('[data-testid=v4-composer]')].flatMap((root) => {
+        const box = root.querySelector('form [data-composer-layout]')
+        return box ? [{ box, root }] : []
+      }),
+      // Only in a conversation that has started; the new-task page gets the one-line box alone.
+      id: (root) => {
+        const pane = root.closest('[data-session-pane-root]')
+        return pane && !pane.querySelector('[data-testid=chat-empty]') ? pane.getAttribute('data-session-id') || undefined : undefined
+      },
+      parts: (box) => {
+        const toolbar = box.querySelector(':scope > [data-composer-leading-actions], :scope > * > [data-composer-leading-actions]')?.parentElement
+        const parts = { left: toolbar?.querySelector(':scope > [data-composer-leading-actions]'), input: box.querySelector(':scope > * > .relative'), right: toolbar?.querySelector(':scope > [data-composer-trailing-actions]') }
+        return box.getAttribute('data-composer-layout') === 'stacked' && parts.left && parts.input && parts.right && parts.input.querySelector('[contenteditable=true]') ? parts : undefined
+      },
+      moved: box => [box.querySelector('[data-testid=chat-mode-select-trigger]'), box.querySelector('[data-testid=chat-model-select-trigger]')],
+      spare: false,
+      editor: root => [...root.querySelectorAll('[data-testid=v4-composer-input] [contenteditable=true], [contenteditable=true][data-testid=v4-composer-input]')].find(visible),
+      command: '/',
+      menu: () => {
+        const store = document.querySelector('[data-testid=plugin-store-sidebar-open]')
+        return store?.parentElement && { list: store.parentElement, like: store }
+      },
+      rail: '[data-testid=sidebar]',
+      label: '2Cmd', // its menu items show the icon and a name
+    },
+  }
+  const host = HOSTS[config.host ?? 'codex']
+
   const arrange = (box, root) => {
-    const parts = unfit.has(box) ? undefined : partsOf(box)
+    const parts = unfit.has(box) ? undefined : host.parts(box)
     if (!parts) return box.removeAttribute('data-twocmd')
     // Reading sizes applies each step at once, before anything is painted, so a bad layout never shows.
-    box.setAttribute('data-twocmd', 'on')
-    box.style.setProperty('--twocmd-spare', '0px') // measured without the last result, so it cannot jump back and forth
-    box.style.setProperty('--twocmd-spare', `${spare(root)}px`)
-    if (fits(box, parts)) return undefined
+    box.setAttribute('data-twocmd', host.flag)
+    if (host.spare) {
+      box.style.setProperty('--twocmd-spare', '0px') // measured without the last result, so it cannot jump back and forth
+      box.style.setProperty('--twocmd-spare', `${spare(root)}px`)
+    }
+    if (inRow(box, parts) && below(box, host.moved(box))) return undefined
     unfit.add(box)
     return box.removeAttribute('data-twocmd')
   }
@@ -83,10 +142,10 @@
 
   // Puts text in the message box without sending it. The draft is only looked at here and never leaves the page.
   function put(root, text, commands) {
-    const editor = [...root.querySelectorAll('[data-codex-composer][contenteditable=true]')].find(visible)
+    const editor = host.editor(root)
     if (!editor) return false
     editor.focus()
-    if (!text.startsWith('$')) return document.execCommand('insertText', false, text)
+    if (!text.startsWith(host.command)) return document.execCommand('insertText', false, text)
     const draft = editor.textContent.trimStart()
     if (draft.startsWith(text)) return true
     const first = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT).nextNode()
@@ -138,7 +197,7 @@
       const labels = { copy: t.copy, review: t.review, audit: t.audit }
       const tips = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
       const modeTips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
-      const commands = state.buttons.map(item => item.text).filter(text => text?.startsWith('$'))
+      const commands = state.buttons.map(item => item.text).filter(text => text?.startsWith(host.command))
       const use = item => (item.kind === 'copy'
         ? ask('copy', { id }).then(() => say(t.copied), () => say(t.settingsFailed))
         : say(put(root, item.text, commands) ? t.filled : t.voiceInsert))
@@ -163,8 +222,7 @@
   }
 
   function place(root, box) {
-    // Absent on the new-conversation page, where there is nothing to switch yet.
-    const id = root.querySelector('[data-above-composer-conversation-id]')?.getAttribute('data-above-composer-conversation-id')
+    const id = host.id(root)
     let panel = panels.get(root)
     if (panel && panel.id !== id) {
       panel.node.remove()
@@ -183,7 +241,7 @@
   // Codex's own background, as a solid colour, whatever way it is written.
   function colours() {
     const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
-    for (let node = document.querySelector('[data-app-navigation-rail]') ?? document.body; node; node = node.parentElement) {
+    for (let node = document.querySelector(host.rail) ?? document.body; node; node = node.parentElement) {
       canvas.clearRect(0, 0, 1, 1)
       canvas.fillStyle = getComputedStyle(node).backgroundColor
       canvas.fillRect(0, 0, 1, 1)
@@ -262,15 +320,19 @@
   }
 
   function addMenuButton() {
-    const list = document.querySelector('nav[data-app-navigation-rail]')?.firstElementChild
-    const like = list && [...list.children].filter(node => node.tagName === 'BUTTON' && !node.hasAttribute('data-twocmd-menu')).at(-1)
+    const { list, like } = host.menu() ?? {}
     if (!like || list.querySelector('[data-twocmd-menu]')) return
     // Same classes and look as the button before it.
     const item = el('button', { type: 'button', className: like.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: openSettings })
-    for (const name of ['data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size']) if (like.hasAttribute(name)) item.setAttribute(name, like.getAttribute(name))
-    const inner = el('span', { className: like.firstElementChild?.className ?? '' })
-    inner.innerHTML = ICON
-    item.append(inner)
+    for (const name of ['data-slot', 'data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size']) if (like.hasAttribute(name)) item.setAttribute(name, like.getAttribute(name))
+    if (host.label) {
+      item.innerHTML = ICON.replace('aria-hidden', `class="${like.querySelector('svg')?.getAttribute('class') ?? ''}" aria-hidden`)
+      item.append(host.label)
+    } else {
+      const inner = el('span', { className: like.firstElementChild?.className ?? '' })
+      inner.innerHTML = ICON
+      item.append(inner)
+    }
     like.after(item)
   }
 
@@ -282,9 +344,8 @@
       panels.delete(root)
     }
     addMenuButton()
-    for (const box of document.querySelectorAll('[data-composer-surface-variant][data-composer-layout]')) {
-      const root = box.closest('[data-composer-placement]')
-      if (!root || !visible(box) || !box.querySelector('[data-codex-composer]')) continue
+    for (const { box, root } of host.boxes()) {
+      if (!visible(box)) continue
       place(root, box)
       arrange(box, root)
     }
@@ -302,9 +363,9 @@
   async function start() {
     ({ t, pack } = await ask('start'))
     document.head.append(el('style', {}, config.css))
-    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-composer-layout', 'data-above-composer-conversation-id'] })
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: host.watch })
     addEventListener('resize', () => {
-      for (const box of document.querySelectorAll('[data-composer-surface-variant]')) unfit.delete(box)
+      for (const { box } of host.boxes()) unfit.delete(box)
       later()
     })
     setInterval(() => {

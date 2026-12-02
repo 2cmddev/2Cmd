@@ -1,0 +1,10 @@
+/* ZCode layout: only moves ZCode's own parts. Every rule needs data-twocmd=zcode, which codex/page.js removes when the result does not fit. */
+[data-twocmd=zcode]{flex-direction:row!important;align-items:flex-end!important;gap:4px!important;padding:6px 8px!important;overflow:visible!important;margin-bottom:30px!important}
+[data-twocmd=zcode]>:has(>[data-composer-leading-actions]){display:contents!important}
+[data-twocmd=zcode] [data-composer-leading-actions]{order:0;flex:0 0 auto!important}
+[data-twocmd=zcode]>*>.relative{order:1;flex:1 1 0!important;min-width:60px;align-self:center}
+[data-twocmd=zcode]>*>.relative,[data-twocmd=zcode]>*>.relative>.relative,[data-twocmd=zcode] [contenteditable=true]{min-height:28px!important}
+[data-twocmd=zcode] [contenteditable=true]{padding-top:4px!important;padding-bottom:4px!important}
+[data-twocmd=zcode] [data-composer-trailing-actions]{order:2;margin:0!important}
+[data-twocmd=zcode] [data-testid=chat-mode-select-trigger]{position:absolute!important;top:calc(100% + 2px)!important;left:8px!important}
+[data-twocmd=zcode] span:has(>[data-testid=chat-model-select-trigger]){position:absolute!important;top:calc(100% + 2px)!important;right:8px!important}
