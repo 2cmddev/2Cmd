@@ -18,6 +18,16 @@
 
 `/2cmd off` 停用 / turns it off · `/2cmd-review` 审查改动 / reviews a change · `/2cmd-audit` 全项目审查 / reviews the whole project
 
+## 实测 / Measured
+
+同一个模型（Opus 5.5）、同样 44 个编程任务，和不装插件相比 / Same model, same 44 coding tasks, against no plugin:
+
+| 代码行数 / Code | 输出 Token / Output tokens | 花费 / Cost | 用时 / Time | 隐藏检查 / Hidden checks |
+|--:|--:|--:|--:|--:|
+| **−62%** | **−54%** | **−35%** | **−48%** | **100%**（不装插件 96% / no plugin 96%） |
+
+例子和测法 / Examples and method：[docs/showcase.md](docs/showcase.md)
+
 正在开发，还没有正式发布。 / In development, not released yet.
 
 [MIT](LICENSE)
