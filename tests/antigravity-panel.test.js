@@ -54,7 +54,8 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
   assert.equal(panel.mimeType, 'text/html;profile=mcp-app');
   const tools = (await rpc('tools/list')).result.tools;
   assert.deepEqual(tools.find(tool => tool.name === 'panel')._meta['com.google.antigravity/ui'].entrypoints, [{ type: 'aux_pane', title: '2Cmd' }]);
-  assert.ok(tools.every(tool => tool._meta.ui.visibility.join() === 'app'), 'the model never sees these tools');
+  assert.equal(tools.find(tool => tool.name === 'answer')._meta.ui.visibility.join(), 'app', 'the model never sees the data tool');
+  assert.equal(tools.find(tool => tool.name === 'panel')._meta.ui.visibility, undefined, 'the side-pane menu lists only tools the model can see');
 
   const { connect } = await import('../codex/pipe.mjs');
   const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-sandbox', `--user-data-dir=${path.join(home, 'profile')}`, '--window-size=500,700', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });

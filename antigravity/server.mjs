@@ -62,9 +62,10 @@ const page = () => readFileSync(new URL('./panel.html', import.meta.url), 'utf8'
 const hints = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
 const TOOLS = [
   {
-    name: 'panel', title: '2Cmd', description: 'Opens the 2Cmd panel in the side pane. For the person, not for the model.',
-    annotations: hints, inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    _meta: { ui: { resourceUri: URI, visibility: ['app'] }, 'com.google.antigravity/ui': { entrypoints: [{ type: 'aux_pane', title: '2Cmd' }] } },
+    // Visible to the model as well: Antigravity's side-pane menu does not list an app-only tool.
+    name: 'panel', title: '2Cmd', description: 'Opens the 2Cmd panel in the side pane. Call it only when the user asks to open or show the 2Cmd panel.',
+    annotations: { ...hints, readOnlyHint: true }, inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    _meta: { ui: { resourceUri: URI }, 'com.google.antigravity/ui': { entrypoints: [{ type: 'aux_pane', title: '2Cmd' }] } },
   },
   {
     name: 'answer', title: '2Cmd panel', description: 'Internal to the 2Cmd side panel; do not call it.',
