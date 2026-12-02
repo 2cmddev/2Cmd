@@ -11,9 +11,9 @@ Display this scoreboard when invoked. One-shot: do NOT change mode, write flag
 files, or persist anything.
 
 The figures are 2Cmd's agentic benchmark: headless Claude Code (Opus 5.5,
-default effort) on 32 tasks (bug fixes, security and privacy cases, changes that
-must reach every caller, small apps), 3 runs each, against the same agent
-without the skill. 18 of the tasks have hidden checks for correctness and
+default effort) on 44 tasks (feature tickets in a real FastAPI + React repo,
+bug fixes, security and privacy cases, changes that must reach every caller,
+small apps), 3 runs each, against the same agent without the skill. 18 of the tasks have hidden checks for correctness and
 safety. Each figure is the geometric mean of the per-task medians. They are
 measured, not computed from the current repo.
 Source: `benchmarks/results/2026-12-02-agentic-2cmd.md`.
@@ -26,13 +26,13 @@ Render plain ASCII bars. The bar length shows 2cmd as a share of the
 no-skill baseline; the label carries the exact figure:
 
 ```
-  2cmd gain           benchmark · 32 tasks × 3 runs · Opus 5.5
+  2cmd gain           benchmark · 44 tasks × 3 runs · Opus 5.5
 
   no-skill        ████████████████████  100%
-  Lines of code   ████████············   42%   ▼ 58%
-  Output tokens   ██████████··········   50%   ▼ 50%
-  Cost            ██████████████······   70%   ▼ 30%
-  Time            ███████████·········   56%   ▼ 44%
+  Lines of code   ████████············   38%   ▼ 62%
+  Output tokens   █████████···········   46%   ▼ 54%
+  Cost            █████████████·······   65%   ▼ 35%
+  Time            ██████████··········   52%   ▼ 48%
   Hidden checks passed   100%  (no-skill 96%)
 
   This repo:  /2cmd-debt  (shortcuts you deferred)
