@@ -126,8 +126,6 @@ agy plugin install https://github.com/2cmddev/2Cmd
 
 The same install covers the Antigravity app, CLI and IDE. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json): the six skills, called as slash commands such as `/2cmd-review`, and two hooks from [`hooks.json`](hooks.json) (`SessionStart` and `PreInvocation`, through `hooks/2cmd-antigravity.js`). They start each conversation at the default level and switch it with `/2cmd ultra`, `/2cmd off` and so on. Antigravity keeps every added rule in the conversation, so the rules go in only at the start and when the level changes. The level is kept per conversation in `~/.gemini/2cmd`. No hook reaches subagents, so they do not get the rules. `node` must be on PATH.
 
-In the Antigravity app (2.34+) the same plugin adds a **2Cmd** side panel through [`mcp_config.json`](mcp_config.json) (`antigravity/`): open it from the side panel's **+** menu or **Plugins**. It shows the four levels, cost, tokens, cache hit rate and AI time read from the conversation's local record, and Copy, Review, Audit and Board. A level picked there applies with your next message. Review and Audit send their command at once, since Antigravity cannot leave text in the box. The panel shows the conversation you last sent a message in.
-
 ## Hermes Agent
 
 ```bash
