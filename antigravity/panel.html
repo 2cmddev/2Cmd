@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2Cmd</title>
+<style>
+/*CSS*/
+:root{color-scheme:light dark}
+body{margin:0;padding:10px;background:transparent;color:var(--color-text-primary,light-dark(#1a1a1a,#ececec));font:13px/1.5 var(--font-sans,system-ui,sans-serif)}
+.twocmd-panel{margin:0}
+.twocmd-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+.twocmd-stats>div:nth-child(3){padding-left:0;border-left:0}
+.twocmd-hint{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<section class="twocmd twocmd-panel" id="panel" aria-label="2Cmd"><small role="status" id="status"></small></section>
+<script>
+// The panel talks to its own MCP server (antigravity/server.mjs) through Antigravity, using MCP Apps messages.
+const MODES = ['lite', 'full', 'ultra', 'scout']
+// shortcut: this one line is in three languages only; the rest comes from the 11 language packs.
+const LATEST = { 'zh-Hans': '显示的是最近发过消息的对话', 'zh-Hant': '顯示的是最近傳送過訊息的對話', en: 'Showing the conversation with the latest message' }
+// Antigravity can only send a message from here, not leave it in the box, so these buttons say so.
+const SENDS = {
+  review: { 'zh-Hans': '马上发送：审查这次改动，会用 Token', 'zh-Hant': '馬上傳送：審查這次改動，會用 Token', en: 'Sends now: review this change; uses tokens' },
+  audit: { 'zh-Hans': '马上发送：审查整个项目，较费 Token', 'zh-Hant': '馬上傳送：審查整個專案，較費 Token', en: 'Sends now: audit the whole project; uses more tokens' },
+  prompt: { 'zh-Hans': '马上发送', 'zh-Hant': '馬上傳送', en: 'Sends now' },
+}
+const waiting = new Map()
+let next = 0, t, pack, state, latest = false, note = '', noteTimer, busy = 0
+
+const post = message => window.parent.postMessage({ jsonrpc: '2.0', ...message }, '*')
+const ask = (method, params) => new Promise((resolve, reject) => {
+  const id = ++next
+  const timer = setTimeout(() => { waiting.delete(id); reject(new Error('timeout')) }, 15000)
+  waiting.set(id, { resolve, reject, timer })
+  post({ id, method, params })
+})
+async function server(request) {
+  const reply = await ask('tools/call', { name: 'answer', arguments: { request: { language: navigator.language, ...request } } })
+  if (reply?.isError || !reply?.structuredContent) throw new Error('2cmd')
+  return reply.structuredContent
+}
+
+window.addEventListener('message', (event) => {
+  if (event.source !== window.parent || event.data?.jsonrpc !== '2.0') return
+  const { id, method, params, result, error } = event.data
+  if (method === undefined) {
+    const request = waiting.get(id)
+    if (!request) return
+    waiting.delete(id)
+    clearTimeout(request.timer)
+    return error ? request.reject(new Error('2cmd')) : request.resolve(result)
+  }
+  if (method === 'ui/notifications/host-context-changed') theme(params)
+  if (id !== undefined) post(method === 'ping' || method === 'ui/resource-teardown' ? { id, result: {} } : { id, error: { code: -32601, message: 'Method not found' } })
+})
+
+function theme(context) {
+  if (context?.theme === 'light' || context?.theme === 'dark') document.documentElement.style.colorScheme = context.theme
+  for (const [name, value] of Object.entries(context?.styles?.variables ?? {})) if (name.startsWith('--') && typeof value === 'string') document.documentElement.style.setProperty(name, value)
+}
+
+const el = (tag, props = {}, ...children) => {
+  const node = document.createElement(tag)
+  for (const [key, value] of Object.entries(props)) {
+    if (value === undefined || value === false) continue
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value)
+    else if (key in node && !key.includes('-')) node[key] = value
+    else node.setAttribute(key, value)
+  }
+  node.append(...children.filter(child => child !== undefined && child !== false && child !== ''))
+  return node
+}
+const button = (label, tip, onclick, more) => el('button', { type: 'button', 'data-tip': tip, 'aria-description': tip, onclick, ...more }, label)
+const say = (text) => { note = text; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note = ''; draw() }, 3000); draw() }
+
+async function refresh() {
+  const reply = await server({ op: 'state' })
+  state = reply.none ? undefined : reply.result
+  latest = Boolean(reply.latest)
+  draw()
+}
+const act = async (request, done) => {
+  busy++
+  try { await server(request); if (done) say(done) } catch { say(t.saveFail) } finally { busy--; refresh().catch(() => {}) }
+}
+// Review, Audit and custom buttons send their text to the conversation; the person pressed them.
+const send = item => ask('ui/message', { role: 'user', content: [{ type: 'text', text: item.text }] }).catch(() => say(t.settingsFailed))
+
+function draw() {
+  const panel = document.getElementById('panel')
+  if (!t) return
+  if (!state) return panel.replaceChildren(el('small', { role: 'status' }, note || t.waiting))
+  const focused = panel.contains(document.activeElement) ? document.activeElement.dataset.key : undefined
+  const mode = state.pending ?? state.mode
+  const live = !state.pending
+  const status = note || (state.mode ? (live ? '' : t.pending) : t.waiting)
+  const tips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
+  const labels = { copy: t.copy, review: t.review, audit: t.audit }
+  const tip = item => (item.kind === 'copy' ? t.tipCopy : `${(SENDS[item.kind][pack] ?? SENDS[item.kind].en)}${item.kind === 'prompt' ? `: ${item.text.slice(0, 80)}` : ''}`)
+  const use = item => (item.kind === 'copy' ? act({ op: 'copy' }, t.copied) : send(item))
+  panel.replaceChildren(
+    el('div', { className: 'twocmd-bar' },
+      mode === 'off'
+        ? button(t.turnOn, t.tipOn, () => act({ op: 'mode', mode: state.resume }), { 'data-key': 'power' })
+        : button(t.turnOff, t.tipOff, () => act({ op: 'mode', mode: 'off' }), { 'data-key': 'power' }),
+      el('div', { className: 'twocmd-modes', role: 'group', 'aria-label': t.mode }, ...MODES.map(m => button(t[m], tips[m], () => m !== mode && act({ op: 'mode', mode: m }),
+        { className: 'twocmd-mode', 'data-key': m, 'data-mode': m, 'data-live': String(live), 'aria-pressed': String(m === mode) })))),
+    el('div', { className: 'twocmd-bar' },
+      ...state.buttons.flatMap((item, i) => (item.kind === 'none' ? [] : [button(item.kind === 'prompt' ? item.label : labels[item.kind], tip(item), () => use(item), { 'data-key': `b${i}` })])),
+      button(t.board, t.tipBoard, () => act({ op: 'board' }), { 'data-key': 'board' })),
+    el('small', { className: 'twocmd-note', role: 'status', title: status }, status),
+    el('div', { className: 'twocmd-stats' }, ...state.cells.map(([label, value, sub]) => el('div', {}, el('small', {}, label), el('strong', {}, value), el('small', { title: sub }, sub || ' ')))),
+    latest && el('small', { className: 'twocmd-hint' }, LATEST[pack] ?? LATEST.en))
+  if (focused) panel.querySelector(`[data-key="${focused}"]`)?.focus()
+}
+
+ask('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: '2cmd', version: '0.0.1' }, appCapabilities: {} }).then(async (result) => {
+  theme(result?.hostContext)
+  post({ method: 'ui/notifications/initialized' })
+  ;({ result: { t, pack } } = await server({ op: 'start' }))
+  draw()
+  await refresh().catch(() => {})
+  setInterval(() => { if (document.visibilityState === 'visible' && busy === 0) refresh().catch(() => {}) }, 2000)
+}, () => { document.getElementById('status').textContent = '2Cmd: could not connect' })
+</script>
+</body>
+</html>
