@@ -484,11 +484,8 @@ export const register: Register = (on, options) => {
     const { Box, Text, Button } = $.ui.resolve(e)
     // bodyColumns counts terminal cells; a graphical surface draws Buttons wider than their cells, so a row sized to it wraps there.
     const width = e.surface === 'terminal' ? e.props.bodyColumns : undefined
-    // 桌面端：用宿主自己的输入框边框颜色和圆角，和下面的输入框统一，不自己定颜色。
-    const frame = (tree: NonNullable<typeof below>) => (e.surface === 'desktop'
-      ? <Box flexDirection="column" borderStyle="round" borderColor="promptBorder" paddingX={1}>{tree}</Box>
-      : tree)
-    const stack = (mine: NonNullable<typeof below>) => frame(below ? <Box flexDirection="column">{mine}{below}</Box> : mine)
+    // No frame of our own: on the desktop the host already draws one around this area, and a second looked doubled.
+    const stack = (mine: NonNullable<typeof below>) => (below ? <Box flexDirection="column">{mine}{below}</Box> : mine)
 
     // 桌面端自己决定说明卡片的位置和宽度，不占行；下面的定位只用于其他界面，并为它们预留两行。
     // 未选中的档位悬停时显示自己的颜色，和滑块一样半透明（80）；选中的不加，免得盖住条纹。终端里悬停本来就会反色。

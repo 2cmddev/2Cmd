@@ -40,6 +40,8 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   })
   const props = { hasSurvey: false, isWorking: false, maxRows: 12, bodyColumns: 100, scroll: { offset: 0, bodyRows: 12 }, view: {} }
   const ui = await $.ui.mount({ plugin: '2cmd', surface: 'desktop', component: 'AbovePrompt', props })
+  // The desktop draws its own frame around this area; a second one of ours looked doubled.
+  expect((await ui.findAll({ type: 'Box' })).some((box: any) => box.props.borderStyle)).toBe(false)
   const check = async (ids: string[]) => {
     expect((await ui.findAll({ type: 'Button' })).length).toBe(ids.length)
     // find() 不返回元素自己的 hover，只有 children 里的完整元素才有。

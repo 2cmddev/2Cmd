@@ -115,7 +115,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 
 - [x] 正式 logo（2026-12-01 用户选了 A，由临时的 G4 精修而来）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 和 `codex/page.js` 的菜单小图标用同一个图形，改图标时三处一起改，再重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128，圆角外透明），并运行 `node --no-warnings dsh/build.mjs`。另外比较过的方向：B 双军衔 `>>`（像快进键）、C 一笔 2⌘（像 e2，小尺寸糊）、D `[2]>`（太挤）。
 - [x] 2026-12-02 第一次测了 2Cmd 本身（Opus 5.5，3 遍，32 个任务）：代码 42%、输出 Token 50%、花费 70%、用时 56%，隐藏检查 100%（不装插件 96%）。结果在 `benchmarks/results/2026-12-02-agentic-2cmd.md`，`2cmd-gain` 和它的几份副本已换成新数字。还没测：12 个模板任务（本机没有 FastAPI 模板，要下载，先问用户）、vibe-md2html（不装插件那组在这台机器上会卡住）。真实使用的前后对比用 `scripts/measure.mjs`，用一两周后再跑。
-- [ ] 在真实的 Claude 桌面端看一下 promptBorder 边框的效果。
+- [x] 桌面端面板外的 promptBorder 边框：2026-12-02 用户在真机上看到和宿主自己的框叠成两层，不好看，已去掉。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。
 - [ ] README（开发阶段先不做）：现在是简短版，以后按 2Cmd 的定位写完整版。正式发布前，安装、DSH 和语音说明要补回来。
 - [ ] `2cmddev/2Cmd` 目前是私有仓库。正式 logo 定稿后，先问用户再公开。公开前要再检查一遍完整的提交历史：早期提交里还有以前的项目名和维护者的其他产品名，需要先清理。清理要强制推送，先问用户。待办里的产品计划也要先移出仓库。
