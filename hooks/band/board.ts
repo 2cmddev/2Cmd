@@ -4,7 +4,7 @@
 import { fill } from './i18n'
 import type { Locale, Strings } from './i18n'
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logo'
-import { DEFAULT_BUTTONS, MAX_LABEL, buttonKinds } from './buttons'
+import { COMMANDS, DEFAULT_BUTTONS, MAX_LABEL, buttonKinds } from './buttons'
 import type { Host, PanelButton } from './buttons'
 
 export const duration = (minutes: number) =>
@@ -91,26 +91,26 @@ export function tasksFrom(text: string): Task[] {
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const day = (ms: number) => {
-  const d = new Date(ms)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
 
 // Project colours, in sidebar order; the share card carries a gradient for each.
 const PALETTE = ['#5fe08a', '#7c8cff', '#2fd4c0', '#ff8a3d', '#ff6fb5', '#ffd166', '#4cc3ff', '#b26bff']
 
 const LIGHT = 'color-scheme:light;--bg:#f5f5f3;--panel:#fff;--card:#fff;--line:#ebeae6;--line2:#dedcd6;--text:#1d1c1a;--muted:#77756f;--faint:#a9a7a0;--track:#f2f1ed;--segOn:#fff;--tip:#1d1c1a;--tipText:#fff;--ok:#2f7d3b;--okbg:#e8f5e9;--bad:#b4401b;--badbg:#fcebe4;--warn:#946200;--warnbg:#fbf2d7;--nonebg:#f2f1ed;--empty:#eeede9;--tint:.12;--glow:.45;--shadow:0 1px 2px rgba(25,25,15,.05)'
-const MONO_CSS = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace'
+// Windows has none of the Mac fonts: without its own names it falls back to a serif monospace and SimSun.
+const MONO_CSS = '"JetBrains Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Cascadia Mono","Cascadia Code",Consolas,"Microsoft YaHei UI",monospace'
+const SANS_CSS = 'Inter,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",Roboto,"Noto Sans CJK SC",sans-serif'
 
 // Dark is the default; light (chosen, or the system's when "system" is chosen) keeps the same layout.
 const CSS = `:root{color-scheme:dark;--bg:#060606;--panel:#0c0c0c;--card:linear-gradient(180deg,#0f0f0f,#090909);--line:#1c1c1b;--line2:#262624;--text:#f3f2ee;--muted:#8d8b84;--faint:#5e5c55;--track:#141413;--segOn:#1f1f1d;--tip:#050505;--tipText:#f3f2ee;--ok:#5fe08a;--okbg:#122016;--bad:#ff6b5b;--badbg:#2a1210;--warn:#f1c96b;--warnbg:#2a2412;--nonebg:#161615;--empty:#151514;--tint:.2;--glow:1;--shadow:inset 0 1px 0 rgba(255,255,255,.035),0 20px 50px rgba(0,0,0,.35)}
 :root[data-theme=light]{${LIGHT}}
 @media (prefers-color-scheme:light){:root[data-theme=system]{${LIGHT}}}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font:14px/1.5 ${SANS_CSS};-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html{scrollbar-color:var(--line2) transparent;scrollbar-width:thin}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:3px solid var(--bg)}
 .num{font-family:${MONO_CSS};font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
-.side{border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+.side{border-right:1px solid var(--line);padding:24px 16px 14px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:hidden}
+#projects{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -6px;padding:0 6px}
 .brand{display:flex;align-items:center;gap:10px;font:600 15px/1 ${MONO_CSS};padding:0 10px 24px}
 .logo{width:28px;height:28px;flex:none}.logo svg{width:100%;height:100%;display:block}
 .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:6px 10px}
@@ -119,7 +119,7 @@ const CSS = `:root{color-scheme:dark;--bg:#060606;--panel:#0c0c0c;--card:linear-
 .nav-item:hover,.nav-item.on{background:var(--track);color:var(--text)}
 .nav-item .n{font:12px ${MONO_CSS};color:var(--faint)}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
-.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint);padding:12px 2px 0 10px;border-top:1px solid var(--line)}.foot-text{flex:1;min-width:0}.foot-sep{width:1px;align-self:stretch;margin:4px 0;background:var(--line)}
+.side-foot{flex:none;margin-top:8px;display:flex;align-items:center;gap:8px;padding:10px 0 0;border-top:1px solid var(--line)}.side-foot .nav-item{flex:1;min-width:0}.side-foot .theme{margin-left:auto}
 .theme{display:grid;place-items:center;width:34px;height:34px;flex:none;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.theme:hover{background:var(--track);color:var(--text)}.theme svg{display:none}.theme[data-choice=system] .i-system,.theme[data-choice=light] .i-light,.theme[data-choice=dark] .i-dark{display:block}
 main{padding:26px 32px 56px;min-width:0;max-width:1400px;width:100%;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
@@ -180,11 +180,19 @@ footer{color:var(--faint);font-size:12px;margin-top:22px}
 dialog{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--panel);color:var(--text);box-shadow:0 24px 70px rgba(0,0,0,.4);width:min(840px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.dlg-actions{display:flex;gap:8px}.btn-open{margin-top:8px}.btn-help{margin:0 0 14px;color:var(--muted);font-size:13px}.btn-row{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:start;margin-bottom:12px}.btn-row b{padding-top:8px;font-size:13px}.btn-row input,.btn-row textarea{grid-column:2}#btn-dialog select,#btn-dialog input,#btn-dialog textarea{box-sizing:border-box;width:100%;border:1px solid var(--line2);background:var(--track);color:var(--text);font:inherit;font-size:13px;padding:8px 10px;border-radius:10px}#btn-command{margin-top:6px;font-family:monospace;resize:vertical}.btn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}.btn-foot .btn:disabled{opacity:.5;cursor:default}.dlg-body{padding:18px}.dlg-body svg{width:100%;height:auto;display:block;border-radius:12px}
+.dlg-actions{display:flex;gap:8px}.btn-help{margin:0 0 14px;color:var(--muted);font-size:13px}
+.btn-head,.btn-row{display:grid;grid-template-columns:64px minmax(140px,200px) minmax(90px,130px) minmax(0,1fr);gap:8px;align-items:center}.btn-head{color:var(--faint);font-size:12px;margin-bottom:6px}.btn-row{margin-bottom:10px}.btn-row b{font-size:13px;font-weight:600}
+#btn-dialog select,#btn-dialog input,#btn-dialog textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line2);background-color:var(--track);color:var(--text);font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;outline:0}
+#btn-dialog input:focus,#btn-dialog select:focus,#btn-dialog textarea:focus{border-color:var(--faint)}#btn-dialog input:disabled{opacity:.45}
+#btn-dialog select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d8b84' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+#btn-dialog option{background:var(--panel);color:var(--text)}
+.btn:focus:not(:focus-visible){outline:none}.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}.btn.primary:hover{opacity:.9}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--tip);color:var(--tipText);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:10}
+@media (max-width:640px){.btn-head{display:none}.btn-row{grid-template-columns:1fr 1fr}.btn-row b{grid-column:1/-1}}#btn-command{margin-top:6px;font-family:monospace;resize:vertical}.btn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}.btn-foot .btn:disabled{opacity:.5;cursor:default}.dlg-body{padding:18px}.dlg-body svg{width:100%;height:auto;display:block;border-radius:12px}
 @media (max-width:1360px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}
-.side-label,.foot-text,.foot-sep{display:none}.side-foot{margin:0 0 0 auto;padding:0;border:0}.brand{padding:2px 10px}#projects{display:flex;gap:4px;flex-wrap:wrap}.nav-item{width:auto}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;overflow:visible;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}
+.side-label{display:none}.side-foot{margin:0 0 0 auto;padding:0;border:0}.side-foot .nav-item{flex:none}#projects{overflow:visible;margin:0;padding:0}.brand{padding:2px 10px}#projects{display:flex;gap:4px;flex-wrap:wrap}.nav-item{width:auto}
 main{padding:16px}.search{width:160px}.big{font-size:32px}}
 @media (max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.top .actions{width:100%;justify-content:space-between}.list-head{flex-wrap:wrap}.search{width:100%}}`
 
@@ -497,37 +505,60 @@ const APP = `(function () {
   if (D.panel) (function () {
     var P = D.panel, rows = byId('btn-rows'), out = byId('btn-command'), note = byId('btn-note')
     var KIND = { copy: T.btnCopy, review: T.btnReview, audit: T.btnAudit, tool: T.btnTool, prompt: T.btnCustom, none: T.btnNone }
+    // Every button shows a name and a command; a built-in one fills them in, and editing either makes it custom.
+    function preset(k) { return { name: P.labels[k] || '', text: P.texts[k] || '' } }
     function draw(list) {
       rows.textContent = ''
       list.forEach(function (b, i) {
-        var row = h('div', 'btn-row'), select = h('select'), name = h('input'), text = h('textarea')
+        var row = h('div', 'btn-row'), select = h('select'), name = h('input'), text = h('input')
         row.append(h('b', '', F(T.btnSlot, { n: i + 1 })), select, name, text)
         P.kinds.forEach(function (k) { var o = h('option', '', KIND[k]); o.value = k; select.append(o) })
-        select.value = b.kind; name.value = b.label || ''; text.value = b.text || ''
-        name.placeholder = T.btnName; name.maxLength = P.maxLabel; text.placeholder = T.btnText; text.rows = 2
+        var first = b.kind === 'prompt' ? { name: b.label || '', text: b.text || '' } : preset(b.kind)
+        select.value = b.kind; name.value = first.name; text.value = first.text
+        name.maxLength = P.maxLabel; name.placeholder = T.btnName; text.placeholder = T.btnText
         select.setAttribute('aria-label', F(T.btnSlot, { n: i + 1 })); name.setAttribute('aria-label', T.btnName); text.setAttribute('aria-label', T.btnText)
-        function sync() { var custom = select.value === 'prompt'; name.hidden = !custom; text.hidden = !custom; update() }
-        select.addEventListener('change', sync); name.addEventListener('input', update); text.addEventListener('input', update)
-        rows.append(row); sync()
+        function lock() {
+          var k = select.value
+          name.disabled = k === 'copy' || k === 'none'; text.disabled = name.disabled
+          if (k === 'copy') { text.value = ''; text.placeholder = T.tipCopy } else text.placeholder = T.btnText
+          if (k === 'none') { name.value = ''; text.value = '' }
+        }
+        select.addEventListener('change', function () {
+          if (select.value !== 'prompt') { var p = preset(select.value); name.value = p.name; text.value = p.text }
+          lock(); update()
+        })
+        function edited() {
+          var k = select.value, p = preset(k)
+          if (k !== 'prompt' && k in P.texts && (name.value !== p.name || text.value !== p.text)) select.value = 'prompt'
+          update()
+        }
+        name.addEventListener('input', edited); text.addEventListener('input', edited)
+        rows.append(row); lock()
       })
+      update()
     }
     function read() {
       return Array.prototype.map.call(rows.children, function (row) {
-        var k = row.querySelector('select').value
-        return k === 'prompt' ? { kind: k, label: row.querySelector('input').value.trim(), text: row.querySelector('textarea').value.trim() } : { kind: k }
+        var k = row.querySelector('select').value, f = row.querySelectorAll('input')
+        return k === 'prompt' ? { kind: k, label: f[0].value.trim(), text: f[1].value.trim() } : { kind: k }
       })
     }
     function update() {
       var list = read(), ok = list.every(function (b) { return b.kind !== 'prompt' || (b.label && Array.from(b.label).length <= P.maxLabel && b.text) })
       out.value = ok ? '/2cmd-buttons ' + JSON.stringify(list) : ''
       note.textContent = ok ? T.btnHow : T.btnInvalid
-      byId('btn-copy').disabled = !ok
+      byId('btn-ok').disabled = !ok
+    }
+    function toast(text) {
+      var t = h('div', 'toast', text); t.setAttribute('role', 'status'); document.body.append(t)
+      setTimeout(function () { t.remove() }, 6000)
     }
     byId('btn-open').addEventListener('click', function () { draw(P.buttons); byId('btn-dialog').showModal() })
     byId('btn-close').addEventListener('click', function () { byId('btn-dialog').close() })
     byId('btn-reset').addEventListener('click', function () { draw(P.defaults) })
-    byId('btn-copy').addEventListener('click', function () {
-      function done() { note.textContent = T.btnCopied + ' · ' + T.btnHow }
+    // OK copies the command and closes; the page cannot save, so the person pastes the command into the host.
+    byId('btn-ok').addEventListener('click', function () {
+      function done() { byId('btn-dialog').close(); toast(T.btnDone) }
       out.select()
       if (navigator.clipboard) navigator.clipboard.writeText(out.value).then(done, function () { document.execCommand('copy') && done() })
       else if (document.execCommand('copy')) done()
@@ -559,8 +590,8 @@ const APP = `(function () {
 
 // The share card stays dark in both themes: an image for X or LinkedIn, not part of the page's look.
 // The page fills its numbers and stream; the logo symbol joins it when the card is saved.
-const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-const MONO = "'JetBrains Mono', ui-monospace, Menlo, monospace"
+const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', Roboto, sans-serif"
+const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, monospace"
 const cardStat = (y: number, label: string, id: string) =>
   `<text x="760" y="${y}" font-size="20" fill="#8d8b84">${label}</text><text id="${id}" x="1128" y="${y}" text-anchor="end" font-family="${MONO}" font-size="30" fill="#f3f2ee"></text>`
 const card = (t: Strings) => `<svg id="card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="${SANS}">
@@ -586,14 +617,14 @@ const FAVICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www
 const SEARCH_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
 export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 'lang' | 't'>, currency?: string, panel?: { host: Host; buttons: PanelButton[] }): string {
-  const settings = panel && { ...panel, kinds: buttonKinds(panel.host), defaults: DEFAULT_BUTTONS, maxLabel: MAX_LABEL }
+  const settings = panel && { ...panel, kinds: buttonKinds(panel.host), defaults: DEFAULT_BUTTONS, maxLabel: MAX_LABEL, labels: { copy: t.copy, review: t.review, audit: t.audit, tool: t.toolReview }, texts: COMMANDS[panel.host] }
   const days = (n: number) => fill(t.days, { n })
   const seg = (attr: string, items: [string, string][], on: string) =>
     items.map(([value, label]) => `<button type="button" data-${attr}="${value}"${value === on ? ' class="on"' : ''}>${label}</button>`).join('')
   return `<!doctype html><html lang="${lang}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2Cmd · ${esc(t.board)}</title><link rel="icon" href="${FAVICON}"><style>${CSS}</style></head>
 <body><svg class="sprite" aria-hidden="true" focusable="false"><symbol id="pt-logo" viewBox="${LOGO_VIEWBOX}">${LOGO_PATHS}</symbol></svg>
 <div class="app">
-<aside class="side"><div class="brand"><span class="logo"><svg viewBox="${LOGO_VIEWBOX}" aria-hidden="true"><use href="#pt-logo"/></svg></span>2Cmd</div><div class="side-label">${esc(t.projects)}</div><nav id="projects"></nav>${settings ? `<button type="button" class="nav-item btn-open" id="btn-open">${esc(t.btnTitle)}</button>` : ''}<div class="side-foot"><div class="foot-text">${esc(t.localBoard)}<br>${esc(day(now))}</div><span class="foot-sep"></span>${THEME_BUTTON}</div></aside>
+<aside class="side"><div class="brand"><span class="logo"><svg viewBox="${LOGO_VIEWBOX}" aria-hidden="true"><use href="#pt-logo"/></svg></span>2Cmd</div><div class="side-label">${esc(t.projects)}</div><nav id="projects"></nav><div class="side-foot">${settings ? `<button type="button" class="nav-item" id="btn-open">${esc(t.btnTitle)}</button>` : ''}${THEME_BUTTON}</div></aside>
 <main>
 <div class="top"><div><div class="crumb">${esc(t.board)} / <b id="crumb"></b></div><h1 id="title"></h1><p id="subtitle"></p></div>
 <div class="actions"><div class="seg" role="group" aria-label="${esc(t.period)}">${seg('period', [['7', esc(days(7))], ['30', esc(days(30))], ['90', esc(days(90))], ['0', esc(t.all)]], '30')}</div><button type="button" class="btn" id="share">${esc(t.share)}</button></div></div>
@@ -611,7 +642,7 @@ export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 
 <footer>${esc(t.footer)}</footer>
 </main></div>
 <dialog id="share-dialog"><div class="dlg-head"><b>${esc(t.share)}</b><div class="dlg-actions"><button type="button" class="btn" id="save-png">${esc(t.savePng)}</button><button type="button" class="btn" id="save-svg">${esc(t.saveSvg)}</button><button type="button" class="btn" id="share-close">${esc(t.close)}</button></div></div><div class="dlg-body">${card(t)}</div></dialog>
-${settings ? `<dialog id="btn-dialog" aria-label="${esc(t.btnTitle)}"><div class="dlg-head"><b>${esc(t.btnTitle)}</b><div class="dlg-actions"><button type="button" class="btn" id="btn-reset">${esc(t.btnReset)}</button><button type="button" class="btn" id="btn-close">${esc(t.close)}</button></div></div><div class="dlg-body"><p class="btn-help">${esc(t.btnNote)}</p><div id="btn-rows"></div><textarea id="btn-command" readonly rows="3" aria-label="${esc(t.btnCommand)}"></textarea><div class="btn-foot"><span id="btn-note" role="status"></span><button type="button" class="btn" id="btn-copy">${esc(t.btnCommand)}</button></div></div></dialog>` : ''}
+${settings ? `<dialog id="btn-dialog" aria-label="${esc(t.btnTitle)}"><div class="dlg-head"><b>${esc(t.btnTitle)}</b><div class="dlg-actions"><button type="button" class="btn" id="btn-reset">${esc(t.btnReset)}</button><button type="button" class="btn" id="btn-close">${esc(t.close)}</button></div></div><div class="dlg-body"><p class="btn-help">${esc(t.btnNote)}</p><div class="btn-head"><span></span><span>${esc(t.btnKind)}</span><span>${esc(t.btnName)}</span><span>${esc(t.btnText)}</span></div><div id="btn-rows"></div><textarea id="btn-command" readonly rows="2" aria-label="${esc(t.btnCommand)}"></textarea><div class="btn-foot"><span id="btn-note" role="status"></span><button type="button" class="btn primary" id="btn-ok">${esc(t.btnConfirm)}</button></div></div></dialog>` : ''}
 <script type="application/json" id="board-data">${json({ now, tasks, lang, t, currency, panel: settings })}</script>
 <script>${APP}</script></body></html>`
 }

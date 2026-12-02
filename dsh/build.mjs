@@ -28,8 +28,8 @@ export async function build() {
   for (const language of LANGUAGES) {
     const pack = Object.values(await import(new URL(`../hooks/band/i18n/${language}.ts`, import.meta.url))).find(value => typeof value?.lite === 'string')
     const [measured, footer] = NOTES[language]
-    // btnHow tells Claude Code users how to paste the buttons command; DSH has a settings page instead.
-    const { btnHow, ...shared } = pack
+    // btnHow and btnDone tell Claude Code users how to paste the buttons command; DSH has a settings page instead.
+    const { btnHow, btnDone, ...shared } = pack
     strings[language] = { ...shared, ...SETTINGS[language], measured, footer }
   }
   const { get2CmdInstructions } = createRequire(import.meta.url)('../hooks/2cmd-instructions.js')
