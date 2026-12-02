@@ -9,16 +9,16 @@ The same model on the same task, once without any plugin and once with 2Cmd, com
 
 ## 总体结果 / Results
 
-| 2Cmd ÷ 不装插件 / 2Cmd ÷ no plugin | 44 个任务 / 44 tasks |
-|---|--:|
-| 代码行数 / Lines of code | **38%** |
-| 输出 Token / Output tokens | **46%** |
-| 花费 / Cost | **65%** |
-| 用时 / Time | **52%** |
-| 隐藏检查通过 / Hidden checks passed | **100%**（不装插件 96% / no plugin 96%） |
+| 2Cmd ÷ 不装插件 / 2Cmd ÷ no plugin | 全部 44 个任务 / All 44 tasks | 只看 12 个模板任务 / 12 template tasks |
+|---|--:|--:|
+| 代码行数 / Lines of code | **38%**（少 62% / −62%） | 29% |
+| 输出 Token / Output tokens | **46%**（少 54% / −54%） | 37% |
+| 花费 / Cost | **65%**（少 35% / −35%） | 54% |
+| 用时 / Time | **52%**（少 48% / −48%） | 43% |
+| 隐藏检查（代码对不对、安不安全）/ Hidden checks (correct and safe) | **100%**（不装插件 96% / no plugin 96%） | – |
 
-每个任务先取 3 遍的中位数，再对所有任务求几何平均。44 个任务里，2Cmd 有 39 个写的代码更少，没有一个更多，41 个更快。
-Median of 3 runs per task, then the geometric mean over tasks. 2Cmd wrote less code in 39 of 44 tasks and more in none; it was faster in 41.
+每个任务先取 3 遍的中位数，再对所有任务求几何平均。44 个任务里，2Cmd 有 39 个写的代码更少，没有一个更多，41 个更快。模板任务是在真实的 FastAPI + React 项目里加功能，隐藏检查不在这 12 个里。
+Median of 3 runs per task, then the geometric mean over tasks. 2Cmd wrote less code in 39 of 44 tasks and more in none; it was faster in 41. The template tasks add features to the real FastAPI + React repo; none of the hidden checks are among them.
 
 ## 例 1：日期选择器 / A date picker
 
