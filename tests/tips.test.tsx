@@ -250,3 +250,32 @@ for (const isRepo of [true, false]) {
     await ui.unmount()
   })
 }
+
+test('终端里收起时面板贴着输入框：不留提示行，也不画悬停说明；展开后都在', { options: { language: 'zh-Hans' } }, async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  on('env.get', ($, e) => ({ value: e.name === 'HOME' ? '/home/u' : undefined }))
+  on('session.id', () => ({ value: 's1' }))
+  on('session.turns', () => ({ value: 1 }))
+  on('session.usage', () => ({ value: { startedAt: 0, cost: { usd: 0 } } }) as never)
+  on('fs.exists', () => ({ value: false }))
+  on('fs.list', () => ({ value: [] }))
+  on('process.run', () => ({ value: { exitCode: 1, stdout: '', stderr: '' } }) as never)
+  on('fs.read', () => ({ deny: 'missing' }) as never)
+  on('fs.write', () => ({ value: undefined }))
+  const props = { hasSurvey: false, isWorking: false, maxRows: 12, bodyColumns: 100, scroll: { offset: 0, bodyRows: 12 }, view: {} }
+  const ui = await $.ui.mount({ plugin: '2cmd', surface: 'terminal', component: 'AbovePrompt', props })
+  const nodes = async () => {
+    const all: any[] = []
+    const walk = (list: any[] = []) => list.forEach(n => { if (n && typeof n === 'object') { all.push(n); walk(n.children) } })
+    for (const box of await ui.findAll({ type: 'Box' })) { all.push(box); walk(box.children) }
+    return all
+  }
+  let all = await nodes()
+  expect(all.some(n => n.props?.key === 'tips')).toBe(false)
+  expect(all.some(n => n.props?.display === 'none' && n.hover)).toBe(false)
+  await ui.press({ key: 'details' })
+  all = await nodes()
+  expect(all.some(n => n.props?.key === 'tips')).toBe(true)
+  expect(all.some(n => n.props?.display === 'none' && n.hover)).toBe(true)
+})
