@@ -64,6 +64,8 @@ Les outils avec panneau sont pris en charge complètement ; les autres ont les q
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Bureau</sub> | Skills → Lots → + | /2cmd (par chat) | Partielle<br><sub>Pas de panneau ; les modes durent un chat</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[Plus de 20 autres](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code et d’autres</sub> | Chacun à sa façon : voir le guide d’installation | /2cmd | Partielle<br><sub>Pas encore de panneau</sub> |
 
+[Guide d'installation complet →](../../INSTALL.md)
+
 ## Mesures
 
 | Mesure | 2Cmd contre sans plugin |

@@ -31,7 +31,7 @@
     uses: { panel: '패널 · /2cmd', enhanced: '/2cmd · 확장 패널', cmd: '/2cmd', chat: '/2cmd (대화별)' },
     notes: { enhanced: '확장 실행기로 패널 사용 (macOS)', terminal: '터미널에는 아직 패널 없음', terms: '약관상 화면을 바꿀 수 없음', nopanel: '아직 패널 없음', chat: '패널 없음, 모드는 해당 대화에서만 유지' } },
   mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '정확성 / 안전성',
-  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사 통과율 100% (없음 96%).', methodLink: '테스트 자세히 →',
+  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사 통과율 100% (없음 96%).', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
   credits: '2Cmd는 Ponytail을 저희가 쓰려고 다듬은 버전에서 시작했습니다. 더 많은 데스크톱 앱과 언어를 지원하고 사용 흐름을 새로 만들면서 독립 브랜드가 되었습니다. 원작자에게 감사드립니다!',
   // Only in the READMEs that build.js writes.
   readme: {

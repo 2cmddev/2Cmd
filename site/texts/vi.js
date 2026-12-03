@@ -31,7 +31,7 @@
     uses: { panel: 'Bảng · /2cmd', enhanced: '/2cmd · bảng nâng cao', cmd: '/2cmd', chat: '/2cmd (từng cuộc trò chuyện)' },
     notes: { enhanced: 'Bảng qua trình khởi chạy nâng cao (macOS)', terminal: 'Chưa có bảng trong terminal', terms: 'Điều khoản không cho sửa giao diện', nopanel: 'Chưa có bảng', chat: 'Không có bảng; chế độ chỉ áp dụng trong một cuộc trò chuyện' } },
   mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Đúng và an toàn',
-  method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin; kiểm tra ẩn đạt 100% so với 96%.', methodLink: 'Xem chi tiết →',
+  method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin; kiểm tra ẩn đạt 100% so với 96%.', methodLink: 'Xem chi tiết →', installGuide: 'Hướng dẫn cài đặt chi tiết →',
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',
   // Only in the READMEs that build.js writes.
   readme: {

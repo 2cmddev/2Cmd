@@ -31,7 +31,7 @@
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · panel mejorado', cmd: '/2cmd', chat: '/2cmd (por chat)' },
     notes: { enhanced: 'Panel con el lanzador mejorado (macOS)', terminal: 'Aún sin panel en la terminal', terms: 'Sus términos impiden cambiar la interfaz', nopanel: 'Aún sin panel', chat: 'Sin panel; los modos duran un chat' } },
   mLines: 'Líneas de código', mTokens: 'Tokens de salida', mCost: 'Coste', mTime: 'Tiempo', mSafe: 'Correcto y seguro',
-  method: 'Mismo modelo, 44 tareas, frente a sin plugin; pruebas ocultas superadas 100 % frente a 96 %.', methodLink: 'Ver las pruebas →',
+  method: 'Mismo modelo, 44 tareas, frente a sin plugin; pruebas ocultas superadas 100 % frente a 96 %.', methodLink: 'Ver las pruebas →', installGuide: 'Guía de instalación completa →',
   credits: '2Cmd nació como nuestra versión ajustada de Ponytail. Tras cambios profundos, más apps de escritorio, más idiomas y un mejor flujo de trabajo, se convirtió en su propia marca. ¡Gracias a su autor!',
   // Only in the READMEs that build.js writes.
   readme: {

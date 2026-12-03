@@ -64,6 +64,8 @@ Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und di
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Skills → Pakete → + | /2cmd (pro Chat) | Teilweise<br><sub>Kein Panel; Modi gelten für einen Chat</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[Über 20 weitere](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code und andere</sub> | Je Tool anders: siehe Installationsanleitung | /2cmd | Teilweise<br><sub>Noch kein Panel</sub> |
 
+[Ausführliche Installationsanleitung →](../../INSTALL.md)
+
 ## Gemessen
 
 | Messgröße | 2Cmd gegen ohne Plugin |

@@ -83,10 +83,7 @@ function render(lang) {
 
 // README: the tools at the top, each icon as is. One-colour logos get a dark and a light file, picked by GitHub's theme.
 const REPO = path.join(here, '..')
-const TOP_TOOLS = {
-  desktop: [['Claude', 'claude-desktop.svg', 'claude-code'], ['Codex', 'codex.svg', 'codex'], ['ZCode', 'zcode.png', 'zcode'], ['DeepSeek Harness', 'dsh.svg', 'deepseek-harness-dsh'], ['Antigravity', 'antigravity.png', 'antigravity'], ['WorkBuddy', 'workbuddy.png', 'workbuddy']],
-  cli: [['Claude Code', 'claude-code.svg', 'claude-code'], ['Codex CLI', 'codex.svg', 'codex'], ['Copilot CLI', 'copilot.png', 'github-copilot-cli'], ['Gemini CLI', 'gemini.svg', 'gemini-cli'], ['OpenCode', 'opencode.svg', 'opencode'], ['Cursor', 'cursor.svg', 'cursor'], ['Kimi Code', 'kimi.png', 'kimi-code']],
-}
+const TOP_TOOLS = sandbox.window.TOP_TOOLS
 const MONO = { 'codex.svg': /fill="#FFFFFF"/g, 'cursor.svg': /fill="currentColor"/g } // the logo's own fill, swapped per theme
 const tileName = (file, dark) => file.replace(/\.\w+$/, dark ? '-dark.svg' : '.svg')
 function tile(file, dark) {
@@ -155,6 +152,8 @@ ${L.supportSub}
 | ${S.tool} | ${S.add} | ${S.use} | ${S.level} |
 |---|---|---|---|
 ${support.join('\n')}
+
+[${L.installGuide}](${install()})
 
 ## ${L.navMeasured}
 

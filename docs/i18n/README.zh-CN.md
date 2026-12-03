@@ -64,6 +64,8 @@
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面端</sub> | 技能 → 套件 → + | /2cmd（单个对话） | 部分支持<br><sub>暂无面板，模式只在当前对话生效</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[其他 20 多个](../../INSTALL.md)<br><sub>Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等</sub> | 按各工具的方式，见安装说明 | /2cmd | 部分支持<br><sub>暂无面板</sub> |
 
+[详细安装教程 →](../../INSTALL.md)
+
 ## 实测
 
 | 指标 | 2Cmd 对比不装插件 |

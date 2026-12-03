@@ -12,3 +12,9 @@ window.SUPPORT = [
   { icons: ['workbuddy.png'], name: 'WorkBuddy AI', kind: 'desktop', add: 'skills', use: 'chat', note: 'chat', doc: 'workbuddy' },
   { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd', note: 'nopanel' },
 ]
+
+// The tools above the demo and at the top of the READMEs: [name, icon, INSTALL.md section].
+window.TOP_TOOLS = {
+  desktop: [['Claude', 'claude-desktop.svg', 'claude-code'], ['Codex', 'codex.svg', 'codex'], ['ZCode', 'zcode.png', 'zcode'], ['DeepSeek Harness', 'dsh.svg', 'deepseek-harness-dsh'], ['Antigravity', 'antigravity.png', 'antigravity'], ['WorkBuddy', 'workbuddy.png', 'workbuddy']],
+  cli: [['Claude Code', 'claude-code.svg', 'claude-code'], ['Codex CLI', 'codex.svg', 'codex'], ['Copilot CLI', 'copilot.png', 'github-copilot-cli'], ['Gemini CLI', 'gemini.svg', 'gemini-cli'], ['OpenCode', 'opencode.svg', 'opencode'], ['Cursor', 'cursor.svg', 'cursor'], ['Kimi Code', 'kimi.png', 'kimi-code']],
+}

@@ -31,7 +31,7 @@
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增強版面板', cmd: '/2cmd', chat: '/2cmd（單一對話）' },
     notes: { enhanced: '面板需用增強版啟動（macOS）', terminal: '終端機裡暫無面板', terms: '因條款無法修改介面', nopanel: '暫無面板', chat: '暫無面板，模式只在目前對話生效' } },
   mLines: '程式碼行數', mTokens: '輸出 Token', mCost: '花費', mTime: '用時', mSafe: '準確率 / 安全性',
-  method: '同一模型，44 個任務，對比不裝外掛；隱藏檢查通過率 100%，不裝外掛 96%。', methodLink: '實測詳情 →',
+  method: '同一模型，44 個任務，對比不裝外掛；隱藏檢查通過率 100%，不裝外掛 96%。', methodLink: '實測詳情 →', installGuide: '詳細安裝教學 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支援更多桌面版、多語言並重做操作體驗，獨立成新品牌。感謝原作者！',
   // Only in the READMEs that build.js writes.
   readme: {

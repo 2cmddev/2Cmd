@@ -64,6 +64,8 @@
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>데스크톱</sub> | 스킬 → 묶음 → + | /2cmd (대화별) | 일부 지원<br><sub>패널 없음, 모드는 해당 대화에서만 유지</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[그 밖에 20여 개](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code 등</sub> | 도구마다 방식이 다름: 설치 안내 참고 | /2cmd | 일부 지원<br><sub>아직 패널 없음</sub> |
 
+[자세한 설치 안내 →](../../INSTALL.md)
+
 ## 실측
 
 | 항목 | 2Cmd vs 플러그인 없음 |

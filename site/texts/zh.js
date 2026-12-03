@@ -32,7 +32,7 @@
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd', chat: '/2cmd（单个对话）' },
     notes: { enhanced: '面板需用增强版启动（macOS）', terminal: '终端里暂无面板', terms: '因条款无法修改界面', nopanel: '暂无面板', chat: '暂无面板，模式只在当前对话生效' } },
   mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
-  method: '同一模型，44 个任务，对比不装插件；隐藏检查通过率 100%，不装插件 96%。', methodLink: '实测详情 →',
+  method: '同一模型，44 个任务，对比不装插件；隐藏检查通过率 100%，不装插件 96%。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
   // Only in the READMEs that build.js writes.
   readme: {

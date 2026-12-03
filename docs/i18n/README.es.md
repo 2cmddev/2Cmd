@@ -64,6 +64,8 @@ Las que tienen panel son compatibles del todo; las demás tienen los cuatro modo
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Escritorio</sub> | Skills → Paquetes → + | /2cmd (por chat) | Parcial<br><sub>Sin panel; los modos duran un chat</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[Más de 20 más](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code y otras</sub> | Cada una a su manera: ver la guía de instalación | /2cmd | Parcial<br><sub>Aún sin panel</sub> |
 
+[Guía de instalación completa →](../../INSTALL.md)
+
 ## Medido
 
 | Medida | 2Cmd frente a sin plugin |

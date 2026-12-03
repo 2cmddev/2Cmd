@@ -64,6 +64,8 @@
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面版</sub> | 技能 → 套件 → + | /2cmd（單一對話） | 部分支援<br><sub>暫無面板，模式只在目前對話生效</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[其他 20 多個](../../INSTALL.md)<br><sub>Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等</sub> | 依各工具的方式，見安裝說明 | /2cmd | 部分支援<br><sub>暫無面板</sub> |
 
+[詳細安裝教學 →](../../INSTALL.md)
+
 ## 實測
 
 | 指標 | 2Cmd 對比不裝外掛 |

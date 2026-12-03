@@ -226,7 +226,9 @@ h1 b{font-weight:400}
 
 
 /* Supported tools */
-.support{margin:0 0 80px}
+.support{margin:0 0 80px;scroll-margin-top:24px}
+html{scroll-behavior:smooth}
+.support>p a{color:var(--fg)}
 .support h2{font-family:var(--mono),var(--sans);font-size:28px;letter-spacing:-.03em;margin:0 0 6px;font-weight:500}
 .support>p{margin:0 0 22px;color:var(--muted)}
 .rows{border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -280,7 +282,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <nav>
     <a class="brand" href="#"><img src="../icon.svg" alt="">2Cmd</a>
     <div class="links">
-      <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="navInstall" target="_blank" rel="noopener">Установка</a>
+      <a href="#support" data-t="navInstall">Установка</a>
       <a href="https://github.com/2cmddev/2Cmd/blob/main/docs/showcase.md" data-t="navMeasured" target="_blank" rel="noopener">Замеры</a>
       <a href="#demo" data-t="navDemo">Демо</a>
     </div>
@@ -300,7 +302,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
       <div><b>+4%</b><span data-t="mSafe">Точность и безопасность</span></div>
     </div>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" target="_blank" rel="noopener"><span data-t="install">Начать</span> →</a>
+      <a class="btn primary" href="#support" data-t="install">Начать</a>
       <a class="btn ghost" href="https://github.com/2cmddev/2Cmd" data-t="star" target="_blank" rel="noopener">Звезда на GitHub</a>
     </div>
   </section>
@@ -321,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
 
   <section class="support" id="support">
     <h2 data-t="supportTitle">Поддерживаемые инструменты</h2>
-    <p data-t="supportSub">Инструменты с панелью поддерживаются полностью; в остальных есть четыре режима и команды ревью.</p>
+    <p><span data-t="supportSub">Инструменты с панелью поддерживаются полностью; в остальных есть четыре режима и команды ревью.</span> <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="installGuide" target="_blank" rel="noopener">Подробная инструкция по установке →</a></p>
     <div class="rows" id="rows"></div>
   </section>
 
@@ -337,14 +339,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
 const T = window.T
 // Texts: the panel's own words come from hooks/band/i18n (zh-Hans, en); keep them in step when those change.
 
-// Tools with the 2Cmd panel, shown as icons above the demo.
-const TOOLS = [
-  { name: 'Claude', icon: 'claude-desktop.svg' },
-  { name: 'Codex', icon: 'codex.svg' },
-  { name: 'ZCode', icon: 'zcode.png' },
-  { name: 'DeepSeek Harness', icon: 'dsh.svg' },
-  { name: 'Claude Code', icon: 'claude-code.svg', cli: true },
-]
 const REVIEW = '/2cmd-review'
 const SUPPORT = window.SUPPORT
 const LIGHT = ['cursor.svg', 'kimi.png'] // dark logos that need a light tile on this page
@@ -372,8 +366,8 @@ const t = () => T[state.lang]
 
 function tools() {
   const L = t()
-  const group = (label, list) => [h('span', { className: 'group' }, label), ...list.map(tool => h('span', { className: 'ic', role: 'listitem', 'aria-label': tool.name, 'data-tip': tool.name, tabIndex: 0 }, icon(tool.icon)))]
-  $('tools').replaceChildren(...group(L.desktopGroup, TOOLS.filter(x => !x.cli)), h('span', { className: 'sep', 'aria-hidden': 'true' }), ...group('CLI', TOOLS.filter(x => x.cli)))
+  const group = (label, list) => [h('span', { className: 'group' }, label), ...list.map(([name, file]) => h('span', { className: 'ic', role: 'listitem', 'aria-label': name, 'data-tip': name, tabIndex: 0 }, icon(file)))]
+  $('tools').replaceChildren(...group(L.desktopGroup, window.TOP_TOOLS.desktop), h('span', { className: 'sep', 'aria-hidden': 'true' }), ...group('CLI', window.TOP_TOOLS.cli))
 }
 const icon = (file, size = 22) => h('img', { src: `${ROOT}icons/${file}`, alt: '', width: size, height: size, className: LIGHT.includes(file) ? 'light' : '' })
 

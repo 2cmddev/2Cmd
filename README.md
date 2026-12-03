@@ -64,6 +64,8 @@ Tools with the panel have full support; the others get the four modes and the re
 | <img src="assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Skills → Bundles → + | /2cmd (per chat) | Partial<br><sub>No panel; modes last for one chat</sub> |
 | <img src="assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools/cursor-dark.svg"><img src="assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[20-odd more](INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code and others</sub> | Each in its own way: see the install guide | /2cmd | Partial<br><sub>No panel yet</sub> |
 
+[Full install guide →](INSTALL.md)
+
 ## Measured
 
 | Measure | 2Cmd vs no plugin |

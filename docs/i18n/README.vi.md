@@ -64,6 +64,8 @@ Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các cô
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Máy tính</sub> | Kỹ năng → Bộ → + | /2cmd (từng cuộc trò chuyện) | Một phần<br><sub>Không có bảng; chế độ chỉ áp dụng trong một cuộc trò chuyện</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[Hơn 20 công cụ khác](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code và các công cụ khác</sub> | Mỗi công cụ một cách: xem hướng dẫn cài đặt | /2cmd | Một phần<br><sub>Chưa có bảng</sub> |
 
+[Hướng dẫn cài đặt chi tiết →](../../INSTALL.md)
+
 ## Đo thực tế
 
 | Chỉ số | 2Cmd so với không cài plugin |

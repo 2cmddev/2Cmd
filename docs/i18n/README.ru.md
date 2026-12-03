@@ -64,6 +64,8 @@
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Десктоп</sub> | Навыки → Наборы → + | /2cmd (на один чат) | Частичная<br><sub>Нет панели; режим действует в одном чате</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[Ещё 20 с лишним](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code и другие</sub> | У каждого свой способ: см. инструкцию по установке | /2cmd | Частичная<br><sub>Панели пока нет</sub> |
 
+[Подробная инструкция по установке →](../../INSTALL.md)
+
 ## Замеры
 
 | Метрика | 2Cmd против работы без плагина |

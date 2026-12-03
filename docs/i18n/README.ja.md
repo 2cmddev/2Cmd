@@ -64,6 +64,8 @@
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | スキル → セット → + | /2cmd（会話ごと） | 一部対応<br><sub>パネルなし、モードはその会話だけ有効</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[ほか 20 以上](../../INSTALL.md)<br><sub>Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code など</sub> | ツールごとの方法はインストール手順へ | /2cmd | 一部対応<br><sub>まだパネルなし</sub> |
 
+[詳しいインストール手順 →](../../INSTALL.md)
+
 ## 実測
 
 | 指標 | 2Cmd とプラグインなしの比較 |
