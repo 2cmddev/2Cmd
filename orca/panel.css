@@ -1,0 +1,30 @@
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.4 var(--orca-font-sans, system-ui, sans-serif);
+  color: var(--orca-foreground, #ddd);
+  background: var(--orca-background, transparent);
+}
+header { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 14px; }
+h2 { margin: 0 0 6px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--orca-muted-foreground, #999); }
+label { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--orca-muted-foreground, #999); }
+select { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--orca-input, transparent); border: 1px solid var(--orca-border, #555); border-radius: 6px; padding: 3px 6px; }
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--orca-border, #555);
+  border-radius: var(--orca-radius, 6px);
+  background: var(--orca-secondary, #2a2a2a);
+}
+button:hover { background: var(--orca-accent, #333); }
+button:focus-visible { outline: 2px solid var(--orca-ring, #888); outline-offset: 1px; }
+button:disabled { opacity: .5; cursor: default; }
+#modes { display: grid; gap: 6px; margin-bottom: 14px; }
+#modes button { text-align: left; padding: 7px 10px; }
+#modes button small { display: block; color: var(--orca-muted-foreground, #999); font-size: 11.5px; }
+#modes button[aria-pressed="true"] { border-color: var(--orca-primary, #fff); box-shadow: inset 3px 0 0 var(--orca-primary, #fff); }
+#actions { display: flex; gap: 6px; }
+#actions button { flex: 1; padding: 6px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note { margin: 0 0 12px; color: var(--orca-muted-foreground, #999); min-height: 1.4em; }

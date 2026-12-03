@@ -18,12 +18,12 @@ export function connect(input, output) {
         clearTimeout(request.timer)
         if (message.error) request.reject(new Error(message.error.message))
         else request.resolve(message.result)
-      } else if (message.method) listeners.get(message.method)?.(message.params, message.sessionId)
+      } else if (message.method) for (const listener of listeners.get(message.method) ?? []) listener(message.params, message.sessionId)
     }
     if (chunk.length > 0) chunks.push(chunk)
   })
   return {
-    on: (method, listener) => listeners.set(method, listener),
+    on: (method, listener) => listeners.set(method, [...(listeners.get(method) ?? []), listener]),
     ask: (method, params = {}, sessionId = undefined, ms = 10000) => new Promise((resolve, reject) => {
       const id = ++next
       const timer = setTimeout(() => {

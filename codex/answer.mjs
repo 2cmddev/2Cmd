@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process'
 import { readFileSync, rmSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { basename } from 'node:path'
+import { basename, dirname } from 'node:path'
 import { boardHtml, buttonText, normalizeButtons } from '../dsh/board.js'
 import { readTasks, saveTask } from '../dsh/ledger.js'
 import { money, refreshWhenDue } from '../dsh/market.js'
@@ -16,8 +16,9 @@ const { RUNTIME_MODES, normalizeMode } = createRequire(import.meta.url)('../hook
 /**
  * host: the button commands to use; app: its name in the texts; waiting: shown until the plugin has run in a
  * conversation; idPattern: what a conversation id looks like; eventsOf(id, live): its turns, in dsh/stats.js events.
+ * liveOf(id) ({ mode, cwd, transcript }) and pendingPath(id) are where the hooks keep the mode, if not in TWOCMD_DATA.
  */
-export function createAnswer({ host, app, waiting, idPattern, eventsOf }) {
+export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf = id => readJson(pathOf('live', `${id}.json`)), pendingPath = id => pathOf('pending', id) }) {
   // The texts come from DSH; only its name differs.
   const { strings: STRINGS } = JSON.parse(readFileSync(new URL('../dsh/bundle.json', import.meta.url), 'utf8').replaceAll('DeepSeek Harness', app))
 
@@ -37,7 +38,6 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf }) {
     return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`
   }
 
-  const pendingPath = id => pathOf('pending', id)
   function pendingMode(id) {
     try { return normalizeMode(readFileSync(pendingPath(id), 'utf8')) } catch { return null }
   }
@@ -45,7 +45,7 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf }) {
   const saved = new Map() // conversation id -> what the board last got, so unchanged stats are not written again
   function state(id, t, pack) {
     refreshWhenDue()
-    const live = readJson(pathOf('live', `${id}.json`))
+    const live = liveOf(id)
     const mode = normalizeMode(live?.mode)
     const stats = statsOf(eventsOf(id, live))
     const mark = JSON.stringify([stats.turns, stats.tokens, stats.ms, stats.cost?.total, mode])
@@ -77,13 +77,14 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf }) {
   const resume = new Map() // conversation id -> the mode 启用 goes back to
 
   function choose(id, mode) {
-    const current = normalizeMode(readJson(pathOf('live', `${id}.json`))?.mode)
-    if (mode === current) return rmSync(pendingPath(id), { force: true })
-    mkdirSync(pathOf('pending'), { recursive: true, mode: 0o700 })
+    const current = normalizeMode(liveOf(id)?.mode)
+    const file = pendingPath(id)
+    if (mode === current) return rmSync(file, { force: true })
+    mkdirSync(dirname(file), { recursive: true, mode: 0o700 })
     // Renamed into place, so the hook never reads half a word.
-    const temporary = pathOf('pending', `.${id}.tmp`)
+    const temporary = `${dirname(file)}/.${basename(file)}.tmp`
     writeFileSync(temporary, mode, { mode: 0o600 })
-    renameSync(temporary, pendingPath(id))
+    renameSync(temporary, file)
   }
 
   const run = (file, args, input) => new Promise((resolve, reject) => {
@@ -108,8 +109,10 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf }) {
     if (op === 'board') {
       const { currency, rate } = money()
       const tasks = readTasks().map(task => ({ ...task, cost: typeof task.cost === 'number' ? task.cost * rate : null }))
+      const html = boardHtml(tasks, Date.now(), { lang: pack, t }, currency === 'USD' ? undefined : currency)
+      if (request.inline === true) return { html } // shown inside the app's own page (Orca)
       mkdirSync(pathOf(), { recursive: true, mode: 0o700 })
-      writeFileSync(pathOf('board.html'), boardHtml(tasks, Date.now(), { lang: pack, t }, currency === 'USD' ? undefined : currency), { mode: 0o600 })
+      writeFileSync(pathOf('board.html'), html, { mode: 0o600 })
       await system('/usr/bin/open', [pathOf('board.html')])
       return {}
     }

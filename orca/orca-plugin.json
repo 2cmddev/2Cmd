@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "2cmd",
+  "name": "2Cmd",
+  "version": "0.1.0",
+  "description": "Switch 2Cmd's four modes and send review, commit and push to the coding agents in your terminals, from the right sidebar.",
+  "author": {
+    "name": "2Cmd",
+    "url": "https://2cmd.dev"
+  },
+  "repository": "https://github.com/2cmddev/2Cmd",
+  "homepage": "https://2cmd.dev",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "pluginApi": 1,
+  "main": "main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "panel",
+        "title": "2Cmd",
+        "entry": "panel.html",
+        "icon": {
+          "path": "M2.22 8 a4.67 4.67 0 0 1 9.33 0 c0 2.44 -1.33 4.22 -3.11 5.78 L2.22 19.56 h8.89 M16.44 6.67 l5.33 5.33 l-5.33 5.33"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "terminal:send"
+    }
+  ]
+}

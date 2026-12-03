@@ -1,0 +1,10 @@
+/* Orca layout: only moves the parts of Orca's chat box. Every rule needs data-twocmd=orca, which codex/page.js removes when the result does not fit. */
+[data-twocmd=orca]{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:4px!important}
+[data-twocmd=orca]>:has([data-composer-control]),[data-twocmd=orca]>:has([data-composer-control])>*{display:contents!important}
+[data-twocmd=orca]>:has([data-composer-control])>*>:first-child{order:0}
+[data-twocmd=orca]>:has([data-native-chat-prompt-editor]){order:1;flex:1 1 0!important;min-width:60px;align-self:center}
+[data-twocmd=orca]>:has([data-composer-control])>*>:last-child{order:2}
+/* One line of text, centred against the buttons. */
+[data-twocmd=orca] [data-native-chat-prompt-editor]{min-height:0!important}
+/* Drawn like Orca's own chat box. */
+.native-chat-composer-card~.twocmd-panel,.twocmd-panel:has(~.native-chat-composer-card){border:1px solid var(--border);border-radius:12px;background:var(--card,Canvas);color:var(--foreground)}

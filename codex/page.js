@@ -120,6 +120,22 @@
       rail: '[data-testid=sidebar]',
       label: '2Cmd', // its menu items show the icon and a name
     },
+    orca: {
+      flag: 'orca',
+      watch: ['data-native-chat-composer-scope'],
+      // Orca's own chat. The panel goes right above the box, in the same column.
+      boxes: () => [...document.querySelectorAll('[data-native-chat-composer-scope] .native-chat-composer-card')].flatMap(box => (box.parentElement ? [{ box, root: box.parentElement }] : [])),
+      id: root => /^agent-session:(.+)$/.exec(root.closest('[data-native-chat-composer-scope]')?.getAttribute('data-native-chat-composer-scope') ?? '')?.[1],
+      parts: (box) => {
+        const parts = { left: box.querySelector('[data-composer-control=attach]')?.parentElement, input: box.querySelector('[data-native-chat-prompt-editor]')?.parentElement, right: box.querySelector('[data-composer-control=model]')?.parentElement }
+        return parts.left && parts.input && parts.right ? parts : undefined
+      },
+      moved: () => [],
+      editor: root => [...root.querySelectorAll('[data-native-chat-prompt-editor][contenteditable=true]')].find(visible),
+      command: '/',
+      menu: () => undefined, // its entry is the 2Cmd page (orca-enhanced/page.js)
+      rail: '[data-native-chat-root]',
+    },
   }
   const host = HOSTS[config.host ?? 'codex']
 
@@ -253,14 +269,19 @@
     return { background: 'Canvas', color: 'CanvasText' }
   }
 
-  async function openSettings() {
+  function openSettings() {
     if (document.querySelector('.twocmd-settings')) return
     const dialog = el('dialog', { className: 'twocmd twocmd-settings', 'aria-label': '2Cmd', onclose: () => dialog.remove(), onclick: event => event.target === dialog && dialog.close() })
     Object.assign(dialog.style, colours())
-    const close = button(t.close, t.close, () => dialog.close())
-    dialog.append(el('h2', {}, '2Cmd', close))
+    const body = el('div')
+    dialog.append(el('h2', {}, '2Cmd', button(t.close, t.close, () => dialog.close())), body)
     document.body.append(dialog)
     dialog.showModal()
+    showSettings(body)
+  }
+
+  /** Draws the settings into `view`: the dialog's, or a page of the app's own (Orca). */
+  async function showSettings(view) {
 
     const currencyName = code => `${new Intl.DisplayNames([pack], { type: 'currency' }).of(code)} (${code})`
     const date = ms => new Intl.DateTimeFormat(pack, { dateStyle: 'medium' }).format(ms)
@@ -272,7 +293,7 @@
     const status = el('small', { role: 'status' })
 
     async function change(body) {
-      for (const control of dialog.querySelectorAll('button,select,input,textarea')) if (control !== close) control.disabled = true
+      for (const control of view.querySelectorAll('button,select,input,textarea')) control.disabled = true
       status.textContent = body.refresh ? t.updating : ''
       let text
       try {
@@ -282,7 +303,7 @@
         for (const panel of panels.values()) panel.sync().catch(() => {})
       } catch {
         text = t.settingsFailed
-        for (const control of dialog.querySelectorAll('button,select,input,textarea')) control.disabled = false
+        for (const control of view.querySelectorAll('button,select,input,textarea')) control.disabled = false
       }
       status.textContent = text
     }
@@ -305,7 +326,7 @@
     }
 
     function draw(data) {
-      dialog.replaceChildren(dialog.firstElementChild,
+      view.replaceChildren(
         row(t.currency, [data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) }),
           data.currency !== 'USD' && 'Rates By Exchange Rate API: https://www.exchangerate-api.com'], // the free rates require this
         choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
@@ -317,7 +338,7 @@
     try {
       draw(await ask('settings'))
     } catch {
-      dialog.append(el('p', {}, t.settingsFailed))
+      view.replaceChildren(el('p', {}, t.settingsFailed))
     }
   }
 
@@ -364,6 +385,7 @@
 
   async function start() {
     ({ t, pack } = await ask('start'))
+    globalThis.twoCmd = { ask, t, pack, showSettings, sync: () => { for (const panel of panels.values()) panel.sync().catch(() => {}) } } // for an app's own 2Cmd page
     document.head.append(el('style', {}, config.css))
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: host.watch })
     addEventListener('resize', () => {
