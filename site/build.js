@@ -104,8 +104,8 @@ function readme(lang) {
   const install = doc => `${up}INSTALL.md${doc ? '#' + doc : ''}`
   const langBar = Object.keys(LANGS).map(code => code === lang ? `<b>${LANGS[code].label}</b>`
     : `<a href="${lang === DEFAULT ? readmeFile(code) : code === DEFAULT ? '../../README.md' : path.basename(readmeFile(code))}">${LANGS[code].label}</a>`).join(' · ')
-  const row = (label, tools) => `  <tr>\n    <td align="center"><b>${label}</b></td>\n${tools.map(([name, file, doc]) =>
-    `    <td align="center"><a href="${install(doc)}">${img(file, 36)}<br><sub>${name}</sub></a></td>`).join('\n')}\n  </tr>`
+  const row = (label, tools, more) => `  <tr>\n    <td align="center"><b>${label}</b></td>\n${tools.map(([name, file, doc]) =>
+    `    <td align="center"><a href="${install(doc)}">${img(file, 36)}<br><sub>${name}</sub></a></td>`).concat(more || []).join('\n')}\n  </tr>`
   const modes = ['lite', 'full', 'ultra', 'scout'].map(m =>
     `| **${L[m]}**${m === 'full' ? ` (${R.isDefault})` : ''} | \`/2cmd ${m}\` | ${L['tip' + m[0].toUpperCase() + m.slice(1)]} |`)
   const support = SUPPORT.map(r => {
@@ -131,7 +131,7 @@ function readme(lang) {
 <table>
 ${row(L.desktopGroup, TOP_TOOLS.desktop)}
 ${row(L.shellGroup, TOP_TOOLS.shell)}
-${row('CLI', TOP_TOOLS.cli)}
+${row('CLI', TOP_TOOLS.cli.slice(0, 2), `    <td align="center"><a href="${install()}" title="${TOP_TOOLS.cli.slice(2).map(t => t[0]).join(', ')}">…</a></td>`)}
 </table>
 <sub><a href="${install()}">${S.more} →</a></sub>
 </div>

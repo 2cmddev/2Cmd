@@ -30,11 +30,7 @@
     <td align="center"><b>CLI</b></td>
     <td align="center"><a href="INSTALL.md#claude-code"><img src="assets/tools/claude-code.svg" width="36" height="36" alt=""><br><sub>Claude Code</sub></a></td>
     <td align="center"><a href="INSTALL.md#codex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools/codex-dark.svg"><img src="assets/tools/codex.svg" width="36" height="36" alt=""></picture><br><sub>Codex CLI</sub></a></td>
-    <td align="center"><a href="INSTALL.md#github-copilot-cli"><img src="assets/tools/copilot.svg" width="36" height="36" alt=""><br><sub>Copilot CLI</sub></a></td>
-    <td align="center"><a href="INSTALL.md#gemini-cli"><img src="assets/tools/gemini.svg" width="36" height="36" alt=""><br><sub>Gemini CLI</sub></a></td>
-    <td align="center"><a href="INSTALL.md#opencode"><img src="assets/tools/opencode.svg" width="36" height="36" alt=""><br><sub>OpenCode</sub></a></td>
-    <td align="center"><a href="INSTALL.md#cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools/cursor-dark.svg"><img src="assets/tools/cursor.svg" width="36" height="36" alt=""></picture><br><sub>Cursor</sub></a></td>
-    <td align="center"><a href="INSTALL.md#kimi-code"><img src="assets/tools/kimi.svg" width="36" height="36" alt=""><br><sub>Kimi Code</sub></a></td>
+    <td align="center"><a href="INSTALL.md" title="Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code">…</a></td>
   </tr>
 </table>
 <sub><a href="INSTALL.md">20-odd more →</a></sub>
