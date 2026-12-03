@@ -203,5 +203,5 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
   - 点“2Cmd ▸”展开成 7 行（模型、四项统计带说明、复制和看板），再点收起；展开时 Codex 的高度跟着变。发第一条消息前选的档位先记着，认出对话后再写进 `pending/`。用户 2026-12-03 看过底部的收起面板，嫌它不在输入框上方；问过改源码的代价（用户也得换成我们编译的 Codex），决定继续做外层包装。
   - 点模式按钮和 Ctrl+\（循环切档，兼容 kitty 键盘协议）都写 `pending/`，下条消息生效；审改等按钮用括号粘贴把 `$2cmd:2cmd-review fix` 填进输入框，不发送。点击靠 Codex 自己开的 SGR 鼠标模式。
   - 当前对话：取 `live/` 里 cwd 和当前目录相同、在启动后更新过的最新文件。Codex 默认用共享的后台服务跑钩子，钩子拿不到包装器的环境变量，所以不能用环境变量对上。同一目录同时开两个 Codex 可能对错对话；第一条消息前没有数据。
-  - 已验证：用临时 `CODEX_HOME`、假的 API key 和手写的 `live/` 文件，在 Codex CLI 0.171.0-alpha.13.2 里看到面板，点击切档、Ctrl+\、审改填字都对（`tests/codex-terminal.test.js` 测纯函数部分）。还没在真实对话（装了插件、信任了钩子）里看统计，只在 Claude 桌面端的终端面板里看过，没试 Terminal.app、iTerm2、tmux、Linux 和窄窗口。
+  - 已验证：用临时 `CODEX_HOME`、假的 API key 和手写的 `live/` 文件，在 Codex CLI 0.171.0-alpha.13.2 里看到面板，点击切档、Ctrl+\、审改填字都对（`tests/codex-terminal.test.js` 测纯函数部分）。2026-12-03 用户在真实对话里（Claude 桌面端的终端面板，信任钩子后）看到了展开面板的模型、花费、Token、缓存命中率、AI 用时和三个按钮，发消息前选的档位生效。只在 Claude 桌面端的终端面板里看过，没试 Terminal.app、iTerm2、tmux、Linux 和窄窗口。
 - [ ] 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。
