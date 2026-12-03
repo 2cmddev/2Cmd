@@ -158,7 +158,8 @@ export function layout(t, data, cols, notice = '', open = false) {
     })),
     ...(data?.pending ? [{ label: t.pending, codes: '2' }] : []), // next to the modes it is about
     { label: '│', codes: '2' },
-    ...(data?.buttons ?? []).filter(item => item.kind !== 'none' && item.kind !== 'copy') // Copy has its own place below.map(item => ({
+    // Copy has its own place after the buttons, so a Copy chosen in the settings is not shown twice.
+    ...(data?.buttons ?? []).filter(item => item.kind !== 'none' && item.kind !== 'copy').map(item => ({
       label: `[${item.kind === 'prompt' ? item.label : t[BUTTON_LABELS[item.kind]]}]`,
       codes: '36',
       action: { button: item },

@@ -43,12 +43,12 @@ test('the layout fits the window and its click areas match what is shown', async
   const { rows, hits } = layout(t, data, 100);
   const plain = rows[0].replace(/\x1b\[[\d;]*m/g, '');
   for (const hit of hits) {
-    const label = hit.action.toggle ? ' 2Cmd ▸ ' : hit.action.mode ? ` ${hit.action.mode === 'off' ? t.modeOff : t[hit.action.mode]} ` : `[${t.reviewFix}]`;
+    const label = hit.action.toggle ? ' 2Cmd ▸ ' : hit.action.mode ? ` ${hit.action.mode === 'off' ? t.modeOff : t[hit.action.mode]} ` : hit.action.board ? `[${t.board}]` : hit.action.button.kind === 'copy' ? `[${t.copy}]` : `[${t.reviewFix}]`;
     const before = [...plain].reduce((acc, ch) => (acc.w < hit.from - 1 ? { w: acc.w + width(ch), s: acc.s + ch } : acc), { w: 0, s: '' }).s;
     assert.ok(plain.slice(before.length).startsWith(label), label);
     assert.equal(hit.to - hit.from + 1, width(label));
   }
-  assert.equal(hits.filter(hit => hit.action.button).length, 1, 'hidden buttons are not drawn');
+  assert.equal(hits.filter(hit => hit.action.button).length, 2, 'hidden buttons are not drawn; Copy is always there');
   assert.ok(layout(t, data, 30).rows.every(row => width(row) <= 29));
   const open = layout(t, { ...data, model: 'gpt-x', cells: [['花费', '$1', '上轮 $0.1'], ['Token', '2k', '3 轮']] }, 100, '', true);
   const { OPEN_ROWS } = await load();
