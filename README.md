@@ -4,6 +4,8 @@
 
 <h1 align="center">2Cmd</h1>
 
+<p align="center">官网 / Website：<a href="https://2cmd.dev">2cmd.dev</a></p>
+
 | 模式 / Mode | 命令 / Command | 做什么 / What it does |
 |---|---|---|
 | **马后炮** / Hindsight | `/2cmd lite` | AI 执行完工作后，再提建议 / Does the work, then suggests improvements |
