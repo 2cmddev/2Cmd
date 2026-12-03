@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 2Cmd panel for the Codex CLI: runs the person's own `codex` in a pseudo-terminal two rows shorter than the window
 // and draws the panel in those two rows, under Codex's own footer. Nothing in Codex is changed or patched.
-// Usage: node codex/terminal.mjs [codex arguments]. macOS and Linux, with python3 for the pseudo-terminal (pty.py).
+// Usage: 2cmd-codex [codex arguments] (package.json bin), or node codex/terminal.mjs. TWOCMD_PANEL=off runs plain codex,
+// for hosts such as terminal apps that show their own 2Cmd panel. macOS and Linux, with python3 for the pseudo-terminal (pty.py).
 // The panel shows only while Codex uses the alternate screen (its default); inline mode gets the whole window.
 import { spawn } from 'node:child_process'
 import { accessSync, appendFileSync, constants, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
@@ -205,8 +206,12 @@ export function findConversation(liveDir, cwds, since) {
 
 function findCodex() {
   if (process.env.TWOCMD_CODEX) return process.env.TWOCMD_CODEX
+  const self = fileURLToPath(import.meta.url)
   for (const dir of (process.env.PATH ?? '').split(delimiter)) {
-    try { accessSync(join(dir, 'codex'), constants.X_OK); return join(dir, 'codex') } catch {}
+    try {
+      accessSync(join(dir, 'codex'), constants.X_OK)
+      if (realpathSync(join(dir, 'codex')) !== self) return join(dir, 'codex') // a `codex` that is this wrapper would start itself forever
+    } catch {}
   }
   const bundled = '/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex' // the CLI inside the Codex app
   try { accessSync(bundled, constants.X_OK); return bundled } catch { return null }
@@ -219,7 +224,7 @@ async function main() {
     process.exit(127)
   }
   const args = process.argv.slice(2)
-  if (!process.stdin.isTTY || !process.stdout.isTTY) {
+  if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TWOCMD_PANEL === 'off') {
     spawn(codex, args, { stdio: 'inherit' }).on('exit', code => process.exit(code ?? 1))
     return
   }
