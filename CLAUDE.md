@@ -83,8 +83,12 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
 1. `hooks/2cmd-config.js` 的 `RUNTIME_MODES` 是 JS 共用的列表，Claude、Codex、Cursor、OpenCode、Pi 等都用它。`__init__.py`（Hermes）、`dsh/index.js`、`dsh/build.mjs`、`dsh/client.js` 和 `hooks/band/register.tsx` 各有一份，要一起改。
 2. 规则写在 `skills/2cmd/SKILL.md` 的 Levels 表格里，一个模式一行，其他模式不会收到这一行。
 3. 11 个语言包要加名字和说明，`pi-extension/names.js` 要一致。按钮宽度用浏览器 canvas 按 `14px -apple-system` 测量，写进 `hooks/band/i18n/index.ts`。
-4. 颜色：Claude 用宿主主题色（`LEVEL_COLORS`），滑块和悬停颜色在 `hooks/band/metrics.ts`（`SWITCH_COLORS`）、`dsh/client.js`和 `codex/panel.css`。没选中的模式悬停时，Codex 和 DSH 显示和选中时一样会动的斜纹（文字不加粗，免得按钮晃动），Claude 只能显示半透明的纯色；Claude 里不要用“悬停才显示的绝对定位 Box”当背景，桌面端会把它当成说明卡片。
+4. 颜色：Claude 用宿主主题色（`LEVEL_COLORS`），滑块和悬停颜色在 `hooks/band/metrics.ts`（`SWITCH_COLORS`）、`dsh/client.js`和 `codex/panel.css`。没选中的模式悬停时，Codex 和 DSH 显示和选中时一样会动的斜纹（文字不加粗，免得按钮晃动），Claude 桌面端不加悬停底色（它会把底色画在文字上面，用户 2026-12-02 在 Windows 和 Mac 上都看到字被盖糊，淡到 20% 也一样）；Claude 里不要用“悬停才显示的绝对定位 Box”当背景，桌面端会把它当成说明卡片。
 5. 面板要检查 11 种语言，出现“下条消息生效”时也只能占一行。
+
+## 面板按钮
+
+默认三个按钮（用户 2026-12-02 定）：审改（`/2cmd-review fix`，审查后修复）、审提（再提交到本地）、审提推（再推送到远程），定义在 `hooks/band/buttons.ts`。复制、审查、全审、工具自带审查留在按钮设置的下拉菜单里。已经自定义过按钮的用户不受影响。
 
 ## 版本号
 
@@ -145,7 +149,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
       - Antigravity 自带的 `~/.gemini/antigravity/builtin/skills/mcp-app-development/SKILL.md` 是官方写法说明，我们的写法和它一致。它说工具必须是启用状态，下一步先看插件页 MCP 标签里两个工具是不是启用的，再看打开后侧栏显示什么。
       - 诊断还在：服务把请求名写进 `~/.gemini/2cmd/panel-log.txt`（不记内容），页面画出面板前显示进行到哪一步。查清后删掉（代码里标了 `shortcut:`）。下面是原来的设计：`mcp_config.json` 启动 `antigravity/server.mjs`（手写的 MCP stdio 服务，无依赖），提供 `ui://2cmd/panel.html`（`antigravity/panel.html`，样式用 `codex/panel.css`）。`panel` 工具带 `aux_pane` 入口，两个工具都是 `visibility: ["app"]`（命令行版会忽略这个设置，所以说明里写了不要调用）。数据层共用 `codex/answer.mjs`，数据目录和钩子一样是 `~/.gemini/2cmd`。统计读 `~/.gemini/antigravity/brain/<对话>/.system_generated/logs/transcript.jsonl` 里每一步的类型、时间、模型和 Token，输入 Token 不含缓存命中（和 ZCode 相反），时间只精确到秒。
     - 文档没说面板能不能拿到当前对话编号：服务先试几个可能的字段，拿不到就用钩子最近处理过消息的那个对话（`seen/` 里最新的），面板会注明。第一次调用时把调用信息的**字段名**（不含值）写进 `~/.gemini/2cmd/panel-fields.json`，装好后看它就知道 Antigravity 给了什么。
-    - Antigravity 只能从面板直接发消息，不能只填进输入框，所以审查、全审和自定义按钮是马上发送，提示也这么写。复制和看板在服务端用 `pbcopy`/`open`，只支持 macOS。设置还没做（币种、按钮用默认值）。
+    - Antigravity 只能从面板直接发消息，不能只填进输入框，所以审改、审提、审提推、审查、全审和自定义按钮是马上发送，提示也这么写。复制和看板在服务端用 `pbcopy`/`open`，只支持 macOS。设置还没做（币种、按钮用默认值）。
     - 测试：`tests/antigravity-panel.test.js`（无界面 Chrome 模拟宿主，跑真实页面和服务），通过；真机上不通。
   - 参考过的项目（2026-12-01）：INK-Q/agy-fast（MIT，全走官方接口，只用 SessionStart 钩子，本地离线分析 `transcript.jsonl` 的轮数和 Token，并按安装时间对比前后效果，可用来重测 2Cmd 的效果）；WhiteBr1ck/agy-powertools（MIT）和 RMvdesi/obsidian-prism（GPL-3.0）都用调试端口注入界面，powertools 还有额度用完自动换号，违反条款，不跟。自定义代理会按 4 倍扣额度，插件里不加代理。
 - [ ] ZCode（智谱开源的桌面端，Apache-2.0，源码在 zai-org/ZCode）：`.zcode-plugin/plugin.json` 加 `hooks/zcode-hooks.json`，ZCode 会优先读它，市场清单沿用 `.claude-plugin/marketplace.json`。钩子靠 `ZCODE_PLUGIN_ROOT` 认出 ZCode（它也设 `CLAUDE_*`，不能当成 Claude Code），模式存在插件数据目录 `ZCODE_PLUGIN_DATA`。ZCode 只读 JSON 输出，纯文本会被丢掉。它没有子代理启动事件，所以子代理拿不到规则。钩子收到的 `transcript_path` 是只有本条消息的临时文件，花费和 Token 拿不到。插件钩子不用单独信任，启用插件就算信任。
@@ -158,7 +162,7 @@ node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成
   - 2026-12-01 试验：ZCode 4.1.2 支持 `--remote-debugging-pipe`。主进程另外监听 `127.0.0.1` 上的一个端口，请求 `/json/version` 返回 404，不是调试端口，应是 ZCode 自己的服务；正常启动时是否也有，还没核对。页面是 `file://…/app.asar/out/renderer/index.html`，正式版保留了 `data-testid`，所以按它们定位（`v4-composer`、`chat-mode-select-trigger`、`chat-model-select-trigger`、`plugin-store-sidebar-open`）。当前会话在 `[data-session-pane-root]` 的 `data-session-id`（`sess_<uuid>`），和钩子的 `session_id` 是同一个；新建任务页有 `[data-testid=chat-empty]`。用户看了试验的单行和假面板，反馈成功。
   - 每个对话的模式在 `~/.zcode/2cmd/live/`，面板的选择在 `~/.zcode/2cmd/pending/`，设置和看板也在 `~/.zcode/2cmd/`。
   - 统计从 ZCode 的 `~/.zcode/cli/db/db.sqlite` 只读取 `turn_usage` 和 `model_usage` 的时间、模型和 Token 数，不读存对话的表。`input_tokens` 已含缓存命中部分（实测 `provider_total = input + output`），推理 Token 算在输出里。需要 Node 22.5 以上的 `node:sqlite`，没有就不显示统计。等审批的时间算进了 AI 用时。
-  - 审查和全审按钮填 `/2cmd-review`、`/2cmd-audit`。ZCode 里插件技能的斜杠命令写法还没在真机上确认。
+  - 审改、审提、审提推按钮填 `/2cmd-review fix`、`commit`、`push`，审查和全审填 `/2cmd-review`、`/2cmd-audit`。ZCode 里插件技能的斜杠命令写法还没在真机上确认。
   - 2026-12-01 真机调整：面板改用 ZCode 输入框自己的底色、边框和阴影（`--color-input` 等变量，跟着主题变），否则对话文字会从半透明面板后面透出来；框下面那一行借用底部原有的空白；新建任务页保持 ZCode 原样（用户要求），开始任务后才变单行；编辑区不加内边距，因为 ZCode 的提示文字贴在编辑区顶部。用户看过收起状态的面板（模式条纹、花费、缓存命中率、AI 用时），反馈“正常了”。
   - 启动器按进程名（`pgrep -x ZCode`）检查 ZCode 是否在运行：ZCode 会改写自己的命令行，按路径匹配找不到它，第二个 ZCode 会直接退出。
   - 测试：`tests/zcode-page.test.js`（无界面 Chrome，按实测结构做的模拟页面）。还没在真机上看：展开的面板、切换模式后下条消息生效、审查和全审填字（`/2cmd-review` 在 ZCode 里能不能用）、设置、看板、长文字、附件、语音、窄窗口、分屏。

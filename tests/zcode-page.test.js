@@ -117,8 +117,8 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   assert.equal(fs.readFileSync(path.join(home, '.zcode', '2cmd', 'pending', ID), 'utf8'), 'ultra');
 
   // Review puts ZCode's skill command in the box; nothing is sent.
-  await page(`[...document.querySelectorAll('.twocmd-panel button')].find(b => b.textContent === '审查').click()`);
-  await until(`document.querySelector('#editor').textContent.trim() === '/2cmd-review'`);
+  await page(`[...document.querySelectorAll('.twocmd-panel button')].find(b => b.textContent === '审改').click()`);
+  await until(`document.querySelector('#editor').textContent.trim() === '/2cmd-review fix'`);
 
   // A 2Cmd item after 插件市场 in the left menu, drawn like it, opens the settings.
   assert.deepEqual(await page(`(() => { const b = document.querySelector('[data-twocmd-menu]'); return [b.previousElementSibling.dataset.testid, b.textContent, b.className, b.querySelector('svg').getAttribute('class')] })()`),

@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({ id: '2cmd-dsh', factory: require => {
 body[data-ds-dark-theme] .pt-switch{background:rgba(255,255,255,.06)}
 body[data-ds-dark-theme] .pt-thumb::before{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(0,0,0,.4) 10px 20px)}
 .pt-note{color:var(--dsw-alias-label-caption);font-size:12px}
-.pt-switch+.pt-note{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-switch+.pt-note,.pt-note+.pt-note{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px;padding:8px 0 4px;border-top:1px solid var(--dsw-alias-border-l2)}
 .pt-stats>div{min-width:0;padding:0 12px;border-left:1px solid var(--dsw-alias-border-l2)}
 .pt-stats>div:first-child{padding-left:0;border-left:0}
@@ -258,13 +258,13 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     })
     // A button never sends: a command goes before the draft, any other text at the cursor.
     const put = (text) => {
-      const rest = input.draft.trim().replace(/^\/\S+\s*/, '') // replaces a command already there, as commandDraft() does
+      const rest = input.draft.trim().replace(/^\/\S+(?:(?<=2cmd-review)\s+(?:fix|commit|push)(?=\s|$))?\s*/, '') // replaces a command already there, as commandDraft() does
       if (text.startsWith('/')) inputActions.setDraft(rest ? `${text} ${rest}` : `${text} `)
       else if (!inputActions.insertText(text, inputActions.captureInsertion())) return setNote(t.voiceInsert)
       setNote(t.filled)
     }
-    const labels = { copy: t.copy, review: t.review, audit: t.audit }
-    const hints = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
+    const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
+    const hints = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
     const copy = () => navigator.clipboard
       .writeText(['## 2Cmd', '', '| | |', '|---|---|', ...[[t.model, stats.model || '–'], ...cells, [t.mode, state.mode], [t.session, sessionId]].map(([label, value, sub]) => `| ${label} | ${value}${sub ? ` · ${sub}` : ''} |`)].join('\n'))
       .then(() => setNote(t.copied), error => setNote(String(error.message ?? error)))
@@ -278,12 +278,13 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
         h('span', { className: 'pt-note', role: 'status', title: note || (live ? '' : t.pending) }, note || (live ? '' : t.pending)),
         !open && h('span', { className: 'pt-note' }, `${t.cost} ${cells[0][1]} · ${t.cache} ${cells[2][1]} · ${t.time} ${cells[3][1]}`),
         h('div', { className: 'pt-end' },
-          open && state.buttons.map((button, i) => button.kind === 'none' ? null : h(Button, {
+          // Collapsed, like Claude's panel: every button but Copy, which needs the details to make sense.
+          state.buttons.map((button, i) => button.kind === 'none' || (!open && button.kind === 'copy') ? null : h(Button, {
             key: i,
             tip: button.kind === 'prompt' ? `${button.text.slice(0, 40)}${button.text.length > 40 ? '…' : ''}` : hints[button.kind],
             onClick: button.kind === 'copy' ? copy : () => put(button.text),
           }, button.kind === 'prompt' ? button.label : labels[button.kind])),
-          open && h(Button, { tip: t.tipBoard, onClick: showBoard }, t.board),
+          h(Button, { tip: t.tipBoard, onClick: showBoard }, t.board),
           h(Button, { tip: open ? t.tipCollapse : t.tipExpand, 'aria-expanded': open, onClick: () => setOpen(!open) }, open ? t.collapse : t.expand))),
       open && h('div', { className: 'pt-stats' }, cells.map(([label, value, sub]) => h('div', { key: label }, h('span', null, label), h('strong', null, value), h('small', { title: sub }, sub || ' ')))),
       board && h(Board, { html: board, t, onClose: () => setBoard(undefined) }))
@@ -642,7 +643,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
   }
 
   // The three panel buttons before Board and Less. Copy runs here; the rest only fill the message box.
-  const KINDS = ['copy', 'review', 'audit', 'prompt', 'none']
+  const KINDS = ['fix', 'commit', 'push', 'copy', 'review', 'audit', 'prompt', 'none']
   function ButtonRow({ t, index, button, busy, save }) {
     const [open, setOpen] = useState(false)
     const [label, setLabel] = useState(button.label ?? '')
@@ -654,8 +655,8 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
       setLabel(button.label ?? '')
       setText(button.text ?? '')
     }, [button.kind, button.label, button.text])
-    const names = { copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
-    const hints = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit, prompt: t.btnText, none: '' }
+    const names = { fix: t.btnFix, commit: t.btnCommit, push: t.btnPush, copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
+    const hints = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit, prompt: t.btnText, none: '' }
     const valid = label.trim() && [...label.trim()].length <= 8 && text.trim()
     const pick = (next) => {
       setOpen(false)

@@ -28,7 +28,7 @@ Level sticks until changed or session end.
 | Skill | Trigger | What it does |
 |-------|---------|--------------|
 | **2cmd** | `/2cmd` | Lazy mode itself: least new code, clear replies that name skipped work and risks. |
-| **2cmd-review** | `/2cmd-review` | Quality review of a diff: bugs, security, load, missing tests, speed, what to cut. Each finding says what goes wrong and how to fix it. |
+| **2cmd-review** | `/2cmd-review` | Quality review of a diff: bugs, security, load, missing tests, speed, what to cut. Each finding says what goes wrong and how to fix it. Add `fix` to fix the findings, `commit` to also commit, `push` to also push. |
 | **2cmd-audit** | `/2cmd-audit` | The same quality review for the whole repo, ranked. |
 | **2cmd-debt** | `/2cmd-debt` | Harvest `shortcut:` comments into a tracked ledger. |
 | **2cmd-gain** | `/2cmd-gain` | Measured-impact scoreboard: less code, less cost, more speed. |

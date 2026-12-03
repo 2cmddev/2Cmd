@@ -23,6 +23,9 @@ const MODES = ['lite', 'full', 'ultra', 'scout']
 const LATEST = { 'zh-Hans': '显示的是最近发过消息的对话', 'zh-Hant': '顯示的是最近傳送過訊息的對話', en: 'Showing the conversation with the latest message' }
 // Antigravity can only send a message from here, not leave it in the box, so these buttons say so.
 const SENDS = {
+  fix: { 'zh-Hans': '马上发送：审查并修复问题，会用 Token', 'zh-Hant': '馬上傳送：審查並修復問題，會用 Token', en: 'Sends now: review and fix; uses tokens' },
+  commit: { 'zh-Hans': '马上发送：审查、修复，没问题就提交', 'zh-Hant': '馬上傳送：審查、修復，沒問題就提交', en: 'Sends now: review, fix, then commit' },
+  push: { 'zh-Hans': '马上发送：审查、修复、提交，再推送', 'zh-Hant': '馬上傳送：審查、修復、提交，再推送', en: 'Sends now: review, fix, commit, then push' },
   review: { 'zh-Hans': '马上发送：审查这次改动，会用 Token', 'zh-Hant': '馬上傳送：審查這次改動，會用 Token', en: 'Sends now: review this change; uses tokens' },
   audit: { 'zh-Hans': '马上发送：审查整个项目，较费 Token', 'zh-Hant': '馬上傳送：審查整個專案，較費 Token', en: 'Sends now: audit the whole project; uses more tokens' },
   prompt: { 'zh-Hans': '马上发送', 'zh-Hant': '馬上傳送', en: 'Sends now' },
@@ -88,7 +91,7 @@ const act = async (request, done) => {
   busy++
   try { await server(request); if (done) say(done) } catch { say(t.saveFail) } finally { busy--; refresh().catch(() => {}) }
 }
-// Review, Audit and custom buttons send their text to the conversation; the person pressed them.
+// The review buttons, Audit and custom buttons send their text to the conversation; the person pressed them.
 const send = item => ask('ui/message', { role: 'user', content: [{ type: 'text', text: item.text }] }).catch(() => say(t.settingsFailed))
 
 function draw() {
@@ -100,7 +103,7 @@ function draw() {
   const live = !state.pending
   const status = note || (state.mode ? (live ? '' : t.pending) : t.waiting)
   const tips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
-  const labels = { copy: t.copy, review: t.review, audit: t.audit }
+  const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
   const tip = item => (item.kind === 'copy' ? t.tipCopy : `${(SENDS[item.kind][pack] ?? SENDS[item.kind].en)}${item.kind === 'prompt' ? `: ${item.text.slice(0, 80)}` : ''}`)
   const use = item => (item.kind === 'copy' ? act({ op: 'copy' }, t.copied) : send(item))
   panel.replaceChildren(

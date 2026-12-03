@@ -145,9 +145,12 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   assert.deepEqual([offline.currency, offline.shown], ['EUR', 'USD']);
   const custom = [{ kind: 'prompt', label: '视频脚本', text: '写脚本' }, { kind: 'tool' }, { kind: 'none' }];
   const saved = await (await settings({ buttons: custom })).json();
-  assert.deepEqual(saved.buttons, [custom[0], { kind: 'review' }, { kind: 'none' }], 'DSH has no tool review, so that slot keeps its default');
+  assert.deepEqual(saved.buttons, [custom[0], { kind: 'commit' }, { kind: 'none' }], 'DSH has no tool review, so that slot keeps its default');
   assert.equal(saved.currency, 'EUR', 'saving buttons keeps the currency');
-  assert.deepEqual((await (await call({ session: 's', mode: 'lite' })).json()).buttons.map(b => b.text), ['写脚本', '/2cmd-review', undefined]);
+  const old = await (await settings({ buttons: [{ kind: 'copy' }, { kind: 'review' }, { kind: 'audit' }] })).json();
+  assert.deepEqual(old.buttons.map(b => b.kind), ['fix', 'commit', 'push'], 'the untouched old defaults become the new ones');
+  await settings({ buttons: custom });
+  assert.deepEqual((await (await call({ session: 's', mode: 'lite' })).json()).buttons.map(b => b.text), ['写脚本', '/2cmd-review commit', undefined]);
   assert.equal((await settings({ currency: 'XXX' })).status, 400);
   assert.equal((await settings({ currency: 'EUR' }, 'text/plain')).status, 415);
 });

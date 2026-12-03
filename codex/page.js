@@ -3,7 +3,7 @@
   if (window !== window.top || location.protocol !== config.protocol || globalThis.twoCmdReply) return
 
   const MODES = ['lite', 'full', 'ultra', 'scout']
-  const KINDS = ['copy', 'review', 'audit', 'prompt', 'none']
+  const KINDS = ['fix', 'commit', 'push', 'copy', 'review', 'audit', 'prompt', 'none']
   const ICON = '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
 
   let next = 0
@@ -147,10 +147,10 @@
     if (!editor) return false
     editor.focus()
     if (!text.startsWith(host.command)) return document.execCommand('insertText', false, text)
-    const draft = editor.textContent.trimStart()
-    if (draft.startsWith(text)) return true
     const first = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT).nextNode()
-    const old = first && commands.find(command => first.data.startsWith(command)) // another command is replaced, not stacked
+    // Another command is replaced, not stacked; the longest match wins, so "review fix" is not read as "review".
+    const old = first && [...commands].sort((a, b) => b.length - a.length).find(command => first.data.startsWith(command) && !/^\S/.test(first.data.slice(command.length)))
+    if (old === text) return true
     const range = document.createRange()
     if (old) {
       range.setStart(first, 0)
@@ -195,8 +195,8 @@
       const mode = state.pending ?? state.mode
       const live = !state.pending
       const status = note || (state.mode ? (live ? '' : t.pending) : t.waiting)
-      const labels = { copy: t.copy, review: t.review, audit: t.audit }
-      const tips = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
+      const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
+      const tips = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
       const modeTips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
       const commands = state.buttons.map(item => item.text).filter(text => text?.startsWith(host.command))
       const use = item => (item.kind === 'copy'
@@ -212,8 +212,9 @@
           : button(mode === 'off' || !mode ? t.modeOff : t[mode], t.tipLevel, toggle, { className: 'twocmd-mode', 'data-key': 'chip', 'data-mode': mode, 'data-live': String(live), 'aria-pressed': String(Boolean(mode) && mode !== 'off') }),
         el('small', { className: 'twocmd-note', role: 'status', title: status }, status || (open ? '' : [0, 2, 3].map(i => state.cells[i].slice(0, 2).join(' ')).join(' · '))),
         el('div', { className: 'twocmd-end' },
-          ...(open ? state.buttons.flatMap((item, i) => (item.kind === 'none' ? [] : [button(item.kind === 'prompt' ? item.label : labels[item.kind], item.kind === 'prompt' ? item.text.slice(0, 80) : tips[item.kind], () => use(item), { 'data-key': `b${i}` })])) : []),
-          open && button(t.board, t.tipBoard, () => ask('board').catch(() => say(t.boardFail)), { 'data-key': 'board' }),
+          // Collapsed, like Claude's panel: every button but Copy.
+          ...state.buttons.flatMap((item, i) => (item.kind === 'none' || (!open && item.kind === 'copy') ? [] : [button(item.kind === 'prompt' ? item.label : labels[item.kind], item.kind === 'prompt' ? item.text.slice(0, 80) : tips[item.kind], () => use(item), { 'data-key': `b${i}` })])),
+          button(t.board, t.tipBoard, () => ask('board').catch(() => say(t.boardFail)), { 'data-key': 'board' }),
           button(open ? t.collapse : t.expand, open ? t.tipCollapse : t.tipExpand, toggle, { 'data-key': 'toggle', 'aria-expanded': String(open) })))
       node.replaceChildren(bar, ...(open ? [el('div', { className: 'twocmd-stats' }, ...state.cells.map(([label, value, sub]) => el('div', {}, el('small', {}, label), el('strong', {}, value), el('small', { title: sub }, sub || ' '))))] : []))
       if (focused) node.querySelector(`[data-key="${focused}"]`)?.focus()
@@ -288,7 +289,7 @@
 
     function buttonRow(data, item, index) {
       const label = fill(t.btnSlot, { n: index + 1 })
-      const names = { copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
+      const names = { fix: t.btnFix, commit: t.btnCommit, push: t.btnPush, copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
       const save = value => change({ buttons: data.buttons.map((old, i) => (i === index ? value : old)) })
       const name = el('input', { value: item.label ?? '', maxLength: 8, placeholder: t.btnName, 'aria-label': t.btnName })
       const text = el('textarea', { value: item.text ?? '', maxLength: 4000, rows: 2, placeholder: t.btnText, 'aria-label': t.btnText })

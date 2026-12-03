@@ -37,6 +37,8 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   fs.mkdirSync(path.join(home, '2cmd', 'live'), { recursive: true });
   fs.writeFileSync(path.join(home, '2cmd', 'live', `${ID}.json`), JSON.stringify({ mode: 'full', cwd: '/w' }));
   fs.writeFileSync(path.join(home, 'mock.html'), mock);
+  // Copy first, then two review buttons, so one run covers the clipboard and replacing a command with its word.
+  fs.writeFileSync(path.join(home, '2cmd', 'settings.json'), JSON.stringify({ buttons: [{ kind: 'copy' }, { kind: 'fix' }, { kind: 'push' }] }));
   const url = pathToFileURL(path.join(home, 'mock.html')).href;
 
   const { connect, addScript } = await import('../codex/pipe.mjs');
@@ -150,10 +152,10 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   // Review and audit only fill the box: a draft is kept and commands do not stack.
   await page(`window.sent = 0; document.addEventListener('keydown', () => sent++); document.querySelector('#editor').innerHTML = '<p>DRAFT</p>'`);
   await key('b1');
-  assert.equal(await page(`document.querySelector('#editor').textContent.replace(/\\u00a0/g, ' ')`), '$2cmd:2cmd-review DRAFT');
+  assert.equal(await page(`document.querySelector('#editor').textContent.replace(/\\u00a0/g, ' ')`), '$2cmd:2cmd-review fix DRAFT');
   await key('b2');
   await key('b2');
-  assert.equal(await page(`document.querySelector('#editor').textContent.replace(/\\u00a0/g, ' ')`), '$2cmd:2cmd-audit DRAFT');
+  assert.equal(await page(`document.querySelector('#editor').textContent.replace(/\\u00a0/g, ' ')`), '$2cmd:2cmd-review push DRAFT');
   assert.equal(await page('sent'), 0);
   assert.ok(!JSON.stringify(calls).includes('DRAFT'), 'the draft never leaves the page');
 

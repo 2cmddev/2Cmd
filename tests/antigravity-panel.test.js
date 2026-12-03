@@ -114,7 +114,7 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
   assert.match(await inner(`document.querySelector('[data-key=b1]').dataset.tip`), /send|发送/i);
   await inner(`document.querySelector('[data-key=b1]').click()`);
   const { result: sent } = await browser.ask('Runtime.evaluate', { expression: 'JSON.stringify(sent)', returnByValue: true }, sessionId);
-  assert.deepEqual(JSON.parse(sent.value), ['/2cmd-review']);
+  assert.deepEqual(JSON.parse(sent.value), ['/2cmd-review commit']);
 
   // Only field names of the call's metadata are kept, to see what Antigravity sends.
   assert.ok(fs.existsSync(path.join(data, 'panel-fields.json')));

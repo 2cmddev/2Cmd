@@ -261,6 +261,9 @@ export const register: Register = (on, options) => {
     ultra: t.tipUltra,
     scout: t.tipScout,
     level: t.tipLevel,
+    fix: t.tipFix,
+    commit: t.tipCommit,
+    push: t.tipPush,
     copy: t.tipCopy,
     review: t.tipReview,
     audit: t.tipAudit,
@@ -505,8 +508,8 @@ export const register: Register = (on, options) => {
         </Box>
       </Box>
     )
-    const labels: Record<string, string> = { copy: t.copy, review: t.review, audit: t.audit, tool: t.toolReview }
-    const hints: Record<string, string> = { copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit, tool: t.tipTool }
+    const labels: Record<string, string> = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit, tool: t.toolReview }
+    const hints: Record<string, string> = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit, tool: t.tipTool }
     const shownButtons = (b.buttons ?? DEFAULT_BUTTONS)
     const actions = shownButtons.flatMap((button: PanelButton, i) => {
       const text = buttonText(button, 'claude')

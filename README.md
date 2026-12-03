@@ -16,7 +16,7 @@
 | **唱反调** / Pushback | `/2cmd ultra` | 先质疑，再动手 / Questions needless work first |
 | **找对标** / Scout | `/2cmd scout` | 外部借鉴，你选好再开工，需联网搜索 / Finds outside references for you to choose from. Needs web search |
 
-`/2cmd off` 停用 / turns it off · `/2cmd-review` 审查改动 / reviews a change · `/2cmd-audit` 全项目审查 / reviews the whole project
+`/2cmd off` 停用 / turns it off · `/2cmd-review` 审查改动 / reviews a change（加 `fix` 修复、`commit` 再提交、`push` 再推送 / add `fix`, `commit` or `push` to go on） · `/2cmd-audit` 全项目审查 / reviews the whole project
 
 ## 支持的工具 / Supported tools
 

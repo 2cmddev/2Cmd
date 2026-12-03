@@ -116,4 +116,24 @@ End with:
 Nothing found: `What this change does:`, then `Looks good. Ship.`, one line
 on what you checked, and the `Needs you:` line.
 
-Lists findings, changes no code.
+## 5. Fix, commit, push
+
+Only when the request says `fix`, `commit` or `push` (the panel's buttons send
+these). Each one includes the steps before it. Without them: list findings,
+change no code.
+
+- **fix:** after the report, fix every Must fix and Should fix finding, and the
+  Nice to have ones that make the code shorter. Leave Already there alone. A
+  fix that needs the user's decision (a change users would notice, data,
+  money, a public API) is not made: name it under `Needs you:`. Then run the
+  project's tests or checks and review your own fixes once.
+- **commit:** commit only when no Must fix is left, the checks pass and
+  nothing waits on the user; otherwise stop and say why. Stage the reviewed
+  change and your fixes, never unrelated files or secrets. Write the message
+  in the repo's style. Never skip hooks, change git config or the author.
+- **push:** after the commit, `git push` the current branch to its upstream.
+  Never force, never another branch. No upstream, or the push is rejected:
+  say so and stop; do not pull, rebase or merge on your own.
+
+Stop at the first step that fails and say which one. End with one line each:
+`Fixed: 1, 2, 4`, `Committed: <hash> <message>`, `Pushed: <branch> → <remote>`.

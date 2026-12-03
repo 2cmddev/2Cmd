@@ -65,13 +65,13 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
     // 桌面端的说明浮在面板外，不能再留空行。
     expect(at('tips')).toBeUndefined()
   }
-  await check(['level', 'review', 'audit', 'board', 'expand'])
+  await check(['level', 'fix', 'commit', 'push', 'board', 'expand'])
   // 收起且停用时，没有圆点和背景。
   expect((await ui.find({ key: 'level' }))?.text).toBe('停用')
   expect(await ui.find({ key: 'track' })).toBeUndefined()
   await ui.press({ key: 'details' })
-  await check(['on', 'lite', 'full', 'ultra', 'scout', 'copy', 'review', 'audit', 'board', 'collapse'])
-  for (const [key, label] of [['copy', '复制'], ['review', '审查'], ['audit', '全审'], ['board', '看板'], ['details', '收起']]) {
+  await check(['on', 'lite', 'full', 'ultra', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
+  for (const [key, label] of [['fix', '审改'], ['commit', '审提'], ['push', '审提推'], ['board', '看板'], ['details', '收起']]) {
     expect((await ui.find({ key }))?.props.label).toBe(label)
   }
   // 底图不占位置，没有撑高面板的边框；切换档位后，滑块从旧位置滑到新位置。
@@ -98,7 +98,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await track())?.alt).toBe('下条消息生效: 不造车')
   expect(await power()).toBe('停用')
   expect(await waiting()).toBe(true)
-  await check(['off', 'lite', 'full', 'ultra', 'scout', 'copy', 'review', 'audit', 'board', 'collapse'])
+  await check(['off', 'lite', 'full', 'ultra', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
 
   // AI 完成当前这一轮，不会让面板跳回旧档位。
   await $.turn.complete({ answer: '', durationMs: 1000 } as never)
@@ -204,7 +204,7 @@ for (const language of [undefined, ...LANGUAGES]) {
     const ui = await $.ui.mount({ plugin: '2cmd', surface: 'desktop', component: 'AbovePrompt', props })
     expect((await ui.find({ key: 'level' }))?.text).toBe(t.modeOff)
     await ui.press({ key: 'details' })
-    for (const [key, label] of [['power', t.turnOn], ['level-lite', t.lite], ['level-full', t.full], ['level-ultra', t.ultra], ['level-scout', t.scout], ['copy', t.copy], ['review', t.review], ['audit', t.audit], ['board', t.board], ['details', t.collapse]]) {
+    for (const [key, label] of [['power', t.turnOn], ['level-lite', t.lite], ['level-full', t.full], ['level-ultra', t.ultra], ['level-scout', t.scout], ['fix', t.reviewFix], ['commit', t.reviewCommit], ['push', t.reviewPush], ['board', t.board], ['details', t.collapse]]) {
       expect((await ui.find({ key }))?.props.label).toBe(label)
     }
     const svgs = (await ui.findAll({ type: 'Svg' })).map(x => x.props)

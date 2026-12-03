@@ -504,7 +504,7 @@ const APP = `(function () {
   // Only for hosts without a settings page: the buttons are set by pasting a command, since this page cannot save anything.
   if (D.panel) (function () {
     var P = D.panel, rows = byId('btn-rows'), out = byId('btn-command'), note = byId('btn-note')
-    var KIND = { copy: T.btnCopy, review: T.btnReview, audit: T.btnAudit, tool: T.btnTool, prompt: T.btnCustom, none: T.btnNone }
+    var KIND = { fix: T.btnFix, commit: T.btnCommit, push: T.btnPush, copy: T.btnCopy, review: T.btnReview, audit: T.btnAudit, tool: T.btnTool, prompt: T.btnCustom, none: T.btnNone }
     // Every button shows a name and a command; a built-in one fills them in, and editing either makes it custom.
     function preset(k) { return { name: P.labels[k] || '', text: P.texts[k] || '' } }
     function draw(list) {
@@ -617,7 +617,7 @@ const FAVICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www
 const SEARCH_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
 export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 'lang' | 't'>, currency?: string, panel?: { host: Host; buttons: PanelButton[] }): string {
-  const settings = panel && { ...panel, kinds: buttonKinds(panel.host), defaults: DEFAULT_BUTTONS, maxLabel: MAX_LABEL, labels: { copy: t.copy, review: t.review, audit: t.audit, tool: t.toolReview }, texts: COMMANDS[panel.host] }
+  const settings = panel && { ...panel, kinds: buttonKinds(panel.host), defaults: DEFAULT_BUTTONS, maxLabel: MAX_LABEL, labels: { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit, tool: t.toolReview }, texts: COMMANDS[panel.host] }
   const days = (n: number) => fill(t.days, { n })
   const seg = (attr: string, items: [string, string][], on: string) =>
     items.map(([value, label]) => `<button type="button" data-${attr}="${value}"${value === on ? ' class="on"' : ''}>${label}</button>`).join('')

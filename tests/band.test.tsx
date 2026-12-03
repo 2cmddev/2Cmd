@@ -493,7 +493,7 @@ test('another mod drawing above the prompt shows below the band, in compact and 
   }
 })
 
-test('review and audit only fill the message box, before what was typed', async ($, on) => {
+test('the review buttons only fill the message box, before what was typed', async ($, on) => {
   mock.clock(on)
   mock.store(on)
   const sent: string[] = []
@@ -517,12 +517,12 @@ test('review and audit only fill the message box, before what was typed', async 
   expect(await ui.find({ key: 'level-ultra' })).toBeDefined()
   await ui.press({ key: 'level-lite' })
   // 选择档位不发消息，等下次发消息时再生效。
-  await ui.press({ key: 'review' })
-  draft = '/2cmd:2cmd-review  only the login page '
-  await ui.press({ key: 'audit' })
+  await ui.press({ key: 'fix' })
+  draft = '/2cmd:2cmd-review fix  only the login page '
+  await ui.press({ key: 'push' })
   // 审查和全审只放进输入框，由用户发送。
   expect(sent).toEqual([])
-  expect(filled.map(x => x.text)).toEqual(['/2cmd:2cmd-review ', '/2cmd:2cmd-audit only the login page'])
+  expect(filled.map(x => x.text)).toEqual(['/2cmd:2cmd-review fix ', '/2cmd:2cmd-review push only the login page'])
   await ui.unmount()
 })
 
@@ -544,7 +544,7 @@ test('the board command sets the buttons; a custom one puts its text at the curs
   const custom = [{ kind: 'prompt', label: '视频脚本', text: 'Write a video script' }, { kind: 'tool' }, { kind: 'none' }]
   expect((await set(JSON.stringify(custom))).isTextDisplayOnly).toBe(true)
   const ui = await $.ui.mount({ plugin: '2cmd', surface: 'terminal', ...BAND })
-  expect(await ui.find({ key: 'review' })).toBeUndefined()
+  expect(await ui.find({ key: 'fix' })).toBeUndefined()
   await ui.press({ key: 'button0' })
   await ui.press({ key: 'tool' })
   expect(filled).toEqual([{ text: 'Write a video script', mode: 'insert' }, { text: '/code-review abc', mode: 'replace' }])
@@ -553,7 +553,7 @@ test('the board command sets the buttons; a custom one puts its text at the curs
   expect(await ui.find({ key: 'button0' })).toBeDefined()
   await set('reset')
   expect(await ui.find({ key: 'button0' })).toBeUndefined()
-  expect(await ui.find({ key: 'review' })).toBeDefined()
+  expect(await ui.find({ key: 'fix' })).toBeDefined()
   await ui.unmount()
 })
 
@@ -566,6 +566,11 @@ test('copy hands the task to the clipboard as Markdown', async ($, on) => {
     return { value: { isCopied: true as const } }
   })
   on('ui.toast', () => ({ value: undefined }))
+  on('fs.write', () => ({ value: undefined }))
+  on('fs.list', () => ({ value: [] }))
+  on('env.get', () => ({ value: '/home/u' }))
+  // Copy is no longer a default button; it is one choice in the button settings.
+  await $.command.run({ command: '2cmd-buttons', args: JSON.stringify([{ kind: 'copy' }, { kind: 'fix' }, { kind: 'push' }]) })
   const ui = await $.ui.mount({ plugin: '2cmd', surface: 'terminal', ...BAND })
   await ui.press({ key: 'details' })
   expect(await ui.find({ key: 'task' })).toBeUndefined()
