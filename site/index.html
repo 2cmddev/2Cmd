@@ -1,10 +1,46 @@
 <!doctype html>
-<html lang="zh-Hans">
+<!-- Built by site/build.js from page.html and texts/. Edit those, then run: node site/build.js -->
+<html lang="en" data-lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2Cmd</title>
-<meta name="description" content="2Cmd">
+<title>2Cmd: Claude Code &amp; Codex plugin for less code and fewer tokens</title>
+<meta name="description" content="2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 62% less code, 54% fewer output tokens, 35% lower cost, every hidden check passed.">
+<link rel="canonical" href="https://2cmddev.github.io/2Cmd/">
+<link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/">
+<link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/">
+<link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/">
+<link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/">
+<link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/">
+<link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/">
+<link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/">
+<link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/">
+<link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/">
+<link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2Cmd">
+<meta property="og:url" content="https://2cmddev.github.io/2Cmd/">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="2Cmd: Claude Code &amp; Codex plugin for less code and fewer tokens">
+<meta property="og:description" content="2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 62% less code, 54% fewer output tokens, 35% lower cost, every hidden check passed.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2Cmd","url":"https://2cmddev.github.io/2Cmd/","inLanguage":"en","description":"2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 62% less code, 54% fewer output tokens, 35% lower cost, every hidden check passed.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","sameAs":"https://github.com/2cmddev/2Cmd","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>
+// The English root opens the visitor's chosen language, or else the first browser language we have.
+try {
+  const dirs = {"zh":"zh/","zh-hant":"zh-hant/","ja":"ja/","ko":"ko/","es":"es/","pt":"pt/","de":"de/","fr":"fr/","ru":"ru/","vi":"vi/"}
+  let pick = document.documentElement.dataset.lang === 'en' && localStorage.getItem('lang')
+  if (pick === null) for (const l of navigator.languages || [navigator.language]) {
+    const x = l.toLowerCase()
+    pick = /^zh-(tw|hk|mo|hant)/.test(x) ? 'zh-hant' : x.startsWith('zh') ? 'zh' : x.split('-')[0]
+    if (pick === 'en' || dirs[pick]) break
+    pick = null
+  }
+  if (dirs[pick]) location.replace(dirs[pick])
+} catch {}
+</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 /* Latin only, served from site/fonts (OFL, licences beside them); Chinese uses the system font. */
@@ -33,6 +69,13 @@ nav .links a:hover{color:var(--fg)}
 nav .end{margin-left:auto;display:flex;gap:10px}
 .chip{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass-2);font-size:13px;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
 .chip:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.langs{position:relative}
+.langs summary{list-style:none;cursor:pointer}
+.langs summary::-webkit-details-marker{display:none}
+.langs .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line);background:#141211;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.langs .menu a{padding:7px 10px;border-radius:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.langs .menu a:hover{background:rgba(255,255,255,.06);color:#fff}
+.langs .menu a[aria-current]{color:#fff}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr auto;grid-template-areas:'title stats' 'cta stats';align-items:start;column-gap:48px;padding:28px 0 32px}
@@ -119,11 +162,17 @@ h1 b{font-weight:400}
 @keyframes flow{to{background-position:28.284px 0}}
 .note{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
 .end{display:flex;margin-left:auto}
+/* Tighter steps for long languages and narrow windows, picked by fit() so the bar stays one line. */
+.bar.fit1{gap:4px 3px}.fit1 button{padding:0 6px}.fit1 .mode{padding:0 7px!important}
+.bar.fit2{gap:4px 2px;font-size:12px}.fit2 button{padding:0 5px}.fit2 .mode{padding:0 6px!important}
+.bar.fit3{gap:4px 1px;font-size:11.5px}.fit3 button{padding:0 4px}.fit3 .mode{padding:0 5px!important}
+.bar.fit4{gap:4px 0;font-size:11px}.fit4 button{padding:0 3px}.fit4 .mode{padding:0 4px!important}
 .panel [data-tip]::after{content:attr(data-tip);position:absolute;z-index:20;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);width:max-content;max-width:280px;padding:5px 9px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#1d1917;color:#e9e3df;font-size:12px;font-weight:400;line-height:17px;white-space:normal;text-align:left;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .12s,transform .12s,visibility 0s .12s}
 .end [data-tip]::after{left:auto;right:0;transform:translateY(4px)}
 .bar>:first-child::after{left:0!important;transform:translateY(4px)!important}
 .panel [data-tip].hover::after,.panel [data-tip]:hover::after,.panel [data-tip]:focus-visible::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);transition:opacity .15s .25s,transform .15s .25s,visibility 0s .25s}
 .end [data-tip]:hover::after,.bar>:first-child:hover::after{transform:translateY(0)!important}
+.panel{container-type:inline-size}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:4px;padding:8px 0 2px;border-top:1px solid rgba(255,255,255,.08)}
 .stats>div{min-width:0;padding:0 9px;border-left:1px solid rgba(255,255,255,.08)}
 .stats>div:first-child{padding-left:2px;border-left:0}
@@ -164,6 +213,8 @@ h1 b{font-weight:400}
 .app .note,.app .stats span,.app .stats small{color:#8a827c}
 .app .stats,.app .stats>div{border-color:rgba(0,0,0,.08)}
 .app .stats .pass strong{color:#2f8f56}
+/* A narrow panel (small window, long language): smaller stats so the labels stay whole. */
+@container (max-width:560px){.stats>div{padding:0 6px}.stats span,.stats small{font-size:11px;line-height:16px}.stats strong{font-size:14px}}
 .app .box{background:#fff;border-color:rgba(0,0,0,.1);box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .app .box .plus{background:rgba(0,0,0,.05);color:#5b5550}
 .app .box .send{background:#1f1d1b;color:#fff}
@@ -195,10 +246,10 @@ h1 b{font-weight:400}
 .row .lv small{color:var(--muted);font-size:12px}
 
 /* Measured */
-.measured{grid-area:stats;align-self:stretch;display:grid;grid-template-columns:repeat(5,auto);gap:1px;margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--line)}
-.measured div{background:var(--bg);padding:16px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.measured b{display:block;font-family:var(--mono);font-size:44px;line-height:1.05;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.measured span{display:block;margin-top:10px;color:var(--muted);font-size:17px;white-space:nowrap}
+.measured{grid-area:stats;align-self:stretch;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:1px;margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--line)}
+.measured div{background:var(--bg);padding:16px clamp(10px,1.5vw,22px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.measured b{display:block;font-family:var(--mono);font-size:clamp(30px,3.1vw,44px);line-height:1.05;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.measured span{display:block;margin-top:10px;color:var(--muted);font-size:clamp(14px,1.2vw,17px);line-height:1.3;text-wrap:balance}
 .method{flex-basis:100%;margin:0}
 .method a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
 .method a:hover{border-color:var(--fg)}
@@ -229,28 +280,28 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <nav>
     <a class="brand" href="#"><img src="icon.svg" alt="">2Cmd</a>
     <div class="links">
-      <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="navInstall" target="_blank" rel="noopener"></a>
-      <a href="https://github.com/2cmddev/2Cmd/blob/main/docs/showcase.md" data-t="navMeasured" target="_blank" rel="noopener"></a>
-      <a href="#demo" data-t="navDemo"></a>
+      <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="navInstall" target="_blank" rel="noopener">Install</a>
+      <a href="https://github.com/2cmddev/2Cmd/blob/main/docs/showcase.md" data-t="navMeasured" target="_blank" rel="noopener">Measured</a>
+      <a href="#demo" data-t="navDemo">Demo</a>
     </div>
     <div class="end">
-      <button class="chip" id="lang" type="button" aria-label="Language">EN</button>
+      <details class="langs" id="lang"><summary class="chip" aria-label="Language"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>EN</summary><div class="menu"><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="zh/" hreflang="zh-CN" lang="zh-CN" data-lang="zh">简体中文</a><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></div></details>
       <a class="chip" href="https://github.com/2cmddev/2Cmd" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
     </div>
   </nav>
 
   <section class="hero">
-    <h1 data-t="h1" data-html></h1>
+    <h1 data-t="h1" data-html><b>2Cmd</b></h1>
     <div class="measured" id="measured">
-      <div><b>−35%</b><span data-t="mCost"></span></div>
-      <div><b>−62%</b><span data-t="mLines"></span></div>
-      <div><b>−54%</b><span data-t="mTokens"></span></div>
-      <div><b>−48%</b><span data-t="mTime"></span></div>
-      <div><b>+4%</b><span data-t="mSafe"></span></div>
+      <div><b>−35%</b><span data-t="mCost">Cost</span></div>
+      <div><b>−62%</b><span data-t="mLines">Lines of code</span></div>
+      <div><b>−54%</b><span data-t="mTokens">Output tokens</span></div>
+      <div><b>−48%</b><span data-t="mTime">Time</span></div>
+      <div><b>+4%</b><span data-t="mSafe">Correct &amp; safe</span></div>
     </div>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" target="_blank" rel="noopener"><span data-t="install"></span> →</a>
-      <a class="btn ghost" href="https://github.com/2cmddev/2Cmd" data-t="star" target="_blank" rel="noopener"></a>
+      <a class="btn primary" href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" target="_blank" rel="noopener"><span data-t="install">Get started</span> →</a>
+      <a class="btn ghost" href="https://github.com/2cmddev/2Cmd" data-t="star" target="_blank" rel="noopener">Star on GitHub</a>
     </div>
   </section>
 
@@ -269,88 +320,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   </section>
 
   <section class="support" id="support">
-    <h2 data-t="supportTitle"></h2>
-    <p data-t="supportSub"></p>
+    <h2 data-t="supportTitle">Supported tools</h2>
+    <p data-t="supportSub">Tools with the panel have full support; the others get the four modes and the review commands.</p>
     <div class="rows" id="rows"></div>
   </section>
 
   <footer>
-    <p class="method"><span data-t="method"></span> <a href="https://github.com/2cmddev/2Cmd/blob/main/docs/showcase.md" data-t="methodLink" target="_blank" rel="noopener"></a></p>
-    <span data-t="credits"></span>
+    <p class="method"><span data-t="method">Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%.</span> <a href="https://github.com/2cmddev/2Cmd/blob/main/docs/showcase.md" data-t="methodLink" target="_blank" rel="noopener">See the tests →</a></p>
+    <span data-t="credits">2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!</span>
   </footer>
 </div>
 
+<script src="texts/en.js"></script>
 <script>
+const T = window.T
 // Texts: the panel's own words come from hooks/band/i18n (zh-Hans, en); keep them in step when those change.
-const T = {
-  zh: {
-    navInstall: '安装', navMeasured: '实测', navDemo: '演示',
-    h1: '<b>2Cmd</b>', install: '开始安装', star: '在 GitHub 点星',
-    off: '停用', turnOn: '启用', lite: '马后炮', full: '不造车', ultra: '唱反调', scout: '找对标',
-    tipOff: '本对话停用规则，AI 照常写代码', tipOn: '启用规则，恢复停用前的档位',
-    tipLite: 'AI 执行完工作后，再提建议', tipFull: '优先复用现成代码，必要时才会写新代码', tipUltra: '开工前，先指出没必要的，其余同不造车', tipScout: '先找外部借鉴，你选好再开工（需联网搜索）',
-    fix: '审改', commit: '审提', push: '审提推', board: '看板', collapse: '收起', expand: '展开',
-    tipFix: '放进输入框：审查这次改动并修复问题', tipCommit: '放进输入框：审查、修复，没问题就提交到本地', tipPush: '放进输入框：审查、修复、提交，再推送到远程', tipBoard: '打开各项目的本地统计，不用 Token',
-    tipCollapse: '收起面板，不显示详细统计', tipExpand: '展开面板，显示详细统计', filled: '已放进输入框，可补充后发送', pending: '下条消息生效',
-    cost: '花费', tokens: 'Token', cache: '缓存命中率', time: 'AI 用时', tests: '测试', passed: '通过', afterChange: '最近改动后', money: v => `¥${v.toFixed(4)}`, last: v => `上轮 ${v}`, turns: n => `${n} 轮`, cacheS: (n, v) => `${n} 轮平均 ${v}`, timeS: v => `均 ${v} / 轮`,
-    code: {
-      lite: ['+ toCsv(rows)', '+ 2 个文件 30 行', '✓ 完成', '→ exportRows −20 行'],
-      full: ['- DatePicker.tsx', '-   120 行', '+ import DateInput', '+ useQuery(orders)'],
-      ultra: ['✗ PluginRegistry', '✗ loadPlugins()', '✓ 2 个开关', '+ 18 行'],
-      scout: ['1 开源组件   3.1k 行', '2 轻写法       80 行', '3 网站的键盘交互', '→ 你选好再开工'],
-    },
-    placeholder: '发消息…', project: '桌面端 · 可视化操作',
-    // What each mode does with a request: [the request, the reply]. Our own made-up examples.
-    demo: {
-      lite: ['给订单页加一个导出 CSV 按钮', '已加好，改了 2 个文件 30 行。<br><b>建议：</b>项目里有现成的 <code>exportRows</code>，换上能少 20 行。'],
-      full: ['给订单列表加一个按日期筛选', '用了项目里现成的 <code>DateInput</code> 和 <code>useQuery</code>，改了 1 个文件 12 行，没有新依赖。'],
-      ultra: ['给设置页做一个插件系统，方便以后扩展', '<b>先说没必要的：</b>设置只有 2 项，插件系统现在用不上。<br>只加了这 2 个开关，改了 1 个文件 18 行。'],
-      scout: ['做一个 ⌘K 命令面板', '找到 3 个可借鉴的：一个开源组件、一种约 80 行的轻写法、一个网站的键盘交互。<br><b>你选好，我再开工。</b>'],
-    },
-    desktopGroup: '桌面端',
-    supportTitle: '支持的工具', supportSub: '有面板的是完整支持；其他工具可用四个模式和审查命令。',
-    support: { tool: '工具', add: '添加', use: '入口', level: '支持程度', full: '完整支持', part: '部分支持', more: '其他 20 多个', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等',
-      adds: { market: '插件 → 添加插件市场', plus: '插件 → +', skills: '技能 → 套件 → +', guide: '按各工具的方式，见安装说明' },
-      uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd', chat: '/2cmd（单个对话）' },
-      notes: { enhanced: '面板需用增强版启动（macOS）', terminal: '终端里暂无面板', terms: '因条款无法修改界面', nopanel: '暂无面板', chat: '暂无面板，模式只在当前对话生效' } },
-    mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
-    method: '同一模型，44 个任务，对比不装插件；隐藏检查通过率 100%，不装插件 96%。', methodLink: '实测详情 →',
-    credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
-  },
-  en: {
-    navInstall: 'Install', navMeasured: 'Measured', navDemo: 'Demo',
-    h1: '<b>2Cmd</b>', install: 'Get started', star: 'Star on GitHub',
-    off: 'Off', turnOn: 'On', lite: 'Hindsight', full: 'Reuse First', ultra: 'Pushback', scout: 'Scout',
-    tipOff: 'Turns the rules off for this chat', tipOn: 'Turns the rules back on',
-    tipLite: 'Does the work, then suggests improvements', tipFull: 'Reuses what the project has; new code only when needed', tipUltra: 'Questions needless work first, then builds', tipScout: 'Finds outside references for you to pick (needs web search)',
-    fix: 'Fix', commit: 'Commit', push: 'Push', board: 'Board', collapse: 'Less', expand: 'More',
-    tipFix: 'Puts review and fix in the box', tipCommit: 'Puts review, fix and a local commit in the box', tipPush: 'Puts review, fix, commit and push in the box', tipBoard: 'Opens local stats for each project',
-    tipCollapse: 'Hides the details', tipExpand: 'Shows the details', filled: 'In the box: add to it, then send', pending: 'Applies with the next message',
-    cost: 'Cost', tokens: 'Tokens', cache: 'Cache hits', time: 'Agent time', tests: 'Tests', passed: 'passed', afterChange: 'after last change', money: v => `$${(v / 7).toFixed(4)}`, last: v => `last ${v}`, turns: n => `${n} turn${n > 1 ? 's' : ''}`, cacheS: (n, v) => `${n}-turn avg ${v}`, timeS: v => `avg ${v} / turn`,
-    code: {
-      lite: ['+ toCsv(rows)', '+ 2 files 30 lines', '✓ done', '→ exportRows −20'],
-      full: ['- DatePicker.tsx', '-   120 lines', '+ import DateInput', '+ useQuery(orders)'],
-      ultra: ['✗ PluginRegistry', '✗ loadPlugins()', '✓ 2 switches', '+ 18 lines'],
-      scout: ['1 open source  3.1k', '2 light version  80', '3 a site\'s keys', '→ you pick first'],
-    },
-    placeholder: 'Send a message…', project: 'Desktop · visual controls',
-    demo: {
-      lite: ['Add an export-to-CSV button to orders', 'Done: 2 files, 30 lines.<br><b>Suggestion:</b> the project already has <code>exportRows</code>; using it saves 20 lines.'],
-      full: ['Add a date filter to the order list', 'Reused the project\'s <code>DateInput</code> and <code>useQuery</code>: 1 file, 12 lines, no new dependency.'],
-      ultra: ['Build a plugin system for settings, for later', '<b>Not needed first:</b> settings has 2 options, so a plugin system has no use yet.<br>Added just those 2 switches: 1 file, 18 lines.'],
-      scout: ['Build a ⌘K command palette', 'Found 3 to learn from: an open-source component, an 80-line light version, and one site\'s keyboard flow.<br><b>Pick one and I\'ll start.</b>'],
-    },
-    desktopGroup: 'Desktop',
-    supportTitle: 'Supported tools', supportSub: 'Tools with the panel have full support; the others get the four modes and the review commands.',
-    support: { tool: 'Tool', add: 'Add', use: 'Use', level: 'Support', full: 'Full', part: 'Partial', more: '20-odd more', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code and others',
-      adds: { market: 'Plugins → Add marketplace', plus: 'Plugins → +', skills: 'Skills → Bundles → +', guide: 'Each in its own way: see the install guide' },
-      uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · enhanced panel', cmd: '/2cmd', chat: '/2cmd (per chat)' },
-      notes: { enhanced: 'Panel through the enhanced launcher (macOS)', terminal: 'No panel in the terminal yet', terms: 'Its terms bar changing the interface', nopanel: 'No panel yet', chat: 'No panel; modes last for one chat' } },
-    mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Correct & safe',
-    method: 'Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%.', methodLink: 'See the tests →',
-    credits: '2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!',
-  },
-}
 
 // Tools with the 2Cmd panel, shown as icons above the demo.
 const TOOLS = [
@@ -385,7 +369,8 @@ const code = (m, lines) => h('div', { className: 'diff', 'aria-hidden': 'true' }
 const TURN = { lite: [0.0052, 38400, 92.6, 8, 2], full: [0.0041, 31300, 94.1, 6, 1], ultra: [0.0033, 24800, 95.3, 5, 1], scout: [0.0068, 46200, 90.8, 11, 0] }
 const COLORS = { lite: [69, 161, 107], full: [89, 138, 217], ultra: [217, 119, 87], scout: [154, 115, 217] }
 
-const state = { lang: (navigator.language || '').startsWith('zh') ? 'zh' : 'en', mode: 'full', on: true, open: true, draft: '', note: '', chat: null, stats: { turns: 1, cost: 0.0041, last: 0.0041, tokens: 31300, cache: 94.1, avg: 94.1, time: 6, total: 6, tests: 12 } }
+const ROOT = document.documentElement.dataset.root
+const state = { lang: document.documentElement.dataset.lang, mode: 'full', on: true, open: true, draft: '', note: '', chat: null, stats: { turns: 1, cost: 0.0041, last: 0.0041, tokens: 31300, cache: 94.1, avg: 94.1, time: 6, total: 6, tests: 12 } }
 const $ = id => document.getElementById(id)
 const h = (tag, props = {}, ...kids) => {
   const node = Object.assign(document.createElement(tag), props)
@@ -395,22 +380,13 @@ const h = (tag, props = {}, ...kids) => {
 }
 const t = () => T[state.lang]
 
-function texts() {
-  document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : 'en'
-  $('lang').textContent = state.lang === 'zh' ? 'EN' : '中'
-  for (const node of document.querySelectorAll('[data-t]')) {
-    const value = t()[node.dataset.t]
-    if (node.hasAttribute('data-html')) node.innerHTML = value // our own fixed strings only
-    else node.textContent = value
-  }
-}
 
 function tools() {
   const L = t()
   const group = (label, list) => [h('span', { className: 'group' }, label), ...list.map(tool => h('span', { className: 'ic', role: 'listitem', 'aria-label': tool.name, 'data-tip': tool.name, tabIndex: 0 }, icon(tool.icon)))]
   $('tools').replaceChildren(...group(L.desktopGroup, TOOLS.filter(x => !x.cli)), h('span', { className: 'sep', 'aria-hidden': 'true' }), ...group('CLI', TOOLS.filter(x => x.cli)))
 }
-const icon = (file, size = 22) => h('img', { src: `icons/${file}`, alt: '', width: size, height: size, className: LIGHT.includes(file) ? 'light' : '' })
+const icon = (file, size = 22) => h('img', { src: `${ROOT}icons/${file}`, alt: '', width: size, height: size, className: LIGHT.includes(file) ? 'light' : '' })
 
 function panel() {
   const L = t()
@@ -482,7 +458,12 @@ function chat(fresh) {
   $('chat').replaceChildren(h('div', { className: 'bubble' }, ask),
     !waiting ? h('div', { className: 'reply' + (fresh ? ' new' : ''), innerHTML: answer }) : h('div', { className: 'dots', 'aria-label': '…' }, h('i'), h('i'), h('i')))
 }
-const dock = () => $('dock').replaceChildren(panel(), ...box())
+const dock = () => { $('dock').replaceChildren(panel(), ...box()); fit() }
+// Steps the panel bar down until it fits on one line (wraps only if even the tightest step is too wide).
+function fit() {
+  const bar = $('dock').querySelector('.bar')
+  for (let n = 1; n <= 4 && bar.offsetHeight > 34; n++) bar.className = 'bar fit' + n
+}
 
 function render() {
   const L = t()
@@ -542,7 +523,9 @@ $('demo').addEventListener('pointerdown', stop)
 $('demo').addEventListener('keydown', stop)
 
 
-$('lang').onclick = () => { state.lang = state.lang === 'zh' ? 'en' : 'zh'; state.note = ''; state.draft = ''; state.chat = null; texts(); render() }
+// Remember an explicit language choice, so the English root stops sending this visitor elsewhere.
+$('lang').addEventListener('click', e => { const code = e.target.closest('a')?.dataset.lang; if (code) try { localStorage.setItem('lang', code) } catch {} })
+document.addEventListener('click', e => { if (!$('lang').contains(e.target)) $('lang').open = false })
 
 // Background: soft waves in the current mode's colour (WebGL; a plain gradient where it is missing).
 function waves() {
@@ -586,7 +569,9 @@ function waves() {
   requestAnimationFrame(frame)
 }
 
-texts(); render(); waves()
+render(); waves()
+addEventListener('resize', dock)
+document.fonts.ready.then(render) // the command tags measure their fit, which changes once the fonts arrive
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play()
 </script>
 </body>

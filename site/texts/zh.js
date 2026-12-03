@@ -1,0 +1,37 @@
+// Every word on the Simplified Chinese page. build.js writes them into the page; the page script reads them for the demo.
+(window.T = window.T || {})['zh'] = {
+  seoTitle: '2Cmd：Claude Code、Codex 插件，少写代码、省 Token、省钱',
+  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 62%、输出 Token 少 54%、花费少 35%，隐藏检查全部通过。',
+  navInstall: '安装', navMeasured: '实测', navDemo: '演示',
+  h1: '<b>2Cmd</b>', install: '开始安装', star: '在 GitHub 点星',
+  off: '停用', turnOn: '启用', lite: '马后炮', full: '不造车', ultra: '唱反调', scout: '找对标',
+  tipOff: '本对话停用规则，AI 照常写代码', tipOn: '启用规则，恢复停用前的档位',
+  tipLite: 'AI 执行完工作后，再提建议', tipFull: '优先复用现成代码，必要时才会写新代码', tipUltra: '开工前，先指出没必要的，其余同不造车', tipScout: '先找外部借鉴，你选好再开工（需联网搜索）',
+  fix: '审改', commit: '审提', push: '审提推', board: '看板', collapse: '收起', expand: '展开',
+  tipFix: '放进输入框：审查这次改动并修复问题', tipCommit: '放进输入框：审查、修复，没问题就提交到本地', tipPush: '放进输入框：审查、修复、提交，再推送到远程', tipBoard: '打开各项目的本地统计，不用 Token',
+  tipCollapse: '收起面板，不显示详细统计', tipExpand: '展开面板，显示详细统计', filled: '已放进输入框，可补充后发送', pending: '下条消息生效',
+  cost: '花费', tokens: 'Token', cache: '缓存命中率', time: 'AI 用时', tests: '测试', passed: '通过', afterChange: '最近改动后', money: v => `¥${v.toFixed(4)}`, last: v => `上轮 ${v}`, turns: n => `${n} 轮`, cacheS: (n, v) => `${n} 轮平均 ${v}`, timeS: v => `均 ${v} / 轮`,
+  code: {
+    lite: ['+ toCsv(rows)', '+ 2 个文件 30 行', '✓ 完成', '→ exportRows −20 行'],
+    full: ['- DatePicker.tsx', '-   120 行', '+ import DateInput', '+ useQuery(orders)'],
+    ultra: ['✗ PluginRegistry', '✗ loadPlugins()', '✓ 2 个开关', '+ 18 行'],
+    scout: ['1 开源组件   3.1k 行', '2 轻写法       80 行', '3 网站的键盘交互', '→ 你选好再开工'],
+  },
+  placeholder: '发消息…', project: '桌面端 · 可视化操作',
+  // What each mode does with a request: [the request, the reply]. Our own made-up examples.
+  demo: {
+    lite: ['给订单页加一个导出 CSV 按钮', '已加好，改了 2 个文件 30 行。<br><b>建议：</b>项目里有现成的 <code>exportRows</code>，换上能少 20 行。'],
+    full: ['给订单列表加一个按日期筛选', '用了项目里现成的 <code>DateInput</code> 和 <code>useQuery</code>，改了 1 个文件 12 行，没有新依赖。'],
+    ultra: ['给设置页做一个插件系统，方便以后扩展', '<b>先说没必要的：</b>设置只有 2 项，插件系统现在用不上。<br>只加了这 2 个开关，改了 1 个文件 18 行。'],
+    scout: ['做一个 ⌘K 命令面板', '找到 3 个可借鉴的：一个开源组件、一种约 80 行的轻写法、一个网站的键盘交互。<br><b>你选好，我再开工。</b>'],
+  },
+  desktopGroup: '桌面端',
+  supportTitle: '支持的工具', supportSub: '有面板的是完整支持；其他工具可用四个模式和审查命令。',
+  support: { tool: '工具', add: '添加', use: '入口', level: '支持程度', full: '完整支持', part: '部分支持', more: '其他 20 多个', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等',
+    adds: { market: '插件 → 添加插件市场', plus: '插件 → +', skills: '技能 → 套件 → +', guide: '按各工具的方式，见安装说明' },
+    uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd', chat: '/2cmd（单个对话）' },
+    notes: { enhanced: '面板需用增强版启动（macOS）', terminal: '终端里暂无面板', terms: '因条款无法修改界面', nopanel: '暂无面板', chat: '暂无面板，模式只在当前对话生效' } },
+  mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
+  method: '同一模型，44 个任务，对比不装插件；隐藏检查通过率 100%，不装插件 96%。', methodLink: '实测详情 →',
+  credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
+}

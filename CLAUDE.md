@@ -71,6 +71,7 @@ node scripts/check-versions.js         # 检查所有版本号是否一致
 node scripts/check-rule-copies.js      # 检查规则副本是否一致
 node scripts/build-openclaw-skills.js
 node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成 dsh/bundle.json
+node site/build.js                     # 改了 site/page.html 或 site/texts/ 以后要重新生成网站页面（--check 只检查）
 ```
 
 注意：
