@@ -1,5 +1,7 @@
 /* Orca layout: only moves the parts of Orca's chat box. Every rule needs data-twocmd=orca, which codex/page.js removes when the result does not fit. */
-[data-twocmd=orca]{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:4px!important}
+[data-twocmd=orca]{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:4px!important;flex-wrap:wrap!important}
+/* Anything else in the box, such as pasted images, keeps a full line above the text, as in Orca's own layout. */
+[data-twocmd=orca]>:not(:has([data-native-chat-prompt-editor])):not(:has([data-composer-control])){order:-1;flex:0 0 100%!important}
 [data-twocmd=orca]>:has([data-composer-control]),[data-twocmd=orca]>:has([data-composer-control])>*{display:contents!important}
 [data-twocmd=orca]>:has([data-composer-control])>*>:first-child{order:0}
 [data-twocmd=orca]>:has([data-native-chat-prompt-editor]){order:1;flex:1 1 0!important;min-width:60px;align-self:center}
