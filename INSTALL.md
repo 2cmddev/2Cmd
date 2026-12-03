@@ -59,6 +59,8 @@ Run `codex` and open `/hooks`, review and trust its two lifecycle hooks, and sta
 
 This same install also covers the Codex desktop app: restart the app after installing and it picks up the plugin.
 
+Optional, the terminal panel (macOS, python3): from a checkout of this repo run `npm link` once, then start Codex CLI with `2cmd-codex` instead of `codex` (same arguments). The 2Cmd panel sits in the bottom two rows: click a mode or press `Ctrl+\` to switch it for the next message, and the review buttons fill the message box. Without a terminal, or on Windows, `2cmd-codex` runs plain `codex`.
+
 Optional, macOS: quit Codex and double-click `codex/2Cmd Codex.command` to open it with a one-line message box and the 2Cmd panel above it. Keep the Terminal window open; open Codex the usual way to go back to its own look.
 
 ## GitHub Copilot CLI

@@ -4,7 +4,7 @@ window.SUPPORT = [
   { icons: ['claude-desktop.svg'], name: 'Claude', kind: 'desktop', add: '/plugin install', use: 'panel', full: true, doc: 'claude-code' },
   { icons: ['claude-code.svg'], name: 'Claude Code', kind: 'cli', add: '/plugin install', use: 'panel', full: true, doc: 'claude-code' },
   { icons: ['codex.svg'], name: 'Codex', kind: 'desktop', add: 'codex plugin add', use: 'enhanced', full: true, note: 'enhanced', doc: 'codex' },
-  { icons: ['codex.svg'], name: 'Codex CLI', kind: 'cli', add: 'codex plugin add', use: 'cmd', note: 'terminal', doc: 'codex' },
+  { icons: ['codex.svg'], name: 'Codex CLI', kind: 'cli', add: 'codex plugin add', use: 'enhanced', full: true, note: 'terminal', doc: 'codex' },
   { icons: ['zcode.png'], name: 'ZCode', kind: 'desktop', add: 'market', use: 'enhanced', full: true, note: 'enhanced', doc: 'zcode' },
   { icons: ['dsh.svg'], name: 'DeepSeek Harness', kind: 'desktop', add: 'dsh plugin add', use: 'panel', full: true, doc: 'deepseek-harness-dsh' },
   { icons: ['orca.png'], name: 'Orca', kind: 'shell', add: 'clone', use: 'enhanced', full: true, note: 'enhanced', doc: 'orca' },

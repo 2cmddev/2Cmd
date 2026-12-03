@@ -29,7 +29,7 @@
   support: { tool: 'Tool', add: 'Add', use: 'Use', level: 'Support', full: 'Full', part: 'Partial', more: '20-odd more', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code and others',
     adds: { clone: 'Clone the repo, then run its launcher', market: 'Plugins → Add marketplace', plus: 'Plugins → +', skills: 'Skills → Bundles → +', guide: 'Each in its own way: see the install guide' },
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · enhanced panel', cmd: '/2cmd', chat: '/2cmd (per chat)' },
-    notes: { t3: 'Unofficial; panel needs the enhanced launch (macOS)', enhanced: 'Panel through the enhanced launcher (macOS)', terminal: 'No panel in the terminal yet', terms: 'Its terms bar changing the interface', nopanel: 'No panel yet', chat: 'No panel; modes last for one chat' } },
+    notes: { t3: 'Unofficial; panel needs the enhanced launch (macOS)', enhanced: 'Panel through the enhanced launcher (macOS)', terminal: 'Panel through the 2cmd-codex command (macOS)', terms: 'Its terms bar changing the interface', nopanel: 'No panel yet', chat: 'No panel; modes last for one chat' } },
   mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Correct & safe',
   method: 'Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
   credits: '2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!',
