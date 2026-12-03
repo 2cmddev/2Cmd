@@ -308,21 +308,41 @@
       status.textContent = text
     }
 
-    function buttonRow(data, item, index) {
-      const label = fill(t.btnSlot, { n: index + 1 })
+    // The three panel buttons side by side. Choosing a kind fills in its name and text; editing either makes it a
+    // custom button. Nothing is saved until Save.
+    function buttonColumns(data) {
       const names = { fix: t.btnFix, commit: t.btnCommit, push: t.btnPush, copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
-      const save = value => change({ buttons: data.buttons.map((old, i) => (i === index ? value : old)) })
-      const name = el('input', { value: item.label ?? '', maxLength: 8, placeholder: t.btnName, 'aria-label': t.btnName })
-      const text = el('textarea', { value: item.text ?? '', maxLength: 4000, rows: 2, placeholder: t.btnText, 'aria-label': t.btnText })
-      const custom = el('div', { className: 'twocmd-custom', hidden: item.kind !== 'prompt' }, name, text, button(t.btnSave, t.btnSave, () => {
-        if (!name.value.trim() || !text.value.trim()) status.textContent = t.btnInvalid
-        else save({ kind: 'prompt', label: name.value.trim(), text: text.value.trim() })
-      }))
-      custom.style.display = custom.hidden ? 'none' : ''
-      return el('div', { className: 'twocmd-row' }, el('div', {}, label, custom), choice(label, item.kind, KINDS.map(kind => [kind, names[kind]]), (kind) => {
-        if (kind === 'prompt') custom.style.display = ''
-        else save({ kind })
-      }))
+      const shown = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit } // the panel's own labels
+      const columns = data.buttons.map((item, index) => {
+        const label = fill(t.btnSlot, { n: index + 1 })
+        const kind = choice(label, item.kind, KINDS.map(id => [id, names[id]]), () => fillIn())
+        const name = el('input', { value: item.kind === 'prompt' ? item.label : shown[item.kind] ?? '', maxLength: 8, placeholder: t.btnName, 'aria-label': `${label} · ${t.btnName}`, oninput: () => edited() })
+        const text = el('textarea', { value: item.kind === 'prompt' ? item.text : data.texts?.[item.kind] ?? '', maxLength: 4000, rows: 3, placeholder: t.btnText, 'aria-label': `${label} · ${t.btnText}`, oninput: () => edited() })
+        // Copy puts no text in the box and a hidden button has nothing at all, so their fields stay empty.
+        const lock = () => { name.disabled = kind.value === 'none'; text.disabled = kind.value === 'none' || kind.value === 'copy' }
+        function fillIn() {
+          if (kind.value !== 'prompt') {
+            name.value = shown[kind.value] ?? ''
+            text.value = data.texts?.[kind.value] ?? ''
+          }
+          lock()
+        }
+        function edited() {
+          if (kind.value !== 'prompt' && (name.value !== (shown[kind.value] ?? '') || text.value !== (data.texts?.[kind.value] ?? ''))) {
+            kind.value = 'prompt'
+            lock()
+          }
+        }
+        lock()
+        const value = () => (kind.value === 'prompt' ? { kind: 'prompt', label: name.value.trim(), text: text.value.trim() } : { kind: kind.value })
+        return { node: el('div', { className: 'twocmd-column' }, el('strong', {}, label), kind, name, text), value }
+      })
+      const save = button(t.btnSave, t.btnSave, () => {
+        const buttons = columns.map(column => column.value())
+        if (buttons.some(item => item.kind === 'prompt' && (!item.label || !item.text))) status.textContent = t.btnInvalid
+        else change({ buttons })
+      }, { className: 'twocmd-save' })
+      return [el('div', { className: 'twocmd-columns' }, ...columns.map(column => column.node)), el('div', { className: 'twocmd-actions' }, status, save)]
     }
 
     function draw(data) {
@@ -332,8 +352,7 @@
         choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
         row(t.priceTitle, [fill(t.priceNote, { n: data.models, d: date(data.pricesUpdated) })], button(t.updateNow, t.updateNow, () => change({ refresh: true }))),
         row(t.btnTitle, [t.btnNote]),
-        ...data.buttons.map((item, i) => buttonRow(data, item, i)),
-        status)
+        ...buttonColumns(data))
     }
     try {
       draw(await ask('settings'))

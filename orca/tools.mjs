@@ -6,13 +6,13 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 export const TOOLS = [
-  { id: 'claude', name: 'Claude Code', bin: 'claude', icon: 'claude-code.svg', install: 'claude plugin marketplace add 2cmddev/2Cmd && claude plugin install 2cmd@2cmd', check: ['.claude/plugins/installed_plugins.json', '"2cmd@'] },
+  { id: 'claude', name: 'Claude Code', bin: 'claude', icon: 'claude.svg', install: 'claude plugin marketplace add 2cmddev/2Cmd && claude plugin install 2cmd@2cmd', check: ['.claude/plugins/installed_plugins.json', '"2cmd@'] },
   { id: 'codex', name: 'Codex', bin: 'codex', icon: 'codex.svg', install: 'codex plugin marketplace add 2cmddev/2Cmd && codex plugin add 2cmd@2cmd', check: ['.codex/config.toml', '[plugins."2cmd@'] },
-  { id: 'copilot', name: 'Copilot CLI', bin: 'copilot', icon: 'copilot.png', install: 'copilot plugin marketplace add 2cmddev/2Cmd && copilot plugin install 2cmd@2cmd' },
+  { id: 'copilot', name: 'Copilot CLI', bin: 'copilot', icon: 'copilot.svg', install: 'copilot plugin marketplace add 2cmddev/2Cmd && copilot plugin install 2cmd@2cmd' },
   { id: 'gemini', name: 'Gemini CLI', bin: 'gemini', icon: 'gemini.svg', install: 'gemini extensions install https://github.com/2cmddev/2Cmd', check: ['.gemini/extensions/2cmd/gemini-extension.json', ''] },
-  { id: 'qwen-code', name: 'Qwen Code', bin: 'qwen', icon: null, install: 'qwen extensions install 2cmddev/2Cmd:2cmd', check: ['.qwen/extensions/2cmd/gemini-extension.json', ''] },
-  { id: 'pi', name: 'Pi', bin: 'pi', icon: null, install: 'pi install git:github.com/2cmddev/2Cmd' },
-  { id: 'omp', name: 'Oh My Pi', bin: 'omp', icon: null, install: 'omp plugin marketplace add 2cmddev/2Cmd && omp plugin install 2cmd@2cmd' },
+  { id: 'qwen-code', name: 'Qwen Code', bin: 'qwen', icon: 'qwen-code.png', install: 'qwen extensions install 2cmddev/2Cmd:2cmd', check: ['.qwen/extensions/2cmd/gemini-extension.json', ''] },
+  { id: 'pi', name: 'Pi', bin: 'pi', icon: 'pi.svg', install: 'pi install git:github.com/2cmddev/2Cmd' },
+  { id: 'omp', name: 'Oh My Pi', bin: 'omp', icon: 'omp.svg', install: 'omp plugin marketplace add 2cmddev/2Cmd && omp plugin install 2cmd@2cmd' },
 ]
 
 /** true, false, or null when the tool keeps no file we know of. */

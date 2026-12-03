@@ -1,5 +1,6 @@
 {
  "en": {
+  "board": "Board",
   "turnOff": "Turn off",
   "lite": "Hindsight",
   "full": "Reuse First",
@@ -24,8 +25,8 @@
   "failed": "Could not reach the agent.",
   "openPanel": "Open the 2Cmd panel",
   "tools": "Tools",
-  "hasIt": "2Cmd added",
-  "install": "Add 2Cmd",
+  "hasIt": "Installed",
+  "install": "Install plugin",
   "notFound": "Not on this computer",
   "unknown": "Not checked",
   "installTip": "Runs the tool’s own install commands in a new terminal",
@@ -35,6 +36,7 @@
   "settings": "Settings"
  },
  "zh-Hans": {
+  "board": "看板",
   "turnOff": "停用",
   "lite": "马后炮",
   "full": "不造车",
@@ -59,8 +61,8 @@
   "failed": "没能发送给智能体。",
   "openPanel": "打开 2Cmd 面板",
   "tools": "工具",
-  "hasIt": "已装 2Cmd",
-  "install": "装 2Cmd",
+  "hasIt": "已安装",
+  "install": "安装插件",
   "notFound": "本机没有这个工具",
   "unknown": "未检查",
   "installTip": "在新终端里运行该工具官方的安装命令",
@@ -70,6 +72,7 @@
   "settings": "设置"
  },
  "zh-Hant": {
+  "board": "看板",
   "turnOff": "停用",
   "lite": "馬後炮",
   "full": "不造輪子",
@@ -94,8 +97,8 @@
   "failed": "沒能傳送給智能體。",
   "openPanel": "開啟 2Cmd 面板",
   "tools": "工具",
-  "hasIt": "已裝 2Cmd",
-  "install": "裝 2Cmd",
+  "hasIt": "已安裝",
+  "install": "安裝外掛",
   "notFound": "本機沒有這個工具",
   "unknown": "未檢查",
   "installTip": "在新終端機裡執行該工具官方的安裝指令",
@@ -105,6 +108,7 @@
   "settings": "設定"
  },
  "ja": {
+  "board": "ボード",
   "turnOff": "無効化",
   "lite": "後出し",
   "full": "再利用優先",
@@ -129,8 +133,8 @@
   "failed": "エージェントに送信できませんでした。",
   "openPanel": "2Cmd パネルを開く",
   "tools": "ツール",
-  "hasIt": "2Cmd 追加済み",
-  "install": "2Cmd を追加",
+  "hasIt": "インストール済み",
+  "install": "プラグインをインストール",
   "notFound": "このコンピューターにありません",
   "unknown": "未確認",
   "installTip": "新しいターミナルでツール公式のインストールコマンドを実行します",
@@ -140,6 +144,7 @@
   "settings": "設定"
  },
  "ko": {
+  "board": "보드",
   "turnOff": "끄기",
   "lite": "뒷북",
   "full": "재사용 우선",
@@ -164,8 +169,8 @@
   "failed": "에이전트에 보내지 못했습니다.",
   "openPanel": "2Cmd 패널 열기",
   "tools": "도구",
-  "hasIt": "2Cmd 추가됨",
-  "install": "2Cmd 추가",
+  "hasIt": "설치됨",
+  "install": "플러그인 설치",
   "notFound": "이 컴퓨터에 없음",
   "unknown": "확인 안 됨",
   "installTip": "새 터미널에서 도구의 공식 설치 명령을 실행합니다",
@@ -175,6 +180,7 @@
   "settings": "설정"
  },
  "es": {
+  "board": "Panel",
   "turnOff": "Apagar",
   "lite": "Repaso",
   "full": "Reutilizar",
@@ -199,8 +205,8 @@
   "failed": "No se pudo enviar al agente.",
   "openPanel": "Abrir el panel de 2Cmd",
   "tools": "Herramientas",
-  "hasIt": "2Cmd añadido",
-  "install": "Añadir 2Cmd",
+  "hasIt": "Instalado",
+  "install": "Instalar plugin",
   "notFound": "No está en este equipo",
   "unknown": "Sin comprobar",
   "installTip": "Ejecuta los comandos de instalación de la herramienta en un terminal nuevo",
@@ -210,6 +216,7 @@
   "settings": "Ajustes"
  },
  "fr": {
+  "board": "Stats",
   "turnOff": "Couper",
   "lite": "Après-coup",
   "full": "Réutiliser",
@@ -234,8 +241,8 @@
   "failed": "Impossible d'envoyer à l'agent.",
   "openPanel": "Ouvrir le panneau 2Cmd",
   "tools": "Outils",
-  "hasIt": "2Cmd ajouté",
-  "install": "Ajouter 2Cmd",
+  "hasIt": "Installé",
+  "install": "Installer le plugin",
   "notFound": "Absent de cet ordinateur",
   "unknown": "Non vérifié",
   "installTip": "Lance les commandes d'installation de l'outil dans un nouveau terminal",
@@ -245,6 +252,7 @@
   "settings": "Réglages"
  },
  "de": {
+  "board": "Board",
   "turnOff": "Aus",
   "lite": "Rückblick",
   "full": "Nachnutzen",
@@ -269,8 +277,8 @@
   "failed": "Senden an den Agenten fehlgeschlagen.",
   "openPanel": "2Cmd-Panel öffnen",
   "tools": "Tools",
-  "hasIt": "2Cmd hinzugefügt",
-  "install": "2Cmd hinzufügen",
+  "hasIt": "Installiert",
+  "install": "Plugin installieren",
   "notFound": "Nicht auf diesem Computer",
   "unknown": "Nicht geprüft",
   "installTip": "Führt die Installationsbefehle des Tools in einem neuen Terminal aus",
@@ -280,6 +288,7 @@
   "settings": "Einstellungen"
  },
  "pt": {
+  "board": "Painel",
   "turnOff": "Desligar",
   "lite": "Revisão",
   "full": "Reusar",
@@ -304,8 +313,8 @@
   "failed": "Não foi possível enviar ao agente.",
   "openPanel": "Abrir o painel do 2Cmd",
   "tools": "Ferramentas",
-  "hasIt": "2Cmd adicionado",
-  "install": "Adicionar 2Cmd",
+  "hasIt": "Instalado",
+  "install": "Instalar plugin",
   "notFound": "Não está neste computador",
   "unknown": "Não verificado",
   "installTip": "Executa os comandos de instalação da ferramenta num terminal novo",
@@ -315,6 +324,7 @@
   "settings": "Configurações"
  },
  "ru": {
+  "board": "Доска",
   "turnOff": "Выкл.",
   "lite": "Итог",
   "full": "Готовое",
@@ -339,8 +349,8 @@
   "failed": "Не удалось отправить агенту.",
   "openPanel": "Открыть панель 2Cmd",
   "tools": "Инструменты",
-  "hasIt": "2Cmd добавлен",
-  "install": "Добавить 2Cmd",
+  "hasIt": "Установлено",
+  "install": "Установить плагин",
   "notFound": "Нет на этом компьютере",
   "unknown": "Не проверено",
   "installTip": "Запускает официальные команды установки в новом терминале",
@@ -350,6 +360,7 @@
   "settings": "Настройки"
  },
  "vi": {
+  "board": "Bảng",
   "turnOff": "Tắt",
   "lite": "Góp ý sau",
   "full": "Tái sử dụng",
@@ -374,8 +385,8 @@
   "failed": "Không gửi được tới tác tử.",
   "openPanel": "Mở bảng 2Cmd",
   "tools": "Công cụ",
-  "hasIt": "Đã thêm 2Cmd",
-  "install": "Thêm 2Cmd",
+  "hasIt": "Đã cài",
+  "install": "Cài plugin",
   "notFound": "Không có trên máy này",
   "unknown": "Chưa kiểm tra",
   "installTip": "Chạy lệnh cài đặt chính thức của công cụ trong một terminal mới",

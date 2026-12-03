@@ -50,7 +50,25 @@
 .twocmd-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
 .twocmd-row>div{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
 .twocmd-settings :is(select,input,textarea),.twocmd-row button{border:1px solid color-mix(in srgb,currentColor 20%,transparent)!important}
-.twocmd-settings select{max-width:220px;height:30px;padding:0 6px}
+.twocmd-settings select{max-width:220px;height:30px;padding:0 30px 0 10px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d8b84' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center} /* the native arrow sits against the edge */
 .twocmd-settings option{background:Canvas;color:CanvasText}
+/* Where the browser can style the list (Chromium 135+): no checkmark, which widened it; the chosen item is highlighted. */
+@supports (appearance:base-select){
+.twocmd-settings select,.twocmd-settings ::picker(select){appearance:base-select}
+.twocmd-settings select{display:inline-flex;align-items:center} /* its fixed height no longer centres the text */
+.twocmd-settings select::picker-icon{display:none}
+.twocmd-settings ::picker(select){margin-top:4px;padding:4px;border:1px solid color-mix(in srgb,CanvasText 14%,transparent);border-radius:10px;background:Canvas;color:CanvasText;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.twocmd-settings option{padding:5px 10px;border-radius:6px;background:transparent;cursor:pointer}
+.twocmd-settings option::checkmark{display:none}
+.twocmd-settings option:checked{background:color-mix(in srgb,CanvasText 9%,transparent);font-weight:600}
+.twocmd-settings option:hover,.twocmd-settings option:focus-visible{background:color-mix(in srgb,CanvasText 6%,transparent);outline:0}
+}
 .twocmd-settings :is(input,textarea){width:100%;margin-top:6px;padding:5px 8px;resize:vertical}
-.twocmd-custom{align-items:flex-start}
+.twocmd-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 0 12px}
+.twocmd-column{display:flex;flex-direction:column;gap:6px;min-width:0}
+.twocmd-column strong{font-size:13px;font-weight:600}
+.twocmd-settings .twocmd-column select{width:100%;max-width:none}
+.twocmd-settings .twocmd-column :is(input,textarea){margin:0;resize:none}
+.twocmd-settings .twocmd-column :disabled{opacity:.45}
+.twocmd-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.twocmd-save{border:1px solid color-mix(in srgb,currentColor 20%,transparent)!important;padding:0 16px!important;font-weight:600}

@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { readFileSync, rmSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname } from 'node:path'
-import { boardHtml, buttonText, normalizeButtons } from '../dsh/board.js'
+import { boardHtml, buttonKinds, buttonText, normalizeButtons } from '../dsh/board.js'
 import { readTasks, saveTask } from '../dsh/ledger.js'
 import { money, refreshWhenDue } from '../dsh/market.js'
 import { changeSettings, settingsFor } from '../dsh/settings.js'
@@ -101,18 +101,18 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
     const pack = packFor(request?.language)
     const t = STRINGS[pack]
     if (op === 'start') return { t: { ...t, waiting: waiting[pack] ?? waiting.en }, pack }
-    if (op === 'settings') return settingsFor(host)
+    // With each button kind's own text, which the settings fill in when a kind is chosen.
+    const withTexts = data => ({ ...data, texts: Object.fromEntries(buttonKinds(host).map(kind => [kind, buttonText({ kind }, host) ?? ''])) })
+    if (op === 'settings') return withTexts(settingsFor(host))
     if (op === 'change') {
       const changed = await changeSettings(request.change, host)
-      if (changed) return changed
+      if (changed) return withTexts(changed)
     }
     if (op === 'board') {
       const { currency, rate } = money()
       const tasks = readTasks().map(task => ({ ...task, cost: typeof task.cost === 'number' ? task.cost * rate : null }))
-      const html = boardHtml(tasks, Date.now(), { lang: pack, t }, currency === 'USD' ? undefined : currency)
-      if (request.inline === true) return { html } // shown inside the app's own page (Orca)
       mkdirSync(pathOf(), { recursive: true, mode: 0o700 })
-      writeFileSync(pathOf('board.html'), html, { mode: 0o600 })
+      writeFileSync(pathOf('board.html'), boardHtml(tasks, Date.now(), { lang: pack, t }, currency === 'USD' ? undefined : currency), { mode: 0o600 })
       await system('/usr/bin/open', [pathOf('board.html')])
       return {}
     }

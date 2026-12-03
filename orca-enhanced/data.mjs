@@ -92,10 +92,11 @@ const panel = createAnswer({
   },
 })
 
+// Orca's own icons (icons/NOTICE). An SVG goes in as markup, so a one-colour mark follows Orca's text colour.
 const icon = (file) => {
   if (!file) return null
-  const data = readFileSync(new URL(`../orca/icons/${file}`, import.meta.url))
-  return `data:${file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'};base64,${data.toString('base64')}`
+  const data = readFileSync(new URL(`./icons/${file}`, import.meta.url))
+  return file.endsWith('.svg') ? data.toString('utf8') : `data:image/png;base64,${data.toString('base64')}`
 }
 
 const run = args => new Promise((resolve) => {

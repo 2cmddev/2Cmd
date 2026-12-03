@@ -43,7 +43,7 @@ export const ready = addScript(browser, {
   allow: url => url.split(/[?#]/)[0] === PAGE,
   // The panel and one-line box (codex/page.js), then the 2Cmd page, which uses the panel's connection.
   source: `(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 'file:', host: 'orca' })});
-(${read('./page.js')})(${JSON.stringify({ title: '2Cmd', strings })})`,
+(${read('./page.js')})(${JSON.stringify({ title: '2Cmd', strings, logo: read('../assets/icon.svg') })})`,
   answer,
 })
 await ready

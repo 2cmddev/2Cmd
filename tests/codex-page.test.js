@@ -167,11 +167,18 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   // Left menu and settings
   assert.equal(await page(`(() => { const b = document.querySelector('[data-twocmd-menu]'); return [b.nextElementSibling.id, b.className, b.dataset.size, b.hasAttribute('data-sidebar-destination'), b.hasAttribute('data-state')].join() })()`), 'line,rail,lg,false,false');
   await page(`document.querySelector('[data-twocmd-menu]').click()`);
-  await until(`document.querySelectorAll('.twocmd-row').length === 6`);
-  await page(`(() => { const s = document.querySelectorAll('.twocmd-settings select')[1]; s.value = 'none'; s.dispatchEvent(new Event('change')) })()`);
+  await until(`document.querySelectorAll('.twocmd-column').length === 3`);
+  // Choosing a kind fills in its name and text; nothing changes until Save.
+  assert.equal(await page(`(() => { const c = document.querySelector('.twocmd-column'); const s = c.querySelector('select'); s.value = 'audit'; s.dispatchEvent(new Event('change')); return [c.querySelector('input').value, c.querySelector('textarea').value].join('|') })()`), '全审|$2cmd:2cmd-audit');
+  await page(`(() => { const s = document.querySelector('.twocmd-column select'); s.value = 'none'; s.dispatchEvent(new Event('change')) })()`);
+  assert.ok(await page(`!!document.querySelector('.twocmd-panel [data-key=b0]')`), 'not saved yet');
+  await page(`document.querySelector('.twocmd-save').click()`);
   await until(`!document.querySelector('.twocmd-panel [data-key=b0]')`, 'the removed button leaves the panel');
-  await page(`(() => { const s = document.querySelectorAll('.twocmd-settings select')[1]; s.value = 'prompt'; s.dispatchEvent(new Event('change'));
-    const c = s.closest('.twocmd-row').querySelector('.twocmd-custom'); c.querySelector('input').value = '<b>x'; c.querySelector('textarea').value = 'hello'; c.querySelector('button').click() })()`);
+  // Editing the name or text of any kind makes it a custom button.
+  await page(`(() => { const c = document.querySelector('.twocmd-column'); const s = c.querySelector('select'); s.value = 'fix'; s.dispatchEvent(new Event('change'));
+    const i = c.querySelector('input'); i.value = '<b>x'; i.dispatchEvent(new Event('input')); const a = c.querySelector('textarea'); a.value = 'hello'; a.dispatchEvent(new Event('input')) })()`);
+  assert.equal(await page(`document.querySelector('.twocmd-column select').value`), 'prompt');
+  await page(`document.querySelector('.twocmd-save').click()`);
   await until(`document.querySelector('.twocmd-panel [data-key=b0]')?.textContent === '<b>x'`, 'custom button, shown as plain text');
   await click('关闭');
   await until(`!document.querySelector('.twocmd-settings')`);

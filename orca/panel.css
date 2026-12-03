@@ -9,7 +9,7 @@ body {
 header { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 14px; }
 h2 { margin: 0 0 6px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--orca-muted-foreground, #999); }
 label { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--orca-muted-foreground, #999); }
-select { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--orca-input, transparent); border: 1px solid var(--orca-border, #555); border-radius: 6px; padding: 3px 6px; }
+select { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--orca-input, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d8b84' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center; border: 1px solid var(--orca-border, #555); border-radius: 6px; padding: 3px 26px 3px 8px; appearance: none; -webkit-appearance: none; cursor: pointer; }
 button {
   font: inherit;
   color: inherit;
@@ -28,3 +28,14 @@ button:disabled { opacity: .5; cursor: default; }
 #actions { display: flex; gap: 6px; }
 #actions button { flex: 1; padding: 6px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note { margin: 0 0 12px; color: var(--orca-muted-foreground, #999); min-height: 1.4em; }
+
+/* Where the browser can style the list: no checkmark, the chosen agent highlighted. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select::picker-icon { display: none; }
+  ::picker(select) { margin-top: 4px; padding: 4px; border: 1px solid var(--orca-border, #555); border-radius: 8px; background: var(--orca-background, Canvas); color: inherit; }
+  option { padding: 4px 8px; border-radius: 5px; cursor: pointer; }
+  option::checkmark { display: none; }
+  option:checked { background: var(--orca-accent, rgba(127,127,127,.18)); font-weight: 600; }
+  option:hover { background: var(--orca-accent, rgba(127,127,127,.12)); }
+}

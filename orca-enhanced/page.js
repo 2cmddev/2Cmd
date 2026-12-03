@@ -5,7 +5,8 @@
 
   const ROW = 'twocmd-nav'
   const PAGE = 'twocmd-page'
-  const LOGO = '<svg viewBox="17 15 106 106" width="16" height="16" fill="none" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4 shrink-0"><path stroke="currentColor" d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path stroke="#FF4F5E" d="M90 46l24 24-24 24"/></svg>'
+  // 2Cmd's own icon (assets/icon.svg), as on the website and in the README.
+  const LOGO = config.logo.replace(/ width="\d+" height="\d+"/, ' width="16" height="16" class="size-4 shrink-0" aria-hidden="true"')
   const ACTIVE = ['bg-worktree-sidebar-accent', 'text-worktree-sidebar-accent-foreground'] // Orca's own classes for the open page's row
   const tag = (document.documentElement.lang || navigator.language || 'en').toLowerCase()
   const lang = /^zh-(tw|hk|mo|hant)/.test(tag) ? 'zh-Hant' : tag.startsWith('zh') ? 'zh-Hans' : tag.split('-')[0]
@@ -39,14 +40,6 @@
     ;(card?.querySelector('[data-worktree-card-surface]') || card)?.click()
     return !!card
   }
-  async function openPanel() {
-    hidePage()
-    if (!panelTab()) {
-      await showWorkspace()
-      for (let i = 0; i < 30 && !panelTab(); i++) await wait(100)
-    }
-    panelTab()?.click()
-  }
 
   // ---- The 2Cmd page: over the middle and the right, like Orca's Tasks and Automations ----
   const style = el('style', { textContent: `
@@ -55,20 +48,16 @@
 #${PAGE} header { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--border); -webkit-app-region: drag; flex: none; }
 #${PAGE} header b { font-size: 15px; }
 #${PAGE} header button { -webkit-app-region: no-drag; }
-#${PAGE} nav { display: flex; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--border); flex: none; }
-#${PAGE} nav button { -webkit-app-region: no-drag; font: inherit; font-size: 13px; padding: 10px 0 8px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted-foreground); cursor: pointer; }
-#${PAGE} nav button[aria-selected=true] { color: var(--foreground); border-bottom-color: var(--foreground); font-weight: 500; }
 #${PAGE} main { width: min(880px, 100%); margin: 0 auto; padding: 20px 20px 40px; box-sizing: border-box; }
-#${PAGE} main[hidden] { display: none; }
-#${PAGE} main.wide { width: 100%; flex: 1; padding: 0; display: flex; }
-#${PAGE} iframe { flex: 1; border: 0; width: 100%; }
 #${PAGE} .twocmd-settings { width: auto; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: visible; }
 #${PAGE} p.sub { margin: 0 0 16px; color: var(--muted-foreground); font-size: 12.5px; line-height: 1.5; }
 #${PAGE} .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 #${PAGE} .card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
 #${PAGE} .card.absent { opacity: .55; }
-#${PAGE} .icon { width: 28px; height: 28px; border-radius: 7px; background: #1f1d1b; display: grid; place-items: center; flex: none; }
-#${PAGE} .icon img { width: 18px; height: 18px; }
+#${PAGE} h2 { font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+#${PAGE} h2.next { margin-top: 28px; }
+#${PAGE} .icon { width: 24px; height: 24px; display: grid; place-items: center; flex: none; color: var(--foreground); }
+#${PAGE} .icon :is(img, svg) { width: 24px; height: 24px; }
 #${PAGE} .name { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #${PAGE} .state { font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
 #${PAGE} .state.ok { color: var(--foreground); }
@@ -80,41 +69,26 @@
 ` })
   const note = el('p', { className: 'note', role: 'status' })
   const grid = el('div', { className: 'grid' })
-  const board = el('iframe', { title: '2Cmd', sandbox: 'allow-scripts' })
   const settings = el('div', { className: 'twocmd twocmd-settings' })
-  const views = {
-    tools: el('main', {}, el('p', { className: 'sub', textContent: t.pageSub }), grid, note),
-    board: el('main', { className: 'wide' }, board),
-    settings: el('main', {}, settings),
-  }
-  const tabs = el('nav', { role: 'tablist' })
-  let view = 'tools'
-  async function show(name) {
-    view = name
-    for (const tab of tabs.children) tab.setAttribute('aria-selected', String(tab.dataset.view === name))
-    for (const [key, node] of Object.entries(views)) node.hidden = key !== name
-    if (name === 'tools') drawTools()
-    if (name === 'board') {
-      // Starts in Orca's theme; the board's own button still switches it, for this visit (it may not keep it here).
-      const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-      board.srcdoc = ((await ask('board', { inline: true }).catch(() => null))?.html ?? '').replace("var saved = 'dark'", `var saved = '${theme}'`)
-    }
-    if (name === 'settings' && globalThis.twoCmd) globalThis.twoCmd.showSettings(settings)
-  }
+  // One page: the tools first (only some need anything done), then 2Cmd's settings. The board opens as a web page.
   const page = el('div', { id: PAGE, hidden: true },
     el('header', {}, el('span', { innerHTML: LOGO }), el('b', { textContent: config.title }), el('span', { style: 'flex:1' }),
-      el('button', { type: 'button', className: 'plain', textContent: t.openPanel, onclick: openPanel })),
-    tabs, ...Object.values(views))
+      el('button', { type: 'button', className: 'plain', textContent: t.board, onclick: () => ask('board').catch(() => {}) })),
+    el('main', {},
+      el('h2', { textContent: t.tools }), el('p', { className: 'sub', textContent: t.pageSub }), grid, note,
+      el('h2', { className: 'next', textContent: t.settings }), settings))
 
   async function drawTools() {
     let tools = []
     try { tools = await ask('tools') } catch {}
     grid.replaceChildren(...tools.map((tool) => {
       let end
-      if (tool.installed) end = el('span', { className: 'state ok', textContent: `✓ ${t.hasIt}` })
+      if (tool.installed) end = el('span', { className: 'state ok', textContent: t.hasIt })
       else if (!tool.found) end = el('span', { className: 'state', textContent: t.notFound })
       else end = el('button', { type: 'button', className: 'primary', textContent: t.install, title: t.installTip, onclick: () => install(tool) })
-      const icon = el('span', { className: 'icon' }, tool.icon && el('img', { src: tool.icon, alt: '' }))
+      const icon = el('span', { className: 'icon' }) // the app's own mark, no tile
+      if (tool.icon?.startsWith('<svg')) icon.innerHTML = tool.icon // from the launcher's own files
+      else if (tool.icon) icon.append(el('img', { src: tool.icon, alt: '' }))
       return el('div', { className: tool.found || tool.installed ? 'card' : 'card absent' }, icon, el('span', { className: 'name', textContent: tool.name }), end)
     }))
   }
@@ -134,18 +108,11 @@
   }
   function showPage() {
     note.textContent = ''
-    // The tab names come from codex/page.js, once it has started.
-    const names = { tools: t.tools, board: globalThis.twoCmd?.t.board, settings: t.settings }
-    tabs.replaceChildren(...Object.entries(names).map(([key, name]) => {
-      const tab = el('button', { type: 'button', textContent: name ?? key, onclick: () => show(key) })
-      tab.setAttribute('role', 'tab')
-      tab.dataset.view = key
-      return tab
-    }))
     page.hidden = false
     fit()
     place()
-    show(view)
+    drawTools()
+    if (globalThis.twoCmd) globalThis.twoCmd.showSettings(settings)
   }
   function hidePage() {
     if (page.hidden) return
@@ -157,7 +124,8 @@
     if (page.hidden || !column()?.contains(event.target) || event.target.closest(`#${ROW}`)) return
     hidePage()
   }, true)
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !page.hidden) hidePage() }, true)
+  // Escape in an open list only closes the list.
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !page.hidden && !event.target.closest?.('select')) hidePage() }, true)
   addEventListener('resize', fit)
 
   // ---- The row under Automations, styled like Orca's own rows ----
