@@ -24,7 +24,7 @@
     ultra: ['Crée un système de plugins pour les réglages, pour plus tard', '<b>D’abord l’inutile :</b> les réglages ont 2 options, un système de plugins ne sert à rien pour l’instant.<br>J’ai juste ajouté ces 2 interrupteurs : 1 fichier, 18 lignes.'],
     scout: ['Crée une palette de commandes ⌘K', 'J’ai trouvé 3 références : un composant open source, une version légère d’environ 80 lignes et la navigation clavier d’un site.<br><b>Choisissez-en une et je commence.</b>'],
   },
-  desktopGroup: 'Bureau', shellGroup: 'Shells',
+  desktopGroup: 'Bureau', shellGroup: 'ADE',
   supportTitle: 'Outils pris en charge', supportSub: 'Les outils avec panneau sont pris en charge complètement ; les autres ont les quatre modes et les commandes de revue.',
   support: { tool: 'Outil', add: 'Ajout', use: 'Usage', level: 'Prise en charge', full: 'Complète', part: 'Partielle', more: 'Plus de 20 autres', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code et d’autres',
     adds: { clone: 'Clonez le dépôt, puis lancez son lanceur', market: 'Plugins → Ajouter une marketplace', plus: 'Plugins → +', skills: 'Skills → Lots → +', guide: 'Chacun à sa façon : voir le guide d’installation' },

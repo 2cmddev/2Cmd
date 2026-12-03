@@ -24,7 +24,7 @@
     ultra: ['Bau ein Plugin-System für die Einstellungen, für später', '<b>Erst das Unnötige:</b> Die Einstellungen haben 2 Optionen, ein Plugin-System bringt noch nichts.<br>Nur die 2 Schalter ergänzt: 1 Datei, 18 Zeilen.'],
     scout: ['Bau eine ⌘K-Befehlspalette', '3 Vorbilder gefunden: eine Open-Source-Komponente, eine leichte Version mit rund 80 Zeilen und die Tastaturführung einer Website.<br><b>Wähl eine, dann lege ich los.</b>'],
   },
-  desktopGroup: 'Desktop', shellGroup: 'Shells',
+  desktopGroup: 'Desktop', shellGroup: 'ADE',
   supportTitle: 'Unterstützte Tools', supportSub: 'Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und die Review-Befehle.',
   support: { tool: 'Tool', add: 'Hinzufügen', use: 'Nutzung', level: 'Unterstützung', full: 'Voll', part: 'Teilweise', more: 'Über 20 weitere', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code und andere',
     adds: { clone: 'Repo klonen, dann den Starter ausführen', market: 'Plugins → Marktplatz hinzufügen', plus: 'Plugins → +', skills: 'Skills → Pakete → +', guide: 'Je Tool anders: siehe Installationsanleitung' },

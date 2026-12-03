@@ -24,7 +24,7 @@
     ultra: ['나중을 위해 설정 페이지에 플러그인 시스템 만들어 줘', '<b>불필요한 점부터:</b> 설정이 2개뿐이라 플러그인 시스템은 아직 쓸 데가 없습니다.<br>그 2개 스위치만 추가했습니다. 파일 1개 18줄.'],
     scout: ['⌘K 명령 팔레트 만들어 줘', '참고할 3가지를 찾았습니다: 오픈소스 컴포넌트, 약 80줄의 가벼운 버전, 한 사이트의 키보드 조작.<br><b>고르시면 시작하겠습니다.</b>'],
   },
-  desktopGroup: '데스크톱', shellGroup: '셸',
+  desktopGroup: '데스크톱', shellGroup: 'ADE',
   supportTitle: '지원 도구', supportSub: '패널이 있는 도구는 완전 지원, 나머지는 네 가지 모드와 리뷰 명령을 쓸 수 있습니다.',
   support: { tool: '도구', add: '추가', use: '사용', level: '지원', full: '완전 지원', part: '일부 지원', more: '그 밖에 20여 개', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code 등',
     adds: { clone: '저장소를 clone한 뒤 런처 실행', market: '플러그인 → 마켓플레이스 추가', plus: '플러그인 → +', skills: '스킬 → 묶음 → +', guide: '도구마다 방식이 다름: 설치 안내 참고' },

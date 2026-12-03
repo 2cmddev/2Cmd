@@ -21,7 +21,7 @@
     <td align="center"><a href="../../INSTALL.md#workbuddy"><img src="../../assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><b>シェル</b></td>
+    <td align="center"><b>ADE</b></td>
     <td align="center"><a href="../../INSTALL.md#orca"><img src="../../assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#t3-code"><img src="../../assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#paseo"><img src="../../assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
@@ -65,9 +65,9 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | 一部対応<br><sub>ターミナルにはまだパネルなし</sub> |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>デスクトップ</sub> | プラグイン → マーケットプレイス追加 | /2cmd · 拡張パネル | 完全対応<br><sub>パネルは拡張ランチャーから（macOS）</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>デスクトップ</sub> | `dsh plugin add` | パネル · /2cmd | 完全対応 |
-| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>シェル</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 完全対応<br><sub>パネルは拡張ランチャーから（macOS）</sub> |
-| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>シェル</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 完全対応<br><sub>非公式。パネルは拡張版での起動が必要（macOS）</sub> |
-| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>シェル</sub> | `paseo plugin install` | パネル · /2cmd | 完全対応 |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 完全対応<br><sub>パネルは拡張ランチャーから（macOS）</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 完全対応<br><sub>非公式。パネルは拡張版での起動が必要（macOS）</sub> |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | パネル · /2cmd | 完全対応 |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>デスクトップ</sub> | `agy plugin install` | /2cmd | 一部対応<br><sub>規約により画面を変更できない</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | プラグイン → + | /2cmd | 一部対応<br><sub>まだパネルなし</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | スキル → セット → + | /2cmd（会話ごと） | 一部対応<br><sub>パネルなし、モードはその会話だけ有効</sub> |

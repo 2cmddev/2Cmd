@@ -24,7 +24,7 @@
     ultra: ['Làm hệ thống plugin cho trang cài đặt, để sau mở rộng', '<b>Phần không cần trước:</b> cài đặt chỉ có 2 mục, hệ thống plugin chưa dùng tới.<br>Chỉ thêm 2 công tắc đó: 1 tệp, 18 dòng.'],
     scout: ['Làm bảng lệnh ⌘K', 'Tìm được 3 mẫu tham khảo: một component mã nguồn mở, một bản gọn khoảng 80 dòng và cách điều khiển bàn phím của một trang web.<br><b>Bạn chọn xong, tôi bắt đầu.</b>'],
   },
-  desktopGroup: 'Máy tính', shellGroup: 'Shell',
+  desktopGroup: 'Máy tính', shellGroup: 'ADE',
   supportTitle: 'Công cụ hỗ trợ', supportSub: 'Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các công cụ khác có bốn chế độ và lệnh duyệt code.',
   support: { tool: 'Công cụ', add: 'Thêm', use: 'Dùng', level: 'Hỗ trợ', full: 'Đầy đủ', part: 'Một phần', more: 'Hơn 20 công cụ khác', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code và các công cụ khác',
     adds: { clone: 'Clone repo rồi chạy trình khởi chạy', market: 'Plugin → Thêm marketplace', plus: 'Plugin → +', skills: 'Kỹ năng → Bộ → +', guide: 'Mỗi công cụ một cách: xem hướng dẫn cài đặt' },

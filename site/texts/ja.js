@@ -24,7 +24,7 @@
     ultra: ['将来に備えて設定ページにプラグイン機構を作って', '<b>先に不要な点：</b>設定は 2 項目だけなので、プラグイン機構はまだ不要です。<br>その 2 つのスイッチだけ追加。1 ファイル 18 行。'],
     scout: ['⌘K コマンドパレットを作って', '参考を 3 つ見つけました：OSS コンポーネント、約 80 行の軽量版、あるサイトのキー操作。<br><b>選んでいただければ着手します。</b>'],
   },
-  desktopGroup: 'デスクトップ', shellGroup: 'シェル',
+  desktopGroup: 'デスクトップ', shellGroup: 'ADE',
   supportTitle: '対応ツール', supportSub: 'パネルがあるツールは完全対応。その他は 4 つのモードとレビューコマンドが使えます。',
   support: { tool: 'ツール', add: '追加', use: '使い方', level: '対応', full: '完全対応', part: '一部対応', more: 'ほか 20 以上', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code など',
     adds: { clone: 'リポジトリを clone して起動スクリプトを実行', market: 'プラグイン → マーケットプレイス追加', plus: 'プラグイン → +', skills: 'スキル → セット → +', guide: 'ツールごとの方法はインストール手順へ' },

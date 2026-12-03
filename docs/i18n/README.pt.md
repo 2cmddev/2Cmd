@@ -21,7 +21,7 @@
     <td align="center"><a href="../../INSTALL.md#workbuddy"><img src="../../assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><b>Shells</b></td>
+    <td align="center"><b>ADE</b></td>
     <td align="center"><a href="../../INSTALL.md#orca"><img src="../../assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#t3-code"><img src="../../assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#paseo"><img src="../../assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
@@ -65,9 +65,9 @@ As que têm painel têm suporte completo; as outras têm os quatro modos e os co
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | Parcial<br><sub>Ainda sem painel no terminal</sub> |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>Desktop</sub> | Plugins → Adicionar marketplace | /2cmd · painel avançado | Completo<br><sub>Painel pelo iniciador avançado (macOS)</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>Desktop</sub> | `dsh plugin add` | Painel · /2cmd | Completo |
-| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>Shells</sub> | Clone o repositório e rode o iniciador | /2cmd · painel avançado | Completo<br><sub>Painel pelo iniciador avançado (macOS)</sub> |
-| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>Shells</sub> | Clone o repositório e rode o iniciador | /2cmd · painel avançado | Completo<br><sub>Não oficial; o painel requer a inicialização aprimorada (macOS)</sub> |
-| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>Shells</sub> | `paseo plugin install` | Painel · /2cmd | Completo |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | Clone o repositório e rode o iniciador | /2cmd · painel avançado | Completo<br><sub>Painel pelo iniciador avançado (macOS)</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | Clone o repositório e rode o iniciador | /2cmd · painel avançado | Completo<br><sub>Não oficial; o painel requer a inicialização aprimorada (macOS)</sub> |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | Painel · /2cmd | Completo |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>Desktop</sub> | `agy plugin install` | /2cmd | Parcial<br><sub>Os termos impedem mudar a interface</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Plugins → + | /2cmd | Parcial<br><sub>Ainda sem painel</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Skills → Pacotes → + | /2cmd (por chat) | Parcial<br><sub>Sem painel; os modos valem por um chat</sub> |

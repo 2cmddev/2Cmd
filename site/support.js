@@ -1,5 +1,5 @@
 // The supported tools, shared by the site (the table under the demo) and the READMEs that build.js writes.
-// kind: desktop, shell (apps that run other agents in them) or cli. full: the panel works there; the rest have the modes and commands. doc: the tool's section in INSTALL.md.
+// kind: desktop, shell (ADEs: apps that run other agents in them) or cli. full: the panel works there; the rest have the modes and commands. doc: the tool's section in INSTALL.md.
 window.SUPPORT = [
   { icons: ['claude-desktop.svg'], name: 'Claude', kind: 'desktop', add: '/plugin install', use: 'panel', full: true, doc: 'claude-code' },
   { icons: ['claude-code.svg'], name: 'Claude Code', kind: 'cli', add: '/plugin install', use: 'panel', full: true, doc: 'claude-code' },

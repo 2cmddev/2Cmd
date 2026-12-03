@@ -21,7 +21,7 @@
     <td align="center"><a href="../../INSTALL.md#workbuddy"><img src="../../assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><b>Shells</b></td>
+    <td align="center"><b>ADE</b></td>
     <td align="center"><a href="../../INSTALL.md#orca"><img src="../../assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#t3-code"><img src="../../assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#paseo"><img src="../../assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
@@ -65,9 +65,9 @@ Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und di
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | Teilweise<br><sub>Im Terminal noch kein Panel</sub> |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>Desktop</sub> | Plugins → Marktplatz hinzufügen | /2cmd · erweitertes Panel | Voll<br><sub>Panel über den erweiterten Starter (macOS)</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>Desktop</sub> | `dsh plugin add` | Panel · /2cmd | Voll |
-| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>Shells</sub> | Repo klonen, dann den Starter ausführen | /2cmd · erweitertes Panel | Voll<br><sub>Panel über den erweiterten Starter (macOS)</sub> |
-| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>Shells</sub> | Repo klonen, dann den Starter ausführen | /2cmd · erweitertes Panel | Voll<br><sub>Inoffiziell; Panel braucht den erweiterten Start (macOS)</sub> |
-| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>Shells</sub> | `paseo plugin install` | Panel · /2cmd | Voll |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | Repo klonen, dann den Starter ausführen | /2cmd · erweitertes Panel | Voll<br><sub>Panel über den erweiterten Starter (macOS)</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | Repo klonen, dann den Starter ausführen | /2cmd · erweitertes Panel | Voll<br><sub>Inoffiziell; Panel braucht den erweiterten Start (macOS)</sub> |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | Panel · /2cmd | Voll |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>Desktop</sub> | `agy plugin install` | /2cmd | Teilweise<br><sub>Die Nutzungsbedingungen verbieten Änderungen an der Oberfläche</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Plugins → + | /2cmd | Teilweise<br><sub>Noch kein Panel</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Skills → Pakete → + | /2cmd (pro Chat) | Teilweise<br><sub>Kein Panel; Modi gelten für einen Chat</sub> |

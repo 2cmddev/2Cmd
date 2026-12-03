@@ -24,7 +24,7 @@
     ultra: ['Build a plugin system for settings, for later', '<b>Not needed first:</b> settings has 2 options, so a plugin system has no use yet.<br>Added just those 2 switches: 1 file, 18 lines.'],
     scout: ['Build a ⌘K command palette', 'Found 3 to learn from: an open-source component, an 80-line light version, and one site\'s keyboard flow.<br><b>Pick one and I\'ll start.</b>'],
   },
-  desktopGroup: 'Desktop', shellGroup: 'Shells',
+  desktopGroup: 'Desktop', shellGroup: 'ADE',
   supportTitle: 'Supported tools', supportSub: 'Tools with the panel have full support; the others get the four modes and the review commands.',
   support: { tool: 'Tool', add: 'Add', use: 'Use', level: 'Support', full: 'Full', part: 'Partial', more: '20-odd more', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code and others',
     adds: { clone: 'Clone the repo, then run its launcher', market: 'Plugins → Add marketplace', plus: 'Plugins → +', skills: 'Skills → Bundles → +', guide: 'Each in its own way: see the install guide' },

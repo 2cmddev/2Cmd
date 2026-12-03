@@ -25,7 +25,7 @@
     ultra: ['给设置页做一个插件系统，方便以后扩展', '<b>先说没必要的：</b>设置只有 2 项，插件系统现在用不上。<br>只加了这 2 个开关，改了 1 个文件 18 行。'],
     scout: ['做一个 ⌘K 命令面板', '找到 3 个可借鉴的：一个开源组件、一种约 80 行的轻写法、一个网站的键盘交互。<br><b>你选好，我再开工。</b>'],
   },
-  desktopGroup: '桌面端', shellGroup: '外壳',
+  desktopGroup: '桌面端', shellGroup: 'ADE',
   supportTitle: '支持的工具', supportSub: '有面板的是完整支持；其他工具可用四个模式和审查命令。',
   support: { tool: '工具', add: '添加', use: '入口', level: '支持程度', full: '完整支持', part: '部分支持', more: '其他 20 多个', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等',
     adds: { clone: '克隆仓库后运行启动器', market: '插件 → 添加插件市场', plus: '插件 → +', skills: '技能 → 套件 → +', guide: '按各工具的方式，见安装说明' },

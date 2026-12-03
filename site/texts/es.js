@@ -24,7 +24,7 @@
     ultra: ['Crea un sistema de plugins para ajustes, para el futuro', '<b>Primero, lo innecesario:</b> ajustes tiene 2 opciones; un sistema de plugins aún no sirve.<br>Solo añadí esos 2 interruptores: 1 archivo, 18 líneas.'],
     scout: ['Crea una paleta de comandos ⌘K', 'Encontré 3 referencias: un componente de código abierto, una versión ligera de unas 80 líneas y el teclado de una web.<br><b>Elige una y empiezo.</b>'],
   },
-  desktopGroup: 'Escritorio', shellGroup: 'Shells',
+  desktopGroup: 'Escritorio', shellGroup: 'ADE',
   supportTitle: 'Herramientas compatibles', supportSub: 'Las que tienen panel son compatibles del todo; las demás tienen los cuatro modos y los comandos de revisión.',
   support: { tool: 'Herramienta', add: 'Añadir', use: 'Uso', level: 'Soporte', full: 'Completo', part: 'Parcial', more: 'Más de 20 más', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code y otras',
     adds: { clone: 'Clona el repo y ejecuta su lanzador', market: 'Plugins → Añadir marketplace', plus: 'Plugins → +', skills: 'Skills → Paquetes → +', guide: 'Cada una a su manera: ver la guía de instalación' },
