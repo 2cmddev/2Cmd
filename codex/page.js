@@ -4,7 +4,8 @@
 
   const MODES = ['lite', 'full', 'ultra', 'scout']
   const KINDS = ['fix', 'commit', 'push', 'copy', 'review', 'audit', 'prompt', 'none']
-  const ICON = '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
+  // An app can give 2Cmd's own icon (assets/icon.svg) instead of the one-colour line mark.
+  const ICON = config.logo ? config.logo.replace(/ width="\d+" height="\d+"/, ' width="20" height="20" aria-hidden="true"') : '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
 
   let next = 0
   const waiting = new Map()
@@ -122,6 +123,7 @@
     },
     orca: {
       flag: 'orca',
+      chatOnly: true, // bot group chats keep Orca's own box
       watch: ['data-native-chat-composer-scope'],
       // Orca's own chat. The panel goes right above the box, in the same column.
       boxes: () => [...document.querySelectorAll('[data-native-chat-composer-scope] .native-chat-composer-card')].flatMap(box => (box.parentElement ? [{ box, root: box.parentElement }] : [])),
@@ -135,6 +137,33 @@
       command: '/',
       menu: () => undefined, // its entry is the 2Cmd page (orca-enhanced/page.js)
       rail: '[data-native-chat-root]',
+    },
+    t3: {
+      flag: 't3',
+      watch: ['data-chat-composer-surface'],
+      // T3 Code's chat box: the text above, a row of buttons below. The panel goes in the box's stack, above it.
+      boxes: () => [...document.querySelectorAll('[data-chat-composer-form] [data-chat-composer-surface]')].flatMap((box) => {
+        const root = box.closest('[data-chat-composer-stack]')
+        return root ? [{ box, root }] : []
+      }),
+      // The thread in the address (#/<environment>/<thread>); a new thread's draft has none yet.
+      id: () => {
+        const [, place, thread] = location.hash.split('/')
+        return place && place !== 'draft' && thread ? decodeURIComponent(thread.split('?')[0]) : undefined
+      },
+      parts: (box) => {
+        const footer = box.querySelector(':scope > [data-chat-composer-footer]')
+        const parts = { left: footer?.firstElementChild, input: box.querySelector(':scope > [data-chat-composer-body]'), right: footer?.querySelector(':scope > [data-chat-composer-actions=right]') }
+        return parts.left && parts.left !== parts.right && parts.input?.querySelector('[data-testid=composer-editor]') && parts.right ? parts : undefined
+      },
+      moved: () => [],
+      editor: root => [...root.querySelectorAll('[data-testid=composer-editor][contenteditable=true]')].find(visible),
+      command: '/$', // Claude's commands, and Codex's skills
+      menu: () => {
+        const usage = document.querySelector('[data-sidebar=menu-button][data-size=icon] svg.lucide-chart-no-axes-column')?.closest('[data-sidebar=menu-item]')
+        return usage?.parentElement && { list: usage.parentElement, like: usage }
+      },
+      rail: '[data-app-sidebar]',
     },
   }
   const host = HOSTS[config.host ?? 'codex']
@@ -162,7 +191,7 @@
     const editor = host.editor(root)
     if (!editor) return false
     editor.focus()
-    if (!text.startsWith(host.command)) return document.execCommand('insertText', false, text)
+    if (!host.command.includes(text[0])) return document.execCommand('insertText', false, text)
     const first = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT).nextNode()
     // Another command is replaced, not stacked; the longest match wins, so "review fix" is not read as "review".
     const old = first && [...commands].sort((a, b) => b.length - a.length).find(command => first.data.startsWith(command) && !/^\S/.test(first.data.slice(command.length)))
@@ -214,7 +243,7 @@
       const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
       const tips = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
       const modeTips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
-      const commands = state.buttons.map(item => item.text).filter(text => text?.startsWith(host.command))
+      const commands = state.buttons.map(item => item.text).filter(text => host.command.includes(text?.[0]))
       const use = item => (item.kind === 'copy'
         ? ask('copy', { id }).then(() => say(t.copied), () => say(t.settingsFailed))
         : say(put(root, item.text, commands) ? t.filled : t.voiceInsert))
@@ -363,19 +392,35 @@
 
   function addMenuButton() {
     const { list, like } = host.menu() ?? {}
-    if (!like || list.querySelector('[data-twocmd-menu]')) return
-    // Same classes and look as the button before it.
-    const item = el('button', { type: 'button', className: like.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: openSettings })
-    for (const name of ['data-slot', 'data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size']) if (like.hasAttribute(name)) item.setAttribute(name, like.getAttribute(name))
-    if (host.label) {
-      item.innerHTML = ICON.replace('aria-hidden', `class="${like.querySelector('svg')?.getAttribute('class') ?? ''}" aria-hidden`)
-      item.append(host.label)
+    if (!like) return
+    const made = list.querySelector('[data-twocmd-menu]')
+    if (made) {
+      // The app may redraw its list around it: keep it right after its model.
+      let node = made
+      while (node.parentElement !== list) node = node.parentElement
+      if (like.nextElementSibling !== node) like.after(node)
+      return
+    }
+    // Same classes and look as the button before it; in a list, inside an item like its item.
+    const model = like.tagName === 'LI' ? like.querySelector('button') : like
+    if (!model) return
+    const copy = (from, to, names) => { for (const name of names) if (from.hasAttribute(name)) to.setAttribute(name, from.getAttribute(name)) }
+    const item = el('button', { type: 'button', className: model.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: openSettings })
+    copy(model, item, ['data-slot', 'data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size', 'data-sidebar'])
+    const svg = model.querySelector(':scope > svg')
+    if (host.label || svg) {
+      item.innerHTML = ICON.replace('aria-hidden', `class="${(svg ?? model.querySelector('svg'))?.getAttribute('class') ?? ''}" aria-hidden`)
+      if (host.label) item.append(host.label)
     } else {
-      const inner = el('span', { className: like.firstElementChild?.className ?? '' })
+      const inner = el('span', { className: model.firstElementChild?.className ?? '' })
       inner.innerHTML = ICON
       item.append(inner)
     }
-    like.after(item)
+    if (model === like) return like.after(item)
+    const wrap = el('li', { className: like.className })
+    copy(like, wrap, ['data-sidebar', 'data-slot'])
+    wrap.append(item)
+    like.after(wrap)
   }
 
   // ---- Keeps up with Codex redrawing its page ----

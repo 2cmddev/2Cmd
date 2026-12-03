@@ -1,12 +1,11 @@
 // Answers the 2Cmd page and panel in Orca: the tools list and installs (orca/tools.mjs, through Orca's own CLI), and,
 // for Orca's chat, which runs Claude Code, the modes, stats, settings and board of codex/answer.mjs.
-import { createHash } from 'node:crypto'
 import { execFile, execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, normalize } from 'node:path'
+import { join } from 'node:path'
 import { TOOLS, toolStates } from '../orca/tools.mjs'
-import { createReader } from './claude-stats.mjs'
+import { createClaudeLive } from '../codex/claude-stats.mjs'
 
 // shortcut: Claude Code's own folder; a chat Orca starts under another CLAUDE_CONFIG_DIR (an account profile) shows no stats.
 const claudeDir = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')
@@ -48,41 +47,14 @@ function nativeId(id) {
   return row.id
 }
 
-const files = new Map() // Claude Code session id -> its record
-function recordOf(native) {
-  if (!files.has(native)) {
-    const projects = join(claudeDir, 'projects')
-    let found
-    try { found = readdirSync(projects).map(dir => join(projects, dir, `${native}.jsonl`)).find(existsSync) } catch {}
-    if (!found) return undefined
-    files.set(native, found)
-  }
-  return files.get(native)
-}
-
-const readers = new Map() // Claude Code session id -> reader; only the last few are kept
-function liveOf(id) {
-  const native = nativeId(id)
-  const file = native && recordOf(native)
-  if (!file) return undefined
-  const read = readers.get(native) ?? createReader()
-  readers.delete(native)
-  readers.set(native, read)
-  if (readers.size > 5) readers.delete(readers.keys().next().value)
-  let events, cwd
-  try { ({ events, cwd } = read(file)) } catch { return undefined }
-  // 2Cmd's hooks keep Claude Code's mode per project (hooks/2cmd-runtime.js); no file is off.
-  let mode = 'off'
-  if (cwd) try { mode = readFileSync(join(claudeDir, '2cmd-modes', createHash('sha256').update(normalize(cwd)).digest('hex')), 'utf8').trim() || 'off' } catch {}
-  return { mode, cwd, events }
-}
+const claudeLive = createClaudeLive(claudeDir)
 
 const panel = createAnswer({
   host: 'claude',
   app: 'Orca',
   waiting: WAITING,
   idPattern: UUID,
-  liveOf,
+  liveOf: id => claudeLive(nativeId(id)),
   eventsOf: (id, live) => live?.events ?? [],
   // Read by hooks/2cmd-mode-tracker.js with the next message.
   pendingPath: (id) => {

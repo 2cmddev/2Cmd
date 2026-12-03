@@ -1,6 +1,8 @@
-// Turns a Claude Code session record (~/.claude/projects/…/<id>.jsonl, what Orca's chat runs) into the events
-// dsh/stats.js understands. Reads only what was added since last time.
-import { closeSync, fstatSync, openSync, readSync } from 'node:fs'
+// Turns a Claude Code session record (~/.claude/projects/…/<id>.jsonl, what Orca's and T3 Code's chats run) into the
+// events dsh/stats.js understands. Reads only what was added since last time.
+import { createHash } from 'node:crypto'
+import { closeSync, existsSync, fstatSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs'
+import { join, normalize } from 'node:path'
 import { StringDecoder } from 'node:string_decoder'
 
 const CHUNK = 1 << 20
@@ -69,5 +71,35 @@ export function createReader() {
     } finally {
       closeSync(fd)
     }
+  }
+}
+
+/** liveOf(Claude Code session id) -> { mode, cwd, events }, or undefined before its record exists. */
+export function createClaudeLive(claudeDir) {
+  const files = new Map() // session id -> its record
+  const recordOf = (native) => {
+    if (!files.has(native)) {
+      const projects = join(claudeDir, 'projects')
+      let found
+      try { found = readdirSync(projects).map(dir => join(projects, dir, `${native}.jsonl`)).find(existsSync) } catch {}
+      if (!found) return undefined
+      files.set(native, found)
+    }
+    return files.get(native)
+  }
+  const readers = new Map() // session id -> reader; only the last few are kept
+  return function liveOf(native) {
+    const file = native && recordOf(native)
+    if (!file) return undefined
+    const read = readers.get(native) ?? createReader()
+    readers.delete(native)
+    readers.set(native, read)
+    if (readers.size > 5) readers.delete(readers.keys().next().value)
+    let events, cwd
+    try { ({ events, cwd } = read(file)) } catch { return undefined }
+    // 2Cmd's hooks keep Claude Code's mode per project (hooks/2cmd-runtime.js); no file is off.
+    let mode = 'off'
+    if (cwd) try { mode = readFileSync(join(claudeDir, '2cmd-modes', createHash('sha256').update(normalize(cwd)).digest('hex')), 'utf8').trim() || 'off' } catch {}
+    return { mode, cwd, events }
   }
 }

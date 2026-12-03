@@ -43,7 +43,7 @@
 .twocmd-stats>div>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twocmd-stats strong{font-size:15px;font-weight:600}
 
-.twocmd-settings{width:min(560px,calc(100vw - 48px));max-height:calc(100vh - 120px);margin:auto;padding:20px 24px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;overflow:auto;font-size:14px;line-height:20px;-webkit-app-region:no-drag}
+.twocmd-settings{width:min(720px,calc(100vw - 48px));max-height:calc(100vh - 120px);margin:auto;padding:20px 24px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;overflow:auto;font-size:14px;line-height:20px;-webkit-app-region:no-drag}
 .twocmd-settings::backdrop{background:rgba(0,0,0,.45)}
 .twocmd-settings h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px;font-weight:600}
 .twocmd-settings h2 button{margin-left:auto}
@@ -67,7 +67,7 @@
 .twocmd-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 0 12px}
 .twocmd-column{display:flex;flex-direction:column;gap:6px;min-width:0}
 .twocmd-column strong{font-size:13px;font-weight:600}
-.twocmd-settings .twocmd-column select{width:100%;max-width:none}
+.twocmd-settings .twocmd-column select{width:100%;max-width:none;white-space:nowrap;overflow:clip;overflow-clip-margin:content-box;text-overflow:ellipsis}
 .twocmd-settings .twocmd-column :is(input,textarea){margin:0;resize:none}
 .twocmd-settings .twocmd-column :disabled{opacity:.45}
 .twocmd-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}

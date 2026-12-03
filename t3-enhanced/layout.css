@@ -1,0 +1,8 @@
+/* T3 Code's chat box on one line: attach, the text, then its own buttons. */
+[data-twocmd=t3]{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important}
+[data-twocmd=t3]>[data-chat-composer-footer]{display:contents!important}
+[data-twocmd=t3]>[data-chat-composer-footer]>:first-child{order:0;margin-left:8px!important;margin-right:0!important}
+[data-twocmd=t3]>[data-chat-composer-body]{order:1;flex:1 1 0!important;min-width:60px;padding:10px 8px!important}
+[data-twocmd=t3]>[data-chat-composer-footer]>[data-chat-composer-actions=right]{order:2;flex:0 1 auto!important;padding-right:8px}
+[data-twocmd=t3] [data-testid=composer-editor]{min-height:0!important}
+[data-chat-composer-stack]>.twocmd-panel{margin:0 0 8px;border:1px solid var(--border);border-radius:16px;background:var(--card,Canvas);color:var(--foreground)}

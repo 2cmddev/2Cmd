@@ -89,3 +89,17 @@ export function createReader() {
     }
   }
 }
+
+/** eventsOf(conversation id, its live file) -> its events, keeping a reader for the last few conversations. */
+export function createEvents(codexHome) {
+  const readers = new Map()
+  return function eventsOf(id, live) {
+    const file = recordPath(live?.transcript, id, codexHome)
+    if (!file) return []
+    const read = readers.get(id) ?? createReader()
+    readers.delete(id)
+    readers.set(id, read)
+    if (readers.size > 5) readers.delete(readers.keys().next().value)
+    return read(file)
+  }
+}
