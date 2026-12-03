@@ -43,7 +43,7 @@ export function createScreenFilter(codexRows) {
       }
       flags.clear ||= /\b(1049|1047|47)\b/.test(params)
     }
-    if (final === 'J' && (params === '2' || params === '3')) flags.clear = true
+    if (final === 'J' && params !== '1') flags.clear = true // "below the cursor" also wipes the panel rows
     if (params === '' && (final === 's' || final === 'u')) saved = final === 's'
     return null
   }

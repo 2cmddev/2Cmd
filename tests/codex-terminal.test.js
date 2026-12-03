@@ -11,6 +11,9 @@ test('Codex keeps its scroll region out of the panel rows, and drawing waits for
   assert.equal(screen.filter(Buffer.from('\x1b[?1049h\x1b[r')).toString(), '\x1b[?1049h\x1b[1;28r');
   assert.equal(screen.filter(Buffer.from('\x1b[3;40r')).toString(), '\x1b[3;28r');
   assert.ok(screen.flags.alt && screen.flags.clear);
+  screen.flags.clear = false;
+  screen.filter(Buffer.from('\x1b[5;1H\x1b[J'));
+  assert.ok(screen.flags.clear, 'clearing below the cursor reaches the panel too');
   screen.filter(Buffer.from('\x1b[5;1H\xe4', 'latin1'));
   assert.equal(screen.safe(), false, 'half a character');
   screen.filter(Buffer.from('\xb8\xad\x1b]8;;http://x', 'latin1'));
