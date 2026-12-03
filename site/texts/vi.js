@@ -29,7 +29,7 @@
   support: { tool: 'Công cụ', add: 'Thêm', use: 'Dùng', level: 'Hỗ trợ', full: 'Đầy đủ', part: 'Một phần', more: 'Hơn 20 công cụ khác', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code và các công cụ khác',
     adds: { clone: 'Clone repo rồi chạy trình khởi chạy', market: 'Plugin → Thêm marketplace', plus: 'Plugin → +', skills: 'Kỹ năng → Bộ → +', guide: 'Mỗi công cụ một cách: xem hướng dẫn cài đặt' },
     uses: { panel: 'Bảng · /2cmd', enhanced: '/2cmd · bảng nâng cao', cmd: '/2cmd', chat: '/2cmd (từng cuộc trò chuyện)' },
-    notes: { t3: 'Không chính thức; bảng cần chạy bản nâng cao (macOS)', enhanced: 'Bảng qua trình khởi chạy nâng cao (macOS)', terminal: 'Bảng qua lệnh 2cmd-codex (macOS)', terms: 'Điều khoản không cho sửa giao diện', nopanel: 'Chưa có bảng', chat: 'Không có bảng; chế độ chỉ áp dụng trong một cuộc trò chuyện' } },
+    notes: { t3: 'Không chính thức; bảng cần chạy bản nâng cao', enhanced: 'Bảng qua trình khởi chạy nâng cao', terminal: 'Bảng qua lệnh 2cmd-codex', terms: 'Điều khoản không cho sửa giao diện', nopanel: 'Chưa có bảng', chat: 'Không có bảng; chế độ chỉ áp dụng trong một cuộc trò chuyện' } },
   mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Đúng và an toàn',
   method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin; kiểm tra ẩn đạt 100% so với 96%.', methodLink: 'Xem chi tiết →', installGuide: 'Hướng dẫn cài đặt chi tiết →',
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',

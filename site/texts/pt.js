@@ -29,7 +29,7 @@
   support: { tool: 'Ferramenta', add: 'Adicionar', use: 'Uso', level: 'Suporte', full: 'Completo', part: 'Parcial', more: 'Mais de 20 outras', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code e outras',
     adds: { clone: 'Clone o repositório e rode o iniciador', market: 'Plugins → Adicionar marketplace', plus: 'Plugins → +', skills: 'Skills → Pacotes → +', guide: 'Cada uma do seu jeito: veja o guia de instalação' },
     uses: { panel: 'Painel · /2cmd', enhanced: '/2cmd · painel avançado', cmd: '/2cmd', chat: '/2cmd (por chat)' },
-    notes: { t3: 'Não oficial; o painel requer a inicialização aprimorada (macOS)', enhanced: 'Painel pelo iniciador avançado (macOS)', terminal: 'Painel com o comando 2cmd-codex (macOS)', terms: 'Os termos impedem mudar a interface', nopanel: 'Ainda sem painel', chat: 'Sem painel; os modos valem por um chat' } },
+    notes: { t3: 'Não oficial; o painel requer a inicialização aprimorada', enhanced: 'Painel pelo iniciador avançado', terminal: 'Painel com o comando 2cmd-codex', terms: 'Os termos impedem mudar a interface', nopanel: 'Ainda sem painel', chat: 'Sem painel; os modos valem por um chat' } },
   mLines: 'Linhas de código', mTokens: 'Tokens de saída', mCost: 'Custo', mTime: 'Tempo', mSafe: 'Correto e seguro',
   method: 'Mesmo modelo, 44 tarefas, contra sem plugin; testes ocultos aprovados 100% contra 96%.', methodLink: 'Ver os testes →', installGuide: 'Guia de instalação completo →',
   credits: '2Cmd começou como nossa versão ajustada do Ponytail. Depois de mudanças profundas, mais apps desktop, mais idiomas e um fluxo melhor, virou uma marca própria. Obrigado ao autor!',
