@@ -324,7 +324,6 @@ export function markdown(s: Snapshot, t: Strings): string {
     [t.turns, `${s.turns}`],
     [t.time, `${elapsed(s.agentMs)} · ${fill(t.avgTurn, { t: elapsed(per(s.agentMs, s.turns)) })}`],
     [t.tokens, `${fmtTokens(totalTokens(k))} (${fill(t.tokenDetail, { i: fmtTokens(k.input), o: fmtTokens(k.output), r: fmtTokens(k.cacheRead), w: fmtTokens(k.cacheWrite) })})`],
-    [t.reuse, `${s.reuse === null ? '–' : `${s.reuse}%`} (${fill(t.reuseSub, { a: s.reused, b: s.created })})`],
     [t.callers, `${s.callersOpen}`],
     [t.tests, testsText(s.tests, t)],
     [t.mode, s.level],

@@ -72,3 +72,10 @@
 .twocmd-settings .twocmd-column :disabled{opacity:.45}
 .twocmd-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .twocmd-save{border:1px solid color-mix(in srgb,currentColor 20%,transparent)!important;padding:0 16px!important;font-weight:600}
+/* The 2Cmd on switch at the top of the settings: a track and a knob, drawn in the text colour so it suits light and dark. */
+.twocmd-settings input[role=switch]{appearance:none;flex:none;position:relative;width:36px;height:20px;margin:2px 0 0;padding:0;border:0!important;border-radius:999px;background:color-mix(in srgb,currentColor 22%,transparent);cursor:pointer;transition:background .15s}
+.twocmd-settings input[role=switch]::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.3);transition:transform .15s}
+.twocmd-settings input[role=switch]:checked{background:color-mix(in srgb,currentColor 85%,transparent)}
+.twocmd-settings input[role=switch]:checked::before{transform:translateX(16px);background:Canvas}
+.twocmd-switch-row{cursor:pointer}
+.twocmd-settings input[role=switch]:focus-visible{outline:2px solid color-mix(in srgb,currentColor 50%,transparent);outline-offset:2px}

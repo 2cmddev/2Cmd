@@ -54,7 +54,7 @@
 每支持一个工具，面板都用这个工具自带的组件和颜色，不要自己定颜色或样式。这样我们的面板看起来就像宿主的一部分。
 
 - Claude 桌面端：`hooks/band/register.tsx` 里的 `frame()` 给面板加了一个圆角边框，颜色用宿主主题里的 `borderColor="promptBorder"`，和下面的输入框统一。宿主没有专门给“输入框背景”用的主题颜色，所以背景就不设了。**这一点还没在真实的桌面端看过效果。**
-- DSH：用 `conversation.input.dock` 和宿主的 settings.section。
+- DSH：用 `conversation.input.dock`；设置是一整页（`main` 面板），从左侧“自动化任务”下面的“2Cmd”一行打开（`sidebar.panellist`，order 20；“插件”是 0，“自动化任务”是 10）。用户 2026-12-03 要求从宿主设置里挪到这里。页面第一行“插件管理”用 `pluginNavigation.openBundle('2cmd-dsh')` 跳到 DSH 插件页里 2Cmd 自己那页（停用、更新、卸载都交给宿主）。
 - 以后支持新工具时，先找它有没有“输入框上方插槽”或“输入框按钮”，用它自己的组件。
 - 输入框是多行的工具，有两种方案（还没做）：
   1. 改成单行
@@ -118,7 +118,7 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
 
 ## 待办
 
-- [x] 正式 logo（2026-12-01 用户选了 A，由临时的 G4 精修而来）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 和 `codex/page.js` 的菜单小图标用同一个图形，改图标时三处一起改（`paseo/client/icon.svg` 是第四份副本，Paseo 插件只能导入自己目录里的文件），再重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128，圆角外透明），并运行 `node --no-warnings dsh/build.mjs`。另外比较过的方向：B 双军衔 `>>`（像快进键）、C 一笔 2⌘（像 e2，小尺寸糊）、D `[2]>`（太挤）。
+- [x] 正式 logo（2026-12-01 用户选了 A，由临时的 G4 精修而来）。源文件是 `assets/icon.svg`，`hooks/band/logo.ts` 和 `codex/page.js` 的菜单小图标用同一个图形，改图标时三处一起改（`paseo/client/icon.svg` 是第四份副本，Paseo 插件只能导入自己目录里的文件；`dsh/client.js` 的 `LOGO_PATHS` 是第五份，DSH 插件不经过打包），再重新生成 `assets/logo.png`（1024×1024）和 `assets/codex-icon.png`（128×128，圆角外透明），并运行 `node --no-warnings dsh/build.mjs`。另外比较过的方向：B 双军衔 `>>`（像快进键）、C 一笔 2⌘（像 e2，小尺寸糊）、D `[2]>`（太挤）。
 - [x] 2026-12-02 第一次测了 2Cmd 本身（Opus 5.5，3 遍，44 个任务，含下载 FastAPI 模板后补测的 12 个模板任务）：代码 38%、输出 Token 46%、花费 65%、用时 52%，隐藏检查 100%（不装插件 96%）。结果在 `benchmarks/results/2026-12-02-agentic-2cmd.md`，`2cmd-gain` 和它的几份副本已换成新数字。vibe-md2html 没算（不装插件那组在这台机器上会卡住）。真实使用的前后对比用 `scripts/measure.mjs`，用一两周后再跑。
 - [x] 桌面端面板外的 promptBorder 边框：2026-12-02 用户在真机上看到和宿主自己的框叠成两层，不好看，已去掉。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。
@@ -208,9 +208,11 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
   - 已验证：用临时 `CODEX_HOME`、假的 API key 和手写的 `live/` 文件，在 Codex CLI 0.171.0-alpha.13.2 里看到面板，点击切档、Ctrl+\、审改填字都对（`tests/codex-terminal.test.js` 测纯函数部分）。2026-12-03 用户在真实对话里（Claude 桌面端的终端面板，信任钩子后）看到了展开面板的模型、花费、Token、缓存命中率、AI 用时和三个按钮，发消息前选的档位生效，点审改后命令进了输入框。只在 Claude 桌面端的终端面板里看过，没试 Terminal.app、iTerm2、tmux、Linux 和窄窗口。
 - [ ] 外壳类 ADE：用户 2026-12-03 定为只支持 Orca 和 T3 Code 两个，后来又加了 Paseo（有官方插件接口）。两者的增强版都和 Codex 增强版共用 `codex/page.js`、`codex/panel.css`、`codex/pipe.mjs`、`codex/answer.mjs`；读 Claude Code 记录的部分在 `codex/claude-stats.mjs`（`createClaudeLive`），读 Codex 记录的在 `codex/stats.mjs`（`createEvents`）。
   - Orca（MIT）：`orca/` 是官方右侧栏插件，`orca-enhanced/` 是增强版（`node orca-enhanced/launch.mjs`）：单行输入框加面板，左侧“自动化”下面加 2Cmd 页（工具安装和设置）。Orca 会话 → Claude 会话 id 查 `~/Library/Application Support/orca/agent-session-domain.db`。Bots：单聊 bot 就是普通聊天，面板照常；群组聊天（`bot-group:` 开头）按用户要求保持 Orca 原样（`chatOnly`）。Claude 以外的 bot 没有面板。
-  - T3 Code（MIT，但名字和图标是商标，不能用它的 logo，对外写明“非官方”）：`t3-enhanced/` 增强版（`node t3-enhanced/launch.mjs`）：单行输入框，线程里在框上方放面板，左下角“Usage”图标后面加 2Cmd 设置按钮（用 `assets/icon.svg`）。新线程草稿页只改单行、没有面板。线程 → 当前 agent 和它的会话 id 查 `~/.t3/userdata/statev2.sqlite`（`orchestration_v2_projection_threads.active_provider_thread_id` → `orchestration_v2_projection_provider_threads.payload_json` 的 `nativeThreadRef.nativeId`，线程中途可换 agent，所以只缓存 5 秒）。支持 Claude Code（`claudeAgent`）和 Codex 线程，其他 agent 没有面板。设置和看板存在 `~/.claude/2cmd-t3`。
+  - T3 Code（MIT，但名字和图标是商标，不能用它的 logo，对外写明“非官方”）：`t3-enhanced/` 增强版（`node t3-enhanced/launch.mjs`）：单行输入框，线程里在框上方放面板，左下角“Usage”图标后面加 2Cmd 按钮（用 `assets/icon.svg`），点它打开 T3 设置窗口里的 2Cmd 页（`t3-enhanced/page.js`：左侧“定时任务”下面一项，右侧是工具和设置，路径改成“设置 / 2Cmd”，离开时把改过的都还原；“恢复设备默认设置”在这页上藏起来）。T3 有自己的界面语言，和系统语言可能不同，所以 T3 的面板按页面的 `lang` 选语言（`pageLanguage`）。新线程草稿页只改单行、没有面板。线程 → 当前 agent 和它的会话 id 查 `~/.t3/userdata/statev2.sqlite`（`orchestration_v2_projection_threads.active_provider_thread_id` → `orchestration_v2_projection_provider_threads.payload_json` 的 `nativeThreadRef.nativeId`，线程中途可换 agent，所以只缓存 5 秒）。支持 Claude Code（`claudeAgent`）和 Codex 线程，其他 agent 没有面板。设置和看板存在 `~/.claude/2cmd-t3`。
   - T3 Code 已验证（2026-12-03，0.1.13 Beta，导入了用户的历史线程）：单行框、Claude 和 Codex 线程的面板数据、展开、按钮填字（不发送）、设置窗口、2Cmd 按钮在切换线程后位置不变。没试：在 T3 里发消息后切换模式是否生效、`/2cmd:2cmd-review` 这类命令在 T3 的 Claude 里能不能用（T3 文档说 Claude 的技能用 `$` 调用）、深色主题、贴图片时的布局。测试实例用 `DO_NOT_TRACK=1` 启动，关掉 T3 的使用数据上报。
   - Paseo（AGPL，不抄它的代码；只用它公开的插件 SDK）：`paseo/` 是官方插件（id `twocmd`：`paseo` 是保留字，id 不能以数字开头）。每个 Claude Code 和 Codex agent 的输入框上方有一个 2Cmd 小标签（显示档位和花费），点开是完整面板（开关、四档、四项统计、三个按钮、看板）；设置在 设置 → 插件 → 2Cmd，也可以点左上角“计划”下面的“2Cmd”一行（`addSidebarHeaderItem`；左下角那排小图标插件加不进去），或用 ⌘K 搜 2Cmd。agent → 会话 id 读 `~/.paseo/agents/*/<agentId>.json` 的 `persistence.sessionId`（这是 Paseo 的存储格式，不是插件接口，升级可能变）。设置和看板存在 `~/.claude/2cmd-paseo`。Claude 和 Codex 面板的共用部分在 `codex/agents.mjs`（T3 也用它）。
+  - “2Cmd 启动”开关（2026-12-03，用户定的名字，小字“关闭后，恢复原来的输入框高度。”，整行都能点，`codex/page.js`，在 2Cmd 设置最上面，所以 Codex、ZCode、Orca、T3 都有）：关掉后去掉面板和单行输入框，恢复应用原样，2Cmd 设置入口保留；状态存在应用页面自己的 localStorage（`twocmd-ui`）。DSH 也有同样的开关（`dsh/client.js` 的 `Dock`，关掉就不画面板，DSH 的输入框布局跟着恢复，因为那段 CSS 只在面板在场时生效），在“插件管理”上面。Paseo、Claude 不做这个开关，停用和更新交给宿主自己的插件页；Claude 那边写在 `/2cmd-help` 的“Update or turn off 2Cmd”。检查更新、自动更新先不做：还没有发布版本，增强版也不该自动下载代码。
+  - 工具安装（2026-12-03 补上）：T3 和 Paseo 的 2Cmd 设置页都有“工具”一节，清单和图标复用 Orca 的（`orca/tools.mjs`、`orca-enhanced/icons`），代码在 `codex/install.mjs`，由 `codex/agents.mjs` 的 `tools`/`install` 两个操作提供。Orca 用自己的 CLI 在它的终端里装；T3 和 Paseo 没有这样的接口，所以在 macOS“终端”里开一个新窗口跑工具官方的安装命令（看得见，命令要确认时可以直接回答）。Paseo 的设置行不支持图标，所以 Paseo 里没有图标。没有真的点过安装（会改用户的工具）。
   - Paseo 的编译器不让插件导入自己目录外的文件，所以 `paseo/server/bridge.ts` 在运行时按 `~/.paseo/config.json` 里登记的插件目录动态导入 `paseo/server/data.mjs`，再由它导入仓库里的共用代码。这只在“目录安装”时可用；以后要发到 npm 或从 Git 安装，得先把共用代码打包进 `paseo/`。开发安装：`paseo plugin install /绝对路径/paseo`，改完 `paseo plugin reload twocmd`。
   - Paseo 已验证（2026-12-03，0.19.0，导入了用户的历史 Claude 会话）：插件运行、标签显示档位和花费、面板 2×2 统计、审改填字（不发送）、设置页（货币、价格、三个按钮）。没试：切换档位在发消息后是否生效、Codex agent（这台机器的 Paseo 找不到 Codex）、深色主题、手机端。Paseo 桌面端不接受 `--remote-debugging-pipe`，只能用截图检查。
 - [ ] 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。

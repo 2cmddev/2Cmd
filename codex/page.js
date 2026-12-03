@@ -19,7 +19,7 @@
     const n = ++next
     waiting.set(n, { resolve, reject })
     setTimeout(() => { if (waiting.delete(n)) reject(new Error('2cmd')) }, 45000)
-    globalThis.twoCmdCall(JSON.stringify({ n, request: { op, language: navigator.language, ...more } }))
+    globalThis.twoCmdCall(JSON.stringify({ n, request: { op, language: (host.pageLanguage && document.documentElement.lang) || navigator.language, ...more } }))
   })
 
   const el = (tag, props = {}, ...children) => {
@@ -140,6 +140,7 @@
     },
     t3: {
       flag: 't3',
+      pageLanguage: true, // T3 Code has its own language setting, which can differ from the system's
       watch: ['data-chat-composer-surface'],
       // T3 Code's chat box: the text above, a row of buttons below. The panel goes in the box's stack, above it.
       boxes: () => [...document.querySelectorAll('[data-chat-composer-form] [data-chat-composer-surface]')].flatMap((box) => {
@@ -185,6 +186,30 @@
   // ---- Panel ----
 
   const panels = new Map() // the area around one message box -> its panel
+
+  // The switch at the top of 2Cmd's settings: off puts back the app's own message box, and only 2Cmd's settings stay.
+  // Kept in the app's own storage for this page.
+  const UI_KEY = 'twocmd-ui'
+  let uiOn = true
+  try { uiOn = localStorage.getItem(UI_KEY) !== 'off' } catch {}
+  const UI_TEXT = {
+    en: ['2Cmd on', 'Off restores the original message box height.'],
+    'zh-Hans': ['2Cmd 启动', '关闭后，恢复原来的输入框高度。'],
+    'zh-Hant': ['2Cmd 啟動', '關閉後，恢復原本的輸入框高度。'],
+    ja: ['2Cmd を有効にする', 'オフにすると、元の入力欄の高さに戻ります。'],
+    ko: ['2Cmd 켜기', '끄면 원래 입력창 높이로 돌아갑니다.'],
+    es: ['2Cmd activado', 'Desactivado, el cuadro de mensaje vuelve a su altura original.'],
+    fr: ['2Cmd activé', 'Désactivé, la zone de message reprend sa hauteur d’origine.'],
+    de: ['2Cmd an', 'Aus stellt die ursprüngliche Höhe des Eingabefelds wieder her.'],
+    pt: ['2Cmd ligado', 'Desligado, a caixa de mensagem volta à altura original.'],
+    ru: ['2Cmd включён', 'Выключено: поле ввода возвращается к исходной высоте.'],
+    vi: ['Bật 2Cmd', 'Tắt sẽ trả ô nhập tin nhắn về chiều cao ban đầu.'],
+  }
+  function setUi(on) {
+    uiOn = on
+    try { localStorage.setItem(UI_KEY, on ? 'on' : 'off') } catch {}
+    later()
+  }
 
   // Puts text in the message box without sending it. The draft is only looked at here and never leaves the page.
   function put(root, text, commands) {
@@ -375,7 +400,11 @@
     }
 
     function draw(data) {
+      const [uiTitle, uiNote] = UI_TEXT[pack] ?? UI_TEXT.en
+      const ui = el('input', { type: 'checkbox', role: 'switch', checked: uiOn, 'aria-label': uiTitle, onchange: () => setUi(ui.checked) })
       view.replaceChildren(
+        // The whole row is the switch's label, so a click anywhere on it turns 2Cmd on or off.
+        el('label', { className: 'twocmd-row twocmd-switch-row' }, el('div', {}, uiTitle, el('small', {}, uiNote)), ui),
         row(t.currency, [data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) }),
           data.currency !== 'USD' && 'Rates By Exchange Rate API: https://www.exchangerate-api.com'], // the free rates require this
         choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
@@ -405,7 +434,7 @@
     const model = like.tagName === 'LI' ? like.querySelector('button') : like
     if (!model) return
     const copy = (from, to, names) => { for (const name of names) if (from.hasAttribute(name)) to.setAttribute(name, from.getAttribute(name)) }
-    const item = el('button', { type: 'button', className: model.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: openSettings })
+    const item = el('button', { type: 'button', className: model.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: () => (globalThis.twoCmdPage ?? openSettings)() }) // an app's own 2Cmd page (T3 Code), else the dialog
     copy(model, item, ['data-slot', 'data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size', 'data-sidebar'])
     const svg = model.querySelector(':scope > svg')
     if (host.label || svg) {
@@ -431,6 +460,11 @@
       panels.delete(root)
     }
     addMenuButton()
+    if (!uiOn) {
+      for (const [root, panel] of panels) { panel.node.remove(); panels.delete(root) }
+      for (const box of document.querySelectorAll('[data-twocmd]')) box.removeAttribute('data-twocmd')
+      return
+    }
     for (const { box, root } of host.boxes()) {
       if (!visible(box)) continue
       place(root, box)
@@ -448,9 +482,21 @@
   }
 
   async function start() {
-    ({ t, pack } = await ask('start'))
+    const lang = document.documentElement.lang
+    ;({ t, pack } = await ask('start'))
     globalThis.twoCmd = { ask, t, pack, showSettings, sync: () => { for (const panel of panels.values()) panel.sync().catch(() => {}) } } // for an app's own 2Cmd page
     document.head.append(el('style', {}, config.css))
+    // T3 Code sets its own language after it starts: take the texts again, and draw the panels anew in it.
+    const relang = async () => {
+      ({ t, pack } = await ask('start'))
+      Object.assign(globalThis.twoCmd, { t, pack })
+      for (const [root, panel] of panels) { panel.node.remove(); panels.delete(root) }
+      later()
+    }
+    if (host.pageLanguage) {
+      new MutationObserver(relang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
+      if (document.documentElement.lang !== lang) relang()
+    }
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: host.watch })
     addEventListener('resize', () => {
       for (const { box } of host.boxes()) unfit.delete(box)

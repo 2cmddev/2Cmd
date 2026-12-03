@@ -35,4 +35,8 @@ test('Paseo agents map to their session, other agents and bad ids are refused', 
   await assert.rejects(answer({ op: 'state', id: 'a-other' }), /refused/);
   await assert.rejects(answer({ op: 'state', id: 'missing' }), /refused/);
   assert.ok((await answer({ op: 'start' })).t); // the texts, no agent needed
+  const { tools, t } = await answer({ op: 'tools', language: 'zh-CN' }); // the settings' tools section, shared with T3 Code
+  assert.equal(t.install, '安装插件');
+  assert.deepEqual(tools.map(tool => tool.id), ['claude', 'codex', 'copilot', 'gemini', 'qwen-code', 'pi', 'omp']);
+  assert.equal((await answer({ op: 'install', tool: 'nope' })).ok, false);
 });

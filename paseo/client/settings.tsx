@@ -4,6 +4,7 @@ import {
   SettingsAction,
   SettingsCard,
   SettingsInput,
+  SettingsRow,
   SettingsSection,
   SettingsSelect,
   type SettingsInputHandle,
@@ -26,6 +27,8 @@ interface SettingsData {
   failed?: boolean;
 }
 type Button = SettingsData["buttons"][number];
+interface Tool { id: string; name: string; found: boolean; installed: boolean | null }
+type ToolTexts = Record<"tools" | "hasIt" | "install" | "notFound" | "installTip" | "sub" | "started" | "failed", string>;
 const KINDS = ["fix", "commit", "push", "copy", "review", "audit", "prompt", "none"];
 
 /** 2Cmd's settings, the same as in its other apps: currency, prices, and the panel's three buttons. */
@@ -64,6 +67,7 @@ export function Settings({ theme, language }: PluginSurfaceProps & { language: s
 
   return (
     <>
+      <Tools language={language} muted={muted} />
       <SettingsSection title={t.currency}>
         <SettingsCard>
           <SettingsSelect
@@ -135,6 +139,41 @@ function ButtonSettings({ t, data, busy, status, setStatus, save }: { t: Texts; 
       <SettingsCard>
         <SettingsAction label={status || " "} actionLabel={t.btnSave} disabled={busy} onPress={onSave} />
       </SettingsCard>
+    </SettingsSection>
+  );
+}
+
+/**
+ * The coding agents on the daemon's Mac and whether 2Cmd is in them. Install opens the tool's own install commands
+ * in a new Terminal window there (codex/install.mjs), where the person sees them and can answer.
+ */
+function Tools({ language, muted }: { language: string; muted: { color: string; fontSize: number } }) {
+  const ask = useRpc(askRpc);
+  const { data } = useQuery({
+    queryKey: ["twocmd", "tools", language],
+    queryFn: async () => (await ask({ op: "tools", language })) as { tools: Tool[]; t: ToolTexts },
+  });
+  const [note, setNote] = useState("");
+  if (!data) return null;
+  const { tools, t } = data;
+  const install = async (tool: Tool) => {
+    const answer = (await ask({ op: "install", tool: tool.id }).catch(() => undefined)) as { ok?: boolean } | undefined;
+    setNote(answer?.ok ? t.started : t.failed);
+  };
+  return (
+    <SettingsSection title={t.tools} info={t.sub}>
+      <SettingsCard>
+        {tools.map((tool) =>
+          tool.found && !tool.installed ? (
+            <SettingsAction key={tool.id} label={tool.name} hint={t.installTip} actionLabel={t.install} onPress={() => void install(tool)} />
+          ) : (
+            <SettingsRow key={tool.id} label={tool.name}>
+              <Text style={muted}>{tool.installed ? t.hasIt : t.notFound}</Text>
+            </SettingsRow>
+          ),
+        )}
+      </SettingsCard>
+      {note ? <Text style={muted}>{note}</Text> : null}
     </SettingsSection>
   );
 }

@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { createAnswer } from './answer.mjs'
 import { createClaudeLive } from './claude-stats.mjs'
 import { createEvents } from './stats.mjs'
+import { install, tools, toolTexts } from './install.mjs'
 import { readJson } from '../dsh/store.js'
 
 // shortcut: the agents' default folders; an app that starts them with another CLAUDE_CONFIG_DIR or CODEX_HOME shows no stats.
@@ -51,6 +52,9 @@ export function createAgentAnswer(app) {
     }),
   }
   return async function answer(request, threadOf) {
+    // The tools section of the app's 2Cmd page.
+    if (request?.op === 'tools') return { tools: await tools(), t: toolTexts((await panels.claude({ op: 'start', language: request.language })).pack) }
+    if (request?.op === 'install') return { ok: await install(request.tool) }
     if (typeof request?.id !== 'string') return panels.claude(request) // start, settings and the board
     const thread = threadOf(request.id)
     if (!thread || !panels[thread.agent]) throw new Error('refused') // another agent: no panel

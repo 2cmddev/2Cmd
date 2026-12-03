@@ -41,7 +41,9 @@ if (!connected) {
 const read = url => readFileSync(new URL(url, import.meta.url), 'utf8')
 export const ready = addScript(browser, {
   allow: url => url.split(/[?#]/)[0] === PAGE,
-  source: `(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 't3code:', host: 't3', logo: read('../assets/icon.svg') })})`,
+  // The panel and one-line box (codex/page.js), then the 2Cmd page in T3 Code's settings, which uses the panel's connection.
+  source: `(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 't3code:', host: 't3', logo: read('../assets/icon.svg') })});
+(${read('./page.js')})(${JSON.stringify({ logo: read('../assets/icon.svg') })})`,
   answer,
 })
 await ready

@@ -32,7 +32,6 @@ import {
   metricsSvg,
   MODEL_PATTERN,
   parseDefs,
-  percent,
   resume,
   snapshot,
   switchSvg,
@@ -450,7 +449,6 @@ export const register: Register = (on, options) => {
     if (shown !== slide.to) slide = { from: slide.to || shown, to: shown, live, at: now }
     else if (live !== slide.live || now - slide.at > 300) slide = { ...slide, from: shown, live }
     const startedAt = (await $.session.usage().catch(() => undefined))?.startedAt ?? now
-    const reuse = percent(b.reused.length, b.created.length)
     const avg = b.turns > 0 ? b.spent / b.turns : 0
     const last = b.turnCosts[b.turnCosts.length - 1]
 
@@ -562,7 +560,6 @@ export const register: Register = (on, options) => {
           <Text>${b.spent.toFixed(2)}</Text>
           {last !== undefined && <Text dimColor>{fill(t.last, { v: `$${last.toFixed(2)}` })}</Text>}
           <Text dimColor>{elapsed(b.busyMs)}</Text>
-          {reuse !== undefined && <Text>{fill(t.reuseN, { n: reuse })}</Text>}
           {hasOpen && <Text color="warning">⚠ {fill(t.callersWarn, { n: b.openCallers.length })}</Text>}
           {testsText !== '' && (
             <Text color={testsColor} dimColor={b.tests.state === 'stale'}>
@@ -592,7 +589,6 @@ export const register: Register = (on, options) => {
       },
       { key: 'time', label: t.time, value: elapsed(b.busyMs), sub: b.turns > 0 ? fill(t.avgTurn, { t: elapsed(b.busyMs / b.turns) }) : '' },
     ]
-    if (reuse !== undefined) cols.push({ key: 'reuse', label: t.reuse, value: `${reuse}%`, sub: fill(t.reuseSub, { a: b.reused.length, b: b.created.length }) })
     if (hasOpen) {
       cols.push({ key: 'callers', label: t.callers, value: `${b.openCallers.length}`, sub: b.openCallers.slice(0, 2).join(', '), tone: 'warning' })
     }

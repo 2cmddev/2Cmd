@@ -215,7 +215,7 @@ for (const language of [undefined, ...LANGUAGES]) {
 }
 
 for (const isRepo of [true, false]) {
-  test(`${isRepo ? '有数据时显示复用率' : '没读到已有函数时不显示复用率'}，命中率不算子任务`, { options: { language: 'zh-Hans' } }, async ($, on) => {
+  test(`${isRepo ? '有复用数据' : '没读到已有函数'}时也不显示复用率，命中率不算子任务`, { options: { language: 'zh-Hans' } }, async ($, on) => {
     mock.clock(on)
     mock.store(on)
     on('env.get', ($, e) => ({ value: e.name === 'HOME' ? '/home/u' : undefined }))
@@ -242,9 +242,9 @@ for (const isRepo of [true, false]) {
     const ui = await $.ui.mount({ plugin: '2cmd', surface: 'desktop', component: 'AbovePrompt', props })
     await ui.press({ key: 'details' })
     const stats = (await ui.findAll({ type: 'Svg' })).find(x => String(x.props.alt).startsWith('花费'))?.props
-    expect(stats?.alt).toBe(`花费 $1.00, Token 210, 缓存命中率 92%, AI 用时 1s${isRepo ? ', 复用率 25%' : ''}`)
+    expect(stats?.alt).toBe('花费 $1.00, Token 210, 缓存命中率 92%, AI 用时 1s') // 用户 2026-12-03 不要复用率
     expect(stats?.source).toContain('>1 轮平均 92%<')
-    expect(String(stats?.source).includes('>复用 1 · 新建 3<')).toBe(isRepo)
+    expect(String(stats?.source)).not.toContain('复用')
     await ui.unmount()
   })
 }

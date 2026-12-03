@@ -49,6 +49,14 @@ body[data-ds-dark-theme] .pt-thumb::before{background:repeating-linear-gradient(
 .pt-board{width:min(1400px,94vw);height:92vh;max-width:none;max-height:none;padding:0;border:0;border-radius:14px;overflow:hidden;background:#060606;font:13px/20px var(--dsw-font-family)}
 .pt-row{display:flex;align-items:center;gap:8px;padding:16px 0;border-bottom:.5px solid var(--dsw-alias-border-l2);font:14px/22px var(--dsw-font-family);color:var(--dsw-alias-label-primary)}
 .pt-row:last-child{border-bottom:0}
+.pt-toggle{appearance:none;flex:none;position:relative;width:36px;height:20px;margin:0;border:0;border-radius:999px;background:var(--dsw-alias-border-l3);cursor:pointer}
+.pt-toggle::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--dsw-alias-switch-thumb);transition:transform .12s ease}
+.pt-toggle:checked{background:var(--dsw-alias-brand-primary)}
+.pt-toggle:checked::before{transform:translateX(16px);background:var(--dsw-alias-label-primary-foreground)}
+.pt-toggle:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));outline-offset:2px}
+.pt-page{height:100%;overflow:auto;box-sizing:border-box;padding:28px clamp(24px,4vw,48px) 48px}
+.pt-page>*{max-width:720px;margin-inline:auto}
+.pt-page>h1{display:flex;align-items:center;gap:10px;margin-block:0 8px;font:600 20px/28px var(--dsw-font-family);color:var(--dsw-alias-label-primary)}
 .pt-row>div:first-child{flex:1;min-width:0;padding-right:16px}
 .pt-row small{display:block;font-size:12px;line-height:18px;color:var(--dsw-alias-label-tertiary)}
 .pt-button-row{align-items:flex-start}
@@ -172,6 +180,10 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     return createPortal(h('dialog', { ref: dialog, className: 'pt-board', 'aria-label': t.board, onClose, onClick: event => event.target === dialog.current && dialog.current.close() },
       h('button', { type: 'button', onClick: () => dialog.current.close() }, t.close),
       h('iframe', { title: t.board, sandbox: 'allow-scripts allow-downloads', srcDoc: html })), document.body)
+  }
+
+  function Dock(props) {
+    return useUi() ? h(Panel, props) : null
   }
 
   function Panel({ sessionId, session, input, inputActions, useProjection, useLanguage }) {
@@ -681,13 +693,54 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
       }))
   }
 
-  function Settings({ useLanguage, speechRef, openVoice }) {
+  // The "2Cmd on" switch: off draws no panel, and DSH's composer layout comes back with it (the layout needs the panel).
+  // Kept in this window's storage, as in codex/page.js.
+  const UI_KEY = 'twocmd-ui'
+  const uiListeners = new Set()
+  const readUi = () => { try { return localStorage.getItem(UI_KEY) !== 'off' } catch { return true } }
+  const subscribeUi = (listener) => { uiListeners.add(listener); return () => uiListeners.delete(listener) }
+  const setUi = (on) => {
+    try { localStorage.setItem(UI_KEY, on ? 'on' : 'off') } catch {}
+    for (const listener of [...uiListeners]) listener()
+  }
+  const useUi = () => useSyncExternalStore(subscribeUi, readUi)
+  const UI_TEXT = {
+    en: ['2Cmd on', 'Off restores the original message box height.'],
+    'zh-Hans': ['2Cmd 启动', '关闭后，恢复原来的输入框高度。'],
+    'zh-Hant': ['2Cmd 啟動', '關閉後，恢復原本的輸入框高度。'],
+    ja: ['2Cmd を有効にする', 'オフにすると、元の入力欄の高さに戻ります。'],
+    ko: ['2Cmd 켜기', '끄면 원래 입력창 높이로 돌아갑니다.'],
+    es: ['2Cmd activado', 'Desactivado, el cuadro de mensaje vuelve a su altura original.'],
+    fr: ['2Cmd activé', 'Désactivé, la zone de message reprend sa hauteur d’origine.'],
+    de: ['2Cmd an', 'Aus stellt die ursprüngliche Höhe des Eingabefelds wieder her.'],
+    pt: ['2Cmd ligado', 'Desligado, a caixa de mensagem volta à altura original.'],
+    ru: ['2Cmd включён', 'Выключено: поле ввода возвращается к исходной высоте.'],
+    vi: ['Bật 2Cmd', 'Tắt sẽ trả ô nhập tin nhắn về chiều cao ban đầu.'],
+  }
+
+  // The first row of 2Cmd's page: DSH's own page for this plugin, where it is turned off, updated or removed.
+  const MANAGE = {
+    en: ['Plugin', 'Turn off, update or remove 2Cmd on its page in DSH’s Plugins.', 'Open'],
+    'zh-Hans': ['插件管理', '在 DSH 插件页里停用、更新或卸载 2Cmd。', '打开'],
+    'zh-Hant': ['外掛管理', '在 DSH 外掛頁裡停用、更新或解除安裝 2Cmd。', '開啟'],
+    ja: ['プラグイン', 'DSH のプラグインページで 2Cmd を無効化・更新・削除します。', '開く'],
+    ko: ['플러그인', 'DSH 플러그인 페이지에서 2Cmd를 끄거나 업데이트하거나 제거합니다.', '열기'],
+    es: ['Plugin', 'Desactiva, actualiza o quita 2Cmd en su página de Plugins de DSH.', 'Abrir'],
+    fr: ['Plugin', 'Désactivez, mettez à jour ou supprimez 2Cmd sur sa page dans les Plugins de DSH.', 'Ouvrir'],
+    de: ['Plugin', '2Cmd auf seiner Seite in den DSH-Plugins ausschalten, aktualisieren oder entfernen.', 'Öffnen'],
+    pt: ['Plugin', 'Desative, atualize ou remova o 2Cmd na página dele em Plugins do DSH.', 'Abrir'],
+    ru: ['Плагин', 'Отключите, обновите или удалите 2Cmd на его странице в плагинах DSH.', 'Открыть'],
+    vi: ['Plugin', 'Tắt, cập nhật hoặc gỡ 2Cmd trong trang của nó ở mục Plugin của DSH.', 'Mở'],
+  }
+
+  function Settings({ useLanguage, speechRef, openVoice, openPlugin }) {
     const language = useLanguage()
     const [texts, setTexts] = useState()
     const [data, setData] = useState()
     const [open, setOpen] = useState(false)
     const [busy, setBusy] = useState(false)
     const [note, setNote] = useState('')
+    const ui = useUi()
     useEffect(() => {
       loadStrings().then(setTexts, console.warn)
       request('/api/2cmd.settings').then(setData, console.warn)
@@ -713,7 +766,16 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
       }
       setBusy(false)
     }
+    const [manage, about, openLabel] = MANAGE[pack] ?? MANAGE.en
+    const [uiTitle, uiNote] = UI_TEXT[pack] ?? UI_TEXT.en
     return h('div', null,
+      // The whole row is the switch's label, so a click anywhere on it turns 2Cmd on or off.
+      h('label', { className: 'pt-row pt-toggle-row' },
+        h('div', null, uiTitle, h('small', null, uiNote)),
+        h('input', { type: 'checkbox', role: 'switch', className: 'pt-toggle', checked: ui, onChange: event => setUi(event.target.checked) })),
+      h('div', { className: 'pt-row' },
+        h('div', null, manage, h('small', null, about)),
+        h('button', { type: 'button', className: 'pt-select', onClick: openPlugin }, openLabel)),
       h('div', { className: 'pt-row' },
         h('div', null, t.currency,
           h('small', null, data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) })),
@@ -740,6 +802,12 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
       })))
   }
 
+  const PANEL = '2cmd'
+  // The 2Cmd icon, same artwork as assets/icon.svg and hooks/band/logo.ts: change them together. The sidebar wants the
+  // svg itself as the row's icon, not a wrapper.
+  const LOGO_PATHS = '<defs><linearGradient id="pt-arrow" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="120" y2="120"><stop offset="0" stop-color="#FFB020"/><stop offset=".5" stop-color="#FF4F5E"/><stop offset="1" stop-color="#9B3DF0"/></linearGradient></defs><rect x="1" y="1" width="138" height="138" rx="31" fill="#15161A" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" transform="translate(70 70) scale(.82) translate(-70 -70)"><path stroke="#fff" d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path stroke="url(#pt-arrow)" d="M90 46l24 24-24 24"/></g>'
+  const Logo = ({ size }) => h('svg', { viewBox: '0 0 140 140', width: size, height: size, 'aria-hidden': true, dangerouslySetInnerHTML: { __html: LOGO_PATHS } })
+
   function apply(ctx) {
     ctx.effect(() => {
       const style = document.createElement('style')
@@ -750,6 +818,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     const subscribe = listener => ctx.locale.subscribe(listener)
     const useLanguage = () => useSyncExternalStore(subscribe, () => ctx.locale.getLocale().active)
     const openVoice = () => ctx.get('pluginNavigation')?.openBundle('@deepseek-ai/dsh-experimental-voice-input-bundle')
+    const openPlugin = () => ctx.get('pluginNavigation')?.openBundle('2cmd-dsh') // dsh/package.json's name
     const speechListeners = new Set()
     let speechNow
     const speechRef = {
@@ -763,8 +832,12 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
         return () => speechListeners.delete(listener)
       },
     }
-    ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({ name: 'conversation.input.dock', id: '2cmd', order: 100 }, props => h(Panel, { ...props, useLanguage })))
-    ctx.slots.inject('settings.section', () => ctx.slots.register({ name: 'settings.section', id: '2cmd', order: 80, label: () => '2Cmd' }, () => h(Settings, { useLanguage, speechRef, openVoice })))
+    ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({ name: 'conversation.input.dock', id: '2cmd', order: 100 }, props => h(Dock, { ...props, useLanguage })))
+    // A page of its own, opened from the sidebar row under Automations (order 10; Plugins is 0), like DSH's own panels.
+    ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL }, () => h('div', { className: 'pt-page' },
+      h('h1', null, h(Logo, { size: 24 }), '2Cmd'),
+      h(Settings, { useLanguage, speechRef, openVoice, openPlugin }))))
+    ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id: PANEL, order: 20, label: () => '2Cmd' }, Logo))
 
     // Only while DSH's voice plugin is on. The lower priority number shows this microphone instead of DSH's; its setup page stays.
     ctx.inject(['remote', 'remote.speech'], (scope) => {

@@ -43,6 +43,15 @@ slash-command forms above (OpenCode ships all six as slash commands).
 Say "stop 2cmd" or "normal mode". Resume anytime with `/2cmd`.
 `/2cmd off` also works.
 
+## Update or turn off 2Cmd
+
+Each tool updates, turns off and removes its plugins itself:
+
+- Claude Code: `/plugin`, then 2cmd under Installed.
+- DSH and Paseo: their Plugins page. The 2Cmd page links to it.
+- Codex, Gemini CLI, Qwen Code, OpenCode and the others: their own plugin or extension command.
+- The 2Cmd apps for Codex, ZCode, Orca and T3 Code: the 2Cmd on switch at the top of 2Cmd's settings puts back the app's own message box.
+
 ## Band (Claude Code)
 
 `/2cmd band` hides the band above the prompt, the same command brings it back.

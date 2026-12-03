@@ -6,3 +6,15 @@
 [data-twocmd=t3]>[data-chat-composer-footer]>[data-chat-composer-actions=right]{order:2;flex:0 1 auto!important;padding-right:8px}
 [data-twocmd=t3] [data-testid=composer-editor]{min-height:0!important}
 [data-chat-composer-stack]>.twocmd-panel{margin:0 0 8px;border:1px solid var(--border);border-radius:16px;background:var(--card,Canvas);color:var(--foreground)}
+/* The 2Cmd page in T3 Code's settings (page.js): tool rows like its settings rows, and 2Cmd's settings inside a card. */
+.twocmd-t3page .twocmd-tool{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14px}
+.twocmd-t3page .twocmd-tool.absent{opacity:.55}
+.twocmd-t3page .twocmd-icon{width:20px;height:20px;display:grid;place-items:center;flex:none}
+.twocmd-t3page .twocmd-icon :is(img,svg){width:20px;height:20px}
+.twocmd-t3page .twocmd-name{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.twocmd-t3page .twocmd-state{font-size:12px;color:var(--muted-foreground);white-space:nowrap}
+.twocmd-t3page .twocmd-state.ok{color:var(--foreground)}
+.twocmd-t3page .twocmd-install{font:inherit;font-size:12px;border-radius:8px;padding:4px 10px;cursor:pointer;white-space:nowrap;background:var(--primary);color:var(--primary-foreground);border:1px solid var(--primary)}
+.twocmd-t3page .twocmd-install:disabled{opacity:.6;cursor:default}
+.twocmd-t3page .twocmd-settings>:first-child{border-top:0}
+.twocmd-t3page .twocmd-settings{width:auto;max-height:none;margin:0;padding:4px 16px;border:0;border-radius:0;overflow:visible;background:transparent;color:var(--foreground)}
