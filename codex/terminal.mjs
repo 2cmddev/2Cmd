@@ -235,8 +235,13 @@ async function main() {
   // The shared modules warn on stderr, which is Codex's screen here.
   console.warn = () => {}
   const { answer } = await import('./data.mjs')
-  const locale = process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG
-  const language = locale ? locale.split('.')[0].replace('_', '-') : Intl.DateTimeFormat().resolvedOptions().locale
+  // The Mac's own language first, as in the desktop panels; terminals set LANG on their own, often to en_US.
+  const macLanguage = () => process.platform === 'darwin'
+    ? spawnSync('/usr/bin/defaults', ['read', '-g', 'AppleLanguages'], { encoding: 'utf8' }).stdout?.match(/"?([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)"?/)?.[1]
+    : undefined
+  const locale = process.env.LC_ALL || process.env.LC_MESSAGES
+  const language = locale ? locale.split('.')[0].replace('_', '-')
+    : macLanguage() || process.env.LANG?.split('.')[0].replace('_', '-') || Intl.DateTimeFormat().resolvedOptions().locale
   const { t } = await answer({ op: 'start', language })
   const liveDir = join(process.env.TWOCMD_DATA, 'live')
   const cwds = [...new Set([process.cwd(), realpathSync(process.cwd())])]
