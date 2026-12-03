@@ -1,168 +1,168 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/zh-hant/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/zh-hant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/ja/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/ko/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/es/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/pt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/de/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/ru/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
   <url>
-    <loc>https://2cmddev.github.io/2Cmd/vi/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2cmddev.github.io/2Cmd/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmddev.github.io/2Cmd/zh/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmddev.github.io/2Cmd/zh-hant/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmddev.github.io/2Cmd/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmddev.github.io/2Cmd/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://2cmddev.github.io/2Cmd/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmddev.github.io/2Cmd/pt/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://2cmddev.github.io/2Cmd/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmddev.github.io/2Cmd/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmddev.github.io/2Cmd/ru/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmddev.github.io/2Cmd/vi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmddev.github.io/2Cmd/"/>
+    <loc>https://2cmd.dev/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2cmd.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://2cmd.dev/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://2cmd.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://2cmd.dev/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://2cmd.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://2cmd.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://2cmd.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://2cmd.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2cmd.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://2cmd.dev/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2cmd.dev/"/>
   </url>
 </urlset>

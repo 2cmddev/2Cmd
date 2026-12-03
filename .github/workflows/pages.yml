@@ -1,6 +1,6 @@
 name: pages
 
-# Publishes site/ to GitHub Pages (https://2cmddev.github.io/2Cmd/) when it changes on main.
+# Publishes site/ to GitHub Pages (https://2cmd.dev/) when it changes on main.
 on:
   push:
     branches: [main]

@@ -7,8 +7,8 @@ const fs = require('fs')
 const path = require('path')
 const vm = require('vm')
 
-// shortcut: the GitHub Pages address, change it when the site gets its own domain.
-const ORIGIN = 'https://2cmddev.github.io/2Cmd/'
+// The custom domain set in the repo's Pages settings (DNS at Cloudflare, DNS only, pointing at GitHub Pages).
+const ORIGIN = 'https://2cmd.dev/'
 // Same 11 languages as the panel (hooks/band/i18n). The key is the texts file name and the page's data-lang.
 const LANGS = {
   en: { dir: '', tag: 'en', og: 'en_US', label: 'English', short: 'EN' },
