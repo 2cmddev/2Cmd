@@ -4,33 +4,33 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">
-  <strong>AI 编程工具的 2 号控制台、2 号指挥官，你的二当家。</strong><br>
-  Your second in command for AI coding tools.
-</p>
-
 | 模式 / Mode | 命令 / Command | 做什么 / What it does |
 |---|---|---|
-| **马后炮** / Hindsight | `/2cmd lite` | 先做，再提建议 / Does the work, then suggests improvements |
-| **不造车** / Reuse First（默认 / default） | `/2cmd full` | 内部复用 / Reuses what the project already has |
-| **唱反调** / Pushback | `/2cmd ultra` | 先质疑，再动手 / Questions needless work first |
-| **找对标** / Scout | `/2cmd scout` | 外部借鉴，你选好再开工，需联网搜索 / Finds outside references for you to choose from. Needs web search |
+| **马后炮** / Hindsight | `/2cmd lite` | AI 执行完工作后，再提建议 / Does the work, then suggests improvements |
+| **不造车** / Reuse First（默认 / default） | `/2cmd full` | 优先复用现成代码，必要时才会写新代码 / Reuses what the project has; new code only when needed |
+| **唱反调** / Pushback | `/2cmd ultra` | 开工前，先指出没必要的，其余同不造车 / Questions needless work first, then builds |
+| **找对标** / Scout | `/2cmd scout` | 先找外部借鉴，你选好再开工（需联网搜索） / Finds outside references for you to pick (needs web search) |
 
-`/2cmd off` 停用 / turns it off · `/2cmd-review` 审查改动 / reviews a change（加 `fix` 修复、`commit` 再提交、`push` 再推送 / add `fix`, `commit` or `push` to go on） · `/2cmd-audit` 全项目审查 / reviews the whole project
+`/2cmd off` 停用 / turns it off · `/2cmd-review` 审查改动 / reviews a change（加 `fix` 修复、`commit` 再提交、`push` 再推送；面板上的「审改 · 审提 · 审提推」按钮会把这三条放进输入框 / add `fix`, `commit` or `push` to go on; the panel's Fix · Commit · Push buttons put them in the box） · `/2cmd-audit` 全项目审查 / reviews the whole project
 
 ## 支持的工具 / Supported tools
 
-| 工具 / Tool | 添加 / Add | 入口 / Use |
-|---|---|---|
-| [Claude Code](INSTALL.md#claude-code)<br><sub>终端 · 桌面 / CLI · desktop</sub> | `/plugin install` | 面板 · `/2cmd` |
-| [Codex](INSTALL.md#codex)<br><sub>终端 · 桌面 / CLI · desktop</sub> | `codex plugin add` | `/2cmd` · 增强版面板 ✦ |
-| [ZCode](INSTALL.md#zcode) | 插件 → 添加插件市场 | `/2cmd` · 增强版面板 ✦ |
-| [Antigravity](INSTALL.md#antigravity)<br><sub>应用 · CLI · IDE</sub> | `agy plugin install` | `/2cmd` |
-| [WorkBuddy · CodeBuddy](INSTALL.md#workbuddy) | 插件 → + | `/2cmd` |
-| [WorkBuddy AI](INSTALL.md#workbuddy) | 技能 → 套件 → + | `/2cmd`（单个对话 / per chat） |
-| [DeepSeek Harness](INSTALL.md#deepseek-harness-dsh) | `dsh plugin add` | 面板 · `/2cmd` |
+有面板的是完整支持；其他工具可用四个模式和审查命令。<br>
+Tools with the panel have full support; the others get the four modes and the review commands.
 
-✦ 增强版（macOS）：退出应用，双击 `codex/2Cmd Codex.command` 或 `zcode/2Cmd ZCode.command`，得到单行输入框和上方的 2Cmd 面板。<br>
+| 工具 / Tool | 添加 / Add | 入口 / Use | 支持 / Support |
+|---|---|---|---|
+| [Claude](INSTALL.md#claude-code)<br><sub>桌面端 / desktop</sub> | `/plugin install` | 面板 · `/2cmd` | 完整 / Full |
+| [Claude Code](INSTALL.md#claude-code)<br><sub>CLI</sub> | `/plugin install` | 面板 · `/2cmd` | 完整 / Full |
+| [Codex](INSTALL.md#codex)<br><sub>桌面端 / desktop</sub> | `codex plugin add` | `/2cmd` · 增强版面板 ✦ | 完整 ✦ / Full ✦ |
+| [Codex CLI](INSTALL.md#codex)<br><sub>CLI</sub> | `codex plugin add` | `/2cmd` | 部分：终端里暂无面板 / Partial: no panel in the terminal yet |
+| [ZCode](INSTALL.md#zcode)<br><sub>桌面端 / desktop</sub> | 插件 → 添加插件市场 | `/2cmd` · 增强版面板 ✦ | 完整 ✦ / Full ✦ |
+| [DeepSeek Harness](INSTALL.md#deepseek-harness-dsh)<br><sub>桌面端 / desktop</sub> | `dsh plugin add` | 面板 · `/2cmd` | 完整 / Full |
+| [Antigravity](INSTALL.md#antigravity)<br><sub>应用 · CLI · IDE</sub> | `agy plugin install` | `/2cmd` | 部分：因条款无法修改界面 / Partial: its terms bar changing the interface |
+| [WorkBuddy · CodeBuddy](INSTALL.md#workbuddy)<br><sub>桌面端 / desktop</sub> | 插件 → + | `/2cmd` | 部分：暂无面板 / Partial: no panel yet |
+| [WorkBuddy AI](INSTALL.md#workbuddy)<br><sub>桌面端 / desktop</sub> | 技能 → 套件 → + | `/2cmd`（单个对话 / per chat） | 部分：暂无面板，模式只在当前对话生效 / Partial: no panel; modes last for one chat |
+
+✦ 面板需用增强版启动（macOS）：退出应用，双击 `codex/2Cmd Codex.command` 或 `zcode/2Cmd ZCode.command`，得到单行输入框和上方的 2Cmd 面板。<br>
 ✦ Enhanced (macOS): quit the app and double-click the `.command` file for a one-line box with the 2Cmd panel above it.
 
 点工具名看完整步骤。还支持 Copilot CLI、Gemini CLI、OpenCode、Cursor 等 20 多个工具，见 [INSTALL.md](INSTALL.md)。<br>
@@ -56,7 +56,7 @@ Click a tool for the full steps. Copilot CLI, Gemini CLI, OpenCode, Cursor and 2
 
 ## 致谢 / Credits
 
-2Cmd 最初基于 DietrichGebert 的 [ponytail](https://github.com/DietrichGebert/ponytail)（MIT）开发，感谢原作者。原作者的版权声明保留在 [LICENSE](LICENSE) 里。<br>
-2Cmd started from [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert (MIT). Thanks to its author; the original copyright notice is kept in [LICENSE](LICENSE).
+2Cmd 源自 [Ponytail](https://github.com/DietrichGebert/ponytail)（DietrichGebert 作品，MIT）的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！原作者的版权声明保留在 [LICENSE](LICENSE) 里。<br>
+2Cmd began as our own tuning of [Ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert (MIT). After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author! The original copyright notice is kept in [LICENSE](LICENSE).
 
 [MIT](LICENSE)
