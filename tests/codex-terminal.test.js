@@ -22,6 +22,10 @@ test('Codex keeps its scroll region out of the panel rows, and drawing waits for
   assert.equal(screen.safe(), false, 'between Codex\'s cursor save and restore');
   screen.filter(Buffer.from('\x1b8\x1b[?2004h'));
   assert.ok(screen.safe() && screen.flags.paste);
+  screen.filter(Buffer.from('\x1b[?2026h\x1b_never closed'));
+  assert.equal(screen.safe(), false);
+  assert.ok(screen.settle(), 'reports what was left open');
+  assert.ok(screen.safe() && screen.settle() === null, 'and is safe again');
 });
 
 test('clicks and the shortcut over the panel are the panel\'s; everything else goes to Codex', async () => {

@@ -4,7 +4,7 @@
 // Usage: node codex/terminal.mjs [codex arguments]. macOS and Linux, with python3 for the pseudo-terminal (pty.py).
 // The panel shows only while Codex uses the alternate screen (its default); inline mode gets the whole window.
 import { spawn } from 'node:child_process'
-import { accessSync, constants, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { accessSync, appendFileSync, constants, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -77,7 +77,7 @@ export function createScreenFilter(codexRows) {
           if (replaced !== null && start >= from) {
             out.push(chunk.subarray(from, start), Buffer.from(replaced))
             from = i + 1
-          }
+          } else if (replaced !== null) flags.clear = true // split between reads: the next panel draw sets the region again
         } else csi += String.fromCharCode(b)
       } else if (state === 'string') {
         if (b === 0x07) state = 'ground'
@@ -90,7 +90,13 @@ export function createScreenFilter(codexRows) {
 
   /** Drawing here cannot split a sequence, a character or one of Codex's frames. */
   const safe = () => state === 'ground' && utf8 === 0 && !saved && !flags.sync
-  return { filter, safe, flags }
+  /** Codex has been quiet a while, so whatever still looks open was never going to close. Returns what it was. */
+  function settle() {
+    const stuck = safe() ? null : JSON.stringify({ state, utf8, saved, sync: flags.sync })
+    state = 'ground'; utf8 = 0; saved = false; flags.sync = false
+    return stuck
+  }
+  return { filter, safe, settle, flags }
 }
 
 const SGR_MOUSE = /\x1b\[<(\d+);(\d+);(\d+)([Mm])/g
@@ -238,7 +244,8 @@ async function main() {
   let hits = []
   let regionSet = false
 
-  function draw() {
+  // force: redraw even if unchanged, since Codex can scroll or overwrite the rows without clearing the screen.
+  function draw(force = false) {
     if (!panelShown()) {
       if (regionSet && screen.safe()) { out.write('\x1b7\x1b[r\x1b8'); regionSet = false; drawn = '' }
       return
@@ -248,7 +255,7 @@ async function main() {
     hits = view.hits
     const top = out.rows - PANEL_ROWS
     const text = `\x1b7\x1b[1;${top}r${view.rows.map((row, i) => `\x1b[${top + 1 + i};1H\x1b[0m\x1b[2K${row}`).join('')}\x1b[0m\x1b8`
-    if (text === drawn && !screen.flags.clear) return
+    if (text === drawn && !screen.flags.clear && !force) return
     screen.flags.clear = false
     regionSet = true
     drawn = text
@@ -258,7 +265,7 @@ async function main() {
   async function refresh() {
     id = findConversation(liveDir, cwds, started) ?? id
     try { data = id ? await answer({ op: 'state', id, language }) : null } catch { data = null }
-    draw()
+    draw(true)
   }
 
   function say(text) {
@@ -283,11 +290,18 @@ async function main() {
     say(t.filled)
   }
 
+  let quiet = null
   bridge.stdout.on('data', (chunk) => {
     const wasAlt = screen.flags.alt
     out.write(screen.filter(chunk))
     if (screen.flags.alt !== wasAlt) sendSize()
     draw()
+    clearTimeout(quiet)
+    quiet = setTimeout(() => {
+      const stuck = screen.settle()
+      if (stuck && process.env.TWOCMD_PANEL_LOG) appendFileSync(process.env.TWOCMD_PANEL_LOG, `${new Date().toISOString()} ${stuck}\n`)
+      if (stuck) draw(true)
+    }, 500)
   })
 
   let carry = ''
