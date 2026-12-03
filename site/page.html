@@ -78,6 +78,7 @@ h1 b{font-weight:400}
 .tools{position:absolute;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(14,12,11,.6);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:3}
 .tools .ic{height:38px;width:44px;justify-content:center;padding:0;white-space:nowrap;flex:none;border-radius:10px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;transition:background .2s,color .2s}
 .tools .ic:hover{color:var(--fg)}
+.tools .more{width:30px;font-size:16px;text-decoration:none}
 .tools img{width:22px;height:22px;object-fit:contain;border-radius:5px}
 .support img.light,.tools img.light{background:#e9e3df;padding:2px}
 .tools .group{align-self:center;padding:0 6px 0 8px;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -346,7 +347,7 @@ const t = () => T[state.lang]
 function tools() {
   const L = t(), sep = () => h('span', { className: 'sep', 'aria-hidden': 'true' })
   const group = (label, list) => [h('span', { className: 'group' }, label), ...list.map(([name, file]) => h('span', { className: 'ic', role: 'listitem', 'aria-label': name, 'data-tip': name, tabIndex: 0 }, icon(file)))]
-  $('tools').replaceChildren(...group(L.desktopGroup, window.TOP_TOOLS.desktop), sep(), ...group(L.shellGroup, window.TOP_TOOLS.shell), sep(), ...group('CLI', window.TOP_TOOLS.cli))
+  $('tools').replaceChildren(...group(L.desktopGroup, window.TOP_TOOLS.desktop), sep(), ...group(L.shellGroup, window.TOP_TOOLS.shell), sep(), ...group('CLI', window.TOP_TOOLS.cli.slice(0, 2)), h('a', { className: 'ic more', href: '#support', role: 'listitem', 'aria-label': window.TOP_TOOLS.cli.slice(2).map(x => x[0]).join(', '), 'data-tip': window.TOP_TOOLS.cli.slice(2).map(x => x[0]).join(', ') }, '…'))
 }
 const icon = (file, size = 22) => h('img', { src: `${ROOT}icons/${file}`, alt: '', width: size, height: size, className: LIGHT.includes(file) ? 'light' : '' })
 

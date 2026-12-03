@@ -8,7 +8,7 @@ window.SUPPORT = [
   { icons: ['zcode.png'], name: 'ZCode', kind: 'desktop', add: 'market', use: 'enhanced', full: true, note: 'enhanced', doc: 'zcode' },
   { icons: ['dsh.svg'], name: 'DeepSeek Harness', kind: 'desktop', add: 'dsh plugin add', use: 'panel', full: true, doc: 'deepseek-harness-dsh' },
   { icons: ['orca.png'], name: 'Orca', kind: 'shell', add: 'clone', use: 'enhanced', full: true, note: 'enhanced', doc: 'orca' },
-  { icons: ['t3.svg'], name: 'T3 Code', kind: 'shell', add: 'clone', use: 'enhanced', full: true, note: 't3', doc: 't3-code' },
+  { icons: ['t3.png'], name: 'T3 Code', kind: 'shell', add: 'clone', use: 'enhanced', full: true, note: 't3', doc: 't3-code' },
   { icons: ['paseo.png'], name: 'Paseo', kind: 'shell', add: 'paseo plugin install', use: 'panel', full: true, doc: 'paseo' },
   { icons: ['antigravity.png'], name: 'Antigravity', kind: 'desktop', add: 'agy plugin install', use: 'cmd', note: 'terms', doc: 'antigravity' },
   { icons: ['workbuddy.png'], name: 'WorkBuddy · CodeBuddy', kind: 'desktop', add: 'plus', use: 'cmd', note: 'nopanel', doc: 'workbuddy' },
@@ -19,6 +19,6 @@ window.SUPPORT = [
 // The tools above the demo and at the top of the READMEs: [name, icon, INSTALL.md section].
 window.TOP_TOOLS = {
   desktop: [['Claude', 'claude-desktop.svg', 'claude-code'], ['Codex', 'codex.svg', 'codex'], ['ZCode', 'zcode.png', 'zcode'], ['DeepSeek Harness', 'dsh.svg', 'deepseek-harness-dsh'], ['Antigravity', 'antigravity.png', 'antigravity'], ['WorkBuddy', 'workbuddy.png', 'workbuddy']],
-  shell: [['Orca', 'orca.png', 'orca'], ['T3 Code', 't3.svg', 't3-code'], ['Paseo', 'paseo.png', 'paseo']],
+  shell: [['Orca', 'orca.png', 'orca'], ['T3 Code', 't3.png', 't3-code'], ['Paseo', 'paseo.png', 'paseo']],
   cli: [['Claude Code', 'claude-code.svg', 'claude-code'], ['Codex CLI', 'codex.svg', 'codex'], ['Copilot CLI', 'copilot.png', 'github-copilot-cli'], ['Gemini CLI', 'gemini.svg', 'gemini-cli'], ['OpenCode', 'opencode.svg', 'opencode'], ['Cursor', 'cursor.svg', 'cursor'], ['Kimi Code', 'kimi.png', 'kimi-code']],
 }
