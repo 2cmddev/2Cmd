@@ -4,7 +4,7 @@
 // Usage: 2cmd-codex [codex arguments] (package.json bin), or node codex/terminal.mjs. TWOCMD_PANEL=off runs plain codex,
 // for hosts such as terminal apps that show their own 2Cmd panel. macOS and Linux, with python3 for the pseudo-terminal (pty.py).
 // The panel shows only while Codex uses the alternate screen (its default); inline mode gets the whole window.
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { accessSync, appendFileSync, constants, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { delimiter, join } from 'node:path'
@@ -225,7 +225,9 @@ async function main() {
   }
   const args = process.argv.slice(2)
   // Orca sets ORCA_PANE_KEY in each of its terminals and shows 2Cmd in its own sidebar (orca/).
-  if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TWOCMD_PANEL === 'off' || process.env.ORCA_PANE_KEY) {
+  // Without python3 and its Unix pseudo-terminal (Windows, or a Mac without it), Codex still starts, just without the panel.
+  const ptyWorks = () => spawnSync('python3', ['-c', 'import pty, termios'], { stdio: 'ignore' }).status === 0
+  if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TWOCMD_PANEL === 'off' || process.env.ORCA_PANE_KEY || !ptyWorks()) {
     spawn(codex, args, { stdio: 'inherit' }).on('exit', code => process.exit(code ?? 1))
     return
   }
@@ -251,7 +253,8 @@ async function main() {
     stdio: ['pipe', 'pipe', 'inherit', 'pipe'],
   })
   bridge.on('error', () => {
-    console.error('2cmd: python3 is needed for the panel. Run codex directly, or install python3.')
+    process.stdin.setRawMode(false)
+    console.error('2cmd: could not start python3 for the panel. Run codex directly.')
     process.exit(127)
   })
   let lastSize = `${out.rows} ${out.columns}`
