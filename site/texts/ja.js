@@ -33,4 +33,21 @@
   mLines: 'コード行数', mTokens: '出力トークン', mCost: 'コスト', mTime: '時間', mSafe: '正確性 / 安全性',
   method: '同じモデル、44 タスク、プラグインなしと比較。隠しチェック合格率 100%（なしは 96%）。', methodLink: 'テストの詳細 →',
   credits: '2Cmd は Ponytail を自分たち用に改良したものから始まりました。より多くのデスクトップアプリ、多言語、作り直した操作性に対応し、独立したブランドになりました。原作者に感謝します！',
+  // Only in the READMEs that build.js writes.
+  readme: {
+    worksWith: "使えるツール",
+    modes: "4 つのモード",
+    mode: "モード",
+    command: "コマンド",
+    does: "内容",
+    isDefault: "既定",
+    cmdOff: "オフにする",
+    cmdReview: "変更をレビュー。fix・commit・push を付けると修正・コミット・プッシュまで（パネルの「{buttons}」ボタンで入力欄に入ります）",
+    cmdAudit: "プロジェクト全体をレビュー",
+    metric: "指標",
+    vsNone: "2Cmd とプラグインなしの比較",
+    devNote: "開発中で、まだ正式リリースしていません。",
+    creditsTitle: "謝辞",
+    licenseNote: "Ponytail は DietrichGebert の作品（MIT ライセンス）で、原作者の著作権表示は {LICENSE} に残しています。",
+  },
 }

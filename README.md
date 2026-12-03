@@ -1,64 +1,85 @@
-<p align="center">
-  <img src="assets/icon.svg" width="160" alt="2Cmd">
-</p>
+<!-- Built by site/build.js from site/texts/ and site/support.js. Edit those, then run: node site/build.js -->
+<p align="center"><img src="assets/icon.svg" width="120" alt="2Cmd"></p>
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">官网 / Website：<a href="https://2cmd.dev">2cmd.dev</a></p>
+<p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
-| 模式 / Mode | 命令 / Command | 做什么 / What it does |
+<p align="center"><b>English</b> · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.pt.md">Português</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.vi.md">Tiếng Việt</a></p>
+
+<h3 align="center">Works with</h3>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>Desktop</b></td>
+    <td align="center"><a href="INSTALL.md#claude-code"><img src="assets/tools/claude-desktop.svg" width="44" height="44" alt=""><br><sub>Claude</sub></a></td>
+    <td align="center"><a href="INSTALL.md#codex"><img src="assets/tools/codex.svg" width="44" height="44" alt=""><br><sub>Codex</sub></a></td>
+    <td align="center"><a href="INSTALL.md#zcode"><img src="assets/tools/zcode.svg" width="44" height="44" alt=""><br><sub>ZCode</sub></a></td>
+    <td align="center"><a href="INSTALL.md#deepseek-harness-dsh"><img src="assets/tools/dsh.svg" width="44" height="44" alt=""><br><sub>DeepSeek Harness</sub></a></td>
+    <td align="center"><a href="INSTALL.md#antigravity"><img src="assets/tools/antigravity.svg" width="44" height="44" alt=""><br><sub>Antigravity</sub></a></td>
+    <td align="center"><a href="INSTALL.md#workbuddy"><img src="assets/tools/workbuddy.svg" width="44" height="44" alt=""><br><sub>WorkBuddy</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>CLI</b></td>
+    <td align="center"><a href="INSTALL.md#claude-code"><img src="assets/tools/claude-code.svg" width="44" height="44" alt=""><br><sub>Claude Code</sub></a></td>
+    <td align="center"><a href="INSTALL.md#codex"><img src="assets/tools/codex.svg" width="44" height="44" alt=""><br><sub>Codex CLI</sub></a></td>
+    <td align="center"><a href="INSTALL.md#github-copilot-cli"><img src="assets/tools/copilot.svg" width="44" height="44" alt=""><br><sub>Copilot CLI</sub></a></td>
+    <td align="center"><a href="INSTALL.md#gemini-cli"><img src="assets/tools/gemini.svg" width="44" height="44" alt=""><br><sub>Gemini CLI</sub></a></td>
+    <td align="center"><a href="INSTALL.md#opencode"><img src="assets/tools/opencode.svg" width="44" height="44" alt=""><br><sub>OpenCode</sub></a></td>
+    <td align="center"><a href="INSTALL.md#cursor"><img src="assets/tools/cursor.svg" width="44" height="44" alt=""><br><sub>Cursor</sub></a></td>
+    <td align="center"><a href="INSTALL.md#kimi-code"><img src="assets/tools/kimi.svg" width="44" height="44" alt=""><br><sub>Kimi Code</sub></a></td>
+  </tr>
+</table>
+<sub><a href="INSTALL.md">20-odd more →</a></sub>
+</div>
+
+2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 62% less code, 54% fewer output tokens, 35% lower cost, every hidden check passed.
+
+## Four modes
+
+| Mode | Command | What it does |
 |---|---|---|
-| **马后炮** / Hindsight | `/2cmd lite` | AI 执行完工作后，再提建议 / Does the work, then suggests improvements |
-| **不造车** / Reuse First（默认 / default） | `/2cmd full` | 优先复用现成代码，必要时才会写新代码 / Reuses what the project has; new code only when needed |
-| **唱反调** / Pushback | `/2cmd ultra` | 开工前，先指出没必要的，其余同不造车 / Questions needless work first, then builds |
-| **找对标** / Scout | `/2cmd scout` | 先找外部借鉴，你选好再开工（需联网搜索） / Finds outside references for you to pick (needs web search) |
+| **Hindsight** | `/2cmd lite` | Does the work, then suggests improvements |
+| **Reuse First** (default) | `/2cmd full` | Reuses what the project has; new code only when needed |
+| **Pushback** | `/2cmd ultra` | Questions needless work first, then builds |
+| **Scout** | `/2cmd scout` | Finds outside references for you to pick (needs web search) |
 
-`/2cmd off` 停用 / turns it off · `/2cmd-review` 审查改动 / reviews a change（加 `fix` 修复、`commit` 再提交、`push` 再推送；面板上的「审改 · 审提 · 审提推」按钮会把这三条放进输入框 / add `fix`, `commit` or `push` to go on; the panel's Fix · Commit · Push buttons put them in the box） · `/2cmd-audit` 全项目审查 / reviews the whole project
+`/2cmd off` turns it off · `/2cmd-review` reviews a change; add fix, commit or push to go on (the panel's Fix · Commit · Push buttons put these in the box) · `/2cmd-audit` reviews the whole project
 
-## 支持的工具 / Supported tools
+## Supported tools
 
-有面板的是完整支持；其他工具可用四个模式和审查命令。<br>
 Tools with the panel have full support; the others get the four modes and the review commands.
 
-| 工具 / Tool | 添加 / Add | 入口 / Use | 支持 / Support |
+| Tool | Add | Use | Support |
 |---|---|---|---|
-| [Claude](INSTALL.md#claude-code)<br><sub>桌面端 / desktop</sub> | `/plugin install` | 面板 · `/2cmd` | 完整 / Full |
-| [Claude Code](INSTALL.md#claude-code)<br><sub>CLI</sub> | `/plugin install` | 面板 · `/2cmd` | 完整 / Full |
-| [Codex](INSTALL.md#codex)<br><sub>桌面端 / desktop</sub> | `codex plugin add` | `/2cmd` · 增强版面板 ✦ | 完整 ✦ / Full ✦ |
-| [Codex CLI](INSTALL.md#codex)<br><sub>CLI</sub> | `codex plugin add` | `/2cmd` | 部分：终端里暂无面板 / Partial: no panel in the terminal yet |
-| [ZCode](INSTALL.md#zcode)<br><sub>桌面端 / desktop</sub> | 插件 → 添加插件市场 | `/2cmd` · 增强版面板 ✦ | 完整 ✦ / Full ✦ |
-| [DeepSeek Harness](INSTALL.md#deepseek-harness-dsh)<br><sub>桌面端 / desktop</sub> | `dsh plugin add` | 面板 · `/2cmd` | 完整 / Full |
-| [Antigravity](INSTALL.md#antigravity)<br><sub>应用 · CLI · IDE</sub> | `agy plugin install` | `/2cmd` | 部分：因条款无法修改界面 / Partial: its terms bar changing the interface |
-| [WorkBuddy · CodeBuddy](INSTALL.md#workbuddy)<br><sub>桌面端 / desktop</sub> | 插件 → + | `/2cmd` | 部分：暂无面板 / Partial: no panel yet |
-| [WorkBuddy AI](INSTALL.md#workbuddy)<br><sub>桌面端 / desktop</sub> | 技能 → 套件 → + | `/2cmd`（单个对话 / per chat） | 部分：暂无面板，模式只在当前对话生效 / Partial: no panel; modes last for one chat |
+| <img src="assets/tools/claude-desktop.svg" width="20" height="20" alt=""> [Claude](INSTALL.md#claude-code)<br><sub>Desktop</sub> | `/plugin install` | Panel · /2cmd | Full |
+| <img src="assets/tools/claude-code.svg" width="20" height="20" alt=""> [Claude Code](INSTALL.md#claude-code)<br><sub>CLI</sub> | `/plugin install` | Panel · /2cmd | Full |
+| <img src="assets/tools/codex.svg" width="20" height="20" alt=""> [Codex](INSTALL.md#codex)<br><sub>Desktop</sub> | `codex plugin add` | /2cmd · enhanced panel | Full<br><sub>Panel through the enhanced launcher (macOS)</sub> |
+| <img src="assets/tools/codex.svg" width="20" height="20" alt=""> [Codex CLI](INSTALL.md#codex)<br><sub>CLI</sub> | `codex plugin add` | /2cmd | Partial<br><sub>No panel in the terminal yet</sub> |
+| <img src="assets/tools/zcode.svg" width="20" height="20" alt=""> [ZCode](INSTALL.md#zcode)<br><sub>Desktop</sub> | Plugins → Add marketplace | /2cmd · enhanced panel | Full<br><sub>Panel through the enhanced launcher (macOS)</sub> |
+| <img src="assets/tools/dsh.svg" width="20" height="20" alt=""> [DeepSeek Harness](INSTALL.md#deepseek-harness-dsh)<br><sub>Desktop</sub> | `dsh plugin add` | Panel · /2cmd | Full |
+| <img src="assets/tools/antigravity.svg" width="20" height="20" alt=""> [Antigravity](INSTALL.md#antigravity)<br><sub>Desktop</sub> | `agy plugin install` | /2cmd | Partial<br><sub>Its terms bar changing the interface</sub> |
+| <img src="assets/tools/workbuddy.svg" width="20" height="20" alt=""> [WorkBuddy · CodeBuddy](INSTALL.md#workbuddy)<br><sub>Desktop</sub> | Plugins → + | /2cmd | Partial<br><sub>No panel yet</sub> |
+| <img src="assets/tools/workbuddy.svg" width="20" height="20" alt=""> [WorkBuddy AI](INSTALL.md#workbuddy)<br><sub>Desktop</sub> | Skills → Bundles → + | /2cmd (per chat) | Partial<br><sub>No panel; modes last for one chat</sub> |
+| <img src="assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="assets/tools/opencode.svg" width="20" height="20" alt=""> <img src="assets/tools/cursor.svg" width="20" height="20" alt=""> <img src="assets/tools/kimi.svg" width="20" height="20" alt=""> [20-odd more](INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code and others</sub> | Each in its own way: see the install guide | /2cmd | Partial<br><sub>No panel yet</sub> |
 
-✦ 面板需用增强版启动（macOS）：退出应用，双击 `codex/2Cmd Codex.command` 或 `zcode/2Cmd ZCode.command`，得到单行输入框和上方的 2Cmd 面板。<br>
-✦ Enhanced (macOS): quit the app and double-click the `.command` file for a one-line box with the 2Cmd panel above it.
+## Measured
 
-点工具名看完整步骤。还支持 Copilot CLI、Gemini CLI、OpenCode、Cursor 等 20 多个工具，见 [INSTALL.md](INSTALL.md)。<br>
-Click a tool for the full steps. Copilot CLI, Gemini CLI, OpenCode, Cursor and 20-odd more: [INSTALL.md](INSTALL.md).
+| Measure | 2Cmd vs no plugin |
+|---|--:|
+| Cost | **−35%** |
+| Lines of code | **−62%** |
+| Output tokens | **−54%** |
+| Time | **−48%** |
+| Correct & safe | **100% vs 96%** |
 
-## 实测 / Measured
+Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%. [See the tests →](docs/showcase.md)
 
-同一个模型（Opus 5.5），每个任务跑 3 遍，2Cmd 和不装插件相比 / Same model (Opus 5.5), 3 runs per task, 2Cmd as a share of no plugin:
+In development, not released yet.
 
-| 2Cmd ÷ 不装插件 / 2Cmd ÷ no plugin | 全部 44 个任务 / All 44 tasks | 只看 12 个模板任务 / 12 template tasks |
-|---|--:|--:|
-| 代码行数 / Lines of code | **38%**（少 62% / −62%） | 29% |
-| 输出 Token / Output tokens | **46%**（少 54% / −54%） | 37% |
-| 花费 / Cost | **65%**（少 35% / −35%） | 54% |
-| 用时 / Time | **52%**（少 48% / −48%） | 43% |
-| 隐藏检查（代码对不对、安不安全）/ Hidden checks (correct and safe) | **100%**（不装插件 96% / no plugin 96%） | – |
+## Credits
 
-模板任务是在一个真实的 FastAPI + React 项目里加功能。 / The template tasks add features to a real FastAPI + React repo.
-
-例子和测法 / Examples and method：[docs/showcase.md](docs/showcase.md)
-
-正在开发，还没有正式发布。 / In development, not released yet.
-
-## 致谢 / Credits
-
-2Cmd 源自 [Ponytail](https://github.com/DietrichGebert/ponytail)（DietrichGebert 作品，MIT）的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！原作者的版权声明保留在 [LICENSE](LICENSE) 里。<br>
-2Cmd began as our own tuning of [Ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert (MIT). After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author! The original copyright notice is kept in [LICENSE](LICENSE).
+2Cmd began as our own tuning of [Ponytail](https://github.com/DietrichGebert/ponytail). After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author! Ponytail is by DietrichGebert under the MIT license; its copyright notice is kept in [LICENSE](LICENSE).
 
 [MIT](LICENSE)

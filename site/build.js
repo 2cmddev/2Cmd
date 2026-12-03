@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds one static page per language from page.html and texts/<lang>.js, plus sitemap.xml and robots.txt.
+// Builds one static page per language from page.html and texts/<lang>.js, plus sitemap.xml and robots.txt,
+// and the READMEs: README.md (English) and docs/i18n/README.<tag>.md, with the tool icons in assets/tools/.
 // English is the site root, every other language its own folder, so each has its own URL for search engines.
 // Run: node site/build.js            (writes the pages)
 //      node site/build.js --check    (fails if the written pages are out of date)
@@ -28,8 +29,10 @@ const DEFAULT = 'en'
 const here = __dirname
 const template = fs.readFileSync(path.join(here, 'page.html'), 'utf8')
 const sandbox = { window: {} }
+vm.runInNewContext(fs.readFileSync(path.join(here, 'support.js'), 'utf8'), sandbox)
 for (const lang of Object.keys(LANGS)) vm.runInNewContext(fs.readFileSync(path.join(here, 'texts', `${lang}.js`), 'utf8'), sandbox)
 const T = sandbox.window.T
+const SUPPORT = sandbox.window.SUPPORT
 
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const url = lang => ORIGIN + LANGS[lang].dir
@@ -78,7 +81,99 @@ function render(lang) {
   return html.replace('<!doctype html>\n', '<!doctype html>\n<!-- Built by site/build.js from page.html and texts/. Edit those, then run: node site/build.js -->\n')
 }
 
+// README: the tools at the top, each a tile icon (a dark rounded square, so white and dark logos both show on GitHub's light and dark themes).
+const REPO = path.join(here, '..')
+const TOP_TOOLS = {
+  desktop: [['Claude', 'claude-desktop.svg', 'claude-code'], ['Codex', 'codex.svg', 'codex'], ['ZCode', 'zcode.png', 'zcode'], ['DeepSeek Harness', 'dsh.svg', 'deepseek-harness-dsh'], ['Antigravity', 'antigravity.png', 'antigravity'], ['WorkBuddy', 'workbuddy.png', 'workbuddy']],
+  cli: [['Claude Code', 'claude-code.svg', 'claude-code'], ['Codex CLI', 'codex.svg', 'codex'], ['Copilot CLI', 'copilot.png', 'github-copilot-cli'], ['Gemini CLI', 'gemini.svg', 'gemini-cli'], ['OpenCode', 'opencode.svg', 'opencode'], ['Cursor', 'cursor.svg', 'cursor'], ['Kimi Code', 'kimi.png', 'kimi-code']],
+}
+const tileName = file => file.replace(/\.\w+$/, '.svg')
+function tile(file) {
+  let data = fs.readFileSync(path.join(here, 'icons', file))
+  if (file.endsWith('.svg')) data = Buffer.from(data.toString().replace(/currentColor/g, '#fff')) // drawn as an image, so currentColor would be black
+  const mime = file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1f1d1b"/><image x="12" y="12" width="40" height="40" href="data:${mime};base64,${data.toString('base64')}"/></svg>\n`
+}
+const readmeFile = lang => lang === DEFAULT ? 'README.md' : `docs/i18n/README.${LANGS[lang].tag}.md`
+
+function readme(lang) {
+  const L = T[lang], R = L.readme, S = L.support
+  const up = lang === DEFAULT ? '' : '../../' // README.md sits at the root, the others two folders down
+  const img = (file, size) => `<img src="${up}assets/tools/${tileName(file)}" width="${size}" height="${size}" alt="">`
+  const install = doc => `${up}INSTALL.md${doc ? '#' + doc : ''}`
+  const langBar = Object.keys(LANGS).map(code => code === lang ? `<b>${LANGS[code].label}</b>`
+    : `<a href="${lang === DEFAULT ? readmeFile(code) : code === DEFAULT ? '../../README.md' : path.basename(readmeFile(code))}">${LANGS[code].label}</a>`).join(' · ')
+  const row = (label, tools) => `  <tr>\n    <td align="center"><b>${label}</b></td>\n${tools.map(([name, file, doc]) =>
+    `    <td align="center"><a href="${install(doc)}">${img(file, 44)}<br><sub>${name}</sub></a></td>`).join('\n')}\n  </tr>`
+  const modes = ['lite', 'full', 'ultra', 'scout'].map(m =>
+    `| **${L[m]}**${m === 'full' ? ` (${R.isDefault})` : ''} | \`/2cmd ${m}\` | ${L['tip' + m[0].toUpperCase() + m.slice(1)]} |`)
+  const support = SUPPORT.map(r => {
+    const name = r.name === 'more' ? `[${S.more}](${install()})<br><sub>${S.moreTip}</sub>` : `[${r.name}](${install(r.doc)})`
+    const add = S.adds[r.add] || `\`${r.add}\``
+    const level = (r.full ? S.full : S.part) + (r.note ? `<br><sub>${S.notes[r.note]}</sub>` : '')
+    const kind = r.name === 'more' ? '' : `<br><sub>${r.kind === 'desktop' ? L.desktopGroup : 'CLI'}</sub>`
+    return `| ${r.icons.map(file => img(file, 20)).join(' ')} ${name}${kind} | ${add} | ${S.uses[r.use]} | ${level} |`
+  })
+  const measured = [[L.mCost, '−35%'], [L.mLines, '−62%'], [L.mTokens, '−54%'], [L.mTime, '−48%'], [L.mSafe, '100% vs 96%']]
+  return `<!-- Built by site/build.js from site/texts/ and site/support.js. Edit those, then run: node site/build.js -->
+<p align="center"><img src="${up}assets/icon.svg" width="120" alt="2Cmd"></p>
+
+<h1 align="center">2Cmd</h1>
+
+<p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
+
+<p align="center">${langBar}</p>
+
+<h3 align="center">${R.worksWith}</h3>
+
+<div align="center">
+<table>
+${row(L.desktopGroup, TOP_TOOLS.desktop)}
+${row('CLI', TOP_TOOLS.cli)}
+</table>
+<sub><a href="${install()}">${S.more} →</a></sub>
+</div>
+
+${L.seoDescription}
+
+## ${R.modes}
+
+| ${R.mode} | ${R.command} | ${R.does} |
+|---|---|---|
+${modes.join('\n')}
+
+\`/2cmd off\` ${R.cmdOff} · \`/2cmd-review\` ${R.cmdReview.replace('{buttons}', `${L.fix} · ${L.commit} · ${L.push}`)} · \`/2cmd-audit\` ${R.cmdAudit}
+
+## ${L.supportTitle}
+
+${L.supportSub}
+
+| ${S.tool} | ${S.add} | ${S.use} | ${S.level} |
+|---|---|---|---|
+${support.join('\n')}
+
+## ${L.navMeasured}
+
+| ${R.metric} | ${R.vsNone} |
+|---|--:|
+${measured.map(([k, v]) => `| ${k} | **${v}** |`).join('\n')}
+
+${L.method} [${L.methodLink}](${up}docs/showcase.md)
+
+${R.devNote}
+
+## ${R.creditsTitle}
+
+${L.credits.replace('Ponytail', '[Ponytail](https://github.com/DietrichGebert/ponytail)')} ${R.licenseNote.replace('{LICENSE}', `[LICENSE](${up}LICENSE)`)}
+
+[MIT](${up}LICENSE)
+`
+}
+
 const files = {}
+for (const lang of Object.keys(LANGS)) files[path.relative(here, path.join(REPO, readmeFile(lang)))] = readme(lang)
+for (const file of new Set(Object.values(TOP_TOOLS).flat().map(t => t[1]).concat(SUPPORT.flatMap(r => r.icons))))
+  files[path.relative(here, path.join(REPO, 'assets/tools', tileName(file)))] = tile(file)
 for (const lang of Object.keys(LANGS)) files[`${LANGS[lang].dir}index.html`] = render(lang)
 files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -101,4 +196,4 @@ for (const [name, content] of Object.entries(files)) {
   else { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content) }
 }
 if (stale.length) { console.error(`Out of date, run node site/build.js: ${stale.join(', ')}`); process.exit(1) }
-console.log(check ? 'site pages are up to date' : `wrote ${Object.keys(files).join(', ')}`)
+console.log(check ? 'site pages and READMEs are up to date' : `wrote ${Object.keys(files).length} files`)

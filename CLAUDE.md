@@ -30,7 +30,7 @@
 
 - 不发版本：版本号保持 0.0.1，不打标签，不建 Release，不发布 npm。
 - 仓库保持私有。
-- README 目前是简短版：图标、介绍、四个模式、命令、支持的工具（一张表：怎么添加、入口，其余工具链到 INSTALL.md）、实测表、开发状态和许可证。以后和用户慢慢写，不要自己加长。旧版的安装、DSH 和语音说明可以用 `git show d0337d5:README.md` 查看。
+- README 由 `node site/build.js` 生成，不要直接改 README.md：英文 `README.md` 为主，其他 10 种语言在 `docs/i18n/README.<语言>.md`，顶部有语言切换。文字来自 `site/texts/<语言>.js`（网站共用，README 专用的在 `readme` 里），工具表来自 `site/support.js`，工具图标会生成到 `assets/tools/`。内容是简短版：开头是带图标的桌面端和终端工具、介绍、四个模式、命令、支持的工具表、实测、开发状态、致谢和许可证。以后和用户慢慢写，不要自己加长。旧版的安装、DSH 和语音说明可以用 `git show d0337d5:README.md` 查看。
 - 正式 logo 是用户 2026-12-01 选定的 A：深色圆角方块里一个白色的 2 加一个彩色（琥珀、珊瑚到紫）的 `>`，线条圆头，意思是“2 号指挥官”加命令行提示符。没有用户同意不要再换。
 
 ## 命名规则（不能出现 ponytail）
@@ -71,7 +71,7 @@ node scripts/check-versions.js         # 检查所有版本号是否一致
 node scripts/check-rule-copies.js      # 检查规则副本是否一致
 node scripts/build-openclaw-skills.js
 node --no-warnings dsh/build.mjs       # 改了 hooks/band 以后要重新生成 dsh/bundle.json
-node site/build.js                     # 改了 site/page.html 或 site/texts/ 以后要重新生成网站页面（--check 只检查）
+node site/build.js                     # 改了 site/ 下的 page.html、texts/、support.js 以后要重新生成网站页面和 README（--check 只检查）
 ```
 
 注意：

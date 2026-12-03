@@ -34,4 +34,21 @@
   mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
   method: '同一模型，44 个任务，对比不装插件；隐藏检查通过率 100%，不装插件 96%。', methodLink: '实测详情 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
+  // Only in the READMEs that build.js writes.
+  readme: {
+    worksWith: "适用于",
+    modes: "四个模式",
+    mode: "模式",
+    command: "命令",
+    does: "做什么",
+    isDefault: "默认",
+    cmdOff: "停用",
+    cmdReview: "审查改动；加 fix、commit 或 push 接着修复、提交、推送（面板上的「{buttons}」按钮会把它们放进输入框）",
+    cmdAudit: "审查整个项目",
+    metric: "指标",
+    vsNone: "2Cmd 对比不装插件",
+    devNote: "正在开发，还没有正式发布。",
+    creditsTitle: "致谢",
+    licenseNote: "Ponytail 是 DietrichGebert 的作品，采用 MIT 许可，原作者的版权声明保留在 {LICENSE} 里。",
+  },
 }

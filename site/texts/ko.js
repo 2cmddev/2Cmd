@@ -33,4 +33,21 @@
   mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '정확성 / 안전성',
   method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사 통과율 100% (없음 96%).', methodLink: '테스트 자세히 →',
   credits: '2Cmd는 Ponytail을 저희가 쓰려고 다듬은 버전에서 시작했습니다. 더 많은 데스크톱 앱과 언어를 지원하고 사용 흐름을 새로 만들면서 독립 브랜드가 되었습니다. 원작자에게 감사드립니다!',
+  // Only in the READMEs that build.js writes.
+  readme: {
+    worksWith: "함께 쓰는 도구",
+    modes: "네 가지 모드",
+    mode: "모드",
+    command: "명령",
+    does: "하는 일",
+    isDefault: "기본",
+    cmdOff: "끄기",
+    cmdReview: "변경을 리뷰합니다. fix, commit, push를 붙이면 수정·커밋·푸시까지 (패널의 「{buttons}」 버튼이 입력창에 넣어 줍니다)",
+    cmdAudit: "프로젝트 전체 리뷰",
+    metric: "항목",
+    vsNone: "2Cmd vs 플러그인 없음",
+    devNote: "개발 중이며 아직 정식 출시 전입니다.",
+    creditsTitle: "감사의 말",
+    licenseNote: "Ponytail은 DietrichGebert의 작품(MIT 라이선스)이며, 원작자의 저작권 고지는 {LICENSE}에 남아 있습니다.",
+  },
 }

@@ -33,4 +33,21 @@
   mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Đúng và an toàn',
   method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin; kiểm tra ẩn đạt 100% so với 96%.', methodLink: 'Xem chi tiết →',
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',
+  // Only in the READMEs that build.js writes.
+  readme: {
+    worksWith: "Dùng được với",
+    modes: "Bốn chế độ",
+    mode: "Chế độ",
+    command: "Lệnh",
+    does: "Làm gì",
+    isDefault: "mặc định",
+    cmdOff: "tắt",
+    cmdReview: "duyệt thay đổi; thêm fix, commit hoặc push để làm tiếp (các nút {buttons} trên bảng đưa chúng vào ô nhập)",
+    cmdAudit: "duyệt toàn bộ dự án",
+    metric: "Chỉ số",
+    vsNone: "2Cmd so với không cài plugin",
+    devNote: "Đang phát triển, chưa phát hành.",
+    creditsTitle: "Lời cảm ơn",
+    licenseNote: "Ponytail là tác phẩm của DietrichGebert theo giấy phép MIT; thông báo bản quyền gốc được giữ trong {LICENSE}.",
+  },
 }

@@ -1,0 +1,14 @@
+// The supported tools, shared by the site (the table under the demo) and the READMEs that build.js writes.
+// full: the panel works there; the rest have the modes and commands. doc: the tool's section in INSTALL.md.
+window.SUPPORT = [
+  { icons: ['claude-desktop.svg'], name: 'Claude', kind: 'desktop', add: '/plugin install', use: 'panel', full: true, doc: 'claude-code' },
+  { icons: ['claude-code.svg'], name: 'Claude Code', kind: 'cli', add: '/plugin install', use: 'panel', full: true, doc: 'claude-code' },
+  { icons: ['codex.svg'], name: 'Codex', kind: 'desktop', add: 'codex plugin add', use: 'enhanced', full: true, note: 'enhanced', doc: 'codex' },
+  { icons: ['codex.svg'], name: 'Codex CLI', kind: 'cli', add: 'codex plugin add', use: 'cmd', note: 'terminal', doc: 'codex' },
+  { icons: ['zcode.png'], name: 'ZCode', kind: 'desktop', add: 'market', use: 'enhanced', full: true, note: 'enhanced', doc: 'zcode' },
+  { icons: ['dsh.svg'], name: 'DeepSeek Harness', kind: 'desktop', add: 'dsh plugin add', use: 'panel', full: true, doc: 'deepseek-harness-dsh' },
+  { icons: ['antigravity.png'], name: 'Antigravity', kind: 'desktop', add: 'agy plugin install', use: 'cmd', note: 'terms', doc: 'antigravity' },
+  { icons: ['workbuddy.png'], name: 'WorkBuddy · CodeBuddy', kind: 'desktop', add: 'plus', use: 'cmd', note: 'nopanel', doc: 'workbuddy' },
+  { icons: ['workbuddy.png'], name: 'WorkBuddy AI', kind: 'desktop', add: 'skills', use: 'chat', note: 'chat', doc: 'workbuddy' },
+  { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd', note: 'nopanel' },
+]

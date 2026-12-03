@@ -33,4 +33,21 @@
   mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Correct & safe',
   method: 'Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%.', methodLink: 'See the tests →',
   credits: '2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!',
+  // Only in the READMEs that build.js writes.
+  readme: {
+    worksWith: "Works with",
+    modes: "Four modes",
+    mode: "Mode",
+    command: "Command",
+    does: "What it does",
+    isDefault: "default",
+    cmdOff: "turns it off",
+    cmdReview: "reviews a change; add fix, commit or push to go on (the panel's {buttons} buttons put these in the box)",
+    cmdAudit: "reviews the whole project",
+    metric: "Measure",
+    vsNone: "2Cmd vs no plugin",
+    devNote: "In development, not released yet.",
+    creditsTitle: "Credits",
+    licenseNote: "Ponytail is by DietrichGebert under the MIT license; its copyright notice is kept in {LICENSE}.",
+  },
 }

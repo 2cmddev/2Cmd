@@ -331,6 +331,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   </footer>
 </div>
 
+<script src="../support.js"></script>
 <script src="../texts/ja.js"></script>
 <script>
 const T = window.T
@@ -345,19 +346,7 @@ const TOOLS = [
   { name: 'Claude Code', icon: 'claude-code.svg', cli: true },
 ]
 const REVIEW = '/2cmd-review'
-// The table under the demo. full: the panel works there; the rest have the modes and commands.
-const SUPPORT = [
-  { icons: ['claude-desktop.svg'], name: 'Claude', kind: 'desktop', add: '/plugin install', use: 'panel', full: true },
-  { icons: ['claude-code.svg'], name: 'Claude Code', kind: 'cli', add: '/plugin install', use: 'panel', full: true },
-  { icons: ['codex.svg'], name: 'Codex', kind: 'desktop', add: 'codex plugin add', use: 'enhanced', full: true, note: 'enhanced' },
-  { icons: ['codex.svg'], name: 'Codex CLI', kind: 'cli', add: 'codex plugin add', use: 'cmd', note: 'terminal' },
-  { icons: ['zcode.png'], name: 'ZCode', kind: 'desktop', add: 'market', use: 'enhanced', full: true, note: 'enhanced' },
-  { icons: ['dsh.svg'], name: 'DeepSeek Harness', kind: 'desktop', add: 'dsh plugin add', use: 'panel', full: true },
-  { icons: ['antigravity.png'], name: 'Antigravity', kind: 'desktop', add: 'agy plugin install', use: 'cmd', note: 'terms' },
-  { icons: ['workbuddy.png'], name: 'WorkBuddy · CodeBuddy', kind: 'desktop', add: 'plus', use: 'cmd', note: 'nopanel' },
-  { icons: ['workbuddy.png'], name: 'WorkBuddy AI', kind: 'desktop', add: 'skills', use: 'chat', note: 'chat' },
-  { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd', note: 'nopanel' },
-]
+const SUPPORT = window.SUPPORT
 const LIGHT = ['cursor.svg', 'kimi.png'] // dark logos that need a light tile on this page
 const MODES = ['lite', 'full', 'ultra', 'scout']
 // What each mode does to the code, as a short diff. The first character picks the colour.
