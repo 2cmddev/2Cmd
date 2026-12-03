@@ -21,6 +21,12 @@
     <td align="center"><a href="INSTALL.md#workbuddy"><img src="assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
+    <td align="center"><b>Shells</b></td>
+    <td align="center"><a href="INSTALL.md#orca"><img src="assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
+    <td align="center"><a href="INSTALL.md#t3-code"><img src="assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
+    <td align="center"><a href="INSTALL.md#paseo"><img src="assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>CLI</b></td>
     <td align="center"><a href="INSTALL.md#claude-code"><img src="assets/tools/claude-code.svg" width="36" height="36" alt=""><br><sub>Claude Code</sub></a></td>
     <td align="center"><a href="INSTALL.md#codex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools/codex-dark.svg"><img src="assets/tools/codex.svg" width="36" height="36" alt=""></picture><br><sub>Codex CLI</sub></a></td>
@@ -59,6 +65,9 @@ Tools with the panel have full support; the others get the four modes and the re
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools/codex-dark.svg"><img src="assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | Partial<br><sub>No panel in the terminal yet</sub> |
 | <img src="assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](INSTALL.md#zcode)&nbsp;<sub>Desktop</sub> | Plugins → Add marketplace | /2cmd · enhanced panel | Full<br><sub>Panel through the enhanced launcher (macOS)</sub> |
 | <img src="assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>Desktop</sub> | `dsh plugin add` | Panel · /2cmd | Full |
+| <img src="assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](INSTALL.md#orca)&nbsp;<sub>Shells</sub> | Clone the repo, then run its launcher | /2cmd · enhanced panel | Full<br><sub>Panel through the enhanced launcher (macOS)</sub> |
+| <img src="assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](INSTALL.md#t3-code)&nbsp;<sub>Shells</sub> | Clone the repo, then run its launcher | /2cmd · enhanced panel | Full<br><sub>Unofficial; panel needs the enhanced launch (macOS)</sub> |
+| <img src="assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](INSTALL.md#paseo)&nbsp;<sub>Shells</sub> | `paseo plugin install` | Panel · /2cmd | Full |
 | <img src="assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](INSTALL.md#antigravity)&nbsp;<sub>Desktop</sub> | `agy plugin install` | /2cmd | Partial<br><sub>Its terms bar changing the interface</sub> |
 | <img src="assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Plugins → + | /2cmd | Partial<br><sub>No panel yet</sub> |
 | <img src="assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](INSTALL.md#workbuddy)&nbsp;<sub>Desktop</sub> | Skills → Bundles → + | /2cmd (per chat) | Partial<br><sub>No panel; modes last for one chat</sub> |

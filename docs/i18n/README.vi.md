@@ -21,6 +21,12 @@
     <td align="center"><a href="../../INSTALL.md#workbuddy"><img src="../../assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
+    <td align="center"><b>Shell</b></td>
+    <td align="center"><a href="../../INSTALL.md#orca"><img src="../../assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
+    <td align="center"><a href="../../INSTALL.md#t3-code"><img src="../../assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
+    <td align="center"><a href="../../INSTALL.md#paseo"><img src="../../assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>CLI</b></td>
     <td align="center"><a href="../../INSTALL.md#claude-code"><img src="../../assets/tools/claude-code.svg" width="36" height="36" alt=""><br><sub>Claude Code</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="36" height="36" alt=""></picture><br><sub>Codex CLI</sub></a></td>
@@ -59,6 +65,9 @@ Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các cô
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | Một phần<br><sub>Chưa có bảng trong terminal</sub> |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>Máy tính</sub> | Plugin → Thêm marketplace | /2cmd · bảng nâng cao | Đầy đủ<br><sub>Bảng qua trình khởi chạy nâng cao (macOS)</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>Máy tính</sub> | `dsh plugin add` | Bảng · /2cmd | Đầy đủ |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>Shell</sub> | Clone repo rồi chạy trình khởi chạy | /2cmd · bảng nâng cao | Đầy đủ<br><sub>Bảng qua trình khởi chạy nâng cao (macOS)</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>Shell</sub> | Clone repo rồi chạy trình khởi chạy | /2cmd · bảng nâng cao | Đầy đủ<br><sub>Không chính thức; bảng cần chạy bản nâng cao (macOS)</sub> |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>Shell</sub> | `paseo plugin install` | Bảng · /2cmd | Đầy đủ |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>Máy tính</sub> | `agy plugin install` | /2cmd | Một phần<br><sub>Điều khoản không cho sửa giao diện</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>Máy tính</sub> | Plugin → + | /2cmd | Một phần<br><sub>Chưa có bảng</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Máy tính</sub> | Kỹ năng → Bộ → + | /2cmd (từng cuộc trò chuyện) | Một phần<br><sub>Không có bảng; chế độ chỉ áp dụng trong một cuộc trò chuyện</sub> |

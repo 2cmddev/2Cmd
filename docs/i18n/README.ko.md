@@ -21,6 +21,12 @@
     <td align="center"><a href="../../INSTALL.md#workbuddy"><img src="../../assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
+    <td align="center"><b>셸</b></td>
+    <td align="center"><a href="../../INSTALL.md#orca"><img src="../../assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
+    <td align="center"><a href="../../INSTALL.md#t3-code"><img src="../../assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
+    <td align="center"><a href="../../INSTALL.md#paseo"><img src="../../assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>CLI</b></td>
     <td align="center"><a href="../../INSTALL.md#claude-code"><img src="../../assets/tools/claude-code.svg" width="36" height="36" alt=""><br><sub>Claude Code</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="36" height="36" alt=""></picture><br><sub>Codex CLI</sub></a></td>
@@ -59,6 +65,9 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | 일부 지원<br><sub>터미널에는 아직 패널 없음</sub> |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>데스크톱</sub> | 플러그인 → 마켓플레이스 추가 | /2cmd · 확장 패널 | 완전 지원<br><sub>확장 실행기로 패널 사용 (macOS)</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>데스크톱</sub> | `dsh plugin add` | 패널 · /2cmd | 완전 지원 |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>셸</sub> | 저장소를 clone한 뒤 런처 실행 | /2cmd · 확장 패널 | 완전 지원<br><sub>확장 실행기로 패널 사용 (macOS)</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>셸</sub> | 저장소를 clone한 뒤 런처 실행 | /2cmd · 확장 패널 | 완전 지원<br><sub>비공식, 패널은 확장판으로 실행해야 함 (macOS)</sub> |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>셸</sub> | `paseo plugin install` | 패널 · /2cmd | 완전 지원 |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>데스크톱</sub> | `agy plugin install` | /2cmd | 일부 지원<br><sub>약관상 화면을 바꿀 수 없음</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>데스크톱</sub> | 플러그인 → + | /2cmd | 일부 지원<br><sub>아직 패널 없음</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>데스크톱</sub> | 스킬 → 묶음 → + | /2cmd (대화별) | 일부 지원<br><sub>패널 없음, 모드는 해당 대화에서만 유지</sub> |

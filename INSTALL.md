@@ -144,6 +144,37 @@ In ZCode, open **Plugins → Add → Add plugin marketplace**, enter `2cmddev/2C
 
 Optional, macOS: quit ZCode and double-click `zcode/2Cmd ZCode.command` to open it with a one-line message box and the 2Cmd panel above it (Node 22.5+ for the usage stats). Keep the Terminal window open; open ZCode the usual way to go back to its own look.
 
+## Orca
+
+macOS. Clone this repo, quit Orca, then run the launcher from the checkout (Node 22.5+):
+
+```bash
+git clone https://github.com/2cmddev/2Cmd.git
+node 2Cmd/orca-enhanced/launch.mjs
+```
+
+Orca opens with a one-line message box and the 2Cmd panel above it in Claude Code and Codex sessions. **2Cmd** under Automations in the left sidebar has the settings and installs coding agents in Orca's own terminal. Keep the Terminal window open; open Orca the usual way to go back to its own look.
+
+## T3 Code
+
+Unofficial: 2Cmd is not made by or affiliated with T3. macOS. Clone this repo, quit T3 Code, then run the launcher from the checkout (Node 22.5+):
+
+```bash
+git clone https://github.com/2cmddev/2Cmd.git
+node 2Cmd/t3-enhanced/launch.mjs
+```
+
+T3 Code opens with a one-line message box and the 2Cmd panel above it in Claude Code and Codex threads. The **2Cmd** button next to Usage at the bottom left opens 2Cmd's page in T3's settings: settings and coding-agent installs (in a new macOS Terminal window). Keep the launcher's Terminal window open; open T3 Code the usual way to go back to its own look.
+
+## Paseo
+
+```bash
+git clone https://github.com/2cmddev/2Cmd.git
+paseo plugin install "$PWD/2Cmd/paseo"
+```
+
+Paseo installs the plugin from that folder, so keep the checkout. Each Claude Code and Codex agent gets a small 2Cmd tag above its message box (mode and cost); click it for the full panel. Settings are in **Settings → Plugins → 2Cmd**, the **2Cmd** row under Plans in the sidebar, or ⌘K. To update, `git pull` in the checkout, then `paseo plugin reload twocmd`.
+
 ## Qoder
 
 Qoder auto-loads `AGENTS.md` from the repo root as always-on context, so running 2cmd from a checkout works with zero setup. For per-project rules, copy [`.qoder/rules/2cmd.md`](.qoder/rules/2cmd.md) into your project's `.qoder/rules/`. The six 2cmd skills (`/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`) are available via Qoder's Skill system; the plugin manifest at [`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json) points at the `skills/` directory.

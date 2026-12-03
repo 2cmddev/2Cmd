@@ -344,9 +344,9 @@ const t = () => T[state.lang]
 
 
 function tools() {
-  const L = t()
+  const L = t(), sep = () => h('span', { className: 'sep', 'aria-hidden': 'true' })
   const group = (label, list) => [h('span', { className: 'group' }, label), ...list.map(([name, file]) => h('span', { className: 'ic', role: 'listitem', 'aria-label': name, 'data-tip': name, tabIndex: 0 }, icon(file)))]
-  $('tools').replaceChildren(...group(L.desktopGroup, window.TOP_TOOLS.desktop), h('span', { className: 'sep', 'aria-hidden': 'true' }), ...group('CLI', window.TOP_TOOLS.cli))
+  $('tools').replaceChildren(...group(L.desktopGroup, window.TOP_TOOLS.desktop), sep(), ...group(L.shellGroup, window.TOP_TOOLS.shell), sep(), ...group('CLI', window.TOP_TOOLS.cli))
 }
 const icon = (file, size = 22) => h('img', { src: `${ROOT}icons/${file}`, alt: '', width: size, height: size, className: LIGHT.includes(file) ? 'light' : '' })
 
@@ -409,7 +409,7 @@ function rows() {
   const L = t(), S = L.support
   const head = h('div', { className: 'row head' }, h('span', {}, S.tool), h('span', {}, S.add), h('span', {}, S.use), h('span', {}, S.level))
   $('rows').replaceChildren(head, ...SUPPORT.map(r => h('div', { className: 'row' },
-    h('div', { className: 'tool', title: r.name === 'more' ? S.moreTip : '' }, h('span', {}, r.icons.map(f => icon(f))), h('b', {}, r.name === 'more' ? S.more : r.name), h('i', {}, r.kind === 'cli' ? 'CLI' : L.desktopGroup)),
+    h('div', { className: 'tool', title: r.name === 'more' ? S.moreTip : '' }, h('span', {}, r.icons.map(f => icon(f))), h('b', {}, r.name === 'more' ? S.more : r.name), h('i', {}, { desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind])),
     h('div', {}, r.add.includes(' ') ? h('code', {}, r.add) : S.adds[r.add]),
     h('div', {}, S.uses[r.use]),
     h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.full ? S.full : S.part), r.note && h('small', {}, S.notes[r.note])))))

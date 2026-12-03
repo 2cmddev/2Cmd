@@ -112,7 +112,7 @@ function readme(lang) {
     const name = r.name === 'more' ? `[${S.more}](${install()})<br><sub>${S.moreTip}</sub>` : `[${r.name.replace(/ /g, '&nbsp;')}](${install(r.doc)})`
     const add = S.adds[r.add] || `\`${r.add}\``
     const level = (r.full ? S.full : S.part) + (r.note ? `<br><sub>${S.notes[r.note]}</sub>` : '')
-    const kind = r.name === 'more' ? '' : `&nbsp;<sub>${r.kind === 'desktop' ? L.desktopGroup : 'CLI'}</sub>`
+    const kind = r.name === 'more' ? '' : `&nbsp;<sub>${{ desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind]}</sub>`
     return `| ${r.icons.map(file => img(file, 20)).join(' ')}&nbsp;${name}${kind} | ${add} | ${S.uses[r.use]} | ${level} |`
   })
   const measured = [[L.mCost, '−35%'], [L.mLines, '−62%'], [L.mTokens, '−54%'], [L.mTime, '−48%'], [L.mSafe, '100% vs 96%']]
@@ -130,6 +130,7 @@ function readme(lang) {
 <div align="center">
 <table>
 ${row(L.desktopGroup, TOP_TOOLS.desktop)}
+${row(L.shellGroup, TOP_TOOLS.shell)}
 ${row('CLI', TOP_TOOLS.cli)}
 </table>
 <sub><a href="${install()}">${S.more} →</a></sub>

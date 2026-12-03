@@ -21,6 +21,12 @@
     <td align="center"><a href="../../INSTALL.md#workbuddy"><img src="../../assets/tools/workbuddy.svg" width="36" height="36" alt=""><br><sub>WorkBuddy</sub></a></td>
   </tr>
   <tr>
+    <td align="center"><b>Shells</b></td>
+    <td align="center"><a href="../../INSTALL.md#orca"><img src="../../assets/tools/orca.svg" width="36" height="36" alt=""><br><sub>Orca</sub></a></td>
+    <td align="center"><a href="../../INSTALL.md#t3-code"><img src="../../assets/tools/t3.svg" width="36" height="36" alt=""><br><sub>T3 Code</sub></a></td>
+    <td align="center"><a href="../../INSTALL.md#paseo"><img src="../../assets/tools/paseo.svg" width="36" height="36" alt=""><br><sub>Paseo</sub></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>CLI</b></td>
     <td align="center"><a href="../../INSTALL.md#claude-code"><img src="../../assets/tools/claude-code.svg" width="36" height="36" alt=""><br><sub>Claude Code</sub></a></td>
     <td align="center"><a href="../../INSTALL.md#codex"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="36" height="36" alt=""></picture><br><sub>Codex CLI</sub></a></td>
@@ -59,6 +65,9 @@ Les outils avec panneau sont pris en charge complètement ; les autres ont les q
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd | Partielle<br><sub>Pas encore de panneau dans le terminal</sub> |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>Bureau</sub> | Plugins → Ajouter une marketplace | /2cmd · panneau amélioré | Complète<br><sub>Panneau via le lanceur amélioré (macOS)</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>Bureau</sub> | `dsh plugin add` | Panneau · /2cmd | Complète |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>Shells</sub> | Clonez le dépôt, puis lancez son lanceur | /2cmd · panneau amélioré | Complète<br><sub>Panneau via le lanceur amélioré (macOS)</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>Shells</sub> | Clonez le dépôt, puis lancez son lanceur | /2cmd · panneau amélioré | Complète<br><sub>Non officiel ; le panneau demande le lancement amélioré (macOS)</sub> |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>Shells</sub> | `paseo plugin install` | Panneau · /2cmd | Complète |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>Bureau</sub> | `agy plugin install` | /2cmd | Partielle<br><sub>Ses conditions interdisent de modifier l’interface</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>Bureau</sub> | Plugins → + | /2cmd | Partielle<br><sub>Pas encore de panneau</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>Bureau</sub> | Skills → Lots → + | /2cmd (par chat) | Partielle<br><sub>Pas de panneau ; les modes durent un chat</sub> |
