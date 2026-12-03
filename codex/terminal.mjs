@@ -237,6 +237,7 @@ async function main() {
   }
 
   let id = null
+  let early = null // a mode chosen before this window's conversation is known
   let data = null
   let notice = ''
   let noticeUntil = 0
@@ -251,7 +252,7 @@ async function main() {
       return
     }
     if (!screen.safe()) return
-    const view = layout(t, data, out.columns, Date.now() < noticeUntil ? notice : '')
+    const view = layout(t, data ?? (early ? { pending: early } : null), out.columns, Date.now() < noticeUntil ? notice : '')
     hits = view.hits
     const top = out.rows - PANEL_ROWS
     const text = `\x1b7\x1b[1;${top}r${view.rows.map((row, i) => `\x1b[${top + 1 + i};1H\x1b[0m\x1b[2K${row}`).join('')}\x1b[0m\x1b8`
@@ -264,6 +265,8 @@ async function main() {
 
   async function refresh() {
     id = findConversation(liveDir, cwds, started) ?? id
+    if (id && early) await answer({ op: 'mode', id, mode: early }).catch(() => say(t.saveFail))
+    if (id) early = null
     try { data = id ? await answer({ op: 'state', id, language }) : null } catch { data = null }
     draw(true)
   }
@@ -275,6 +278,7 @@ async function main() {
   }
 
   async function act(action) {
+    if (!id && action.mode) { early = action.mode; return draw(true) } // kept until the first message names the conversation
     if (!id) return say(t.waiting)
     if (action.mode) {
       await answer({ op: 'mode', id, mode: action.mode })
@@ -321,7 +325,7 @@ async function main() {
     if (forward) bridge.stdin.write(Buffer.from(forward, 'latin1'))
     for (const { click, shortcut } of actions) {
       if (shortcut) {
-        const now = data?.pending ?? data?.mode ?? 'full'
+        const now = early ?? data?.pending ?? data?.mode ?? 'full'
         act({ mode: RUNTIME_MODES[(RUNTIME_MODES.indexOf(now) + 1) % RUNTIME_MODES.length] }).catch(() => say(t.saveFail))
       } else {
         const hit = hits.find(h => h.row === 0 && click >= h.from && click <= h.to)
