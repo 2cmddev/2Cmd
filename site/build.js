@@ -189,6 +189,8 @@ ${Object.keys(LANGS).map(code => `    <xhtml:link rel="alternate" hreflang="${LA
 </urlset>
 `
 files['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}sitemap.xml\n`
+// The newest version, read by "Check for updates" in 2Cmd's settings (dsh/update.js).
+files['api/version.json'] = `${JSON.stringify({ version: require('../package.json').version })}\n`
 
 const check = process.argv.includes('--check')
 const stale = []

@@ -39,10 +39,12 @@ if (!connected) {
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 await addScript(browser, {
   allow: url => url.startsWith('app://-/'),
-  source: `(${read('./page.js')})(${JSON.stringify({ css: read('./panel.css'), protocol: 'app:' })})`,
+  source: `(${read('./page.js')})(${JSON.stringify({ css: read('./panel.css'), protocol: 'app:', logo: read('../assets/icon.svg') })});
+(${read('./app-page.js')})(${JSON.stringify({ host: 'codex', logo: read('../assets/icon.svg') })})`,
   answer,
 })
 console.log('2Cmd is on. Keep this window open; closing it also closes Codex.\n2Cmd 已开启。请不要关闭这个窗口，否则 Codex 也会退出。')
 
 const quit = () => { browser.ask('Browser.close').catch(() => {}) }
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, quit)
+export { browser }

@@ -10,8 +10,10 @@ import { money, refreshWhenDue } from '../dsh/market.js'
 import { changeSettings, settingsFor } from '../dsh/settings.js'
 import { statsOf } from '../dsh/stats.js'
 import { pathOf, readJson, readSettings } from '../dsh/store.js'
+import { checkUpdate, siteUrl } from '../dsh/update.js'
 
 const { RUNTIME_MODES, normalizeMode } = createRequire(import.meta.url)('../hooks/2cmd-config.js')
+const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 /**
  * host: the button commands to use; app: its name in the texts; waiting: shown until the plugin has run in a
@@ -107,6 +109,12 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
     if (op === 'change') {
       const changed = await changeSettings(request.change, host)
       if (changed) return withTexts(changed)
+    }
+    // Check for updates, when the person asks; a newer version is installed again from 2Cmd's site.
+    if (op === 'update') return checkUpdate(VERSION)
+    if (op === 'site') {
+      await system('/usr/bin/open', [siteUrl(pack)])
+      return {}
     }
     if (op === 'board') {
       const { currency, rate } = money()

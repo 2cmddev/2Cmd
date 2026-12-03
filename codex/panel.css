@@ -79,3 +79,16 @@
 .twocmd-settings input[role=switch]:checked::before{transform:translateX(16px);background:Canvas}
 .twocmd-switch-row{cursor:pointer}
 .twocmd-settings input[role=switch]:focus-visible{outline:2px solid color-mix(in srgb,currentColor 50%,transparent);outline-offset:2px}
+/* The 2Cmd page in Codex and ZCode (codex/app-page.js): 2Cmd's settings over the main area, in the app's own colours
+   (--twocmd-* are set from the app's own variables), like its own pages. */
+#twocmd-apppage{position:fixed;z-index:40;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;border:var(--twocmd-edge,0);border-radius:var(--twocmd-radius,0);background:var(--twocmd-bg);color:var(--twocmd-fg)}
+#twocmd-apppage[hidden]{display:none}
+#twocmd-apppage .twocmd-ascroll{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable}
+#twocmd-apppage .twocmd-ainner{max-width:56rem;margin:0 auto;padding:48px 24px 40px}
+#twocmd-apppage h1{display:flex;align-items:center;gap:8px;margin:0 0 20px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+#twocmd-apppage .twocmd-settings{width:auto;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;background:transparent;color:inherit}
+#twocmd-apppage .twocmd-settings>:first-child{border-top:0}
+#twocmd-apppage .twocmd-settings small{color:var(--twocmd-sub)}
+/* While the page shows, only its row in the sidebar looks chosen. */
+[data-twocmd-page] [data-testid=sidebar-primary-navigation] button.bg-selected:not([data-twocmd-menu]){background:transparent}
+.twocmd-row-on{background:var(--color-token-list-hover-background)}

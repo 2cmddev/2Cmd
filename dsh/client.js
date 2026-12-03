@@ -718,22 +718,26 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     vi: ['Bật 2Cmd', 'Tắt sẽ trả ô nhập tin nhắn về chiều cao ban đầu.'],
   }
 
-  // The first row of 2Cmd's page: DSH's own page for this plugin, where it is turned off, updated or removed.
-  const MANAGE = {
-    en: ['Plugin', 'Turn off, update or remove 2Cmd on its page in DSH’s Plugins.', 'Open'],
-    'zh-Hans': ['插件管理', '在 DSH 插件页里停用、更新或卸载 2Cmd。', '打开'],
-    'zh-Hant': ['外掛管理', '在 DSH 外掛頁裡停用、更新或解除安裝 2Cmd。', '開啟'],
-    ja: ['プラグイン', 'DSH のプラグインページで 2Cmd を無効化・更新・削除します。', '開く'],
-    ko: ['플러그인', 'DSH 플러그인 페이지에서 2Cmd를 끄거나 업데이트하거나 제거합니다.', '열기'],
-    es: ['Plugin', 'Desactiva, actualiza o quita 2Cmd en su página de Plugins de DSH.', 'Abrir'],
-    fr: ['Plugin', 'Désactivez, mettez à jour ou supprimez 2Cmd sur sa page dans les Plugins de DSH.', 'Ouvrir'],
-    de: ['Plugin', '2Cmd auf seiner Seite in den DSH-Plugins ausschalten, aktualisieren oder entfernen.', 'Öffnen'],
-    pt: ['Plugin', 'Desative, atualize ou remova o 2Cmd na página dele em Plugins do DSH.', 'Abrir'],
-    ru: ['Плагин', 'Отключите, обновите или удалите 2Cmd на его странице в плагинах DSH.', 'Открыть'],
-    vi: ['Plugin', 'Tắt, cập nhật hoặc gỡ 2Cmd trong trang của nó ở mục Plugin của DSH.', 'Mở'],
+  // Check for updates, only when asked (dsh/index.js reads 2cmd.dev). A newer version, or no answer, leads to 2Cmd's
+  // site, opened the way DSH opens a link in a message; the install command there is run again.
+  function UpdateRow({ t, pack }) {
+    const [state, setState] = useState() // undefined, 'checking', or the answer
+    const check = () => {
+      setState('checking')
+      request(`/api/2cmd.update?lang=${encodeURIComponent(pack)}`).then(setState, () => setState({}))
+    }
+    const done = state && state !== 'checking'
+    const latest = done && state.latest && !state.newer
+    const say = text => fill(text, { v: state.latest, c: state.current })
+    const note = state === 'checking' ? t.siteChecking : !done ? t.siteNote : latest ? say(t.siteLatest) : state.latest ? say(t.siteNewer) : t.siteFailed
+    const open = done && !latest
+    return h('div', { className: 'pt-row' },
+      h('div', null, t.siteTitle, h('small', { role: 'status' }, note)),
+      h('button', { type: 'button', className: 'pt-select', disabled: state === 'checking',
+        onClick: open ? () => window.open(state.url ?? 'https://2cmd.dev/', '_blank', 'noopener,noreferrer') : check }, open ? t.siteOpen : t.siteCheck))
   }
 
-  function Settings({ useLanguage, speechRef, openVoice, openPlugin }) {
+  function Settings({ useLanguage, speechRef, openVoice }) {
     const language = useLanguage()
     const [texts, setTexts] = useState()
     const [data, setData] = useState()
@@ -766,16 +770,13 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
       }
       setBusy(false)
     }
-    const [manage, about, openLabel] = MANAGE[pack] ?? MANAGE.en
     const [uiTitle, uiNote] = UI_TEXT[pack] ?? UI_TEXT.en
     return h('div', null,
       // The whole row is the switch's label, so a click anywhere on it turns 2Cmd on or off.
       h('label', { className: 'pt-row pt-toggle-row' },
         h('div', null, uiTitle, h('small', null, uiNote)),
         h('input', { type: 'checkbox', role: 'switch', className: 'pt-toggle', checked: ui, onChange: event => setUi(event.target.checked) })),
-      h('div', { className: 'pt-row' },
-        h('div', null, manage, h('small', null, about)),
-        h('button', { type: 'button', className: 'pt-select', onClick: openPlugin }, openLabel)),
+      h(UpdateRow, { t, pack }),
       h('div', { className: 'pt-row' },
         h('div', null, t.currency,
           h('small', null, data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) })),
@@ -818,7 +819,6 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     const subscribe = listener => ctx.locale.subscribe(listener)
     const useLanguage = () => useSyncExternalStore(subscribe, () => ctx.locale.getLocale().active)
     const openVoice = () => ctx.get('pluginNavigation')?.openBundle('@deepseek-ai/dsh-experimental-voice-input-bundle')
-    const openPlugin = () => ctx.get('pluginNavigation')?.openBundle('2cmd-dsh') // dsh/package.json's name
     const speechListeners = new Set()
     let speechNow
     const speechRef = {
@@ -836,7 +836,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     // A page of its own, opened from the sidebar row under Automations (order 10; Plugins is 0), like DSH's own panels.
     ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL }, () => h('div', { className: 'pt-page' },
       h('h1', null, h(Logo, { size: 24 }), '2Cmd'),
-      h(Settings, { useLanguage, speechRef, openVoice, openPlugin }))))
+      h(Settings, { useLanguage, speechRef, openVoice }))))
     ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id: PANEL, order: 20, label: () => '2Cmd' }, Logo))
 
     // Only while DSH's voice plugin is on. The lower priority number shows this microphone instead of DSH's; its setup page stays.

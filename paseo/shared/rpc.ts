@@ -5,7 +5,7 @@ import { z } from "zod";
 export const askRpc = defineRpc({
   name: "twocmd.ask",
   input: z.object({
-    op: z.enum(["start", "state", "mode", "copy", "settings", "change", "board", "tools", "install"]),
+    op: z.enum(["start", "state", "mode", "copy", "settings", "change", "board", "tools", "install", "update", "site"]),
     id: z.string().optional(),
     mode: z.string().optional(),
     tool: z.string().max(40).optional(),

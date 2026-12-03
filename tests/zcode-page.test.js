@@ -20,9 +20,9 @@ aside{position:fixed;inset:0 auto 0 0;width:250px}aside button{display:flex;gap:
 #editor{min-height:40px;max-height:160px;overflow-y:auto}.tb{display:flex;align-items:flex-end;gap:12px}
 [data-composer-leading-actions]{display:flex;flex:1;min-width:0}[data-composer-trailing-actions]{margin-left:auto;display:flex}[data-composer-trailing-actions]>div{display:flex}
 </style><body>
-<aside data-testid="sidebar"><div data-testid="sidebar-primary-navigation"><div data-testid="task-new-button"></div><button>自动化</button>
+<aside data-testid="sidebar" data-workspace-sidebar-panel data-panel><div data-testid="sidebar-primary-navigation"><div data-testid="task-new-button"></div><button>自动化</button>
 <button class="nav" data-slot="button" data-variant="ghost" data-size="lg" data-testid="plugin-store-sidebar-open"><svg class="lucide size-4"></svg>插件市场</button></div></aside>
-<div id="pane" data-session-pane-root data-session-id="${ID}"><div id="timeline"></div>
+<div id="pane" data-panel data-session-pane-root data-session-id="${ID}"><div id="timeline"></div>
 <div data-testid="v4-composer"><input class="hidden" hidden><div id="surface"><form class="relative"><div></div>
 <div id="box" data-composer-layout="stacked">
 <div style="display:contents"><div class="relative"><div class="relative"><div id="editor" contenteditable="true" data-testid="v4-composer-input" style="line-height:20px"><p style="margin:0"><br></p></div><div id="hint" style="position:absolute;left:0;top:0;line-height:20px">提出后续修改要求</div></div></div></div>
@@ -72,8 +72,9 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   await addScript(browser, {
     allow: address => address === url,
-    source: `(${read('codex/page.js')})(${JSON.stringify({ css: read('codex/panel.css') + read('zcode/layout.css'), protocol: 'file:', host: 'zcode' })})`,
-    answer: request => answer({ ...request, language: 'zh-CN' }, { system: async () => {} }),
+    source: `(${read('codex/page.js')})(${JSON.stringify({ css: read('codex/panel.css') + read('zcode/layout.css'), protocol: 'file:', host: 'zcode', logo: read('assets/icon.svg') })});
+(${read('codex/app-page.js')})(${JSON.stringify({ host: 'zcode', logo: read('assets/icon.svg') })})`,
+    answer: request => (request?.op === 'update' ? { current: '0.0.1' } : answer({ ...request, language: 'zh-CN' }, { system: async () => {} })), // no network in tests
   });
 
   const { targetId } = await browser.ask('Target.createTarget', { url });
@@ -120,12 +121,24 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   await page(`[...document.querySelectorAll('.twocmd-panel button')].find(b => b.textContent === '审改').click()`);
   await until(`document.querySelector('#editor').textContent.trim() === '/2cmd-review fix'`);
 
-  // A 2Cmd item after 插件市场 in the left menu, drawn like it, opens the settings.
-  assert.deepEqual(await page(`(() => { const b = document.querySelector('[data-twocmd-menu]'); return [b.previousElementSibling.dataset.testid, b.textContent, b.className, b.querySelector('svg').getAttribute('class')] })()`),
-    ['plugin-store-sidebar-open', '2Cmd', 'nav', 'lucide size-4']);
+  // A 2Cmd item after 插件市场 in the left menu, drawn like it with 2Cmd's icon, opens the 2Cmd page with the settings (no tools: ZCode runs only its own agent).
+  assert.deepEqual(await page(`(() => { const b = document.querySelector('[data-twocmd-menu]'); return [b.previousElementSibling.dataset.testid, b.textContent, b.className, b.querySelector('svg').getAttribute('viewBox')] })()`),
+    ['plugin-store-sidebar-open', '2Cmd', 'nav', '0 0 140 140']);
   await page(`document.querySelector('[data-twocmd-menu]').click()`);
-  await until(`document.querySelector('.twocmd-settings')?.open === true`);
-  await page(`document.querySelector('.twocmd-settings').close()`);
+  await until(`document.querySelector('#twocmd-apppage:not([hidden]) .twocmd-settings input[role=switch]') !== null`);
+  assert.deepEqual(await page(`(() => { const p = document.getElementById('twocmd-apppage'); return [p.querySelector('h1').textContent, p.querySelectorAll('.twocmd-tool').length, document.querySelector('[data-twocmd-menu]').getAttribute('aria-pressed'), !!document.querySelector('dialog[open]')] })()`),
+    ['2Cmd', 0, 'true', false]);
+  // Under the switch, check for updates: nothing is read until it is clicked; with no answer it offers 2Cmd's site.
+  const update = `document.querySelectorAll('#twocmd-apppage .twocmd-settings > *')[1]`;
+  assert.equal(await page(`${update}.textContent`), '更新新版本发布在 2cmd.dev，到网站复制安装命令重新安装即可。检查更新');
+  await page(`${update}.querySelector('button').click()`);
+  await until(`${update}.querySelector('button').textContent === '打开 2cmd.dev'`);
+  assert.equal(await page(`${update}.querySelector('small').textContent`), '没能检查更新，可以直接去 2cmd.dev 看看。');
+  await page(`document.querySelector('[data-testid=plugin-store-sidebar-open]').click()`);
+  await page(`document.querySelector('[data-twocmd-menu]').click()`);
+  // Another sidebar item leaves the page.
+  await page(`document.querySelector('[data-testid=plugin-store-sidebar-open]').click()`);
+  assert.deepEqual(await page(`[document.getElementById('twocmd-apppage').hidden, document.querySelector('[data-twocmd-menu]').getAttribute('aria-pressed')]`), [true, 'false']);
 
   // The panel is drawn like ZCode's box, in its colour: ZCode's message area floats over the conversation.
   await page(`document.documentElement.style.setProperty('--color-input', 'rgb(43, 43, 43)')`);

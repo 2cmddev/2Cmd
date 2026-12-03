@@ -5,7 +5,7 @@
   const MODES = ['lite', 'full', 'ultra', 'scout']
   const KINDS = ['fix', 'commit', 'push', 'copy', 'review', 'audit', 'prompt', 'none']
   // An app can give 2Cmd's own icon (assets/icon.svg) instead of the one-colour line mark.
-  const ICON = config.logo ? config.logo.replace(/ width="\d+" height="\d+"/, ' width="20" height="20" aria-hidden="true"') : '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
+  const ICON = config.logo ? config.logo.trim().replace(/ width="\d+" height="\d+"/, ' width="20" height="20" aria-hidden="true"') : '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
 
   let next = 0
   const waiting = new Map()
@@ -86,7 +86,10 @@
       spare: true,
       editor: root => [...root.querySelectorAll('[data-codex-composer][contenteditable=true]')].find(visible),
       command: '$',
+      // A row under "Your Dot" at the top of Home's list, drawn like it; else an icon at the end of the left rail.
       menu: () => {
+        const dot = document.querySelector('button[data-sidebar-destination^="builtin:orbit:"]')?.closest('[role=listitem]')
+        if (dot?.parentElement) return { list: dot.parentElement, like: dot }
         const list = document.querySelector('nav[data-app-navigation-rail]')?.firstElementChild
         return list && { list, like: [...list.children].filter(node => node.tagName === 'BUTTON' && !node.hasAttribute('data-twocmd-menu')).at(-1) }
       },
@@ -399,12 +402,33 @@
       return [el('div', { className: 'twocmd-columns' }, ...columns.map(column => column.node)), el('div', { className: 'twocmd-actions' }, status, save)]
     }
 
+    // Check for updates, only when asked. A newer version, or no answer, leads to 2Cmd's site, opened by the launcher
+    // in the person's browser, where the install command is copied and run again.
+    function updateRow() {
+      const note = el('small', {}, t.siteNote)
+      const open = () => ask('site').catch(() => {})
+      const action = button(t.siteCheck, t.siteCheck, async () => {
+        action.disabled = true
+        note.textContent = t.siteChecking
+        const answer = await ask('update').catch(() => ({}))
+        action.disabled = false
+        const say = text => fill(text, { v: answer.latest, c: answer.current })
+        if (answer.latest && !answer.newer) { note.textContent = say(t.siteLatest); return }
+        note.textContent = answer.latest ? say(t.siteNewer) : t.siteFailed
+        action.textContent = action.dataset.tip = t.siteOpen
+        action.setAttribute('aria-description', t.siteOpen)
+        action.onclick = open
+      })
+      return el('div', { className: 'twocmd-row' }, el('div', {}, t.siteTitle, note), action)
+    }
+
     function draw(data) {
       const [uiTitle, uiNote] = UI_TEXT[pack] ?? UI_TEXT.en
       const ui = el('input', { type: 'checkbox', role: 'switch', checked: uiOn, 'aria-label': uiTitle, onchange: () => setUi(ui.checked) })
       view.replaceChildren(
         // The whole row is the switch's label, so a click anywhere on it turns 2Cmd on or off.
         el('label', { className: 'twocmd-row twocmd-switch-row' }, el('div', {}, uiTitle, el('small', {}, uiNote)), ui),
+        updateRow(),
         row(t.currency, [data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) }),
           data.currency !== 'USD' && 'Rates By Exchange Rate API: https://www.exchangerate-api.com'], // the free rates require this
         choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
@@ -422,7 +446,12 @@
   function addMenuButton() {
     const { list, like } = host.menu() ?? {}
     if (!like) return
-    const made = list.querySelector('[data-twocmd-menu]')
+    let made = document.querySelector('[data-twocmd-menu]')
+    // A better place showed up (Codex's Home list after the rail): one 2Cmd entry, in the new place.
+    if (made && !list.contains(made)) {
+      (made.parentElement?.childElementCount === 1 ? made.parentElement : made).remove()
+      made = null
+    }
     if (made) {
       // The app may redraw its list around it: keep it right after its model.
       let node = made
@@ -431,13 +460,18 @@
       return
     }
     // Same classes and look as the button before it; in a list, inside an item like its item.
-    const model = like.tagName === 'LI' ? like.querySelector('button') : like
+    const model = like.tagName === 'BUTTON' ? like : like.querySelector('button')
     if (!model) return
     const copy = (from, to, names) => { for (const name of names) if (from.hasAttribute(name)) to.setAttribute(name, from.getAttribute(name)) }
     const item = el('button', { type: 'button', className: model.className, title: '2Cmd', 'aria-label': '2Cmd', 'data-twocmd-menu': '', onclick: () => (globalThis.twoCmdPage ?? openSettings)() }) // an app's own 2Cmd page (T3 Code), else the dialog
     copy(model, item, ['data-slot', 'data-color', 'data-variant', 'data-uniform', 'data-size', 'data-icon-size', 'data-sidebar'])
     const svg = model.querySelector(':scope > svg')
-    if (host.label || svg) {
+    const slot = model.querySelector('.icon-leading-slot') // Codex's list rows: an icon slot, then the name
+    if (slot) {
+      const icon = el('span', { className: slot.className })
+      icon.innerHTML = ICON.replace('aria-hidden', 'class="icon-leading" aria-hidden')
+      item.append(el('div', { className: slot.parentElement.className }, icon, el('span', { className: slot.nextElementSibling?.className ?? '' }, '2Cmd')))
+    } else if (host.label || svg) {
       item.innerHTML = ICON.replace('aria-hidden', `class="${(svg ?? model.querySelector('svg'))?.getAttribute('class') ?? ''}" aria-hidden`)
       if (host.label) item.append(host.label)
     } else {
@@ -446,8 +480,8 @@
       item.append(inner)
     }
     if (model === like) return like.after(item)
-    const wrap = el('li', { className: like.className })
-    copy(like, wrap, ['data-sidebar', 'data-slot'])
+    const wrap = el(like.tagName.toLowerCase(), { className: like.className })
+    copy(like, wrap, ['data-sidebar', 'data-slot', 'role'])
     wrap.append(item)
     like.after(wrap)
   }

@@ -1,0 +1,78 @@
+(config) => {
+  // The 2Cmd page in Codex and ZCode: the 2Cmd row in the sidebar (codex/page.js) opens 2Cmd's settings over the main
+  // area, like the app's own pages. These apps run only their own agent, so there is no tools section as in the shell
+  // apps (T3 Code, Orca). It finds the app's parts by their data-* attributes, and changes none of the app's own nodes.
+  if (window !== window.top || globalThis.twoCmdAppPage) return
+  const APPS = {
+    codex: {
+      // The open page's main area (Codex keeps other pages in the document, hidden).
+      main: () => document.querySelector('[data-app-shell-active-page=true] main[data-app-shell-main-surface]'),
+      on: 'twocmd-row-on',
+      colors: { bg: 'var(--color-token-main-surface-primary)', fg: 'var(--color-text-primary)', sub: 'var(--color-text-secondary)' },
+    },
+    zcode: {
+      // Its rounded frame when one shows, else the column beside the sidebar.
+      main: () => document.querySelector('section[data-workspace-conversation-frame]') || document.querySelector('[data-workspace-sidebar-panel]')?.parentElement.querySelector(':scope > [data-panel]:not([data-workspace-sidebar-panel])'),
+      on: 'bg-selected', // ZCode's own class for the open page's row
+      colors: { bg: 'var(--color-background)', fg: 'var(--color-foreground)', sub: 'var(--color-foreground-subtle)', edge: '.5px solid var(--color-border)', radius: 'var(--radius-xl)' },
+    },
+  }
+  const app = APPS[config.host]
+  if (!app) return
+  globalThis.twoCmdAppPage = true
+
+  const LOGO = config.logo.trim().replace(/ width="\d+" height="\d+"/, ' width="20" height="20" aria-hidden="true"')
+  const el = (tagName, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tagName), props)
+    node.append(...children.filter(Boolean))
+    return node
+  }
+  const row = () => document.querySelector('[data-twocmd-menu]')
+
+  const settings = el('div', { className: 'twocmd twocmd-settings' })
+  const page = el('div', { id: 'twocmd-apppage', hidden: true },
+    el('div', { className: 'twocmd-ascroll' }, el('div', { className: 'twocmd-ainner' }, el('h1', { innerHTML: `${LOGO}<span>2Cmd</span>` }), settings)))
+  for (const [name, value] of Object.entries(app.colors)) page.style.setProperty(`--twocmd-${name}`, value)
+
+  const fit = () => {
+    const box = app.main()?.getBoundingClientRect()
+    if (box?.width) Object.assign(page.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
+  }
+  const mark = () => {
+    const button = row()
+    if (!button) return
+    if (button.classList.contains(app.on) === page.hidden) button.classList.toggle(app.on, !page.hidden)
+    if (button.getAttribute('aria-pressed') !== String(!page.hidden)) button.setAttribute('aria-pressed', String(!page.hidden))
+  }
+  function show() {
+    if (!page.isConnected) document.body.append(page)
+    page.hidden = false
+    document.documentElement.dataset.twocmdPage = ''
+    fit()
+    mark()
+    if (globalThis.twoCmd) globalThis.twoCmd.showSettings(settings) // codex/page.js's own settings
+  }
+  function hide() {
+    if (page.hidden) return
+    page.hidden = true
+    delete document.documentElement.dataset.twocmdPage
+    mark()
+  }
+
+  // For the 2Cmd row: the page instead of the settings window.
+  globalThis.twoCmdPage = show
+  // Anything in the sidebar left of the page, or Escape, leaves it, as leaving the app's own pages does.
+  document.addEventListener('click', (event) => {
+    if (page.hidden || event.target.closest?.('[data-twocmd-menu], #twocmd-apppage')) return
+    const left = app.main()?.getBoundingClientRect().left
+    if (left !== undefined && event.clientX < left) hide()
+  }, true)
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !page.hidden && !event.target.closest?.('select')) hide() }, true)
+  addEventListener('resize', fit)
+  let queued = false
+  new MutationObserver(() => {
+    if (queued || page.hidden) return
+    queued = true
+    requestAnimationFrame(() => { queued = false; fit(); mark() })
+  }).observe(document.body, { childList: true, subtree: true })
+}

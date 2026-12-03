@@ -10,3 +10,4 @@
 [data-twocmd=zcode] span:has(>[data-testid=chat-model-select-trigger]){position:absolute!important;top:calc(100% + 2px)!important;right:8px!important}
 /* Drawn like ZCode's own message box (its colour, border and shadow, in every theme), which also hides the conversation behind it. */
 [data-testid=v4-composer]>.twocmd-panel{border:.5px solid var(--color-input-border,transparent);border-radius:16px;background:var(--color-input,Canvas);box-shadow:var(--shadow-composer-soft,none)}
+

@@ -68,6 +68,7 @@ export function Settings({ theme, language }: PluginSurfaceProps & { language: s
   return (
     <>
       <Tools language={language} muted={muted} />
+      <Update t={t} language={language} />
       <SettingsSection title={t.currency}>
         <SettingsCard>
           <SettingsSelect
@@ -89,6 +90,37 @@ export function Settings({ theme, language }: PluginSurfaceProps & { language: s
       </SettingsSection>
       <ButtonSettings key={JSON.stringify(data.buttons)} t={t} data={data} busy={busy} status={status} setStatus={setStatus} save={(buttons) => void change({ buttons })} />
     </>
+  );
+}
+
+/**
+ * Check for updates, only when asked. A newer version, or no answer, leads to 2Cmd's site, opened on this Mac, where
+ * the install command is copied and run again.
+ */
+function Update({ t, language }: { t: Texts; language: string }) {
+  const ask = useRpc(askRpc);
+  const [state, setState] = useState<"checking" | { current?: string; latest?: string; newer?: boolean }>();
+  const check = async () => {
+    setState("checking");
+    setState(((await ask({ op: "update", language }).catch(() => ({}))) ?? {}) as { current?: string; latest?: string; newer?: boolean });
+  };
+  const done = state && state !== "checking" ? state : undefined;
+  const latest = !!done?.latest && !done.newer;
+  const say = (text: string) => fill(text, { v: done?.latest ?? "", c: done?.current ?? "" });
+  const hint = state === "checking" ? t.siteChecking : !done ? t.siteNote : latest ? say(t.siteLatest) : done.latest ? say(t.siteNewer) : t.siteFailed;
+  const open = !!done && !latest;
+  return (
+    <SettingsSection title={t.siteTitle}>
+      <SettingsCard>
+        <SettingsAction
+          label={t.siteTitle}
+          hint={hint}
+          actionLabel={open ? t.siteOpen : t.siteCheck}
+          disabled={state === "checking"}
+          onPress={() => void (open ? ask({ op: "site", language }).catch(() => {}) : check())}
+        />
+      </SettingsCard>
+    </SettingsSection>
   );
 }
 

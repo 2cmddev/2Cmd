@@ -41,10 +41,12 @@ if (!connected) {
 const read = url => readFileSync(new URL(url, import.meta.url), 'utf8')
 await addScript(browser, {
   allow: url => url.split(/[?#]/)[0] === PAGE,
-  source: `(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 'file:', host: 'zcode' })})`,
+  source: `(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 'file:', host: 'zcode', logo: read('../assets/icon.svg') })});
+(${read('../codex/app-page.js')})(${JSON.stringify({ host: 'zcode', logo: read('../assets/icon.svg') })})`,
   answer,
 })
 console.log('2Cmd is on. Keep this window open; closing it also closes ZCode.\n2Cmd 已开启。请不要关闭这个窗口，否则 ZCode 也会退出。')
 
 const quit = () => { browser.ask('Browser.close').catch(() => {}) }
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, quit)
+export { browser }

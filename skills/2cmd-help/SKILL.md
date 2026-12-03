@@ -45,11 +45,8 @@ Say "stop 2cmd" or "normal mode". Resume anytime with `/2cmd`.
 
 ## Update or turn off 2Cmd
 
-Each tool updates, turns off and removes its plugins itself:
-
-- Claude Code: `/plugin`, then 2cmd under Installed.
-- DSH and Paseo: their Plugins page. The 2Cmd page links to it.
-- Codex, Gemini CLI, Qwen Code, OpenCode and the others: their own plugin or extension command.
+- Update: new versions come out on https://2cmd.dev. Copy the install command there and run it again. In DSH, Paseo and the 2Cmd apps, "Check for updates" in 2Cmd's settings compares versions first.
+- Turn off or remove: each tool does it for its plugins. Claude Code: `/plugin`, then 2cmd under Installed. DSH and Paseo: their Plugins page. Codex, Gemini CLI, Qwen Code, OpenCode and the others: their own plugin or extension command.
 - The 2Cmd apps for Codex, ZCode, Orca and T3 Code: the 2Cmd on switch at the top of 2Cmd's settings puts back the app's own message box.
 
 ## Band (Claude Code)

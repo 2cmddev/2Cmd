@@ -192,4 +192,12 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   // A layout that does not fit goes back to Codex's own.
   await page(`document.querySelector('[data-composer-navigation-target=permissions]').style.cssText = 'width:2000px'; document.querySelector('#box').setAttribute('data-composer-layout', 'other'); document.querySelector('#box').setAttribute('data-composer-layout', 'multiline')`);
   await until(`!document.querySelector('#box').hasAttribute('data-twocmd')`);
+
+  // Codex's Home list with "Your Dot": the one 2Cmd entry moves under it, drawn like its row.
+  await page(`(() => { const list = document.createElement('div'); list.setAttribute('role', 'list');
+    list.innerHTML = '<div role="listitem" class="li"><div><button class="row" data-sidebar-destination="builtin:orbit:x"><div class="in"><span class="flex icon-leading-slot"><img alt=""></span><span class="text-fade-truncate">你的 Dot</span></div></button></div></div>';
+    document.querySelector('aside').append(list) })()`);
+  await until(`document.querySelector('[role=list] [data-twocmd-menu]') !== null`);
+  assert.deepEqual(await page(`(() => { const b = document.querySelector('[data-twocmd-menu]'); return [document.querySelectorAll('[data-twocmd-menu]').length, b.parentElement.getAttribute('role'), b.parentElement.previousElementSibling.textContent, b.className, b.textContent, b.querySelector('.icon-leading-slot svg').getAttribute('class')] })()`),
+    [1, 'listitem', '你的 Dot', 'row', '2Cmd', 'icon-leading']);
 });

@@ -7,9 +7,11 @@ import { money, refreshWhenDue } from './market.js'
 import { changeSettings, settingsFor } from './settings.js'
 import { statsOf } from './stats.js'
 import { readSettings } from './store.js'
+import { checkUpdate, siteUrl } from './update.js'
 import { addSystemVoice } from './voice.js'
 
 const { strings: STRINGS, rules: RULES, skills: SKILLS } = JSON.parse(readFileSync(new URL('./bundle.json', import.meta.url), 'utf8'))
+const { version: VERSION } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
 export const name = '2cmd'
 export const inject = ['agents', 'connection']
@@ -135,6 +137,17 @@ export function apply(ctx) {
       const { currency, rate } = money()
       const tasks = readTasks().map(task => ({ ...task, cost: typeof task.cost === 'number' ? task.cost * rate : null }))
       return json({ html: boardHtml(tasks, Date.now(), { lang, t: STRINGS[lang] }, currency === 'USD' ? undefined : currency) })
+    },
+  })
+
+  // Check for updates, when the person asks; the page opens 2Cmd's site (url) for a newer version.
+  ctx.connection.fetch.register({
+    path: '/api/2cmd.update',
+    methods: ['GET'],
+    requestBody: 'buffered',
+    fetch: async (request) => {
+      const lang = new URL(request.url).searchParams.get('lang')
+      return json({ ...(await checkUpdate(VERSION)), url: siteUrl(Object.hasOwn(STRINGS, lang) ? lang : 'en') })
     },
   })
 
