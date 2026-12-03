@@ -224,7 +224,8 @@ async function main() {
     process.exit(127)
   }
   const args = process.argv.slice(2)
-  if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TWOCMD_PANEL === 'off') {
+  // Orca sets ORCA_PANE_KEY in each of its terminals and shows 2Cmd in its own sidebar (orca/).
+  if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TWOCMD_PANEL === 'off' || process.env.ORCA_PANE_KEY) {
     spawn(codex, args, { stdio: 'inherit' }).on('exit', code => process.exit(code ?? 1))
     return
   }
