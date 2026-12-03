@@ -156,17 +156,15 @@ export function layout(t, data, cols, notice = '', open = false) {
       action: { mode },
       gap: 0,
     })),
+    ...(data?.pending ? [{ label: t.pending, codes: '2' }] : []), // next to the modes it is about
     { label: '│', codes: '2' },
-    ...(data?.buttons ?? []).filter(item => item.kind !== 'none').map(item => ({
+    ...(data?.buttons ?? []).filter(item => item.kind !== 'none' && item.kind !== 'copy') // Copy has its own place below.map(item => ({
       label: `[${item.kind === 'prompt' ? item.label : t[BUTTON_LABELS[item.kind]]}]`,
       codes: '36',
       action: { button: item },
     })),
-    ...(open ? [
-      { label: `[${t.copy}]`, codes: '36', action: { button: { kind: 'copy' } } },
-      { label: `[${t.board}]`, codes: '36', action: { board: true } },
-    ] : []),
-    ...(data?.pending ? [{ label: t.pending, codes: '2' }] : []),
+    { label: `[${t.copy}]`, codes: '36', action: { button: { kind: 'copy' } } },
+    { label: `[${t.board}]`, codes: '36', action: { board: true } },
     ...(open && notice ? [{ label: notice, codes: '2', gap: 2 }] : []),
   ])
   const waiting = data?.mode == null
