@@ -197,4 +197,10 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
   - Wangnov/Codex-App-Manager 用 CDP 换皮肤，不改程序文件，还公开了输入框的兼容说明（`docs/composer-compatibility.md`）：可以用 `[data-composer-surface-variant][data-composer-layout]` 加实际编辑区来定位输入框，不要依赖每次构建都会变的类名。使用它的代码前，先查许可证。
   - 终端版有实验性的状态栏入口（`tui_extensions_statusline`，默认关闭），先不做。
   - 以后做“派活”时，参考 claude-codex-coop（MIT，双向调用，macOS 还没在真机验证）和 OpenAI 的 codex-plugin-cc，先看许可证和权限做法。
+- [ ] Codex CLI（终端版）面板原型（2026-12-03，分支 `claude/codex-cli-panel-fcfd7c`）：`node codex/terminal.mjs [codex 参数]`。用伪终端运行用户自己的 `codex`（`PATH` 里的，没有就用 ChatGPT.app 自带的，`TWOCMD_CODEX` 可指定），让它比窗口矮两行，面板画在这两行（在 Codex 自己的输入框和底栏下面，不是上面）。不改、不打补丁 Codex。伪终端靠 `codex/pty.py`（python3 标准库，Node 没有原生模块开不了伪终端），只支持 macOS 和 Linux。数据层直接用 `codex/data.mjs`。
+  - 比较过的方案：(b) Codex 自带的实验性状态栏接口（`features.tui_extensions_statusline` + `[tui] status_line_provider = { server, tool }`，MCP 工具的 `_meta["openai/ui"].entrypoints` 里声明 `type: "statusline"` 的 `ui://` 资源，返回 JSON 的 UiTree，每秒读一次，请求里带当前对话 id），官方、跨平台、不怕升级，但只能显示，不能点、不能往输入框填字，而且在输入框下面；以后可以做成“只显示”的官方版。(c) 改 Codex TUI 源码自己编译（Apache-2.0，可以）才能真正放到输入框上方，但要发 300MB 的二进制、每次升级都要重新合并，不做。
+  - 只在 Codex 用备用屏幕时（本地默认）显示面板，进出备用屏幕时改伪终端高度；`--no-alt-screen` 或 SSH 下 Terminal.app 的内联模式没有面板。Codex 的滚动区域被限制在面板上方；面板只在输出流的安全位置（不在转义序列、半个字符、Codex 的光标保存或同步刷新中间）用 DECSC/DECRC 画。
+  - 点模式按钮和 Ctrl+\（循环切档，兼容 kitty 键盘协议）都写 `pending/`，下条消息生效；审改等按钮用括号粘贴把 `$2cmd:2cmd-review fix` 填进输入框，不发送。点击靠 Codex 自己开的 SGR 鼠标模式。
+  - 当前对话：取 `live/` 里 cwd 和当前目录相同、在启动后更新过的最新文件。Codex 默认用共享的后台服务跑钩子，钩子拿不到包装器的环境变量，所以不能用环境变量对上。同一目录同时开两个 Codex 可能对错对话；第一条消息前没有数据。
+  - 已验证：用临时 `CODEX_HOME`、假的 API key 和手写的 `live/` 文件，在 Codex CLI 0.171.0-alpha.13.2 里看到面板，点击切档、Ctrl+\、审改填字都对（`tests/codex-terminal.test.js` 测纯函数部分）。还没在真实对话（装了插件、信任了钩子）里看统计，只在 Claude 桌面端的终端面板里看过，没试 Terminal.app、iTerm2、tmux、Linux 和窄窗口。
 - [ ] 开发任何新功能前，我们也先查 GitHub 和 skills.sh。搜索词只用通用词，不带项目名和私有信息。

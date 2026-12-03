@@ -1,0 +1,46 @@
+// The Codex CLI panel's pure parts (codex/terminal.mjs): screen filter, input split and layout.
+const test = require('node:test');
+const assert = require('node:assert');
+const { strings } = require('../dsh/bundle.json');
+
+const load = () => import('../codex/terminal.mjs');
+
+test('Codex keeps its scroll region out of the panel rows, and drawing waits for a safe point', async () => {
+  const { createScreenFilter } = await load();
+  const screen = createScreenFilter(() => 28);
+  assert.equal(screen.filter(Buffer.from('\x1b[?1049h\x1b[r')).toString(), '\x1b[?1049h\x1b[1;28r');
+  assert.equal(screen.filter(Buffer.from('\x1b[3;40r')).toString(), '\x1b[3;28r');
+  assert.ok(screen.flags.alt && screen.flags.clear);
+  screen.filter(Buffer.from('\x1b[5;1H\xe4', 'latin1'));
+  assert.equal(screen.safe(), false, 'half a character');
+  screen.filter(Buffer.from('\xb8\xad\x1b]8;;http://x', 'latin1'));
+  assert.equal(screen.safe(), false, 'inside a hyperlink sequence');
+  screen.filter(Buffer.from('\x07\x1b7'));
+  assert.equal(screen.safe(), false, 'between Codex\'s cursor save and restore');
+  screen.filter(Buffer.from('\x1b8\x1b[?2004h'));
+  assert.ok(screen.safe() && screen.flags.paste);
+});
+
+test('clicks and the shortcut over the panel are the panel\'s; everything else goes to Codex', async () => {
+  const { splitInput } = await load();
+  const { forward, actions } = splitInput('a\x1b[<0;31;29M\x1b[<0;31;29m\x1b[<0;5;3M\x1c\x1b[92;5:3u', 28, true);
+  assert.equal(forward, 'a\x1b[<0;5;3M');
+  assert.deepEqual(actions, [{ click: 31 }, { shortcut: true }]);
+  assert.equal(splitInput('\x1c', 28, false).forward, '\x1c', 'no panel, nothing taken');
+});
+
+test('the layout fits the window and its click areas match what is shown', async () => {
+  const { layout, width } = await load();
+  const t = { ...strings['zh-Hans'], waiting: '…' };
+  const data = { mode: 'full', pending: 'ultra', cells: [['花费', '$1']], buttons: [{ kind: 'fix', text: '$2cmd:2cmd-review fix' }, { kind: 'none' }] };
+  const { rows, hits } = layout(t, data, 100);
+  const plain = rows[0].replace(/\x1b\[[\d;]*m/g, '');
+  for (const hit of hits) {
+    const label = hit.action.mode ? ` ${hit.action.mode === 'off' ? t.modeOff : t[hit.action.mode]} ` : `[${t.reviewFix}]`;
+    const before = [...plain].reduce((acc, ch) => (acc.w < hit.from - 1 ? { w: acc.w + width(ch), s: acc.s + ch } : acc), { w: 0, s: '' }).s;
+    assert.ok(plain.slice(before.length).startsWith(label), label);
+    assert.equal(hit.to - hit.from + 1, width(label));
+  }
+  assert.equal(hits.filter(hit => hit.action.button).length, 1, 'hidden buttons are not drawn');
+  assert.ok(layout(t, data, 30).rows.every(row => width(row) <= 29));
+});
