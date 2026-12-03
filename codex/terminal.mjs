@@ -10,7 +10,7 @@ import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const { RUNTIME_MODES } = createRequire(import.meta.url)('../hooks/2cmd-config.js')
-export const PANEL_ROWS = 2
+export const OPEN_ROWS = 7 // header, model, four stats, tools
 
 /** Columns a string takes in a terminal: East Asian wide and fullwidth characters take two. */
 export function width(text) {
@@ -105,7 +105,7 @@ const SHORTCUT = /\x1c|\x1b\[92(?::\d*)*;5(?::([123]))?u/g
 
 /**
  * Takes what the person types. Clicks in the panel rows and the shortcut are the panel's; the rest goes to Codex.
- * Returns the bytes for Codex and the panel's actions: { click: column } or { shortcut: true }.
+ * Returns the bytes for Codex and the panel's actions: { click: column, row: panel row from 0 } or { shortcut: true }.
  */
 export function splitInput(text, codexRows, panelShown) {
   const actions = []
@@ -113,7 +113,7 @@ export function splitInput(text, codexRows, panelShown) {
   const forward = text
     .replace(SGR_MOUSE, (whole, button, x, y, kind) => {
       if (Number(y) <= codexRows) return whole
-      if (button === '0' && kind === 'M') actions.push({ click: Number(x) })
+      if (button === '0' && kind === 'M') actions.push({ click: Number(x), row: Number(y) - codexRows - 1 })
       return '' // releases, motion and the wheel over the panel stay with it
     })
     .replace(SHORTCUT, (whole, event) => {
@@ -127,10 +127,10 @@ const BUTTON_LABELS = { fix: 'reviewFix', commit: 'reviewCommit', push: 'reviewP
 const style = (text, codes) => (codes ? `\x1b[${codes}m${text}\x1b[0m` : text)
 
 /**
- * The two panel rows for a window `cols` wide, and where each clickable part is. `data` is the answer to
- * { op: 'state' } from codex/answer.mjs, or null before this window's conversation is known.
+ * The panel rows for a window `cols` wide (2, or OPEN_ROWS when `open`), and where each clickable part is.
+ * `data` is the answer to { op: 'state' } from codex/answer.mjs, or null before this window's conversation is known.
  */
-export function layout(t, data, cols, notice = '') {
+export function layout(t, data, cols, notice = '', open = false) {
   const max = cols - 1 // never write the last column, so the terminal does not wrap
   const rows = []
   const hits = []
@@ -148,7 +148,7 @@ export function layout(t, data, cols, notice = '') {
     rows.push(text)
   }
   line([
-    { label: ' 2Cmd ', codes: '1;7' },
+    { label: ` 2Cmd ${open ? '▾' : '▸'} `, codes: '1;7', action: { toggle: true } },
     ...RUNTIME_MODES.map(mode => ({
       label: ` ${mode === 'off' ? t.modeOff : t[mode]} `,
       codes: mode === data?.mode ? '1;7' : mode === data?.pending ? '4;1' : '2',
@@ -163,10 +163,27 @@ export function layout(t, data, cols, notice = '') {
     })),
     ...(data?.pending ? [{ label: t.pending, codes: '2' }] : []),
   ])
-  const stats = data?.mode == null || notice
-    ? [{ label: ` ${notice || t.waiting}`, codes: '2' }]
-    : data.cells.map(([label, value], i) => ({ label: `${i ? '' : ' '}${style(label, '2')} ${value}`, gap: 3 }))
-  line(stats)
+  const waiting = data?.mode == null
+  if (!open) {
+    line(waiting || notice
+      ? [{ label: ` ${notice || t.waiting}`, codes: '2' }]
+      : data.cells.map(([label, value], i) => ({ label: `${i ? '' : ' '}${style(label, '2')} ${value}`, gap: 3 })))
+    return { rows, hits }
+  }
+  if (waiting) line([{ label: ` ${t.waiting}`, codes: '2' }])
+  else {
+    // One fact a row, with its detail after it, like the open panel in Claude Code.
+    const pad = Math.max(...[t.model, ...data.cells.map(([label]) => label)].map(width)) + 2
+    for (const [label, value, sub] of [[t.model, data.model || '–'], ...data.cells]) {
+      line([{ label: ` ${style(label, '2')}${' '.repeat(pad - width(label))}${value}${sub ? style(` · ${sub}`, '2') : ''}` }])
+    }
+  }
+  while (rows.length < OPEN_ROWS - 1) rows.push('')
+  line([
+    { label: ` [${t.copy}]`, codes: '36', action: { button: { kind: 'copy' } } },
+    { label: `[${t.board}]`, codes: '36', action: { board: true } },
+    ...(notice ? [{ label: notice, codes: '2', gap: 3 }] : []),
+  ])
   return { rows, hits }
 }
 
@@ -218,8 +235,10 @@ async function main() {
   const started = Date.now() - 2000
 
   const out = process.stdout
+  let open = false
   const panelShown = () => screen.flags.alt && out.rows >= 12
-  const codexRows = () => (panelShown() ? out.rows - PANEL_ROWS : out.rows)
+  const panelRows = () => (open && out.rows >= 20 ? OPEN_ROWS : 2)
+  const codexRows = () => (panelShown() ? out.rows - panelRows() : out.rows)
   const screen = createScreenFilter(codexRows)
 
   const bridge = spawn('python3', [fileURLToPath(new URL('./pty.py', import.meta.url)), String(out.rows), String(out.columns), codex, ...args], {
@@ -252,9 +271,9 @@ async function main() {
       return
     }
     if (!screen.safe()) return
-    const view = layout(t, data ?? (early ? { pending: early } : null), out.columns, Date.now() < noticeUntil ? notice : '')
+    const view = layout(t, data ?? (early ? { pending: early } : null), out.columns, Date.now() < noticeUntil ? notice : '', panelRows() > 2)
     hits = view.hits
-    const top = out.rows - PANEL_ROWS
+    const top = out.rows - panelRows()
     const text = `\x1b7\x1b[1;${top}r${view.rows.map((row, i) => `\x1b[${top + 1 + i};1H\x1b[0m\x1b[2K${row}`).join('')}\x1b[0m\x1b8`
     if (text === drawn && !screen.flags.clear && !force) return
     screen.flags.clear = false
@@ -278,6 +297,12 @@ async function main() {
   }
 
   async function act(action) {
+    if (action.toggle) {
+      open = !open
+      sendSize() // Codex redraws in its new height and clears the screen, which redraws the panel
+      return draw(true)
+    }
+    if (action.board) return answer({ op: 'board', language }).catch(() => say(t.boardFail))
     if (!id && action.mode) { early = action.mode; return draw(true) } // kept until the first message names the conversation
     if (!id) return say(t.waiting)
     if (action.mode) {
@@ -323,12 +348,12 @@ async function main() {
     }
     const { forward, actions } = splitInput(text, codexRows(), panelShown())
     if (forward) bridge.stdin.write(Buffer.from(forward, 'latin1'))
-    for (const { click, shortcut } of actions) {
+    for (const { click, row, shortcut } of actions) {
       if (shortcut) {
         const now = early ?? data?.pending ?? data?.mode ?? 'full'
         act({ mode: RUNTIME_MODES[(RUNTIME_MODES.indexOf(now) + 1) % RUNTIME_MODES.length] }).catch(() => say(t.saveFail))
       } else {
-        const hit = hits.find(h => h.row === 0 && click >= h.from && click <= h.to)
+        const hit = hits.find(h => h.row === row && click >= h.from && click <= h.to)
         if (hit) act(hit.action).catch(() => say(t.saveFail))
       }
     }

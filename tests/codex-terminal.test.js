@@ -32,7 +32,7 @@ test('clicks and the shortcut over the panel are the panel\'s; everything else g
   const { splitInput } = await load();
   const { forward, actions } = splitInput('a\x1b[<0;31;29M\x1b[<0;31;29m\x1b[<0;5;3M\x1c\x1b[92;5:3u', 28, true);
   assert.equal(forward, 'a\x1b[<0;5;3M');
-  assert.deepEqual(actions, [{ click: 31 }, { shortcut: true }]);
+  assert.deepEqual(actions, [{ click: 31, row: 0 }, { shortcut: true }]);
   assert.equal(splitInput('\x1c', 28, false).forward, '\x1c', 'no panel, nothing taken');
 });
 
@@ -43,11 +43,18 @@ test('the layout fits the window and its click areas match what is shown', async
   const { rows, hits } = layout(t, data, 100);
   const plain = rows[0].replace(/\x1b\[[\d;]*m/g, '');
   for (const hit of hits) {
-    const label = hit.action.mode ? ` ${hit.action.mode === 'off' ? t.modeOff : t[hit.action.mode]} ` : `[${t.reviewFix}]`;
+    const label = hit.action.toggle ? ' 2Cmd ▸ ' : hit.action.mode ? ` ${hit.action.mode === 'off' ? t.modeOff : t[hit.action.mode]} ` : `[${t.reviewFix}]`;
     const before = [...plain].reduce((acc, ch) => (acc.w < hit.from - 1 ? { w: acc.w + width(ch), s: acc.s + ch } : acc), { w: 0, s: '' }).s;
     assert.ok(plain.slice(before.length).startsWith(label), label);
     assert.equal(hit.to - hit.from + 1, width(label));
   }
   assert.equal(hits.filter(hit => hit.action.button).length, 1, 'hidden buttons are not drawn');
   assert.ok(layout(t, data, 30).rows.every(row => width(row) <= 29));
+  const open = layout(t, { ...data, model: 'gpt-x', cells: [['花费', '$1', '上轮 $0.1'], ['Token', '2k', '3 轮']] }, 60, '', true);
+  const { OPEN_ROWS } = await load();
+  assert.equal(open.rows.length, OPEN_ROWS, 'open panel keeps its height');
+  assert.match(open.rows[1], /gpt-x/);
+  assert.ok(open.hits.some(hit => hit.row === OPEN_ROWS - 1 && hit.action.board), 'board on the last row');
+  assert.ok(open.hits.some(hit => hit.row === 0 && hit.action.toggle));
+  assert.equal(layout(t, null, 60, '', true).rows.length, OPEN_ROWS, 'and before the conversation is known');
 });
