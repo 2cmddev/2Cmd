@@ -10,7 +10,7 @@ import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const { RUNTIME_MODES } = createRequire(import.meta.url)('../hooks/2cmd-config.js')
-export const OPEN_ROWS = 7 // header, model, four stats, tools
+export const OPEN_ROWS = 6 // header, model, four stats
 
 /** Columns a string takes in a terminal: East Asian wide and fullwidth characters take two. */
 export function width(text) {
@@ -162,7 +162,12 @@ export function layout(t, data, cols, notice = '', open = false) {
       codes: '36',
       action: { button: item },
     })),
+    ...(open ? [
+      { label: `[${t.copy}]`, codes: '36', action: { button: { kind: 'copy' } } },
+      { label: `[${t.board}]`, codes: '36', action: { board: true } },
+    ] : []),
     ...(data?.pending ? [{ label: t.pending, codes: '2' }] : []),
+    ...(open && notice ? [{ label: notice, codes: '2', gap: 2 }] : []),
   ])
   const waiting = data?.mode == null
   if (!open) {
@@ -179,12 +184,7 @@ export function layout(t, data, cols, notice = '', open = false) {
       line([{ label: ` ${style(label, '2')}${' '.repeat(pad - width(label))}${value}${sub ? style(` · ${sub}`, '2') : ''}` }])
     }
   }
-  while (rows.length < OPEN_ROWS - 1) rows.push('')
-  line([
-    { label: ` [${t.copy}]`, codes: '36', action: { button: { kind: 'copy' } } },
-    { label: `[${t.board}]`, codes: '36', action: { board: true } },
-    ...(notice ? [{ label: notice, codes: '2', gap: 3 }] : []),
-  ])
+  while (rows.length < OPEN_ROWS) rows.push('')
   return { rows, hits }
 }
 

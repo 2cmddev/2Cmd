@@ -50,11 +50,11 @@ test('the layout fits the window and its click areas match what is shown', async
   }
   assert.equal(hits.filter(hit => hit.action.button).length, 1, 'hidden buttons are not drawn');
   assert.ok(layout(t, data, 30).rows.every(row => width(row) <= 29));
-  const open = layout(t, { ...data, model: 'gpt-x', cells: [['花费', '$1', '上轮 $0.1'], ['Token', '2k', '3 轮']] }, 60, '', true);
+  const open = layout(t, { ...data, model: 'gpt-x', cells: [['花费', '$1', '上轮 $0.1'], ['Token', '2k', '3 轮']] }, 100, '', true);
   const { OPEN_ROWS } = await load();
   assert.equal(open.rows.length, OPEN_ROWS, 'open panel keeps its height');
   assert.match(open.rows[1], /gpt-x/);
-  assert.ok(open.hits.some(hit => hit.row === OPEN_ROWS - 1 && hit.action.board), 'board on the last row');
+  assert.ok(open.hits.some(hit => hit.row === 0 && hit.action.board), 'board on the first row, with the review buttons');
   assert.ok(open.hits.some(hit => hit.row === 0 && hit.action.toggle));
   assert.equal(layout(t, null, 60, '', true).rows.length, OPEN_ROWS, 'and before the conversation is known');
 });
