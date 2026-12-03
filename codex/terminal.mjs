@@ -151,7 +151,8 @@ export function layout(t, data, cols, notice = '', open = false) {
     { label: ` 2Cmd ${open ? '▾' : '▸'} `, codes: '1;7', action: { toggle: true } },
     ...RUNTIME_MODES.map(mode => ({
       label: ` ${mode === 'off' ? t.modeOff : t[mode]} `,
-      codes: mode === data?.mode ? '1;7' : mode === data?.pending ? '4;1' : '2',
+      // The mode that will apply gets the badge's background; the one it replaces stays underlined until then.
+      codes: mode === (data?.pending ?? data?.mode) ? '1;7' : mode === data?.mode ? '4' : '2',
       action: { mode },
       gap: 0,
     })),
