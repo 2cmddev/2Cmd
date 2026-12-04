@@ -44,9 +44,9 @@
 
 | Modo | Comando | O que faz |
 |---|---|---|
-| **Revisão** | `/2cmd lite` | A IA termina e depois sugere melhorias |
-| **Reusar** (padrão) | `/2cmd full` | Reutiliza antes, código novo se preciso |
-| **Objeção** | `/2cmd ultra` | Questiona o excesso e segue como Reusar |
+| **Revisão** | `/2cmd hindsight` | A IA termina e depois sugere melhorias |
+| **Reusar** (padrão) | `/2cmd reuse` | Reutiliza antes, código novo se preciso |
+| **Objeção** | `/2cmd pushback` | Questiona o excesso e segue como Reusar |
 | **Explorar** | `/2cmd scout` | Ideias externas (requer pesquisa na web) |
 
 `/2cmd off` desliga · `/2cmd-review` revisa uma mudança; adicione fix, commit ou push para continuar (os botões Corrigir · Commit · Push do painel os colocam na caixa) · `/2cmd-audit` revisa o projeto inteiro

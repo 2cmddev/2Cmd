@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
-DEFAULT_MODE = "full"
-RUNTIME_MODES = {"off", "lite", "full", "ultra", "scout"}
+DEFAULT_MODE = "reuse"
+RUNTIME_MODES = {"off", "hindsight", "reuse", "pushback", "scout"}
 SKILL_COMMANDS = {
     "2cmd-review": "Review the current diff or provided target: bugs, security, load, missing tests, speed, and what to cut.",
     "2cmd-audit": "Audit the whole repo: bugs, security, load, missing tests, speed, and what to cut.",
@@ -71,9 +71,9 @@ def _filter_skill_body_for_mode(body: str, mode: str) -> str:
             if label_mode and label_mode != effective:
                 continue
 
-        # Require a quoted value: every worked example is `- lite: "..."`. Without
+        # Require a quoted value: every worked example is `- hindsight: "..."`. Without
         # this, an ordinary rule bullet that happens to start with a mode word
-        # (e.g. "- Full: ...") is silently dropped in every other mode — it looks
+        # (e.g. "- Reuse: ...") is silently dropped in every other mode — it looks
         # like a worked example but is really prose meant to survive verbatim.
         # Mirrors the fix in hooks/2cmd-instructions.js (#571).
         example_label = re.match(r'^-\s*([^:]+):\s*"', line)
@@ -106,10 +106,10 @@ def build_injected_context(mode: str | None = None) -> str:
         return ""
     try:
         body = TWOCMD_SKILL.read_text(encoding="utf-8")
-        # lite leaves the work alone, so it gets only its own rule, as in hooks/2cmd-instructions.js.
-        lite = re.search(r"^\|\s*\*\*lite\*\*\s*\|\s*(.+?)\s*\|\s*$", body, re.M) if effective == "lite" else None
-        if lite:
-            return f"TWOCMD MODE ACTIVE — level: lite\n\n{lite.group(1)}"
+        # hindsight leaves the work alone, so it gets only its own rule, as in hooks/2cmd-instructions.js.
+        hindsight = re.search(r"^\|\s*\*\*hindsight\*\*\s*\|\s*(.+?)\s*\|\s*$", body, re.M) if effective == "hindsight" else None
+        if hindsight:
+            return f"TWOCMD MODE ACTIVE — level: hindsight\n\n{hindsight.group(1)}"
         return f"TWOCMD MODE ACTIVE — level: {effective}\n\n{_filter_skill_body_for_mode(body, effective)}"
     except OSError:
         return _fallback_instructions(effective)
@@ -182,12 +182,12 @@ def _handle_mode_command(raw_args: str) -> str:
         # Bare /2cmd switches 2cmd on, or reports the level when it already is (#639).
         mode = _current_mode or _default_mode()
         if mode != "off":
-            return f"2Cmd mode: {mode}. Use `/2cmd lite|full|ultra|scout|off`."
-        _current_mode = "full" if _default_mode() == "off" else _default_mode()
+            return f"2Cmd mode: {mode}. Use `/2cmd hindsight|reuse|pushback|scout|off`."
+        _current_mode = "reuse" if _default_mode() == "off" else _default_mode()
         return f"2Cmd mode set to {_current_mode}."
     mode = _normalize_runtime_mode(arg)
     if not mode:
-        return "Usage: /2cmd [lite|full|ultra|scout|off]"
+        return "Usage: /2cmd [hindsight|reuse|pushback|scout|off]"
     _current_mode = mode
     return f"2Cmd mode set to {mode}."
 
@@ -220,8 +220,8 @@ def register(ctx: Any) -> None:
     ctx.register_command(
         "2cmd",
         _handle_mode_command,
-        description="Set 2Cmd lazy senior dev mode: lite, full, ultra, scout, or off.",
-        args_hint="[lite|full|ultra|scout|off]",
+        description="Set 2Cmd lazy senior dev mode: hindsight, reuse, pushback, scout, or off.",
+        args_hint="[hindsight|reuse|pushback|scout|off]",
     )
     for command, description in SKILL_COMMANDS.items():
         ctx.register_command(

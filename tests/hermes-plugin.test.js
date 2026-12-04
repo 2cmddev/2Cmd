@@ -108,22 +108,22 @@ import importlib.util, json
 spec = importlib.util.spec_from_file_location('twocmd_hermes_plugin', '__init__.py')
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-ctx = mod.build_injected_context('ultra')
+ctx = mod.build_injected_context('pushback')
 print(json.dumps({'ctx': ctx}))
 `, { XDG_CONFIG_HOME: tmp });
   const { ctx } = JSON.parse(output);
 
-  assert.match(ctx, /TWOCMD MODE ACTIVE — level: ultra/);
+  assert.match(ctx, /TWOCMD MODE ACTIVE — level: pushback/);
   assert.match(ctx, /The best\s+code is the code never written/);
-  assert.match(ctx, /ultra/i);
+  assert.match(ctx, /pushback/i);
   assert.doesNotMatch(ctx, /^---/);
-  assert.doesNotMatch(ctx, /\|\s*\*\*Lite\*\*/i);
+  assert.doesNotMatch(ctx, /\|\s*\*\*Hindsight\*\*/i);
 });
 
 test('Hermes mode config respects env, config file, off, and invalid command behavior', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-config-'));
   fs.mkdirSync(path.join(tmp, '2cmd'), { recursive: true });
-  fs.writeFileSync(path.join(tmp, '2cmd', 'config.json'), JSON.stringify({ defaultMode: 'lite' }));
+  fs.writeFileSync(path.join(tmp, '2cmd', 'config.json'), JSON.stringify({ defaultMode: 'hindsight' }));
   const output = python(String.raw`
 import importlib.util, json
 spec = importlib.util.spec_from_file_location('twocmd_hermes_plugin', '__init__.py')
@@ -147,13 +147,13 @@ print(json.dumps({
     'invalid': invalid,
     'status_after': status_after,
 }))
-`, { XDG_CONFIG_HOME: tmp, TWOCMD_DEFAULT_MODE: 'ultra' });
+`, { XDG_CONFIG_HOME: tmp, TWOCMD_DEFAULT_MODE: 'pushback' });
   const data = JSON.parse(output);
-  assert.match(data.default, /level: ultra/);
+  assert.match(data.default, /level: pushback/);
   assert.equal(data.off, '');
-  assert.match(data.status_before, /2Cmd mode: ultra/);
+  assert.match(data.status_before, /2Cmd mode: pushback/);
   assert.match(data.invalid, /Usage:/);
-  assert.match(data.status_after, /2Cmd mode: ultra/);
+  assert.match(data.status_after, /2Cmd mode: pushback/);
 });
 
 test('Hermes honors plain and BOM-prefixed default-mode config before LLM calls', (t) => {
@@ -161,7 +161,7 @@ test('Hermes honors plain and BOM-prefixed default-mode config before LLM calls'
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   fs.mkdirSync(path.join(tmp, '2cmd'));
   for (const prefix of ['', '\uFEFF']) {
-    for (const mode of ['lite', 'off']) {
+    for (const mode of ['hindsight', 'off']) {
       fs.writeFileSync(path.join(tmp, '2cmd', 'config.json'), prefix + JSON.stringify({ defaultMode: mode }));
       const output = python(String.raw`
 import importlib.util, json
@@ -172,7 +172,7 @@ print(json.dumps(mod._pre_llm_call()))
 `, { XDG_CONFIG_HOME: tmp, TWOCMD_DEFAULT_MODE: '' });
       const data = JSON.parse(output);
       if (mode === 'off') assert.equal(data, null);
-      else assert.match(data.context, /TWOCMD MODE ACTIVE — level: lite/);
+      else assert.match(data.context, /TWOCMD MODE ACTIVE — level: hindsight/);
     }
   }
 });
@@ -197,9 +197,9 @@ print(json.dumps({
 }))
 `, { XDG_CONFIG_HOME: tmp, TWOCMD_DEFAULT_MODE: 'review' });
   const data = JSON.parse(output);
-  assert.match(data.env_default, /TWOCMD MODE ACTIVE — level: full/);
-  assert.match(data.file_default, /TWOCMD MODE ACTIVE — level: full/);
-  assert.match(data.explicit_review, /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(data.env_default, /TWOCMD MODE ACTIVE — level: reuse/);
+  assert.match(data.file_default, /TWOCMD MODE ACTIVE — level: reuse/);
+  assert.match(data.explicit_review, /TWOCMD MODE ACTIVE — level: reuse/);
 });
 
 test('Hermes /2cmd command changes mode and pre_llm_call injects current context', () => {
@@ -218,13 +218,13 @@ class Ctx:
         self.commands[name] = handler
 ctx = Ctx()
 mod.register(ctx)
-message = ctx.commands['2cmd']('ultra')
+message = ctx.commands['2cmd']('pushback')
 injected = ctx.hooks['pre_llm_call'](session_id='s1', user_message='build it', conversation_history=[], is_first_turn=False, model='m', platform='cli')
 print(json.dumps({'message': message, 'context': injected['context']}))
 `);
   const data = JSON.parse(output);
-  assert.match(data.message, /ultra/);
-  assert.match(data.context, /TWOCMD MODE ACTIVE — level: ultra/);
+  assert.match(data.message, /pushback/);
+  assert.match(data.context, /TWOCMD MODE ACTIVE — level: pushback/);
 });
 
 test('Hermes pre_llm_call does not append the same ruleset to every persisted turn', () => {
@@ -240,7 +240,7 @@ history = [{
     'api_content': 'first task\\n\\n' + first['context'],
 }]
 second = mod._pre_llm_call(conversation_history=history)
-mod._current_mode = 'ultra'
+mod._current_mode = 'pushback'
 switched = mod._pre_llm_call(conversation_history=history)
 history.append({
     'role': 'user',
@@ -251,9 +251,9 @@ after_switch = mod._pre_llm_call(conversation_history=history)
 print(json.dumps({'first': first, 'second': second, 'switched': switched, 'after_switch': after_switch}))
 `);
   const data = JSON.parse(output);
-  assert.match(data.first.context, /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(data.first.context, /TWOCMD MODE ACTIVE — level: reuse/);
   assert.equal(data.second, null);
-  assert.match(data.switched.context, /TWOCMD MODE ACTIVE — level: ultra/);
+  assert.match(data.switched.context, /TWOCMD MODE ACTIVE — level: pushback/);
   assert.equal(data.after_switch, null);
 });
 
@@ -280,7 +280,7 @@ history.append({
     'api_content': 'second task\\n\\nTWOCMD MODE OFF',
 })
 still_off = mod._pre_llm_call(conversation_history=history)
-mod._handle_mode_command('full')
+mod._handle_mode_command('reuse')
 back_on = mod._pre_llm_call(conversation_history=history)
 print(json.dumps({'nothing_persisted': nothing_persisted, 'off': off, 'still_off': still_off, 'back_on': back_on}))
 `);
@@ -288,7 +288,7 @@ print(json.dumps({'nothing_persisted': nothing_persisted, 'off': off, 'still_off
   assert.equal(data.nothing_persisted, null);
   assert.deepEqual(data.off, { context: 'TWOCMD MODE OFF' });
   assert.equal(data.still_off, null);
-  assert.match(data.back_on.context, /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(data.back_on.context, /TWOCMD MODE ACTIVE — level: reuse/);
 });
 
 test('Hermes gateway rewrite respects slash access denial', () => {
@@ -319,7 +319,7 @@ import importlib.util, json
 spec = importlib.util.spec_from_file_location('twocmd_hermes_plugin', '__init__.py')
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-mod._current_mode = 'ultra'
+mod._current_mode = 'pushback'
 running = mod._handle_mode_command('')
 kept = mod._current_mode
 mod._current_mode = 'off'
@@ -327,10 +327,10 @@ switched = mod._handle_mode_command('')
 print(json.dumps([running, kept, switched, mod._current_mode]))
 `);
   const [running, kept, switched, after] = JSON.parse(output);
-  assert.match(running, /2Cmd mode: ultra/);
-  assert.equal(kept, 'ultra');
-  assert.match(switched, /set to full/);
-  assert.equal(after, 'full');
+  assert.match(running, /2Cmd mode: pushback/);
+  assert.equal(kept, 'pushback');
+  assert.match(switched, /set to reuse/);
+  assert.equal(after, 'reuse');
 });
 
 test('Hermes gateway rewrite preserves every skill command and ignores unrelated text', () => {
@@ -357,9 +357,9 @@ print(json.dumps(cases, sort_keys=True))
 });
 
 test('Hermes mode filter does not drop a rule bullet whose label matches a mode name', () => {
-  // Regression for the Hermes side of #571: a rule bullet shaped "- Full: ..."
+  // Regression for the Hermes side of #571: a rule bullet shaped "- Reuse: ..."
   // has the same "label: text" shape as a worked example, but isn't one — it
-  // must survive in every mode. Only the quoted `- lite: "..."`-style bullets
+  // must survive in every mode. Only the quoted `- hindsight: "..."`-style bullets
   // are real per-mode examples. hooks/2cmd-instructions.js already guards
   // against this; the Hermes plugin filter had drifted and lost the same guard.
   const output = python(String.raw`
@@ -368,18 +368,18 @@ spec = importlib.util.spec_from_file_location('twocmd_hermes_plugin', '__init__.
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 body = (
-    "- Full: do not confuse this rule label with the mode name.\n"
-    "- Lite: same risk, this is a real rule bullet.\n"
-    '- lite: "real worked example"\n'
-    '- ultra: "real worked example"'
+    "- Reuse: do not confuse this rule label with the mode name.\n"
+    "- Hindsight: same risk, this is a real rule bullet.\n"
+    '- hindsight: "real worked example"\n'
+    '- pushback: "real worked example"'
 )
-print(json.dumps({'filtered': mod._filter_skill_body_for_mode(body, 'ultra')}))
+print(json.dumps({'filtered': mod._filter_skill_body_for_mode(body, 'pushback')}))
 `);
   const { filtered } = JSON.parse(output);
-  assert.ok(filtered.includes('Full: do not confuse'), 'an unquoted rule bullet must not be treated as a mode example');
-  assert.ok(filtered.includes('Lite: same risk'), 'an unquoted rule bullet must not be treated as a mode example');
-  assert.ok(!filtered.includes('- lite:'), 'the real quoted lite example must still be filtered out in ultra mode');
-  assert.ok(filtered.includes('ultra: "real worked example"'));
+  assert.ok(filtered.includes('Reuse: do not confuse'), 'an unquoted rule bullet must not be treated as a mode example');
+  assert.ok(filtered.includes('Hindsight: same risk'), 'an unquoted rule bullet must not be treated as a mode example');
+  assert.ok(!filtered.includes('- hindsight:'), 'the real quoted hindsight example must still be filtered out in pushback mode');
+  assert.ok(filtered.includes('pushback: "real worked example"'));
 });
 
 test('Hermes mode filter stays in lockstep with the JS filter on the real skill body', () => {
@@ -388,7 +388,7 @@ test('Hermes mode filter stays in lockstep with the JS filter on the real skill 
   // on skills/2cmd/SKILL.md instead of trusting the two implementations to
   // stay in sync by hand.
   const body = fs.readFileSync(path.join(root, 'skills', '2cmd', 'SKILL.md'), 'utf8');
-  for (const mode of ['lite', 'full', 'ultra', 'scout']) {
+  for (const mode of ['hindsight', 'reuse', 'pushback', 'scout']) {
     const jsFiltered = filterSkillBodyForMode(body, mode);
     const pyFiltered = python(String.raw`
 import importlib.util, json

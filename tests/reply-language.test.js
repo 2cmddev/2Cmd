@@ -22,18 +22,18 @@ test("every tool's rules, skills and commands ask for the user's language", () =
     assert.ok(read(file).includes(REPLY), file);
     assert.doesNotMatch(read(file), /Very simple English|lazier alternative/, file);
   }
-  assert.ok(getFallbackInstructions('full').includes(REPLY));
+  assert.ok(getFallbackInstructions('reuse').includes(REPLY));
 });
 
-test('lite has the same rule in every tool, and Hermes sends only that rule', () => {
-  const expected = get2CmdInstructions('lite');
+test('hindsight has the same rule in every tool, and Hermes sends only that rule', () => {
+  const expected = get2CmdInstructions('hindsight');
   const rule = expected.split('\n').at(-1);
   for (const file of ['skills/2cmd/SKILL.md', '.openclaw/skills/2cmd/SKILL.md', 'commands/2cmd.toml', '.opencode/command/2cmd.md']) {
     assert.ok(read(file).includes(rule), file);
   }
   const script = 'import importlib.util,sys\n' +
     's=importlib.util.spec_from_file_location("twocmd_plugin",sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n' +
-    'sys.stdout.buffer.write(m.build_injected_context("lite").encode("utf-8"))';
+    'sys.stdout.buffer.write(m.build_injected_context("hindsight").encode("utf-8"))';
   const run = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', script, path.join(root, '__init__.py')], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   assert.equal(run.stdout, expected);

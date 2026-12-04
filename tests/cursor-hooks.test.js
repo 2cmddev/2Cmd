@@ -119,7 +119,7 @@ test('isCursor is off outside a Cursor hook process', () => {
 });
 
 test('sessionStart injects the default-level ruleset as additional_context and keeps state under ~/.cursor', () => {
-  const c = cursorEnv('start', { TWOCMD_DEFAULT_MODE: 'ultra' });
+  const c = cursorEnv('start', { TWOCMD_DEFAULT_MODE: 'pushback' });
   const input = JSON.stringify({
     hook_event_name: 'sessionStart', conversation_id: 'conv-1', session_id: 'conv-1',
     is_background_agent: false, composer_mode: 'agent', workspace_roots: [c.project],
@@ -127,11 +127,11 @@ test('sessionStart injects the default-level ruleset as additional_context and k
   });
   const output = parse(run('2cmd-activate.js', c.env, input));
   assert.deepEqual(Object.keys(output), ['additional_context']);
-  assert.match(output.additional_context, /^TWOCMD MODE ACTIVE — level: ultra/);
-  assert.match(output.additional_context, /Also question the request/, 'ultra row must survive the level filter');
-  assert.doesNotMatch(output.additional_context, /the way you would without this skill/, 'lite row must be filtered out');
+  assert.match(output.additional_context, /^TWOCMD MODE ACTIVE — level: pushback/);
+  assert.match(output.additional_context, /Also question the request/, 'pushback row must survive the level filter');
+  assert.doesNotMatch(output.additional_context, /the way you would without this skill/, 'hindsight row must be filtered out');
   assert.doesNotMatch(output.additional_context, /STATUSLINE SETUP NEEDED/, 'Cursor has no Claude statusline to nudge about');
-  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'ultra');
+  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'pushback');
   assert.equal(fs.existsSync(path.join(c.home, '.claude')), false, 'Cursor state must not land in ~/.claude');
 });
 
@@ -144,62 +144,62 @@ test('sessionStart in off mode emits nothing and writes no flag', () => {
 });
 
 test('Cursor running a Claude-format plugin (CLAUDE_PLUGIN_ROOT set) still gets Cursor JSON', () => {
-  const c = cursorEnv('plugin', { TWOCMD_DEFAULT_MODE: 'full' });
+  const c = cursorEnv('plugin', { TWOCMD_DEFAULT_MODE: 'reuse' });
   const pluginRoot = path.join(c.home, '.cursor', 'plugins', '2cmd');
   c.env.CLAUDE_PLUGIN_ROOT = pluginRoot;
   c.env.CURSOR_PLUGIN_ROOT = pluginRoot;
   const output = parse(run('2cmd-activate.js', c.env));
-  assert.match(output.additional_context, /^TWOCMD MODE ACTIVE — level: full/);
-  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'full');
+  assert.match(output.additional_context, /^TWOCMD MODE ACTIVE — level: reuse/);
+  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'reuse');
 });
 
 test('beforeSubmitPrompt tracks /2cmd commands and delivers the new level ruleset', () => {
-  const c = cursorEnv('switch', { TWOCMD_DEFAULT_MODE: 'full' });
-  writeFlag(c, 'full');
+  const c = cursorEnv('switch', { TWOCMD_DEFAULT_MODE: 'reuse' });
+  writeFlag(c, 'reuse');
 
   const sw = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({
     hook_event_name: 'beforeSubmitPrompt', conversation_id: 'conv-1',
-    prompt: '/2cmd lite', attachments: [],
+    prompt: '/2cmd hindsight', attachments: [],
   })));
   assert.equal(sw.continue, true, 'must never block the prompt');
   assert.equal(sw.user_message, undefined, 'Cursor shows user_message only for blocked prompts');
-  assert.match(sw.additional_context, /^TWOCMD MODE CHANGED — level: lite/);
+  assert.match(sw.additional_context, /^TWOCMD MODE CHANGED — level: hindsight/);
   assert.match(sw.additional_context, /the way you would without this skill/, 'Cursor has no /2cmd command, so the level ruleset rides along');
   assert.doesNotMatch(sw.additional_context, /Also question the request/);
-  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'lite');
+  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'hindsight');
 
   // Bare /2cmd reports the live level without resetting it.
   const report = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt: '/2cmd' })));
-  assert.deepEqual(report, { continue: true, additional_context: 'TWOCMD MODE ACTIVE — level: lite' });
-  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'lite');
+  assert.deepEqual(report, { continue: true, additional_context: 'TWOCMD MODE ACTIVE — level: hindsight' });
+  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'hindsight');
 
   // /2cmd default persists the default without touching the session level.
-  const def = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt: '/2cmd default ultra' })));
+  const def = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt: '/2cmd default pushback' })));
   assert.equal(def.continue, true);
-  assert.match(def.additional_context, /TWOCMD DEFAULT SET — new sessions start in ultra/);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(c.home, '.config', '2cmd', 'config.json'), 'utf8')).defaultMode, 'ultra');
-  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'lite');
+  assert.match(def.additional_context, /TWOCMD DEFAULT SET — new sessions start in pushback/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(c.home, '.config', '2cmd', 'config.json'), 'utf8')).defaultMode, 'pushback');
+  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'hindsight');
 
   // /2cmd off and the plain-language deactivations clear the flag and tell the model.
   const off = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt: '/2cmd off' })));
   assert.deepEqual(off, { continue: true, additional_context: 'TWOCMD MODE OFF' });
   assert.equal(fs.existsSync(c.flag), false);
 
-  writeFlag(c, 'full');
+  writeFlag(c, 'reuse');
   const stop = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt: 'Stop 2cmd.' })));
   assert.equal(stop.additional_context, 'TWOCMD MODE OFF');
   assert.equal(fs.existsSync(c.flag), false);
 
   // Ordinary prompts produce no output at all: Cursor treats empty stdout as "carry on".
-  writeFlag(c, 'full');
+  writeFlag(c, 'reuse');
   const plain = run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt: 'add a normal mode toggle next to dark mode' }));
   assert.equal(plain.status, 0, plain.stderr);
   assert.equal(plain.stdout, '');
-  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'full', 'incidental "normal mode" must not turn 2cmd off');
+  assert.equal(fs.readFileSync(c.flag, 'utf8'), 'reuse', 'incidental "normal mode" must not turn 2cmd off');
 });
 
 test('with the always-on rule in the workspace the hooks step back instead of duplicating the ruleset', () => {
-  const c = cursorEnv('rule', { TWOCMD_DEFAULT_MODE: 'full' });
+  const c = cursorEnv('rule', { TWOCMD_DEFAULT_MODE: 'reuse' });
   const rule = path.join(c.project, '.cursor', 'rules', '2cmd.mdc');
   fs.mkdirSync(path.dirname(rule), { recursive: true });
   fs.copyFileSync(path.join(root, '.cursor', 'rules', '2cmd.mdc'), rule);
@@ -210,7 +210,7 @@ test('with the always-on rule in the workspace the hooks step back instead of du
   assert.doesNotMatch(start.additional_context, /TWOCMD MODE ACTIVE/, 'no second copy of the ruleset');
   assert.equal(fs.existsSync(c.flag), false, 'no mode flag while the rule owns the ruleset');
 
-  for (const prompt of ['/2cmd ultra', '/2cmd off', 'normal mode', '/2cmd']) {
+  for (const prompt of ['/2cmd pushback', '/2cmd off', 'normal mode', '/2cmd']) {
     const out = parse(run('2cmd-mode-tracker.js', c.env, JSON.stringify({ prompt })));
     assert.equal(out.continue, true);
     assert.match(out.additional_context, /always-on Cursor rule/, `${prompt} must answer with the rule notice`);

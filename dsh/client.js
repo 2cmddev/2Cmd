@@ -31,7 +31,7 @@ window.__ModuleLoader__.load({ id: '2cmd-dsh', factory: require => {
 .pt-thumb::before{content:"";position:absolute;inset:0 0 0 -28.284px;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.5) 10px 20px)}
 .pt-thumb[data-live=true]::before{animation:pt-flow 1.6s linear infinite}
 .pt-chip .pt-thumb,.pt-hover{width:100%}.pt-hover{display:none}.pt-chip>span:not([class]),.pt-switch button>span:not([class]){position:relative}
-.pt-thumb[data-mode=lite]{background:#45a16b}.pt-thumb[data-mode=full]{background:#598ad9}.pt-thumb[data-mode=ultra]{background:#d97757}.pt-thumb[data-mode=scout]{background:#9a73d9}
+.pt-thumb[data-mode=hindsight]{background:#45a16b}.pt-thumb[data-mode=reuse]{background:#598ad9}.pt-thumb[data-mode=pushback]{background:#d97757}.pt-thumb[data-mode=scout]{background:#9a73d9}
 body[data-ds-dark-theme] .pt-switch{background:rgba(255,255,255,.06)}
 body[data-ds-dark-theme] .pt-thumb::before{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(0,0,0,.4) 10px 20px)}
 .pt-note{color:var(--dsw-alias-label-caption);font-size:12px}
@@ -167,8 +167,8 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     }
     return h('div', { ref: root, className: 'pt-switch', role: 'radiogroup', 'aria-label': '2Cmd', onKeyDown },
       box && h(Stripes, { mode, live, style: box, className: `pt-thumb${move ? ' pt-move' : ''}` }),
-      [['lite', t.tipLite], ['full', t.tipFull], ['ultra', t.tipUltra], ['scout', t.tipScout]].map(([id, tip]) => h(Button, {
-        key: id, tip, role: 'radio', 'aria-checked': mode === id, tabIndex: mode === id || (mode === 'off' && id === 'lite') ? 0 : -1, onClick: () => onPick(id),
+      [['hindsight', t.tipHindsight], ['reuse', t.tipReuse], ['pushback', t.tipPushback], ['scout', t.tipScout]].map(([id, tip]) => h(Button, {
+        key: id, tip, role: 'radio', 'aria-checked': mode === id, tabIndex: mode === id || (mode === 'off' && id === 'hindsight') ? 0 : -1, onClick: () => onPick(id),
       }, mode !== id && h(Stripes, { mode: id, live: true, className: 'pt-thumb pt-hover' }), h('span', null, t[id]))))
   }
 

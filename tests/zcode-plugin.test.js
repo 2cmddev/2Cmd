@@ -18,7 +18,7 @@ function setup() {
   const data = path.join(home, 'plugin-data');
   const project = path.join(home, 'project');
   fs.mkdirSync(project);
-  const env = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), TWOCMD_DEFAULT_MODE: 'full', TWOCMD_MAP: '0' };
+  const env = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), TWOCMD_DEFAULT_MODE: 'reuse', TWOCMD_MAP: '0' };
   for (const key of ['PLUGIN_DATA', 'COPILOT_PLUGIN_DATA', 'QODER_SESSION_ID', 'CODEBUDDY_PLUGIN_ROOT', 'CURSOR_VERSION', 'CLAUDE_CONFIG_DIR']) delete env[key];
   Object.assign(env, {
     CLAUDE_PLUGIN_ROOT: root, CLAUDE_PLUGIN_DATA: data, CLAUDE_PROJECT_DIR: project, CLAUDE_SESSION_ID: 's1',
@@ -47,12 +47,12 @@ test('start and switch modes, kept in the plugin data folder', () => {
   const { home, data, env } = setup();
   const base = { session_id: 's1', cwd: env.CLAUDE_PROJECT_DIR };
   let context = runHook('SessionStart', env, { ...base, hook_event_name: 'SessionStart', source: 'startup' });
-  assert.match(context, /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(context, /TWOCMD MODE ACTIVE — level: reuse/);
   assert.doesNotMatch(context, /STATUSLINE/);
-  assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'full');
+  assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'reuse');
   assert.equal(fs.existsSync(path.join(home, '.claude')), false, 'must not touch Claude Code mode');
 
-  for (const [prompt, mode] of [['/2cmd ultra', 'ultra'], ['/2cmd:2cmd scout', 'scout']]) {
+  for (const [prompt, mode] of [['/2cmd pushback', 'pushback'], ['/2cmd:2cmd scout', 'scout']]) {
     context = runHook('UserPromptSubmit', env, { ...base, hook_event_name: 'UserPromptSubmit', prompt });
     assert.match(context, new RegExp('TWOCMD MODE CHANGED — level: ' + mode));
     assert.match(context, /lazy senior developer/i, 'the new level brings its rules');
@@ -64,10 +64,10 @@ test('start and switch modes, kept in the plugin data folder', () => {
   const sessions = path.join(home, '.zcode', '2cmd');
   assert.equal(JSON.parse(fs.readFileSync(path.join(sessions, 'live', 's1.json'), 'utf8')).mode, 'scout');
   fs.mkdirSync(path.join(sessions, 'pending'), { recursive: true });
-  fs.writeFileSync(path.join(sessions, 'pending', 's1'), 'lite');
+  fs.writeFileSync(path.join(sessions, 'pending', 's1'), 'hindsight');
   context = runHook('UserPromptSubmit', env, { ...base, hook_event_name: 'UserPromptSubmit', prompt: 'fix the bug' });
-  assert.match(context, /TWOCMD MODE CHANGED — level: lite/);
+  assert.match(context, /TWOCMD MODE CHANGED — level: hindsight/);
   assert.equal(fs.existsSync(path.join(sessions, 'pending', 's1')), false, 'a choice applies once');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(sessions, 'live', 's1.json'), 'utf8')).mode, 'lite');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sessions, 'live', 's1.json'), 'utf8')).mode, 'hindsight');
   fs.rmSync(home, { recursive: true, force: true });
 });

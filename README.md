@@ -44,9 +44,9 @@
 
 | Mode | Command | What it does |
 |---|---|---|
-| **Hindsight** | `/2cmd lite` | Does the work, then suggests improvements |
-| **Reuse First** (default) | `/2cmd full` | Reuses what the project has; new code only when needed |
-| **Pushback** | `/2cmd ultra` | Questions needless work first, then builds |
+| **Hindsight** | `/2cmd hindsight` | Does the work, then suggests improvements |
+| **Reuse First** (default) | `/2cmd reuse` | Reuses what the project has; new code only when needed |
+| **Pushback** | `/2cmd pushback` | Questions needless work first, then builds |
 | **Scout** | `/2cmd scout` | Finds outside references for you to pick (needs web search) |
 
 `/2cmd off` turns it off · `/2cmd-review` reviews a change; add fix, commit or push to go on (the panel's Fix · Commit · Push buttons put these in the box) · `/2cmd-audit` reviews the whole project

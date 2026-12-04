@@ -86,7 +86,7 @@ for (const { label, env, statePath } of [
   },
 ]) {
   fs.mkdirSync(path.dirname(statePath), { recursive: true });
-  fs.writeFileSync(statePath, 'full');
+  fs.writeFileSync(statePath, 'reuse');
   const offResult = run('2cmd-activate.js', env);
   assert.equal(offResult.status, 0, offResult.stderr);
   assert.equal(offResult.stdout, '', `${label} SessionStart must stay silent when 2cmd is off`);
@@ -158,44 +158,44 @@ const codexEnv = {
   HOME: home,
   USERPROFILE: home,
   PLUGIN_DATA: pluginData,
-  TWOCMD_DEFAULT_MODE: 'ultra',
+  TWOCMD_DEFAULT_MODE: 'pushback',
 };
 const codexState = path.join(pluginData, '.2cmd-active');
 
 result = run('2cmd-activate.js', codexEnv);
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(codexState, 'utf8'), 'ultra');
+assert.equal(fs.readFileSync(codexState, 'utf8'), 'pushback');
 let output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, undefined, 'Codex must not emit systemMessage — Codex renders it as a yellow warning: line (#605)');
 assert.equal(output.additionalContext, undefined, 'Codex must not emit additionalContext at top level (#573)');
 assert.equal(output.hookSpecificOutput.hookEventName, 'SessionStart');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE ACTIVE — level: ultra/,
+  /TWOCMD MODE ACTIVE — level: pushback/,
 );
 
 result = run(
   '2cmd-mode-tracker.js',
   codexEnv,
-  JSON.stringify({ prompt: '@2cmd lite' }),
+  JSON.stringify({ prompt: '@2cmd hindsight' }),
 );
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
+assert.equal(fs.readFileSync(codexState, 'utf8'), 'hindsight');
 output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, undefined, 'Codex must not emit systemMessage (#605)');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /level: lite/,
+  /level: hindsight/,
   'mode still surfaces via the hook context line',
 );
 // The switch carries the new level's ruleset: the SessionStart one is filtered
-// to the start level, and `$2cmd lite` does not load the skill body.
-assert.ok(output.hookSpecificOutput.additionalContext.endsWith(get2CmdInstructions('lite')));
+// to the start level, and `$2cmd hindsight` does not load the skill body.
+assert.ok(output.hookSpecificOutput.additionalContext.endsWith(get2CmdInstructions('hindsight')));
 
 for (const [prompt, mode] of [
-  ['$2cmd full', 'full'],
-  ['@2cmd ultra', 'ultra'],
-  ['/2cmd:2cmd lite', 'lite'],
+  ['$2cmd reuse', 'reuse'],
+  ['@2cmd pushback', 'pushback'],
+  ['/2cmd:2cmd hindsight', 'hindsight'],
 ]) {
   result = run('2cmd-mode-tracker.js', codexEnv, JSON.stringify({ prompt }));
   assert.equal(result.status, 0, result.stderr);
@@ -205,20 +205,20 @@ for (const [prompt, mode] of [
   assert.ok(output.hookSpecificOutput.additionalContext.endsWith(get2CmdInstructions(mode)));
 }
 
-// Querying bare @2cmd should report the active level ('lite') without resetting it to default ('ultra')
+// Querying bare @2cmd should report the active level ('hindsight') without resetting it to default ('pushback')
 result = run(
   '2cmd-mode-tracker.js',
   codexEnv,
   JSON.stringify({ prompt: '@2cmd' }),
 );
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
+assert.equal(fs.readFileSync(codexState, 'utf8'), 'hindsight');
 output = JSON.parse(result.stdout);
 assert.equal(output.additionalContext, undefined, 'Codex must not emit additionalContext at top level (#573)');
 assert.equal(output.hookSpecificOutput.hookEventName, 'UserPromptSubmit');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE ACTIVE — level: lite/,
+  /TWOCMD MODE ACTIVE — level: hindsight/,
 );
 
 result = run(
@@ -237,9 +237,9 @@ assert.match(
 );
 
 // A request that merely mentions "normal mode" must not deactivate 2cmd.
-result = run('2cmd-mode-tracker.js', codexEnv, JSON.stringify({ prompt: '@2cmd lite' }));
+result = run('2cmd-mode-tracker.js', codexEnv, JSON.stringify({ prompt: '@2cmd hindsight' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
+assert.equal(fs.readFileSync(codexState, 'utf8'), 'hindsight');
 
 result = run(
   '2cmd-mode-tracker.js',
@@ -249,14 +249,14 @@ result = run(
 assert.equal(result.status, 0, result.stderr);
 assert.equal(
   fs.readFileSync(codexState, 'utf8'),
-  'lite',
+  'hindsight',
   'incidental "normal mode" in a request must not turn 2cmd off',
 );
 
 const claudeEnv = {
   HOME: home,
   USERPROFILE: home,
-  TWOCMD_DEFAULT_MODE: 'full',
+  TWOCMD_DEFAULT_MODE: 'reuse',
 };
 delete claudeEnv.PLUGIN_DATA;
 
@@ -264,7 +264,7 @@ result = run('2cmd-activate.js', claudeEnv);
 assert.equal(result.status, 0, result.stderr);
 assert.equal(
   fs.readFileSync(path.join(home, '.claude', '.2cmd-active'), 'utf8'),
-  'full',
+  'reuse',
 );
 
 // CLAUDE_CONFIG_DIR overrides ~/.claude for the flag file (issue #34).
@@ -275,12 +275,12 @@ result = run('2cmd-activate.js', {
   HOME: home2,
   USERPROFILE: home2,
   CLAUDE_CONFIG_DIR: customConfigDir,
-  TWOCMD_DEFAULT_MODE: 'lite',
+  TWOCMD_DEFAULT_MODE: 'hindsight',
 });
 assert.equal(result.status, 0, result.stderr);
 assert.equal(
   fs.readFileSync(path.join(customConfigDir, '.2cmd-active'), 'utf8'),
-  'lite',
+  'hindsight',
 );
 assert.equal(
   fs.existsSync(path.join(home2, '.claude', '.2cmd-active')),
@@ -304,7 +304,7 @@ const secondNudge = run('2cmd-activate.js', {
   HOME: home2,
   USERPROFILE: home2,
   CLAUDE_CONFIG_DIR: customConfigDir,
-  TWOCMD_DEFAULT_MODE: 'lite',
+  TWOCMD_DEFAULT_MODE: 'hindsight',
 });
 assert.equal(secondNudge.status, 0, secondNudge.stderr);
 assert.ok(
@@ -321,7 +321,7 @@ assert.ok(result.stdout.includes(JSON.stringify(copyPath).slice(1, -1)), 'nudge 
 assert.ok(!result.stdout.includes(path.join(root, 'hooks')), 'nudge must not point into the versioned plugin dir (#1032)');
 // Later sessions refresh the copy, so script fixes ship with plugin updates.
 fs.writeFileSync(copyPath, 'old');
-run('2cmd-activate.js', { HOME: home2, USERPROFILE: home2, CLAUDE_CONFIG_DIR: customConfigDir, TWOCMD_DEFAULT_MODE: 'lite' });
+run('2cmd-activate.js', { HOME: home2, USERPROFILE: home2, CLAUDE_CONFIG_DIR: customConfigDir, TWOCMD_DEFAULT_MODE: 'hindsight' });
 assert.notEqual(fs.readFileSync(copyPath, 'utf8'), 'old', 'activate must refresh the statusline copy (#1032)');
 
 // A statusLine set up before #1032 can point at a plugin version that no
@@ -330,7 +330,7 @@ const staleScript = path.join(temp, 'cache', '2cmd', '4.0.0', 'hooks', '2cmd-sta
 fs.writeFileSync(path.join(customConfigDir, 'settings.json'), JSON.stringify({
   statusLine: { type: 'command', command: 'bash ~/caveman-statusline.sh && bash "' + staleScript + '"' },
 }));
-const staleEnv = { HOME: home2, USERPROFILE: home2, CLAUDE_CONFIG_DIR: customConfigDir, TWOCMD_DEFAULT_MODE: 'lite' };
+const staleEnv = { HOME: home2, USERPROFILE: home2, CLAUDE_CONFIG_DIR: customConfigDir, TWOCMD_DEFAULT_MODE: 'hindsight' };
 const staleNudge = run('2cmd-activate.js', staleEnv);
 assert.equal(staleNudge.status, 0, staleNudge.stderr);
 assert.ok(staleNudge.stdout.includes('STATUSLINE BROKEN'), 'a statusLine pointing at a deleted script must be flagged (#1032)');
@@ -383,17 +383,17 @@ result = run('2cmd-activate.js', {
   USERPROFILE: home,
   COPILOT_PLUGIN_DATA: copilotData,
   PLUGIN_DATA: codexData,
-  TWOCMD_DEFAULT_MODE: 'full',
+  TWOCMD_DEFAULT_MODE: 'reuse',
 });
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(path.join(copilotData, '.2cmd-active'), 'utf8'), 'full');
+assert.equal(fs.readFileSync(path.join(copilotData, '.2cmd-active'), 'utf8'), 'reuse');
 assert.equal(
   fs.existsSync(path.join(codexData, '.2cmd-active')),
   false,
   'copilot hooks must not write mode state to codex PLUGIN_DATA',
 );
 output = JSON.parse(result.stdout);
-assert.match(output.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+assert.match(output.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
 
 // VS Code Copilot never sets COPILOT_PLUGIN_DATA — it only injects
 // CLAUDE_PLUGIN_ROOT pointed at an agent-plugins/.../.vscode install path
@@ -409,7 +409,7 @@ result = run('2cmd-activate.js', {
   HOME: vscodeHome,
   USERPROFILE: vscodeHome,
   CLAUDE_PLUGIN_ROOT: vscodePluginRoot,
-  TWOCMD_DEFAULT_MODE: 'full',
+  TWOCMD_DEFAULT_MODE: 'reuse',
 });
 assert.equal(result.status, 0, result.stderr);
 assert.ok(
@@ -421,7 +421,7 @@ assert.ok(
 // undefined path.
 assert.equal(
   fs.readFileSync(path.join(vscodeHome, '.claude', '.2cmd-active'), 'utf8'),
-  'full',
+  'reuse',
   'VS Code Copilot must persist mode state under getClaudeDir(), not a path built from the unset COPILOT_PLUGIN_DATA',
 );
 
@@ -433,10 +433,10 @@ result = run(
     COPILOT_PLUGIN_DATA: copilotData,
     PLUGIN_DATA: codexData,
   },
-  JSON.stringify({ prompt: '/2cmd ultra' }),
+  JSON.stringify({ prompt: '/2cmd pushback' }),
 );
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(path.join(copilotData, '.2cmd-active'), 'utf8'), 'ultra');
+assert.equal(fs.readFileSync(path.join(copilotData, '.2cmd-active'), 'utf8'), 'pushback');
 assert.equal(
   fs.existsSync(path.join(codexData, '.2cmd-active')),
   false,
@@ -453,14 +453,14 @@ const subFlag = path.join(subHome, '.claude', '.2cmd-active');
 fs.mkdirSync(path.dirname(subFlag), { recursive: true });
 const subEnv = { HOME: subHome, USERPROFILE: subHome };
 
-fs.writeFileSync(subFlag, 'full');
+fs.writeFileSync(subFlag, 'reuse');
 result = run('2cmd-subagent.js', subEnv);
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
 assert.equal(output.hookSpecificOutput.hookEventName, 'SubagentStart');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE ACTIVE — level: full/,
+  /TWOCMD MODE ACTIVE — level: reuse/,
 );
 
 // No flag → 2cmd off → inject nothing (empty stdout, no failure).
@@ -473,14 +473,14 @@ assert.equal(result.stdout, '', 'SubagentStart must stay silent when 2cmd is off
 // too — assert the codex branch emits hookSpecificOutput and no systemMessage (#605).
 const subCodex = path.join(temp, 'sub-codex');
 fs.mkdirSync(subCodex, { recursive: true });
-fs.writeFileSync(path.join(subCodex, '.2cmd-active'), 'full');
+fs.writeFileSync(path.join(subCodex, '.2cmd-active'), 'reuse');
 result = run('2cmd-subagent.js', { HOME: subHome, USERPROFILE: subHome, PLUGIN_DATA: subCodex });
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, undefined, 'Codex must not emit systemMessage (#605)');
 assert.equal(output.additionalContext, undefined, 'Codex must not emit additionalContext at top level (#573)');
 assert.equal(output.hookSpecificOutput.hookEventName, 'SubagentStart');
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
 
 // SubagentStart scoping (issue #506): TWOCMD_SUBAGENT_MATCHER limits the
 // injection to agent types whose name matches the regex. Unset keeps the
@@ -489,7 +489,7 @@ assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE �
 const scopeHome = path.join(temp, 'scope-home');
 const scopeFlag = path.join(scopeHome, '.claude', '.2cmd-active');
 fs.mkdirSync(path.dirname(scopeFlag), { recursive: true });
-fs.writeFileSync(scopeFlag, 'full');
+fs.writeFileSync(scopeFlag, 'reuse');
 const scopeEnv = { HOME: scopeHome, USERPROFILE: scopeHome };
 
 // Matching agent_type → inject; the match is case-insensitive.
@@ -501,7 +501,7 @@ result = run(
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
 assert.equal(output.hookSpecificOutput.hookEventName, 'SubagentStart');
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
 
 // agent_type the matcher rejects → stay silent.
 result = run(
@@ -530,7 +530,7 @@ result = run(
 );
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
 
 // Invalid regex → must not crash; fall back to injecting everywhere.
 result = run(
@@ -551,7 +551,7 @@ result = run(
 );
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
 
 // The default (no matcher) path must not depend on stdin: even with stdin
 // closed empty it injects synchronously, preserving the #252 behavior on
@@ -559,7 +559,7 @@ assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE �
 result = run('2cmd-subagent.js', scopeEnv, '');
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
 
 // Qoder: no SessionStart event, so UserPromptSubmit does double duty —
 // it activates the default mode on first prompt (writes flag), then injects
@@ -573,7 +573,7 @@ const qoderEnv = {
   HOME: qoderHome,
   USERPROFILE: qoderHome,
   QODER_SESSION_ID: 'test-session-123',
-  TWOCMD_DEFAULT_MODE: 'full',
+  TWOCMD_DEFAULT_MODE: 'reuse',
 };
 
 // First prompt: no flag file yet → mode-tracker initializes from default,
@@ -584,12 +584,12 @@ result = run(
   JSON.stringify({ prompt: 'write a function' }),
 );
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(qoderState, 'utf8'), 'full');
+assert.equal(fs.readFileSync(qoderState, 'utf8'), 'reuse');
 output = JSON.parse(result.stdout);
 assert.equal(output.hookSpecificOutput.hookEventName, 'UserPromptSubmit');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE ACTIVE — level: full/,
+  /TWOCMD MODE ACTIVE — level: reuse/,
 );
 
 // Qoder's QODER_CONFIG_DIR relocates its user state. Mode switches and
@@ -597,13 +597,13 @@ assert.match(
 const qoderCustomDir = path.join(temp, 'qoder-custom-config');
 const qoderCustomEnv = { ...qoderEnv, QODER_CONFIG_DIR: qoderCustomDir };
 const qoderCustomState = path.join(qoderCustomDir, '.2cmd-active');
-result = run('2cmd-mode-tracker.js', qoderCustomEnv, JSON.stringify({ prompt: '/2cmd ultra' }));
+result = run('2cmd-mode-tracker.js', qoderCustomEnv, JSON.stringify({ prompt: '/2cmd pushback' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(qoderCustomState, 'utf8'), 'ultra');
-assert.equal(fs.readFileSync(qoderState, 'utf8'), 'full', 'custom Qoder mode must not change ~/.qoder');
+assert.equal(fs.readFileSync(qoderCustomState, 'utf8'), 'pushback');
+assert.equal(fs.readFileSync(qoderState, 'utf8'), 'reuse', 'custom Qoder mode must not change ~/.qoder');
 result = run('2cmd-subagent.js', qoderCustomEnv);
 assert.equal(result.status, 0, result.stderr);
-assert.match(JSON.parse(result.stdout).hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: ultra/);
+assert.match(JSON.parse(result.stdout).hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: pushback/);
 
 // Bare `/2cmd` on Qoder is report-only: there's no SessionStart, so the
 // double-duty block below emits the full ruleset as the report. A second
@@ -619,32 +619,32 @@ output = JSON.parse(result.stdout);
 assert.equal(output.hookSpecificOutput.hookEventName, 'UserPromptSubmit');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE ACTIVE — level: full/,
+  /TWOCMD MODE ACTIVE — level: reuse/,
 );
 
-// /2cmd ultra: mode tracker updates flag and injects ultra ruleset.
+// /2cmd pushback: mode tracker updates flag and injects pushback ruleset.
 result = run(
   '2cmd-mode-tracker.js',
   qoderEnv,
-  JSON.stringify({ prompt: '/2cmd ultra' }),
+  JSON.stringify({ prompt: '/2cmd pushback' }),
 );
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(qoderState, 'utf8'), 'ultra');
+assert.equal(fs.readFileSync(qoderState, 'utf8'), 'pushback');
 output = JSON.parse(result.stdout);
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE CHANGED — level: ultra/,
+  /TWOCMD MODE CHANGED — level: pushback/,
 );
 
-// `/2cmd default lite` on Qoder: the turn still gets the live ruleset, with
-// the confirmation folded into the same JSON, and the live level stays ultra.
+// `/2cmd default hindsight` on Qoder: the turn still gets the live ruleset, with
+// the confirmation folded into the same JSON, and the live level stays pushback.
 const qoderDefaultEnv = { ...qoderEnv, XDG_CONFIG_HOME: path.join(qoderHome, '.config') };
-result = run('2cmd-mode-tracker.js', qoderDefaultEnv, JSON.stringify({ prompt: '/2cmd default lite' }));
+result = run('2cmd-mode-tracker.js', qoderDefaultEnv, JSON.stringify({ prompt: '/2cmd default hindsight' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(qoderState, 'utf8'), 'ultra');
+assert.equal(fs.readFileSync(qoderState, 'utf8'), 'pushback');
 output = JSON.parse(result.stdout);
-assert.match(output.hookSpecificOutput.additionalContext, /^TWOCMD DEFAULT SET — new sessions start in lite\./);
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: ultra/);
+assert.match(output.hookSpecificOutput.additionalContext, /^TWOCMD DEFAULT SET — new sessions start in hindsight\./);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: pushback/);
 
 // "stop 2cmd": deactivates and persists off so a later prompt does
 // not mistake the missing flag for first-run initialization.
@@ -668,23 +668,23 @@ assert.equal(result.stdout, '', 'Qoder must stay off on later prompts');
 assert.equal(fs.readFileSync(qoderState, 'utf8'), 'off');
 
 // While off, `/2cmd default` only confirms; it must not switch 2cmd on.
-result = run('2cmd-mode-tracker.js', qoderDefaultEnv, JSON.stringify({ prompt: '/2cmd default full' }));
+result = run('2cmd-mode-tracker.js', qoderDefaultEnv, JSON.stringify({ prompt: '/2cmd default reuse' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(JSON.parse(result.stdout).hookSpecificOutput.additionalContext, 'TWOCMD DEFAULT SET — new sessions start in full.');
+assert.equal(JSON.parse(result.stdout).hookSpecificOutput.additionalContext, 'TWOCMD DEFAULT SET — new sessions start in reuse.');
 assert.equal(fs.readFileSync(qoderState, 'utf8'), 'off');
 
 // Subagent injection via PreToolUse (task|Task matcher): when 2cmd is
 // active, the subagent hook injects the ruleset. Qoder shares the same
 // 2cmd-subagent.js script; the isQoder branch outputs hookSpecificOutput
 // JSON instead of raw stdout.
-fs.writeFileSync(qoderState, 'full');
+fs.writeFileSync(qoderState, 'reuse');
 result = run('2cmd-subagent.js', qoderEnv);
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
 assert.equal(output.hookSpecificOutput.hookEventName, 'SubagentStart');
 assert.match(
   output.hookSpecificOutput.additionalContext,
-  /TWOCMD MODE ACTIVE — level: full/,
+  /TWOCMD MODE ACTIVE — level: reuse/,
 );
 
 // CodeBuddy (#854): installs the Claude-format plugin as-is and runs its hooks
@@ -699,49 +699,49 @@ const codebuddyEnv = {
   USERPROFILE: codebuddyHome,
   CODEBUDDY_PLUGIN_ROOT: root,
   CLAUDE_PLUGIN_ROOT: root,
-  TWOCMD_DEFAULT_MODE: 'lite',
+  TWOCMD_DEFAULT_MODE: 'hindsight',
 };
 
 result = run('2cmd-activate.js', codebuddyEnv);
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(codebuddyState, 'utf8'), 'lite');
+assert.equal(fs.readFileSync(codebuddyState, 'utf8'), 'hindsight');
 assert.equal(fs.existsSync(path.join(codebuddyHome, '.claude', '.2cmd-active')), false,
   'CodeBuddy must not write the Claude Code mode flag');
 output = JSON.parse(result.stdout);
 assert.equal(output.hookSpecificOutput.hookEventName, 'SessionStart');
-assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: lite/);
+assert.match(output.hookSpecificOutput.additionalContext, /TWOCMD MODE ACTIVE — level: hindsight/);
 assert.doesNotMatch(output.hookSpecificOutput.additionalContext, /STATUSLINE SETUP NEEDED/);
 
 // Plugin skills are namespaced in CodeBuddy, so the switch arrives as /2cmd:2cmd.
 result = run(
   '2cmd-mode-tracker.js',
   codebuddyEnv,
-  JSON.stringify({ prompt: '/2cmd:2cmd ultra' }),
+  JSON.stringify({ prompt: '/2cmd:2cmd pushback' }),
 );
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(codebuddyState, 'utf8'), 'ultra');
+assert.equal(fs.readFileSync(codebuddyState, 'utf8'), 'pushback');
 output = JSON.parse(result.stdout);
-assert.equal(output.hookSpecificOutput.additionalContext, 'TWOCMD MODE CHANGED — level: ultra');
+assert.equal(output.hookSpecificOutput.additionalContext, 'TWOCMD MODE CHANGED — level: pushback');
 
 // CODEBUDDY_CONFIG_DIR moves CodeBuddy's home, and the flag moves with it.
 const codebuddyConfigDir = path.join(temp, 'codebuddy-config');
 result = run('2cmd-activate.js', { ...codebuddyEnv, CODEBUDDY_CONFIG_DIR: codebuddyConfigDir });
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(path.join(codebuddyConfigDir, '.2cmd-active'), 'utf8'), 'lite');
+assert.equal(fs.readFileSync(path.join(codebuddyConfigDir, '.2cmd-active'), 'utf8'), 'hindsight');
 
 // writeDefaultMode must merge into existing config, not overwrite it (#490).
 const mergeHome = path.join(temp, 'merge-home');
 const mergeConfigDir = path.join(mergeHome, '.config', '2cmd');
 fs.mkdirSync(mergeConfigDir, { recursive: true });
 const mergeConfigPath = path.join(mergeConfigDir, 'config.json');
-fs.writeFileSync(mergeConfigPath, JSON.stringify({ defaultMode: 'full', customSetting: 42 }, null, 2));
+fs.writeFileSync(mergeConfigPath, JSON.stringify({ defaultMode: 'reuse', customSetting: 42 }, null, 2));
 
 const prevXdg = process.env.XDG_CONFIG_HOME;
 process.env.XDG_CONFIG_HOME = path.join(mergeHome, '.config');
 try {
-  writeDefaultMode('ultra');
+  writeDefaultMode('pushback');
   const merged = JSON.parse(fs.readFileSync(mergeConfigPath, 'utf8'));
-  assert.equal(merged.defaultMode, 'ultra', 'writeDefaultMode must update defaultMode');
+  assert.equal(merged.defaultMode, 'pushback', 'writeDefaultMode must update defaultMode');
   assert.equal(merged.customSetting, 42, 'writeDefaultMode must preserve existing config fields');
 } finally {
   if (prevXdg === undefined) delete process.env.XDG_CONFIG_HOME;
@@ -755,23 +755,23 @@ const defEnv = { HOME: defHome, USERPROFILE: defHome, XDG_CONFIG_HOME: path.join
 const defConfig = path.join(defHome, '.config', '2cmd', 'config.json');
 const defFlag = path.join(defHome, '.claude', '.2cmd-active');
 
-result = run('2cmd-mode-tracker.js', defEnv, JSON.stringify({ prompt: '/2cmd default lite' }));
+result = run('2cmd-mode-tracker.js', defEnv, JSON.stringify({ prompt: '/2cmd default hindsight' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(JSON.parse(fs.readFileSync(defConfig, 'utf8')).defaultMode, 'lite', '/2cmd default must persist the default');
+assert.equal(JSON.parse(fs.readFileSync(defConfig, 'utf8')).defaultMode, 'hindsight', '/2cmd default must persist the default');
 assert.equal(fs.existsSync(defFlag), false, '/2cmd default must not change the session mode');
 
 // A plain switch is transient: sets the session flag, leaves the default alone.
-result = run('2cmd-mode-tracker.js', defEnv, JSON.stringify({ prompt: '/2cmd ultra' }));
+result = run('2cmd-mode-tracker.js', defEnv, JSON.stringify({ prompt: '/2cmd pushback' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(fs.readFileSync(defFlag, 'utf8'), 'ultra', 'plain switch must set the session mode');
-assert.equal(JSON.parse(fs.readFileSync(defConfig, 'utf8')).defaultMode, 'lite', 'plain switch must not persist the default');
+assert.equal(fs.readFileSync(defFlag, 'utf8'), 'pushback', 'plain switch must set the session mode');
+assert.equal(JSON.parse(fs.readFileSync(defConfig, 'utf8')).defaultMode, 'hindsight', 'plain switch must not persist the default');
 
 // An unsupported mode is a no-op: it must not reset the active session mode
 // to the configured default.
 result = run('2cmd-mode-tracker.js', defEnv, JSON.stringify({ prompt: '/2cmd ulta' }));
 assert.equal(result.status, 0, result.stderr);
 assert.equal(result.stdout, '');
-assert.equal(fs.readFileSync(defFlag, 'utf8'), 'ultra', 'invalid mode must preserve the active session mode');
+assert.equal(fs.readFileSync(defFlag, 'utf8'), 'pushback', 'invalid mode must preserve the active session mode');
 
 // `/2cmd band` hides and shows the Claude Code band (hooks/band); the level stays.
 const bandFlag = path.join(defHome, '.claude', '.2cmd-band');
@@ -780,7 +780,7 @@ result = band('');
 assert.equal(result.status, 0, result.stderr);
 assert.match(result.stdout, /TWOCMD BAND OFF/);
 assert.equal(fs.readFileSync(bandFlag, 'utf8'), 'off', '/2cmd band must hide a shown band');
-assert.equal(fs.readFileSync(defFlag, 'utf8'), 'ultra', '/2cmd band must not change the level');
+assert.equal(fs.readFileSync(defFlag, 'utf8'), 'pushback', '/2cmd band must not change the level');
 band('off');
 assert.equal(fs.readFileSync(bandFlag, 'utf8'), 'off', '/2cmd band off must keep a hidden band hidden');
 result = band('');
@@ -797,12 +797,12 @@ result = band('import');
 assert.equal(result.status, 0, result.stderr);
 assert.match(result.stdout, /TWOCMD BAND IMPORT/);
 assert.equal(fs.existsSync(bandFlag), false, '/2cmd band import must not hide the band');
-assert.equal(fs.readFileSync(defFlag, 'utf8'), 'ultra', '/2cmd band import must not change the level');
+assert.equal(fs.readFileSync(defFlag, 'utf8'), 'pushback', '/2cmd band import must not change the level');
 
 // review is not a valid default (#377) — the command is ignored, config unchanged.
 result = run('2cmd-mode-tracker.js', defEnv, JSON.stringify({ prompt: '/2cmd default review' }));
 assert.equal(result.status, 0, result.stderr);
-assert.equal(JSON.parse(fs.readFileSync(defConfig, 'utf8')).defaultMode, 'lite', 'review must not be accepted as a default');
+assert.equal(JSON.parse(fs.readFileSync(defConfig, 'utf8')).defaultMode, 'hindsight', 'review must not be accepted as a default');
 
 // review must be refused as a default by the config functions too, not only the
 // mode-tracker command path (#377): writing it is a no-op, and a stray
@@ -811,14 +811,14 @@ const revHome = path.join(temp, 'review-default-home');
 const revConfigDir = path.join(revHome, '.config', '2cmd');
 fs.mkdirSync(revConfigDir, { recursive: true });
 const revConfigPath = path.join(revConfigDir, 'config.json');
-fs.writeFileSync(revConfigPath, JSON.stringify({ defaultMode: 'lite' }, null, 2));
+fs.writeFileSync(revConfigPath, JSON.stringify({ defaultMode: 'hindsight' }, null, 2));
 
 const prevXdgRev = process.env.XDG_CONFIG_HOME;
 const prevEnvModeRev = process.env.TWOCMD_DEFAULT_MODE;
 process.env.XDG_CONFIG_HOME = path.join(revHome, '.config');
 try {
   assert.equal(writeDefaultMode('review'), null, 'writeDefaultMode must refuse review as a default (#377)');
-  assert.equal(JSON.parse(fs.readFileSync(revConfigPath, 'utf8')).defaultMode, 'lite', 'a refused review write must leave the config unchanged');
+  assert.equal(JSON.parse(fs.readFileSync(revConfigPath, 'utf8')).defaultMode, 'hindsight', 'a refused review write must leave the config unchanged');
 
   delete process.env.TWOCMD_DEFAULT_MODE;
   fs.rmSync(revConfigPath);
@@ -880,12 +880,12 @@ const latchFlag = path.join(latchHome, '.claude', '.2cmd-active');
 fs.mkdirSync(path.dirname(latchFlag), { recursive: true });
 const latchEnv = { HOME: latchHome, USERPROFILE: latchHome };
 
-fs.writeFileSync(latchFlag, 'full');
+fs.writeFileSync(latchFlag, 'reuse');
 result = run('2cmd-mode-tracker.js', latchEnv, JSON.stringify({ prompt: '/2cmd-review' }));
 assert.equal(result.status, 0, result.stderr);
 assert.equal(
   fs.readFileSync(latchFlag, 'utf8'),
-  'full',
+  'reuse',
   '/2cmd-review must leave an active level untouched (#736)',
 );
 
@@ -897,7 +897,7 @@ result = run(
 assert.equal(result.status, 0, result.stderr);
 assert.equal(
   fs.readFileSync(latchFlag, 'utf8'),
-  'full',
+  'reuse',
   'namespaced /2cmd:2cmd-review must not latch review either (#736)',
 );
 
@@ -925,17 +925,17 @@ assert.equal(
 
   run('2cmd-activate.js', repoA);
   run('2cmd-activate.js', { ...repoB, TWOCMD_DEFAULT_MODE: 'off' });
-  assert.equal(subagentLevel(repoA), 'full', 'an off session in repo B must not clear repo A');
+  assert.equal(subagentLevel(repoA), 'reuse', 'an off session in repo B must not clear repo A');
   assert.equal(subagentLevel(repoB), null, 'repo B is off');
 
-  run('2cmd-mode-tracker.js', repoA, JSON.stringify({ prompt: '/2cmd ultra' }));
-  run('2cmd-mode-tracker.js', repoB, JSON.stringify({ prompt: '/2cmd lite' }));
-  assert.equal(subagentLevel(repoA), 'ultra');
-  assert.equal(subagentLevel(repoB), 'lite');
+  run('2cmd-mode-tracker.js', repoA, JSON.stringify({ prompt: '/2cmd pushback' }));
+  run('2cmd-mode-tracker.js', repoB, JSON.stringify({ prompt: '/2cmd hindsight' }));
+  assert.equal(subagentLevel(repoA), 'pushback');
+  assert.equal(subagentLevel(repoB), 'hindsight');
 
   run('2cmd-mode-tracker.js', repoB, JSON.stringify({ prompt: '/2cmd off' }));
   assert.equal(subagentLevel(repoB), null, '/2cmd off works in repo B');
-  assert.equal(subagentLevel(repoA), 'ultra', '/2cmd off in repo B leaves repo A alone');
+  assert.equal(subagentLevel(repoA), 'pushback', '/2cmd off in repo B leaves repo A alone');
 
   // Paths with a directory separator and an underscore must not share a mode.
   const nested = path.join(temp, 'project', 'nested');
@@ -944,16 +944,16 @@ assert.equal(
   fs.mkdirSync(sibling, { recursive: true });
   const nestedEnv = { HOME: projHome, USERPROFILE: projHome, CLAUDE_PROJECT_DIR: nested };
   const siblingEnv = { HOME: projHome, USERPROFILE: projHome, CLAUDE_PROJECT_DIR: sibling };
-  run('2cmd-activate.js', { ...nestedEnv, TWOCMD_DEFAULT_MODE: 'ultra' });
+  run('2cmd-activate.js', { ...nestedEnv, TWOCMD_DEFAULT_MODE: 'pushback' });
   if (process.platform === 'win32') {
-    assert.equal(subagentLevel({ ...nestedEnv, CLAUDE_PROJECT_DIR: nested.replace(/\\/g, '/') }), 'ultra',
+    assert.equal(subagentLevel({ ...nestedEnv, CLAUDE_PROJECT_DIR: nested.replace(/\\/g, '/') }), 'pushback',
       'alternate path separators still identify the same project');
   }
   run('2cmd-activate.js', { ...siblingEnv, TWOCMD_DEFAULT_MODE: 'off' });
-  assert.equal(subagentLevel(nestedEnv), 'ultra', 'an off sibling must not clear the nested project');
-  run('2cmd-mode-tracker.js', siblingEnv, JSON.stringify({ prompt: '/2cmd lite' }));
-  assert.equal(subagentLevel(nestedEnv), 'ultra', 'a sibling mode switch must not change the nested project');
-  assert.equal(subagentLevel(siblingEnv), 'lite');
+  assert.equal(subagentLevel(nestedEnv), 'pushback', 'an off sibling must not clear the nested project');
+  run('2cmd-mode-tracker.js', siblingEnv, JSON.stringify({ prompt: '/2cmd hindsight' }));
+  assert.equal(subagentLevel(nestedEnv), 'pushback', 'a sibling mode switch must not change the nested project');
+  assert.equal(subagentLevel(siblingEnv), 'hindsight');
 }
 
 // #639: bare /2cmd switches 2cmd on when it is off, and only reports
@@ -965,17 +965,17 @@ assert.equal(
   const bareEnv = { HOME: bareHome, USERPROFILE: bareHome };
   const bare = (env) => run('2cmd-mode-tracker.js', env, JSON.stringify({ prompt: '/2cmd' }));
 
-  fs.writeFileSync(bareFlag, 'ultra');
-  assert.match(bare(bareEnv).stdout, /TWOCMD MODE ACTIVE — level: ultra/);
-  assert.equal(fs.readFileSync(bareFlag, 'utf8'), 'ultra', 'checking the level must not reset ultra');
+  fs.writeFileSync(bareFlag, 'pushback');
+  assert.match(bare(bareEnv).stdout, /TWOCMD MODE ACTIVE — level: pushback/);
+  assert.equal(fs.readFileSync(bareFlag, 'utf8'), 'pushback', 'checking the level must not reset pushback');
 
   fs.unlinkSync(bareFlag);
-  assert.match(bare(bareEnv).stdout, /TWOCMD MODE CHANGED — level: full/);
-  assert.equal(fs.readFileSync(bareFlag, 'utf8'), 'full', 'bare /2cmd switches an off session on');
+  assert.match(bare(bareEnv).stdout, /TWOCMD MODE CHANGED — level: reuse/);
+  assert.equal(fs.readFileSync(bareFlag, 'utf8'), 'reuse', 'bare /2cmd switches an off session on');
 
   fs.unlinkSync(bareFlag);
   bare({ ...bareEnv, TWOCMD_DEFAULT_MODE: 'off' });
-  assert.equal(fs.readFileSync(bareFlag, 'utf8'), 'full', 'an off default still switches on at full');
+  assert.equal(fs.readFileSync(bareFlag, 'utf8'), 'reuse', 'an off default still switches on at reuse');
 }
 
 // Compaction re-runs SessionStart inside the same conversation: it must keep the
@@ -988,9 +988,9 @@ assert.equal(
   const compact = () => start('compact');
 
   start('startup');
-  run('2cmd-mode-tracker.js', compactEnv, JSON.stringify({ prompt: '/2cmd ultra' }));
-  assert.match(compact().stdout, /TWOCMD MODE ACTIVE — level: ultra/);
-  assert.equal(fs.readFileSync(compactFlag, 'utf8'), 'ultra', 'compaction must keep the live level');
+  run('2cmd-mode-tracker.js', compactEnv, JSON.stringify({ prompt: '/2cmd pushback' }));
+  assert.match(compact().stdout, /TWOCMD MODE ACTIVE — level: pushback/);
+  assert.equal(fs.readFileSync(compactFlag, 'utf8'), 'pushback', 'compaction must keep the live level');
 
   run('2cmd-mode-tracker.js', compactEnv, JSON.stringify({ prompt: 'stop 2cmd' }));
   assert.equal(compact().stdout, '', 'compaction must not switch a stopped session back on');
@@ -998,7 +998,7 @@ assert.equal(
 
   // Every other source still starts at the default level.
   for (const source of ['startup', 'resume', 'clear']) {
-    assert.match(start(source).stdout, /TWOCMD MODE ACTIVE — level: full/, `${source} must start at the default level`);
+    assert.match(start(source).stdout, /TWOCMD MODE ACTIVE — level: reuse/, `${source} must start at the default level`);
   }
 }
 

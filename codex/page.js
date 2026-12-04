@@ -2,7 +2,7 @@
   // Runs apart from the app's own scripts (Codex or ZCode). It finds the app's parts by their data-* attributes, and changes nothing it does not recognise.
   if (window !== window.top || location.protocol !== config.protocol || globalThis.twoCmdReply) return
 
-  const MODES = ['lite', 'full', 'ultra', 'scout']
+  const MODES = ['hindsight', 'reuse', 'pushback', 'scout']
   const KINDS = ['fix', 'commit', 'push', 'copy', 'review', 'audit', 'prompt', 'none']
   // An app can give 2Cmd's own icon (assets/icon.svg) instead of the one-colour line mark.
   const ICON = config.logo ? config.logo.trim().replace(/ width="\d+" height="\d+"/, ' width="20" height="20" aria-hidden="true"') : '<svg viewBox="17 15 106 106" width="20" height="20" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 52a21 21 0 0 1 42 0c0 11-6 19-14 26L26 104h40"/><path d="M90 46l24 24-24 24"/></svg>'
@@ -274,7 +274,7 @@
       const status = note || (state.mode ? (live ? '' : t.pending) : t.waiting)
       const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
       const tips = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }
-      const modeTips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
+      const modeTips = { hindsight: t.tipHindsight, reuse: t.tipReuse, pushback: t.tipPushback, scout: t.tipScout }
       const commands = state.buttons.map(item => item.text).filter(text => host.command.includes(text?.[0]))
       const use = item => (item.kind === 'copy'
         ? ask('copy', { id }).then(() => say(t.copied), () => say(t.settingsFailed))

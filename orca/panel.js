@@ -1,7 +1,7 @@
 'use strict'
 // The panel: picks an agent of the focused workspace and asks the worker to type 2Cmd commands into its terminal.
 ;(async () => {
-  const MODES = ['off', 'lite', 'full', 'ultra', 'scout']
+  const MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout']
   const ACTIONS = [['fix', 'reviewFix', 'tipFix'], ['commit', 'reviewCommit', 'tipCommit'], ['push', 'reviewPush', 'tipPush']]
   // How each agent names the plugin's commands (as in hooks/band/buttons.ts); any other agent takes the plain form.
   const COMMANDS = {

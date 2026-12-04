@@ -122,14 +122,14 @@ function finish() {
         }
         if (normalizeMode(arg)) mode = normalizeMode(arg);
         else if (arg === '') {
-          // Bare /2cmd switches 2cmd on: off → the default level (full if
+          // Bare /2cmd switches 2cmd on: off → the default level (reuse if
           // the default is off too); already on → keep the level, report it (#639).
           const live = readMode();
           if (live && live !== 'off') {
             isReportOnly = true;
             mode = live;
           } else {
-            mode = getDefaultMode() === 'off' ? 'full' : getDefaultMode();
+            mode = getDefaultMode() === 'off' ? 'reuse' : getDefaultMode();
           }
         }
       }

@@ -36,15 +36,15 @@ const EN = locale('en')
 
 describe('board', () => {
   const CSV = 'key,started,project,name,cost_usd,turns,agent_minutes,tokens_total,tokens_output,reuse_pct,reused,new,callers_open,tests,level\n' +
-    'a-1,2026-10-15 12:00,shop,"Fix ""cart"", totals\nand tax",3.10,6,26.0,1200000,85000,83,5,1,0,14 passed,full\n' +
-    'b-2,2026-10-14 09:30,shop,<script>alert(1)</script>,0.50,2,1.5,40000,900,,0,0,0,not run,lite\n'
+    'a-1,2026-10-15 12:00,shop,"Fix ""cart"", totals\nand tax",3.10,6,26.0,1200000,85000,83,5,1,0,14 passed,reuse\n' +
+    'b-2,2026-10-14 09:30,shop,<script>alert(1)</script>,0.50,2,1.5,40000,900,,0,0,0,not run,hindsight\n'
 
   test('reads quoted CSV fields with commas, quotes and line breaks', () => {
     const rows = parseCsv(CSV)
     expect(rows.length).toBe(3)
     expect(rows[1]?.[3]).toBe('Fix "cart", totals\nand tax')
     const tasks = tasksFrom(CSV)
-    expect(tasks[0]).toEqual({ started: '2026-10-15 12:00', project: 'shop', name: 'Fix "cart", totals\nand tax', cost: 3.1, turns: 6, agentMinutes: 26, tokens: 1_200_000, reuse: 83, tests: '14 passed', level: 'full', model: '' })
+    expect(tasks[0]).toEqual({ started: '2026-10-15 12:00', project: 'shop', name: 'Fix "cart", totals\nand tax', cost: 3.1, turns: 6, agentMinutes: 26, tokens: 1_200_000, reuse: 83, tests: '14 passed', level: 'reuse', model: '' })
     expect(tasks[1]?.reuse).toBeNull()
     expect(tasksFrom('not,a,ledger\n1,2,3')).toEqual([])
   })
@@ -87,13 +87,13 @@ describe('metrics', () => {
   })
 
   const BASE: Band = {
-    level: 'full', pending: '', lastLevel: 'full', model: 'claude-opus-5-5', cost: 31.9, spent: 3.1, turns: 6, turnCosts: [0.42], tokens: { input: 5000, output: 85_000, cacheRead: 1_100_000, cacheWrite: 10_000 }, cache: NO_CACHE,
+    level: 'reuse', pending: '', lastLevel: 'reuse', model: 'claude-opus-5-5', cost: 31.9, spent: 3.1, turns: 6, turnCosts: [0.42], tokens: { input: 5000, output: 85_000, cacheRead: 1_100_000, cacheWrite: 10_000 }, cache: NO_CACHE,
     busyMs: 1_560_000, name: 'Fix the cart | totals, again', project: 'shop', session: '4c69e3db-57a0', transcript: '', reused: ['to_cents'], created: [],
     removed: [], openCallers: [], tests: { state: 'pass', passed: 14 }, details: false,
   }
 
   test('a band that starts again mid-session goes on from its row instead of from zero', () => {
-    const csv = `${CSV_HEADER}\nother-1,2026-10-14 09:00,shop,Other,1.00,2,3.0,500,50,,0,0,0,not run,full\n4c69e3db-7,2026-10-15 01:10,shop,"Fix the cart, again",46.09,32,55.5,107900000,250000,,0,0,0,stale,full\n`
+    const csv = `${CSV_HEADER}\nother-1,2026-10-14 09:00,shop,Other,1.00,2,3.0,500,50,,0,0,0,not run,reuse\n4c69e3db-7,2026-10-15 01:10,shop,"Fix the cart, again",46.09,32,55.5,107900000,250000,,0,0,0,stale,reuse\n`
     const fresh: Band = { ...BASE, name: '', busyMs: 0, tokens: NO_TOKENS }
     const b = resume(fresh, csv, '4c69e3db-7')
     expect(b.name).toBe('Fix the cart, again')
@@ -111,7 +111,7 @@ describe('metrics', () => {
     expect(mainModel('"model":"claude-opus-5-5"\n"model":"claude-haiku-5-5"\n"model":"claude-opus-5-5"\n')).toBe('claude-opus-5-5')
     expect(mainModel('')).toBe('')
     const old = 'key,started,project,name,cost_usd,turns,agent_minutes,tokens_total,tokens_output,reuse_pct,reused,new,callers_open,tests,level\n' +
-      'other-1,2026-10-14 09:00,shop,Other,1.00,2,3.0,500,50,,0,0,0,not run,full\n'
+      'other-1,2026-10-14 09:00,shop,Other,1.00,2,3.0,500,50,,0,0,0,not run,reuse\n'
     const csv = upsertCsv(old, snapshot(BASE, Date.UTC(2026, 9, 15, 12, 0)))
     expect(csv.split('\n')[0]).toBe(CSV_HEADER)
     expect(csv.split('\n').filter(line => line.startsWith('key,')).length).toBe(1)
@@ -274,10 +274,10 @@ test('the band switches between compact and details on terminal and desktop', as
     const ui = await $.ui.mount({ plugin: '2cmd', surface, ...BAND })
     expect(await ui.find({ key: 'level' })).toBeDefined()
     expect(await ui.find({ key: 'board' })).toBeDefined()
-    expect(await ui.find({ key: 'level-ultra' })).toBeUndefined()
+    expect(await ui.find({ key: 'level-pushback' })).toBeUndefined()
 
     await ui.press({ key: 'details' })
-    expect(await ui.find({ key: 'level-ultra' })).toBeDefined()
+    expect(await ui.find({ key: 'level-pushback' })).toBeDefined()
     expect(await ui.find({ key: 'board' })).toBeDefined()
     if (surface === 'desktop') expect(await ui.find({ type: 'Svg' })).toBeDefined()
     else expect(await ui.find({ type: 'Text', text: /Cost/ })).toBeDefined()
@@ -344,7 +344,7 @@ for (const command of ['clear', 'resume', 'branch']) {
     mock.store(on)
     let session = 's1'
     on('env.get', ($, e) => ({ value: e.name === 'HOME' ? '/home/u' : undefined }))
-    on('fs.read', ($, e, next) => (e.path === '/home/u/.claude/.2cmd-active' ? { value: 'full' } : next(e)))
+    on('fs.read', ($, e, next) => (e.path === '/home/u/.claude/.2cmd-active' ? { value: 'reuse' } : next(e)))
     on('session.repo', () => ({ value: { root: '/repo/shop' } }) as never)
     on('session.id', () => ({ value: session }))
     // /clear, /resume and /branch go on under another session id; /help stays in this one.
@@ -485,7 +485,7 @@ test('another mod drawing above the prompt shows below the band, in compact and 
     expect(await ui.find({ type: 'Text', text: /other band/ })).toBeDefined()
 
     await ui.press({ key: 'details' })
-    expect(await ui.find({ key: 'level-ultra' })).toBeDefined()
+    expect(await ui.find({ key: 'level-pushback' })).toBeDefined()
     expect(await ui.find({ type: 'Text', text: /other band/ })).toBeDefined()
     // back to compact for the next surface
     await ui.press({ key: 'details' })
@@ -514,8 +514,8 @@ test('the review buttons only fill the message box, before what was typed', asyn
   const ui = await $.ui.mount({ plugin: '2cmd', surface: 'terminal', ...BAND })
   // The level pill opens the four levels instead of switching: no command, no turn.
   await ui.press({ key: 'level' })
-  expect(await ui.find({ key: 'level-ultra' })).toBeDefined()
-  await ui.press({ key: 'level-lite' })
+  expect(await ui.find({ key: 'level-pushback' })).toBeDefined()
+  await ui.press({ key: 'level-hindsight' })
   // 选择档位不发消息，等下次发消息时再生效。
   await ui.press({ key: 'fix' })
   draft = '/2cmd:2cmd-review fix  only the login page '

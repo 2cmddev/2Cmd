@@ -31,7 +31,7 @@ body[data-view=workspace]{padding:0}
 <div class="twocmd"><dialog id="details"></dialog></div>
 <script>
 // The panel talks to its own MCP server (antigravity/server.mjs) through Antigravity, using MCP Apps messages.
-const MODES = ['lite', 'full', 'ultra', 'scout']
+const MODES = ['hindsight', 'reuse', 'pushback', 'scout']
 const workspace = document.body.dataset.view === 'workspace'
 const SETTINGS = { en: 'Settings', 'zh-Hans': '设置', 'zh-Hant': '設定', ja: '設定', ko: '설정', es: 'Ajustes', fr: 'Paramètres', de: 'Einstellungen', pt: 'Configurações', ru: 'Настройки', vi: 'Cài đặt' }
 // shortcut: this one line is in three languages only; the rest comes from the 11 language packs.
@@ -203,7 +203,7 @@ function draw() {
   const mode = state.pending ?? state.mode
   const live = !state.pending
   const status = note || (state.mode ? (live ? '' : t.pending) : t.waiting)
-  const tips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
+  const tips = { hindsight: t.tipHindsight, reuse: t.tipReuse, pushback: t.tipPushback, scout: t.tipScout }
   const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
   const tip = item => (item.kind === 'copy' ? t.tipCopy : `${(SENDS[item.kind][pack] ?? SENDS[item.kind].en)}${item.kind === 'prompt' ? `: ${item.text.slice(0, 80)}` : ''}`)
   const use = item => (item.kind === 'copy' ? copy() : send(item))

@@ -13,7 +13,7 @@ export interface PanelState {
   buttons: { kind: string; label?: string; text?: string }[];
 }
 
-export const MODES = ["lite", "full", "ultra", "scout"] as const;
+export const MODES = ["hindsight", "reuse", "pushback", "scout"] as const;
 
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (whole, key: string) => String(values[key] ?? whole));

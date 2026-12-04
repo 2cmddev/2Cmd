@@ -16,7 +16,7 @@ const hooks = readJSON(manifest.hooks).hooks;
 function setup() {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-wb-'));
   const data = path.join(home, '.workbuddy-ai', 'plugins', 'data', '2cmd-2cmd');
-  const env = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), TWOCMD_DEFAULT_MODE: 'full', TWOCMD_MAP: '0' };
+  const env = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), TWOCMD_DEFAULT_MODE: 'reuse', TWOCMD_MAP: '0' };
   for (const key of ['PLUGIN_DATA', 'COPILOT_PLUGIN_DATA', 'QODER_SESSION_ID', 'CURSOR_VERSION', 'CLAUDE_CONFIG_DIR', 'CODEBUDDY_CONFIG_DIR', 'ZCODE_PLUGIN_ROOT', 'TWOCMD_HOST']) delete env[key];
   Object.assign(env, { CODEBUDDY_PLUGIN_ROOT: root, CLAUDE_PLUGIN_ROOT: root, CODEBUDDY_PLUGIN_DATA: data, CLAUDE_PLUGIN_DATA: data });
   return { home, data, env };
@@ -41,13 +41,13 @@ test('manifest has no Claude-only fields and ships the skills', () => {
 
 test('modes live in the plugin data folder, apart from the CodeBuddy CLI', () => {
   const { home, data, env } = setup();
-  assert.match(runHook('SessionStart', env, { source: 'startup' }), /TWOCMD MODE ACTIVE — level: full/);
-  assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'full');
+  assert.match(runHook('SessionStart', env, { source: 'startup' }), /TWOCMD MODE ACTIVE — level: reuse/);
+  assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'reuse');
   assert.equal(fs.existsSync(path.join(home, '.codebuddy')), false, 'must not touch the CodeBuddy CLI folder');
   assert.equal(fs.existsSync(path.join(home, '.claude')), false, 'must not touch Claude Code');
-  assert.match(runHook('UserPromptSubmit', env, { prompt: '/2cmd ultra' }), /TWOCMD MODE CHANGED — level: ultra/);
-  assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'ultra');
-  assert.match(runHook('SubagentStart', env, {}), /TWOCMD MODE ACTIVE — level: ultra/);
+  assert.match(runHook('UserPromptSubmit', env, { prompt: '/2cmd pushback' }), /TWOCMD MODE CHANGED — level: pushback/);
+  assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'pushback');
+  assert.match(runHook('SubagentStart', env, {}), /TWOCMD MODE ACTIVE — level: pushback/);
   fs.rmSync(home, { recursive: true, force: true });
 });
 

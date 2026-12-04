@@ -39,7 +39,7 @@ test('clicks and the shortcut over the panel are the panel\'s; everything else g
 test('the layout fits the window and its click areas match what is shown', async () => {
   const { layout, width } = await load();
   const t = { ...strings['zh-Hans'], waiting: '…' };
-  const data = { mode: 'full', pending: 'ultra', cells: [['花费', '$1']], buttons: [{ kind: 'fix', text: '$2cmd:2cmd-review fix' }, { kind: 'none' }] };
+  const data = { mode: 'reuse', pending: 'pushback', cells: [['花费', '$1']], buttons: [{ kind: 'fix', text: '$2cmd:2cmd-review fix' }, { kind: 'none' }] };
   const { rows, hits } = layout(t, data, 100);
   const plain = rows[0].replace(/\x1b\[[\d;]*m/g, '');
   for (const hit of hits) {

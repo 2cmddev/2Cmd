@@ -7,14 +7,14 @@
 //      - $XDG_CONFIG_HOME/2cmd/config.json (any platform, if set)
 //      - ~/.config/2cmd/config.json (macOS / Linux fallback)
 //      - %APPDATA%\2cmd\config.json (Windows fallback)
-//   3. 'full'
+//   3. 'reuse'
 
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const DEFAULT_MODE = 'full';
-const RUNTIME_MODES = ['off', 'lite', 'full', 'ultra', 'scout'];
+const DEFAULT_MODE = 'reuse';
+const RUNTIME_MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout'];
 const VALID_MODES = [...RUNTIME_MODES, 'review'];
 
 function normalizeMode(mode) {
@@ -79,7 +79,7 @@ function getQoderDir() {
 
 function getDefaultMode() {
   // 1. Environment variable (highest priority)
-  // 2cmd: a default must be a runtime level (off/lite/full/ultra/scout); review is
+  // 2cmd: a default must be a runtime level (off/hindsight/reuse/pushback/scout); review is
   // a session-only mode, never a valid default (#377). Normalize here so values
   // with whitespace or mixed casing still resolve correctly.
   const envMode = normalizeMode(process.env.TWOCMD_DEFAULT_MODE);

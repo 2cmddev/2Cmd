@@ -14,7 +14,7 @@ import type { Strings } from './en'
 export type { Strings }
 export type Locale = { lang: string; t: Strings; widths: number[] }
 
-// widths: pixel widths of lite, full, ultra and scout at the desktop's 14px system font.
+// widths: pixel widths of hindsight, reuse, pushback and scout at the desktop's 14px system font.
 // shortcut: measured once, a new label or a desktop font change needs measuring again.
 const LOCALES: Record<string, Omit<Locale, 'lang'>> = {
   en: { t: en, widths: [62, 72, 63, 38] },

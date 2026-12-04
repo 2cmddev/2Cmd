@@ -14,7 +14,7 @@ const hooks = readJSON('hooks.json');
 
 function setup() {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-agy-'));
-  const env = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), TWOCMD_DEFAULT_MODE: 'full', TWOCMD_MAP: '0' };
+  const env = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), TWOCMD_DEFAULT_MODE: 'reuse', TWOCMD_MAP: '0' };
   for (const key of ['CLAUDE_PROJECT_DIR', 'CLAUDE_PLUGIN_ROOT', 'CLAUDE_CONFIG_DIR', 'COPILOT_PLUGIN_DATA', 'QODER_SESSION_ID', 'CODEBUDDY_PLUGIN_ROOT', 'CURSOR_VERSION', 'ZCODE_PLUGIN_ROOT', 'TWOCMD_HOST']) delete env[key];
   env.PLUGIN_DATA = path.join(home, 'plugin-data'); // Antigravity may set it; this must not look like Codex
   return { home, env };
@@ -43,19 +43,19 @@ test('manifest and hooks use what Antigravity reads', () => {
 test('rules at the start and on a mode change, once per message', () => {
   const { home, env } = setup();
   const base = { conversationId: 'c1', cwd: home };
-  assert.match(runHook('SessionStart', env, base), /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(runHook('SessionStart', env, base), /TWOCMD MODE ACTIVE — level: reuse/);
 
-  const ultra = { ...base, lastUserInput: '/2cmd ultra', invocationNum: 0 };
-  assert.match(runHook('PreInvocation', env, ultra), /TWOCMD MODE CHANGED — level: ultra[\s\S]*lazy senior developer/i);
+  const pushback = { ...base, lastUserInput: '/2cmd pushback', invocationNum: 0 };
+  assert.match(runHook('PreInvocation', env, pushback), /TWOCMD MODE CHANGED — level: pushback[\s\S]*lazy senior developer/i);
   // Steps stay in the conversation: the next model calls of the same reply add nothing.
-  assert.equal(runHook('PreInvocation', env, { ...ultra, invocationNum: 1 }), '');
+  assert.equal(runHook('PreInvocation', env, { ...pushback, invocationNum: 1 }), '');
   assert.equal(runHook('PreInvocation', env, { ...base, lastUserInput: 'fix the login bug' }), '');
   assert.match(runHook('PreInvocation', env, { ...base, lastUserInput: 'stop 2cmd' }), /TWOCMD MODE OFF/);
 
   // The conversation's mode is kept in ~/.gemini/2cmd, and a conversation opened again keeps it.
   assert.equal(JSON.parse(fs.readFileSync(path.join(home, '.gemini', '2cmd', 'live', 'c1.json'), 'utf8')).mode, 'off');
-  runHook('PreInvocation', env, { ...base, lastUserInput: '/2cmd lite' });
-  assert.match(runHook('SessionStart', env, base), /TWOCMD MODE ACTIVE — level: lite/);
+  runHook('PreInvocation', env, { ...base, lastUserInput: '/2cmd hindsight' });
+  assert.match(runHook('SessionStart', env, base), /TWOCMD MODE ACTIVE — level: hindsight/);
   assert.equal(fs.existsSync(path.join(home, '.codex')), false, 'PLUGIN_DATA must not make it Codex');
   fs.rmSync(home, { recursive: true, force: true });
 });

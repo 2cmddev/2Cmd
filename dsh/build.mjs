@@ -26,14 +26,14 @@ const NOTES = {
 export async function build() {
   const strings = {}
   for (const language of LANGUAGES) {
-    const pack = Object.values(await import(new URL(`../hooks/band/i18n/${language}.ts`, import.meta.url))).find(value => typeof value?.lite === 'string')
+    const pack = Object.values(await import(new URL(`../hooks/band/i18n/${language}.ts`, import.meta.url))).find(value => typeof value?.hindsight === 'string')
     const [measured, footer] = NOTES[language]
     // btnHow and btnDone tell Claude Code users how to paste the buttons command; DSH has a settings page instead.
     const { btnHow, btnDone, ...shared } = pack
     strings[language] = { ...shared, ...SETTINGS[language], measured, footer }
   }
   const { get2CmdInstructions } = createRequire(import.meta.url)('../hooks/2cmd-instructions.js')
-  const rules = Object.fromEntries(['lite', 'full', 'ultra', 'scout'].map(mode => [mode, get2CmdInstructions(mode)]))
+  const rules = Object.fromEntries(['hindsight', 'reuse', 'pushback', 'scout'].map(mode => [mode, get2CmdInstructions(mode)]))
   const skills = Object.fromEntries(['review', 'audit'].map(id => [id, read(`skills/2cmd-${id}/SKILL.md`).replace(/^---[\s\S]*?---\s*/, '')]))
 
   const plain = file => stripTypeScriptTypes(read(`hooks/band/${file}.ts`)).replace(/^import .*\n/gm, '')

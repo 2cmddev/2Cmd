@@ -107,14 +107,14 @@ test('V2 skill transform matches what OpenCode derives from the same SKILL.md', 
   assert.ok(!skill.content.includes('description:'), 'content is the body, frontmatter stripped');
 });
 
-test('V2 /2cmd ultra persists the level and sends the template with the args', async () => {
+test('V2 /2cmd pushback persists the level and sends the template with the args', async () => {
   const { added, prompts } = await setupV2();
-  await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: 'ultra' }, delivery: 'steer' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra');
+  await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: 'pushback' }, delivery: 'steer' });
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback');
   assert.equal(prompts.length, 1);
   assert.equal(prompts[0].sessionID, 's');
   assert.equal(prompts[0].delivery, 'steer');
-  assert.match(prompts[0].text, /^Switch to 2cmd ultra mode\./);
+  assert.match(prompts[0].text, /^Switch to 2cmd pushback mode\./);
   assert.ok(!prompts[0].text.includes('$ARGUMENTS'), 'template placeholder substituted');
 });
 
@@ -154,7 +154,7 @@ test('V2 context hook injects the ruleset, and stays silent when off', async () 
   await hooks.context(event);
   assert.equal(event.system.length, 1);
   assert.equal(event.system[0].type, 'text', 'V2 system entries are typed parts');
-  assert.match(event.system[0].text, /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(event.system[0].text, /TWOCMD MODE ACTIVE — level: reuse/);
   assert.match(event.system[0].text, /lazy senior developer/);
 
   const { added } = await setupV2();
@@ -184,36 +184,36 @@ test('V2 compaction hook injects the same ruleset as context, and stays silent w
 
 test('V2 unsupported /2cmd arguments do not reset the current mode', async () => {
   const { added } = await setupV2();
-  fs.writeFileSync(statePath, 'ultra');
+  fs.writeFileSync(statePath, 'pushback');
   await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: 'status' }, delivery: 'steer' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra');
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback');
 });
 
 test('V2 bare /2cmd keeps a running level and switches an off session on (#639)', async () => {
   const { added } = await setupV2();
-  fs.writeFileSync(statePath, 'ultra');
+  fs.writeFileSync(statePath, 'pushback');
   await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: '' }, delivery: 'steer' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra', 'checking the level must not reset ultra');
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback', 'checking the level must not reset pushback');
 
   fs.writeFileSync(statePath, 'off');
   await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: '' }, delivery: 'steer' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'full');
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'reuse');
 });
 
 test('V1 and V2 share one mode file, so a level set under either API applies to both', async () => {
   const { added } = await setupV2();
-  await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: 'lite' }, delivery: 'steer' });
+  await added.commands['2cmd'].execute({ sessionID: 's', prompt: { text: 'hindsight' }, delivery: 'steer' });
   const v1 = await loadPlugin.server({});
   const output = { system: [] };
   await v1['experimental.chat.system.transform']({ model: {} }, output);
-  assert.match(output.system.join(''), /TWOCMD MODE ACTIVE — level: lite/);
+  assert.match(output.system.join(''), /TWOCMD MODE ACTIVE — level: hindsight/);
 
   // ...and the reverse: a level set by the V1 hook reaches the V2 injection.
-  await v1['command.execute.before']({ command: '2cmd', arguments: 'ultra', sessionID: 's' });
+  await v1['command.execute.before']({ command: '2cmd', arguments: 'pushback', sessionID: 's' });
   const { hooks } = await setupV2();
   const event = { system: [] };
   await hooks.context(event);
-  assert.match(event.system[0].text, /TWOCMD MODE ACTIVE — level: ultra/);
+  assert.match(event.system[0].text, /TWOCMD MODE ACTIVE — level: pushback/);
 });
 
 // ---------------------------------------------------------------- V1 ------
@@ -223,21 +223,21 @@ function transform(hooks) {
   return hooks['experimental.chat.system.transform']({ model: {} }, output).then(() => output.system);
 }
 
-test('system.transform injects the ruleset at the default mode (full)', async () => {
+test('system.transform injects the ruleset at the default mode (reuse)', async () => {
   try { fs.unlinkSync(statePath); } catch (e) {}
   const hooks = await loadPlugin.server({});
   const system = await transform(hooks);
   assert.equal(system.length, 1);
-  assert.match(system[0], /TWOCMD MODE ACTIVE — level: full/);
+  assert.match(system[0], /TWOCMD MODE ACTIVE — level: reuse/);
   assert.match(system[0], /lazy senior developer/);
 });
 
-test('command.execute.before persists /2cmd ultra, transform follows it', async () => {
+test('command.execute.before persists /2cmd pushback, transform follows it', async () => {
   const hooks = await loadPlugin.server({});
-  await hooks['command.execute.before']({ command: '2cmd', arguments: 'ultra', sessionID: 's' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra');
+  await hooks['command.execute.before']({ command: '2cmd', arguments: 'pushback', sessionID: 's' });
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback');
   const system = await transform(hooks);
-  assert.match(system[0], /TWOCMD MODE ACTIVE — level: ultra/);
+  assert.match(system[0], /TWOCMD MODE ACTIVE — level: pushback/);
 });
 
 test('/2cmd off persists off and transform injects nothing', async () => {
@@ -260,27 +260,27 @@ test('system.transform merges into existing system entry (Qwen compat, #296)', a
 
 test('unsupported /2cmd arguments do not reset the current mode', async () => {
   const hooks = await loadPlugin.server({});
-  fs.writeFileSync(statePath, 'ultra');
+  fs.writeFileSync(statePath, 'pushback');
   await hooks['command.execute.before']({ command: '2cmd', arguments: 'status', sessionID: 's' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra');
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback');
 });
 
 test('/2cmd review is not a level: the flag keeps the current mode (#736)', async () => {
   const hooks = await loadPlugin.server({});
-  fs.writeFileSync(statePath, 'ultra');
+  fs.writeFileSync(statePath, 'pushback');
   await hooks['command.execute.before']({ command: '2cmd', arguments: 'review', sessionID: 's' });
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra');
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback');
   // A review saved by an older version falls back to the default instead of latching.
   fs.writeFileSync(statePath, 'review');
-  assert.match((await transform(hooks))[0], /TWOCMD MODE ACTIVE — level: full/);
+  assert.match((await transform(hooks))[0], /TWOCMD MODE ACTIVE — level: reuse/);
 });
 
-test('/2cmd default lite saves the default and leaves the session level alone', async () => {
+test('/2cmd default hindsight saves the default and leaves the session level alone', async () => {
   const hooks = await loadPlugin.server({});
-  fs.writeFileSync(statePath, 'ultra');
-  await hooks['command.execute.before']({ command: '2cmd', arguments: 'default lite', sessionID: 's' });
-  assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, '2cmd', 'config.json'), 'utf8')).defaultMode, 'lite');
-  assert.equal(fs.readFileSync(statePath, 'utf8'), 'ultra');
+  fs.writeFileSync(statePath, 'pushback');
+  await hooks['command.execute.before']({ command: '2cmd', arguments: 'default hindsight', sessionID: 's' });
+  assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, '2cmd', 'config.json'), 'utf8')).defaultMode, 'hindsight');
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'pushback');
   fs.rmSync(path.join(tmp, '2cmd'), { recursive: true, force: true });
 });
 

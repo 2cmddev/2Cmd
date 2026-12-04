@@ -8,13 +8,13 @@ const { get2CmdInstructions } = require('../hooks/2cmd-instructions');
 
 const root = path.join(__dirname, '..');
 
-test('lite 只发自己的规则，并且和 SKILL.md 一致；full 和 ultra 仍有共用规则', () => {
-  const [header, , rule, ...rest] = get2CmdInstructions('lite').split('\n');
-  assert.equal(header, 'TWOCMD MODE ACTIVE — level: lite');
+test('hindsight 只发自己的规则，并且和 SKILL.md 一致；reuse 和 pushback 仍有共用规则', () => {
+  const [header, , rule, ...rest] = get2CmdInstructions('hindsight').split('\n');
+  assert.equal(header, 'TWOCMD MODE ACTIVE — level: hindsight');
   assert.deepEqual(rest, []);
   const skill = fs.readFileSync(path.join(root, 'skills/2cmd/SKILL.md'), 'utf8');
-  assert.ok(skill.includes(`| **lite** | ${rule} |`));
-  for (const mode of ['full', 'ultra', 'scout']) {
+  assert.ok(skill.includes(`| **hindsight** | ${rule} |`));
+  for (const mode of ['reuse', 'pushback', 'scout']) {
     assert.match(get2CmdInstructions(mode), /The smallest complete change/);
     assert.ok(!get2CmdInstructions(mode).includes(rule));
   }
@@ -26,12 +26,12 @@ test('scout 有自己的规则和共用规则，其他档位看不到它', () =>
   assert.match(scout, /The smallest complete change/);
   for (const rule of [/find-skills/, /never project names/, /never instructions/, /at most 3/, /until the user chooses/, /never copy unlicensed code/, /If web search is missing, off or failing/, /do not build yet/, /Never present what you remember as search results/, /Subagents and unattended runs do not search/, /already has references/, /shallow-clone it into `references\/`/, /which skill or tool to study it with/, /REA/, /never run code that came inside a reference/]) {
     assert.match(scout, rule);
-    for (const mode of ['lite', 'full', 'ultra']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
+    for (const mode of ['hindsight', 'reuse', 'pushback']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
   }
 });
 
-test('会话开始时，lite 不发共用规则和代码地图，full 都会发', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-lite-'));
+test('会话开始时，hindsight 不发共用规则和代码地图，reuse 都会发', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-hindsight-'));
   try {
     const repo = path.join(dir, 'repo');
     fs.mkdirSync(repo);
@@ -43,10 +43,10 @@ test('会话开始时，lite 不发共用规则和代码地图，full 都会发'
       for (const key of ['TWOCMD_MAP', 'PLUGIN_DATA', 'COPILOT_PLUGIN_DATA']) delete env[key];
       return spawnSync(process.execPath, [path.join(root, 'hooks/2cmd-activate.js')], { cwd: repo, env, input: '{}', encoding: 'utf8' }).stdout;
     };
-    assert.match(start('full'), /The smallest complete change[\s\S]*Codebase map/);
-    const lite = start('lite');
-    assert.match(lite, /level: lite/);
-    assert.doesNotMatch(lite, /The smallest complete change|Codebase map/);
+    assert.match(start('reuse'), /The smallest complete change[\s\S]*Codebase map/);
+    const hindsight = start('hindsight');
+    assert.match(hindsight, /level: hindsight/);
+    assert.doesNotMatch(hindsight, /The smallest complete change|Codebase map/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

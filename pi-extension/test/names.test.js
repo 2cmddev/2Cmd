@@ -14,7 +14,7 @@ test("Pi mode names match the panel's 11 language packs", () => {
   assert.deepEqual(Object.keys(MODE_NAMES).sort(), languages.sort());
   for (const language of languages) {
     const pack = readFileSync(new URL(`${language}.ts`, packs), "utf8");
-    for (const [mode, key] of [["off", "modeOff"], ["lite", "lite"], ["full", "full"], ["ultra", "ultra"], ["scout", "scout"]]) {
+    for (const [mode, key] of [["off", "modeOff"], ["hindsight", "hindsight"], ["reuse", "reuse"], ["pushback", "pushback"], ["scout", "scout"]]) {
       assert.equal(MODE_NAMES[language][mode], JSON.parse(pack.match(new RegExp(`^  ${key}: (".*"),$`, "m"))[1]));
     }
   }
@@ -48,7 +48,7 @@ test("Pi shows mode names in the language from the environment or config file", 
         ui: { notify: (text) => notes.push(text), setStatus: (_key, text) => status.push(text), theme: { fg: (_color, text) => text } },
       };
       await events.session_start({}, ctx);
-      await command.handler("ultra", ctx);
+      await command.handler("pushback", ctx);
       return { status: status.at(-1), notes };
     };
     const ja = await run();

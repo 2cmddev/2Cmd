@@ -67,8 +67,8 @@ function activate(mode) {
   // 2b. Codebase map: what already exists, so "reuse first" costs no search. Fail open: the map
   // gets 3 s, well inside the 15 s hook limit, so a stalled map never costs the rules (#1079, #1157).
   // shortcut: a map slower than 3 s is still dropped; a cached per-repo map would lift that if it shows up.
-  // lite leaves the work alone, and the map tells the AI to reuse code, so it gets no map.
-  if (mode !== 'review' && mode !== 'lite' && process.env.TWOCMD_MAP !== '0') try {
+  // hindsight leaves the work alone, and the map tells the AI to reuse code, so it gets no map.
+  if (mode !== 'review' && mode !== 'hindsight' && process.env.TWOCMD_MAP !== '0') try {
     const map = execFileSync(process.execPath, [path.join(__dirname, '2cmd-map.js')], {
       encoding: 'utf8', timeout: 3000, maxBuffer: 64 * 1024, stdio: ['ignore', 'pipe', 'ignore'],
     }).trimEnd();
@@ -152,7 +152,7 @@ function activate(mode) {
           '"statusLine": { "type": "command", "command": ' + JSON.stringify(command) + ' }';
         output += "\n\n" +
           "STATUSLINE SETUP NEEDED: The 2cmd plugin includes a statusline badge showing active mode " +
-          "(e.g. [2CMD], [2CMD:ULTRA]). It is not configured yet. " +
+          "(e.g. [2CMD], [2CMD:PUSHBACK]). It is not configured yet. " +
           "To enable, add this to " + settingsPath + ": " +
           statusLineSnippet + " " +
           "Proactively offer to set this up for the user on first interaction.";

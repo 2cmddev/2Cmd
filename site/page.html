@@ -27,7 +27,7 @@ try {
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url({{root}}fonts/geist-mono.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --bg:#0b0a0a;--fg:#f3efec;--muted:#a29a95;--line:rgba(255,255,255,.08);--glass:rgba(22,19,18,.72);--glass-2:rgba(255,255,255,.04);
-  --lite:#45a16b;--full:#598ad9;--ultra:#d97757;--scout:#9a73d9;--accent:var(--full);
+  --hindsight:#45a16b;--reuse:#598ad9;--pushback:#d97757;--scout:#9a73d9;--accent:var(--reuse);
   --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",Roboto,"Noto Sans CJK SC",sans-serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Cascadia Mono",Consolas,"Microsoft YaHei UI",monospace;
 }
@@ -138,7 +138,7 @@ h1 b{font-weight:400}
 .mode{padding:0 10px!important}
 .mode[aria-pressed=true],.mset .mode:hover{--stripe:rgba(0,0,0,.22);background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--stripe) 10px 20px);background-color:var(--m)!important;background-size:28.284px 28.284px;color:#fff;animation:flow 1.6s linear infinite}
 .mode[aria-pressed=true]{font-weight:600}
-[data-m=lite]{--m:var(--lite)}[data-m=full]{--m:var(--full)}[data-m=ultra]{--m:var(--ultra)}[data-m=scout]{--m:var(--scout)}
+[data-m=hindsight]{--m:var(--hindsight)}[data-m=reuse]{--m:var(--reuse)}[data-m=pushback]{--m:var(--pushback)}[data-m=scout]{--m:var(--scout)}
 @keyframes flow{to{background-position:28.284px 0}}
 .note{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
 .end{display:flex;margin-left:auto}
@@ -322,18 +322,18 @@ const T = window.T
 const REVIEW = '/2cmd-review'
 const SUPPORT = window.SUPPORT
 const LIGHT = ['cursor.svg', 'kimi.png'] // dark logos that need a light tile on this page
-const MODES = ['lite', 'full', 'ultra', 'scout']
+const MODES = ['hindsight', 'reuse', 'pushback', 'scout']
 // What each mode does to the code, as a short diff. The first character picks the colour.
 const MARKS = { '+': 'add', '-': 'del', '✗': 'cut', '✓': 'ok', '→': 'hint', '?': 'note', '1': 'note', '2': 'note', '3': 'note' }
-const FILES = { lite: 'orders/export.ts', full: 'orders/Filter.tsx', ultra: 'settings/index.ts', scout: 'references/palette' }
+const FILES = { hindsight: 'orders/export.ts', reuse: 'orders/Filter.tsx', pushback: 'settings/index.ts', scout: 'references/palette' }
 const code = (m, lines) => h('div', { className: 'diff', 'aria-hidden': 'true' }, h('div', { className: 'file' }, FILES[m]),
   h('div', { className: 'lines' }, lines.map(line => h('div', { className: 'ln ' + (MARKS[line[0]] || '') }, h('i', {}, line[0].trim()), h('span', {}, line.slice(1).trim())))))
 // What one turn of each mode adds to the panel's stats: [cost in CNY, tokens, cache hit %, seconds, new tests]. Made-up but in range.
-const TURN = { lite: [0.0052, 38400, 92.6, 8, 2], full: [0.0041, 31300, 94.1, 6, 1], ultra: [0.0033, 24800, 95.3, 5, 1], scout: [0.0068, 46200, 90.8, 11, 0] }
-const COLORS = { lite: [69, 161, 107], full: [89, 138, 217], ultra: [217, 119, 87], scout: [154, 115, 217] }
+const TURN = { hindsight: [0.0052, 38400, 92.6, 8, 2], reuse: [0.0041, 31300, 94.1, 6, 1], pushback: [0.0033, 24800, 95.3, 5, 1], scout: [0.0068, 46200, 90.8, 11, 0] }
+const COLORS = { hindsight: [69, 161, 107], reuse: [89, 138, 217], pushback: [217, 119, 87], scout: [154, 115, 217] }
 
 const ROOT = document.documentElement.dataset.root
-const state = { lang: document.documentElement.dataset.lang, mode: 'full', on: true, open: true, draft: '', note: '', chat: null, stats: { turns: 1, cost: 0.0041, last: 0.0041, tokens: 31300, cache: 94.1, avg: 94.1, time: 6, total: 6, tests: 12 } }
+const state = { lang: document.documentElement.dataset.lang, mode: 'reuse', on: true, open: true, draft: '', note: '', chat: null, stats: { turns: 1, cost: 0.0041, last: 0.0041, tokens: 31300, cache: 94.1, avg: 94.1, time: 6, total: 6, tests: 12 } }
 const $ = id => document.getElementById(id)
 const h = (tag, props = {}, ...kids) => {
   const node = Object.assign(document.createElement(tag), props)
@@ -430,7 +430,7 @@ function fit() {
 
 function render() {
   const L = t()
-  document.documentElement.style.setProperty('--accent', `rgb(${(COLORS[state.on ? state.mode : 'full']).join()})`)
+  document.documentElement.style.setProperty('--accent', `rgb(${(COLORS[state.on ? state.mode : 'reuse']).join()})`)
   tools()
   rows()
   $('appTitle').textContent = L.project
@@ -519,11 +519,11 @@ function waves() {
   const p = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
   const u = { r: gl.getUniformLocation(prog, 'r'), t: gl.getUniformLocation(prog, 't'), c: gl.getUniformLocation(prog, 'c') }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let color = COLORS.full.map(v => v / 255), start = performance.now()
+  let color = COLORS.reuse.map(v => v / 255), start = performance.now()
   const frame = now => {
     const dpr = Math.min(devicePixelRatio || 1, 1.5), w = canvas.clientWidth * dpr | 0, hgt = canvas.clientHeight * dpr | 0
     if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; gl.viewport(0, 0, w, hgt) }
-    const target = COLORS[state.on ? state.mode : 'full'].map(v => v / 255)
+    const target = COLORS[state.on ? state.mode : 'reuse'].map(v => v / 255)
     color = color.map((v, i) => v + (target[i] - v) * 0.06) // eases to the new mode's colour
     gl.uniform2f(u.r, w, hgt); gl.uniform1f(u.t, still ? 4 : (now - start) / 1000); gl.uniform3f(u.c, ...color)
     gl.drawArrays(gl.TRIANGLES, 0, 3)

@@ -47,14 +47,14 @@ import {
   webhookRequest,
 } from './metrics'
 
-const LEVELS = ['off', 'lite', 'full', 'ultra', 'scout']
+const LEVELS = ['off', 'hindsight', 'reuse', 'pushback', 'scout']
 const MODES = LEVELS.slice(1)
-// 主题色，只在支持按钮文字颜色的界面生效，桌面端的颜色画在 switchSvg 里；ultra 用橙色（claude），红色会让人以为出错。
-const LEVEL_COLORS: Record<string, string> = { off: 'inactive', lite: 'success', full: 'suggestion', ultra: 'claude', scout: 'autoAccept' }
+// 主题色，只在支持按钮文字颜色的界面生效，桌面端的颜色画在 switchSvg 里；pushback 用橙色（claude），红色会让人以为出错。
+const LEVEL_COLORS: Record<string, string> = { off: 'inactive', hindsight: 'success', reuse: 'suggestion', pushback: 'claude', scout: 'autoAccept' }
 const EMPTY: Band = {
   level: 'off',
   pending: '',
-  lastLevel: 'full',
+  lastLevel: 'reuse',
   model: '',
   cost: 0,
   spent: 0,
@@ -257,13 +257,13 @@ async function start($: EngineInterface): Promise<Map<string, string>> {
 export const register: Register = (on, options) => {
   const loc = locale(options.language)
   const { t, widths } = loc
-  const names: Record<string, string> = { off: t.modeOff, lite: t.lite, full: t.full, ultra: t.ultra, scout: t.scout }
+  const names: Record<string, string> = { off: t.modeOff, hindsight: t.hindsight, reuse: t.reuse, pushback: t.pushback, scout: t.scout }
   const tips: Record<string, string> = {
     on: t.tipOn,
     off: t.tipOff,
-    lite: t.tipLite,
-    full: t.tipFull,
-    ultra: t.tipUltra,
+    hindsight: t.tipHindsight,
+    reuse: t.tipReuse,
+    pushback: t.tipPushback,
     scout: t.tipScout,
     level: t.tipLevel,
     fix: t.tipFix,

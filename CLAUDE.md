@@ -9,9 +9,9 @@
 - 仓库：`2cmddev/2Cmd`（GitHub 免费组织 2cmddev，和域名 2cmd.dev 对应，目前是私有仓库），npm 包名 `@twocmd/2cmd`
 - 品牌含义：2Cmd = 2 Commander，也就是你的 2 号控制台、2 号指挥官、二当家。用户是一号，拍板的是用户；2Cmd 负责提醒、把关和出主意。以后写介绍、设计 logo 和 README 都要讲清楚这一点
 - 四种模式（性格像团队里的二把手）：
-  - lite：马后炮 / Hindsight，先照常干活，干完再提建议
-  - full（默认）：不造车 / Reuse First，能复用就不重写
-  - ultra：唱反调 / Pushback，开工前先指出没必要的部分
+  - hindsight：马后炮 / Hindsight，先照常干活，干完再提建议
+  - reuse（默认）：不造车 / Reuse First，能复用就不重写
+  - pushback：唱反调 / Pushback，开工前先指出没必要的部分
   - scout：找对标 / Scout，动手前看看外面有什么可以借鉴，用户选好再开工
 - **不造车是内部复用，找对标是外部借鉴。** 两者都是为了省钱、省 Token、省时间，少走弯路。找对标是和前三个并列的第四个模式，不是按钮
 - 只有简体中文叫“不造车”（这是大陆的梗），其他语言都用“优先复用”的正常意思。各语言名字见 `hooks/band/i18n/*.ts` 和 `pi-extension/names.js`
@@ -37,17 +37,17 @@
 
 | 用在哪里 | 写法 |
 |---|---|
-| 插件名、命令、技能、文件名 | `2cmd`、`2cmd-review`、`/2cmd full` |
+| 插件名、命令、技能、文件名 | `2cmd`、`2cmd-review`、`/2cmd reuse` |
 | 品牌显示名 | `2Cmd` |
 | JS 标识符（不能以数字开头） | `twoCmd`、`TwoCmd`，或者用 `obj['2cmd']` |
 | 环境变量 | `TWOCMD_*` |
-| 状态栏文字 | `[2CMD]`、`[2CMD:ULTRA]` |
+| 状态栏文字 | `[2CMD]`、`[2CMD:PUSHBACK]` |
 | DSH 插件 id | `2cmd-dsh` |
 | 用户输入的命令（所有工具） | 统一用 `/2cmd` 开头，不要用 `/twocmd` |
 
 “ponytail”只允许出现在致谢里（README 末尾的“致谢 / Credits”，以及 `LICENSE` 和 `dsh/LICENSE` 里保留的原作者版权声明）、benchmarks 里指向原仓库 issue 的链接和这份交接文档里。用户 2026-12-02 要求像 Kilo 致谢 OpenCode 那样写明出处，免得被说当成自己的；除了致谢，README 其他地方不提原项目。改完以后运行 `grep -rni ponytail . --exclude-dir=node_modules` 检查一遍。
 
-已经验证过：Claude Code 接受以数字开头的插件名和命令名（`claude plugin validate` 能通过）。DSH 的命令名不能以数字开头，用 `commands.register` 注册 `2cmd` 会让插件加载到一半就停下。但 DSH 的技能名可以，所以 `/2cmd`、`/2cmd-review`、`/2cmd-audit` 都用 `skills.register` 注册。面板切换模式不发消息；手动发送 `/2cmd ultra` 由 `agent/pre-step` 识别，会用掉一次简短的模型回复。其他工具还没在真机上试过。支持新工具时，先查它的命名规则，再把规则写进测试。
+已经验证过：Claude Code 接受以数字开头的插件名和命令名（`claude plugin validate` 能通过）。DSH 的命令名不能以数字开头，用 `commands.register` 注册 `2cmd` 会让插件加载到一半就停下。但 DSH 的技能名可以，所以 `/2cmd`、`/2cmd-review`、`/2cmd-audit` 都用 `skills.register` 注册。面板切换模式不发消息；手动发送 `/2cmd pushback` 由 `agent/pre-step` 识别，会用掉一次简短的模型回复。其他工具还没在真机上试过。支持新工具时，先查它的命名规则，再把规则写进测试。
 
 ## 设计原则：复用宿主自己的 UI
 
@@ -136,13 +136,13 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
   - **更新（版本号不变时）**：先把仓库同步到 `~/.workbuddy-ai/2cmd-marketplace/plugins/2cmd`，在“套件 → 2cmd → ⋯ → 刷新”，再在 2cmd 卡片“⋯ → 卸载”。卸载**不删** `~/.workbuddy-ai/plugins/cache/2cmd`，同版本重装会沿用旧文件，所以要确认已卸载后删掉这个文件夹，再点“安装”。装完核对 `cache/2cmd/2cmd/0.0.1` 和仓库一致。界面有时不刷新，退出重开就好。
   - 没做面板：程序不开源，也没找到它的服务条款，先只做模式和命令。
   - 测试：`tests/workbuddy-plugin.test.js`。
-  - 2026-12-01 真机（WorkBuddy AI 5.11.7）：在“技能 → 套件 → +（添加市场）”填本地路径 `~/.workbuddy-ai/2cmd-marketplace`（要保留），然后安装、启用。对话开始的钩子运行了，记成 full，存到 `~/.workbuddy-ai`（它传的 `CODEBUDDY_CONFIG_DIR` 就是这个目录，所以没碰 `~/.codebuddy`）。**发消息的钩子不运行**：发 `/2cmd ultra` 和直接打字 “stop 2cmd” 后记录都没变。所以 `/2cmd ultra` 只能靠技能在当前对话里生效，不会记住；打字切换无效；每个新对话从默认档开始。子代理钩子没测。
+  - 2026-12-01 真机（WorkBuddy AI 5.11.7）：在“技能 → 套件 → +（添加市场）”填本地路径 `~/.workbuddy-ai/2cmd-marketplace`（要保留），然后安装、启用。对话开始的钩子运行了，记成 reuse，存到 `~/.workbuddy-ai`（它传的 `CODEBUDDY_CONFIG_DIR` 就是这个目录，所以没碰 `~/.codebuddy`）。**发消息的钩子不运行**：发 `/2cmd pushback` 和直接打字 “stop 2cmd” 后记录都没变。所以 `/2cmd pushback` 只能靠技能在当前对话里生效，不会记住；打字切换无效；每个新对话从默认档开始。子代理钩子没测。
 - 左栏 2Cmd 页（2026-12-03，Windows 迁移包做好入口，内页在 Mac 上移植）：WorkBuddy 和 Antigravity 桌面端的启动器（`workbuddy/launch.mjs`、`antigravity/launch.mjs`，Windows 和 macOS）在左栏加 2Cmd 一行（`*/sidebar.js`），点开是和 Codex、ZCode 共用的 2Cmd 页（`codex/app-page.js` 加 `codex/page.js` 的设置；主机 `antigravity`、`workbuddy` 只有页面，不改输入框）。Antigravity 页：更新、看板、货币、价格、面板按钮（数据和侧边面板同在 `~/.gemini/2cmd`）。WorkBuddy 启动器两个平台都先找 WorkBuddy AI（国际版，数据 `~/.workbuddy-ai`）再找 WorkBuddy（国内版，`~/.workbuddy`），按找到的版本选数据文件夹；Windows 上 `WorkBuddy AI.exe` 的安装位置是猜的，没验证过。WorkBuddy 页也一样（用户 2026-12-03 要求：除了工具区，各应用 2Cmd 页内容统一），看板读 WorkBuddy 自己的会话（`workbuddy/data.mjs` 用 `workbuddy/board.mjs` 读会话，在浏览器打开）。入口位置：WorkBuddy 在“发现”前（Windows），没有“发现”就在最后一个入口后（Mac 的 WorkBuddy AI）；Antigravity 在 `a[href="/customizations"]` 所在行后（Windows 叫 Customizations，Mac 叫 Plugins）。2026-12-03 Mac 真机验证：两边入口、打开、检查更新、离开都正常。
 - [ ] Antigravity（Google，2026-12-01 开始做）：`.antigravity-plugin/plugin.json`（Antigravity 优先读它；根目录的 `plugin.json` 和 Grok 共用，不要往里加字段）加根目录 `hooks.json`（Antigravity 的格式：按分组写、不带 `hooks` 外层，命令在插件目录里运行，所以写 `node ./hooks/...`）。`hooks/2cmd-antigravity.js` 把 Antigravity 的输入转给现有的 `2cmd-activate.js` 和 `2cmd-mode-tracker.js`（环境变量 `TWOCMD_HOST=antigravity`），再把结果转成 `injectSteps`。
   - Antigravity 没有“用户发消息”事件，只有 `PreInvocation`（每次调用模型前，一轮里可能好几次），而且加进去的内容会一直留在对话里。所以每条消息只看一次（`~/.gemini/2cmd/seen/<对话>` 记着上一条消息的哈希，不存原文），只有开头和切换模式时才加规则。同一句话连发两次，第二次不处理，因为模式没变，不影响结果。
   - 模式按对话存在 `~/.gemini/2cmd/live/`。它可能给钩子设 `PLUGIN_DATA`，所以 runtime 先排除 Antigravity 再认 Codex。
   - 条款禁止“修改或绕过运行时”，**不做 Codex/ZCode 那种增强版**。面板以后用官方的 MCP Apps 侧栏（`aux_pane`，2.34 起）。
-  - 已做：`agy plugin validate` 通过（识别到 6 个技能、1 组钩子）；`tests/antigravity-plugin.test.js`。2026-12-01 用 `agy plugin install` 装进用户的 Antigravity（App 2.37，CLI 1.5.18；装在 `~/.gemini/config/plugins/2cmd`，装前的设置备份 `~/.gemini/backup-2cmd-20261201-183154`）。真机结果：从程序坞打开也能找到 `node`；新对话记成 full；发 `/2cmd ultra` 后记录变成 ultra，`/2cmd` 同时被当技能执行，回复带“Skipped…Risk…”收尾。钩子收到的 `cwd` 是空的，看板上就没有项目名。
+  - 已做：`agy plugin validate` 通过（识别到 6 个技能、1 组钩子）；`tests/antigravity-plugin.test.js`。2026-12-01 用 `agy plugin install` 装进用户的 Antigravity（App 2.37，CLI 1.5.18；装在 `~/.gemini/config/plugins/2cmd`，装前的设置备份 `~/.gemini/backup-2cmd-20261201-183154`）。真机结果：从程序坞打开也能找到 `node`；新对话记成 reuse；发 `/2cmd pushback` 后记录变成 pushback，`/2cmd` 同时被当技能执行，回复带“Skipped…Risk…”收尾。钩子收到的 `cwd` 是空的，看板上就没有项目名。
   - 还没确认：`invocationNum` 是按轮还是按对话算（我们不依赖它）、加进去的规则用户看不看得到、插件钩子要不要用户确认、子代理。
   - 侧栏面板（2026-12-01，用户选了“先做官方侧栏，以后再考虑增强版”）。**2026-12-01 两次尝试后暂停**（用户决定），注册文件在 `antigravity/mcp_config.json`，插件不加载面板。要恢复：移回根目录，重新安装。已查到的：
       - 带 MCP 服务的插件用 `agy plugin install` 装上后，**第一次是停用状态**，要用户在插件页点 Enable（停用时钩子也不运行）；之后重装会保持启用。
@@ -157,7 +157,7 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
 - [ ] ZCode（智谱开源的桌面端，Apache-2.0，源码在 zai-org/ZCode）：`.zcode-plugin/plugin.json` 加 `hooks/zcode-hooks.json`，ZCode 会优先读它，市场清单沿用 `.claude-plugin/marketplace.json`。钩子靠 `ZCODE_PLUGIN_ROOT` 认出 ZCode（它也设 `CLAUDE_*`，不能当成 Claude Code），模式存在插件数据目录 `ZCODE_PLUGIN_DATA`。ZCode 只读 JSON 输出，纯文本会被丢掉。它没有子代理启动事件，所以子代理拿不到规则。钩子收到的 `transcript_path` 是只有本条消息的临时文件，花费和 Token 拿不到。插件钩子不用单独信任，启用插件就算信任。
   - 已做：`tests/zcode-plugin.test.js` 按 ZCode 的方式跑两个钩子；ZCode 自带的命令行 `plugins validate` 通过，装上后列出 2 个钩子和 6 个技能。
   - **ZCode 自带的命令行（`/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs`）不认 `ZCODE_DATA_BASE_DIR`**，`plugins install/enable/marketplace` 会直接改用户真实的 `~/.zcode`。2026-12-01 误装过一次，已卸载并删掉残留。除了 `plugins validate`，这些命令都要先问用户。
-  - 还没在真机上试：会话开始时规则是否生效、`/2cmd ultra` 等命令、技能在 ZCode 里叫 `/2cmd` 还是 `/2cmd:2cmd`、找不到 `node` 时怎样。
+  - 还没在真机上试：会话开始时规则是否生效、`/2cmd pushback` 等命令、技能在 ZCode 里叫 `/2cmd` 还是 `/2cmd:2cmd`、找不到 `node` 时怎样。
   - 2026-12-01 用户在真机上试过：插件已装（插件源 `~/.zcode/2cmd-marketplace`，要保留；装之前的设置备份在 `~/.zcode/backup-2cmd-20261201-164948`），规则生效（回复带“跳过……风险”收尾，数据目录里记的是 full）。
   - 官方扩展接口（ZCode 仓库 `docs/plugins/extension-host.md`）有输入框工具栏的状态位（`composer.status`）、左侧菜单（`nav.primary`）、侧栏视图和会话、上下文、生成速度这些能力，但没有输入框上方的位置，也不能改成单行。用户选了“两条都做”：先做增强版（下一条），以后再用官方接口做人人可用的版本（工具栏显示模式、侧栏放面板、左侧菜单放设置）。
 - [ ] ZCode 增强版（`zcode/`，和 Codex 增强版共用 `codex/page.js`、`codex/panel.css`、`codex/pipe.mjs`、`codex/answer.mjs`）：单行输入框，“完全访问”和模型移到框下面，对话里在框上方放面板，新建任务页只改单行、不放面板（用户要求），左侧菜单“插件市场”下面加 2Cmd 一行，用 2Cmd 自己的图标，点开是盖在主区域上的 2Cmd 页（`codex/app-page.js`，和 Codex 共用，只有设置，像 ZCode 自己的插件市场页；用户 2026-12-03 要求不要弹窗。没有工具安装：ZCode 和 Codex 只跑自己的智能体，不是外壳，工具区只给 T3、Paseo、Orca 这类外壳）。离开 2Cmd 页的规则：点主区域左边的任何地方，或按 Esc。点左侧别的项或按 Esc 离开；只加自己的节点，不改 ZCode 的节点。启动器里两段脚本之间要有分号，否则第二段会被当成调用。启动：先退出 ZCode，双击 `zcode/2Cmd ZCode.command`（或 `node zcode/launch.mjs`）。**测试时不要真的运行**，原因同 Codex。

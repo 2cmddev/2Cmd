@@ -35,7 +35,7 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   process.env.CODEX_HOME = home;
   t.mock.method(globalThis, 'fetch', () => Promise.reject(new Error('offline test')));
   fs.mkdirSync(path.join(home, '2cmd', 'live'), { recursive: true });
-  fs.writeFileSync(path.join(home, '2cmd', 'live', `${ID}.json`), JSON.stringify({ mode: 'full', cwd: '/w' }));
+  fs.writeFileSync(path.join(home, '2cmd', 'live', `${ID}.json`), JSON.stringify({ mode: 'reuse', cwd: '/w' }));
   fs.writeFileSync(path.join(home, 'mock.html'), mock);
   // Copy first, then two review buttons, so one run covers the clipboard and replacing a command with its word.
   fs.writeFileSync(path.join(home, '2cmd', 'settings.json'), JSON.stringify({ buttons: [{ kind: 'copy' }, { kind: 'fix' }, { kind: 'push' }] }));
@@ -108,10 +108,10 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   await until(`getComputedStyle(document.querySelector('#box')).marginBottom === '18px'`);
 
   // A small gap keeps the hovered colour apart from the mode in use.
-  assert.equal(await page(`(() => { const r = k => document.querySelector('[data-key=' + k + ']').getBoundingClientRect(); return Math.round(r('ultra').left - r('full').right) })()`), 2);
+  assert.equal(await page(`(() => { const r = k => document.querySelector('[data-key=' + k + ']').getBoundingClientRect(); return Math.round(r('pushback').left - r('reuse').right) })()`), 2);
 
   // The stripes of the mode in use move.
-  const stripes = `getComputedStyle(document.querySelector('[data-key=full]')).backgroundPosition`;
+  const stripes = `getComputedStyle(document.querySelector('[data-key=reuse]')).backgroundPosition`;
   const first = await page(stripes);
   await until(`${stripes} !== ${JSON.stringify(first)}`, 'the stripes move');
 
@@ -134,14 +134,14 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   await until(`document.querySelector('.twocmd-note').textContent === ''`);
 
   // Modes
-  await key('ultra');
-  await until(`document.querySelector('[data-key=ultra]').getAttribute('aria-pressed') === 'true'`);
-  assert.equal(fs.readFileSync(path.join(home, '2cmd', 'pending', ID), 'utf8'), 'ultra');
+  await key('pushback');
+  await until(`document.querySelector('[data-key=pushback]').getAttribute('aria-pressed') === 'true'`);
+  assert.equal(fs.readFileSync(path.join(home, '2cmd', 'pending', ID), 'utf8'), 'pushback');
   await key('power');
-  await until(`document.querySelector('[data-key=ultra]').getAttribute('aria-pressed') === 'false'`);
+  await until(`document.querySelector('[data-key=pushback]').getAttribute('aria-pressed') === 'false'`);
   assert.equal(fs.readFileSync(path.join(home, '2cmd', 'pending', ID), 'utf8'), 'off');
-  await key('full');
-  await until(`document.querySelector('[data-key=full]').dataset.live === 'true'`);
+  await key('reuse');
+  await until(`document.querySelector('[data-key=reuse]').dataset.live === 'true'`);
 
   // Copy and board
   await key('b0');

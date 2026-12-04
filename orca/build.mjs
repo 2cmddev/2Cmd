@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const LANGUAGES = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'vi']
-const KEYS = ['board', 'turnOff', 'lite', 'full', 'ultra', 'scout', 'tipOff', 'tipLite', 'tipFull', 'tipUltra', 'tipScout',
+const KEYS = ['board', 'turnOff', 'hindsight', 'reuse', 'pushback', 'scout', 'tipOff', 'tipHindsight', 'tipReuse', 'tipPushback', 'tipScout',
   'reviewFix', 'reviewCommit', 'reviewPush', 'tipFix', 'tipCommit', 'tipPush', 'filled', 'current']
 
 // Only Orca needs these: the panel sits beside the agents' terminals, not in one.
@@ -25,7 +25,7 @@ const ORCA = {
 export async function build() {
   const strings = {}
   for (const language of LANGUAGES) {
-    const pack = Object.values(await import(new URL(`../hooks/band/i18n/${language}.ts`, import.meta.url))).find(value => typeof value?.lite === 'string')
+    const pack = Object.values(await import(new URL(`../hooks/band/i18n/${language}.ts`, import.meta.url))).find(value => typeof value?.hindsight === 'string')
     strings[language] = { ...Object.fromEntries(KEYS.map(key => [key, pack[key]])), ...ORCA[language] }
   }
   return { 'strings.json': JSON.stringify(strings, null, 1) + '\n', LICENSE: readFileSync(new URL('../LICENSE', import.meta.url), 'utf8') }

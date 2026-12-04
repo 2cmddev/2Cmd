@@ -94,37 +94,43 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   };
   const send = async () => commit(await step([user()]));
 
-  assert.deepEqual(await send(), ['user', 'full']);
+  assert.deepEqual(await send(), ['user', 'reuse']);
   assert.deepEqual(await send(), ['user']);
 
-  assert.deepEqual([(await pick('ultra')).mode, sent.length], ['full', 0], 'picking a mode sends nothing');
+  assert.deepEqual([(await pick('pushback')).mode, sent.length], ['reuse', 0], 'picking a mode sends nothing');
   assert.deepEqual(commit(await step([], false, 2)), [], 'tool steps do not apply it');
   await step([user()]);
-  assert.equal((await pick('lite')).pending, 'lite', 'an unsaved step does not use up the choice');
-  assert.equal((await pick('full')).pending, null, 'picking the current mode cancels');
-  await pick('lite');
-  assert.deepEqual(await send(), ['user', 'lite']);
-  assert.equal(log.at(-1).data.content[0].text, get2CmdInstructions('lite'));
+  assert.equal((await pick('hindsight')).pending, 'hindsight', 'an unsaved step does not use up the choice');
+  assert.equal((await pick('reuse')).pending, null, 'picking the current mode cancels');
+  await pick('hindsight');
+  assert.deepEqual(await send(), ['user', 'hindsight']);
+  assert.equal(log.at(-1).data.content[0].text, get2CmdInstructions('hindsight'));
 
   session.surface.nodes = [];
-  assert.deepEqual(await send(), ['user', 'lite'], 'rules come back after compaction');
+  assert.deepEqual(await send(), ['user', 'hindsight'], 'rules come back after compaction');
   await pick('off');
   assert.deepEqual(await send(), ['user', 'off']);
   assert.deepEqual(await send(), ['user']);
-  assert.equal((await pick('off')).resume, 'lite');
+  assert.equal((await pick('off')).resume, 'hindsight');
 
   const say = async text => commit(await step([{ ...user(), content: [{ type: 'text', text }] }]));
-  for (const text of ['/2cmd', '/2cmd bad', 'What does /2cmd lite do?', '/2cmd lite please', '/2cmd-review lite']) assert.deepEqual(await say(text), ['user'], text);
-  assert.deepEqual(await say(' /2cmd ULTRA\n'), ['user', 'ultra'], 'the typed level applies to its own message');
-  assert.equal((await call({ session: 's', mode: 'ultra' })).status, 200);
-  await pick('lite');
-  assert.deepEqual(await say('/2cmd ultra'), ['user'], 'typing the current level cancels a panel choice');
-  assert.equal((await pick('ultra')).pending, null);
+  for (const text of ['/2cmd', '/2cmd bad', 'What does /2cmd hindsight do?', '/2cmd hindsight please', '/2cmd-review hindsight']) assert.deepEqual(await say(text), ['user'], text);
+  assert.deepEqual(await say(' /2cmd PUSHBACK\n'), ['user', 'pushback'], 'the typed level applies to its own message');
+  assert.equal((await call({ session: 's', mode: 'pushback' })).status, 200);
+  await pick('hindsight');
+  assert.deepEqual(await say('/2cmd pushback'), ['user'], 'typing the current level cancels a panel choice');
+  assert.equal((await pick('pushback')).pending, null);
   await pick('scout');
   const scouted = await step([user()]);
   assert.match(scouted.messages.at(-1).content[0].text, /find-skills/);
   assert.deepEqual(commit(scouted), ['user', 'scout']);
   assert.equal(sent.length, 0, 'the plugin sends nothing itself');
+
+  // A session saved before the rename still holds full: it gets the current rules again, not none.
+  log.length = 0;
+  session.surface.nodes = [log.push({ type: 'user/message', data: { content: [], source: { kind: 'plugin:2cmd', mode: 'full' } } }) - 1];
+  assert.deepEqual(await send(), ['user', 'reuse']);
+  assert.equal(log.at(-1).data.content[0].text, get2CmdInstructions('reuse'));
 
   // DSH loads these when the user types their names; the model never sees them otherwise.
   assert.deepEqual(Object.keys(skills), ['2cmd', '2cmd-review', '2cmd-audit']);
@@ -134,10 +140,10 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   }
   assert.match(skills['2cmd-review'].content, /review/i);
 
-  assert.equal((await call({ session: 'other', mode: 'full' })).status, 404);
+  assert.equal((await call({ session: 'other', mode: 'reuse' })).status, 404);
   assert.equal((await call({ session: 's', mode: 'bad' })).status, 400);
   assert.equal((await call({ session: 's', action: 'review' })).status, 400, 'buttons no longer send');
-  assert.equal((await call({ session: 's', mode: 'full' }, 'text/plain')).status, 415);
+  assert.equal((await call({ session: 's', mode: 'reuse' }, 'text/plain')).status, 415);
 
   const settings = (body, type = 'application/json') => routes['/api/2cmd.settings'].fetch(new Request('http://x/', body ? { method: 'POST', headers: { 'content-type': type }, body: JSON.stringify(body) } : {}));
   assert.equal((await (await settings()).json()).currency, 'USD');
@@ -150,7 +156,7 @@ test('DSH applies a mode with the next user message, once', opts, async (t) => {
   const old = await (await settings({ buttons: [{ kind: 'copy' }, { kind: 'review' }, { kind: 'audit' }] })).json();
   assert.deepEqual(old.buttons.map(b => b.kind), ['fix', 'commit', 'push'], 'the untouched old defaults become the new ones');
   await settings({ buttons: custom });
-  assert.deepEqual((await (await call({ session: 's', mode: 'lite' })).json()).buttons.map(b => b.text), ['写脚本', '/2cmd-review commit', undefined]);
+  assert.deepEqual((await (await call({ session: 's', mode: 'hindsight' })).json()).buttons.map(b => b.text), ['写脚本', '/2cmd-review commit', undefined]);
   assert.equal((await settings({ currency: 'XXX' })).status, 400);
   assert.equal((await settings({ currency: 'EUR' }, 'text/plain')).status, 415);
 });
@@ -163,9 +169,9 @@ test('DSH board keeps unknown prices out of totals and escapes titles', opts, as
   assert.deepEqual(readTasks(), []);
   const session = { id: '../x', header: { cwd: '/tmp/demo' }, snapshotEvents: () => [{ type: 'session/title', data: { title: '</script><b>' } }] };
   const stats = { turns: 1, tokens: 10, model: 'm', started: 0, cost: null, cache: null, ms: 60000 };
-  saveTask(session, stats, 'full');
-  saveTask(session, stats, 'full');
-  saveTask({ ...session, id: 'empty' }, { ...stats, turns: 0 }, 'full');
+  saveTask(session, stats, 'reuse');
+  saveTask(session, stats, 'reuse');
+  saveTask({ ...session, id: 'empty' }, { ...stats, turns: 0 }, 'reuse');
   assert.deepEqual(fs.readdirSync(path.join(process.env.DSH_HOME, '2cmd', 'sessions')), ['..%2Fx.json']);
   const [task] = readTasks();
   assert.deepEqual([task.project, task.cost, task.agentMinutes], ['demo', null, 1]);

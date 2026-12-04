@@ -53,7 +53,7 @@ export function parse2CmdCommand(text, defaultMode = DEFAULT_MODE, currentMode =
   if (!normalizedText) {
     // Bare /2cmd switches 2cmd on, or reports the level when it already is (#639).
     if (currentMode && currentMode !== "off") return { type: "status" };
-    return { type: "set-mode", mode: fallback === "off" ? "full" : fallback };
+    return { type: "set-mode", mode: fallback === "off" ? "reuse" : fallback };
   }
 
   const [primary, secondary] = normalizedText.split(/\s+/);
@@ -94,7 +94,7 @@ export default function twoCmdExtension(pi) {
       c.ui.setStatus("2cmd", undefined);
       return;
     }
-    const levelIcons = { lite: "🌿", full: "⚡", ultra: "🔥", scout: "🔭" };
+    const levelIcons = { hindsight: "🌿", reuse: "⚡", pushback: "🔥", scout: "🔭" };
     const icon = levelIcons[currentMode] || "";
     const label = names[currentMode] ?? currentMode;
     const indicator = isActive ? theme.fg("accent", "●") : theme.fg("dim", "○");

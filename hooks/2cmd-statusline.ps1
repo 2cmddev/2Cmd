@@ -13,10 +13,10 @@ try {
 }
 
 $Esc = [char]27
-# ultra is the high-intensity mode; flag it amber so it stands out from the
+# pushback is the high-intensity mode; flag it amber so it stands out from the
 # default green. The level is still in the text, so color is a redundant cue.
-$Color = if ($Mode -eq "ultra") { "173" } else { "108" }
-if ([string]::IsNullOrEmpty($Mode) -or $Mode -eq "full") {
+$Color = if ($Mode -eq "pushback") { "173" } else { "108" }
+if ([string]::IsNullOrEmpty($Mode) -or $Mode -eq "reuse") {
     [Console]::Write("${Esc}[38;5;${Color}m[2CMD]${Esc}[0m")
 } else {
     $Suffix = $Mode.ToUpperInvariant()

@@ -16,9 +16,9 @@ Reply in the user's language, including reports and their headings. Keep code, c
 
 | Level | Trigger | What change |
 |-------|---------|-------------|
-| **Lite** | `/2cmd lite` | Works as usual, without the rules, then suggests improvements. You decide. |
-| **Full** | `/2cmd` | The smallest complete change, a check where the logic needs one, and a reply that names what was skipped and any risk. Default. |
-| **Ultra** | `/2cmd ultra` | Also questions the request and pushes back before building. |
+| **Hindsight** | `/2cmd hindsight` | Works as usual, without the rules, then suggests improvements. You decide. |
+| **Reuse First** | `/2cmd` | The smallest complete change, a check where the logic needs one, and a reply that names what was skipped and any risk. Default. |
+| **Pushback** | `/2cmd pushback` | Also questions the request and pushes back before building. |
 | **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references and waits for the user to choose. Needs web search. |
 
 Level sticks until changed or session end.
@@ -57,22 +57,22 @@ Say "stop 2cmd" or "normal mode". Resume anytime with `/2cmd`.
 
 ## Configure Default Mode
 
-Default mode = `full`, auto-active every session. Change it:
+Default mode = `reuse`, auto-active every session. Change it:
 
 **Environment variable** (highest priority):
 ```bash
-export TWOCMD_DEFAULT_MODE=ultra
+export TWOCMD_DEFAULT_MODE=pushback
 ```
 
 **Config file** (`~/.config/2cmd/config.json`, Windows: `%APPDATA%\2cmd\config.json`):
 ```json
-{ "defaultMode": "lite" }
+{ "defaultMode": "hindsight" }
 ```
 
 Set `"off"` to disable auto-activation on session start, activate manually
 with `/2cmd` when wanted.
 
-Resolution: env var > config file > `full`.
+Resolution: env var > config file > `reuse`.
 
 ## Update
 

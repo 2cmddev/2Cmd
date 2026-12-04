@@ -42,7 +42,7 @@ for (const scenario of ['blocked', 'failed', 'oversized', 'successful', 'disable
         PLUGIN_DATA: path.join(temp, 'state'),
         COPILOT_PLUGIN_DATA: '',
         XDG_CONFIG_HOME: path.join(temp, 'config'),
-        TWOCMD_DEFAULT_MODE: 'full',
+        TWOCMD_DEFAULT_MODE: 'reuse',
         TWOCMD_MAP: scenario === 'disabled' ? '0' : '1',
       },
     });
@@ -51,7 +51,7 @@ for (const scenario of ['blocked', 'failed', 'oversized', 'successful', 'disable
     assert.equal(result.stderr, '');
     const output = JSON.parse(result.stdout).hookSpecificOutput;
     assert.equal(output.hookEventName, 'SessionStart');
-    assert.match(output.additionalContext, /TWOCMD MODE ACTIVE — level: full/);
+    assert.match(output.additionalContext, /TWOCMD MODE ACTIVE — level: reuse/);
     assert.match(output.additionalContext, /Never cut:/);
     if (scenario === 'successful') {
       assert.match(output.additionalContext, /Codebase map[^]*lib\/: usefulHelper/);

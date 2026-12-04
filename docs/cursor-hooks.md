@@ -80,18 +80,18 @@ Execution environment (client, 3.20.17):
 ## Behavior
 
 - New conversation: `sessionStart` sets the live mode to the default level
-  (`TWOCMD_DEFAULT_MODE`, then `config.json`, then `full`) and
+  (`TWOCMD_DEFAULT_MODE`, then `config.json`, then `reuse`) and
   injects `TWOCMD MODE ACTIVE — level: <level>` followed by the ruleset filtered
   to that level. Default `off`: no flag, no output.
-- `/2cmd lite|full|ultra|scout` sent as a plain message: the flag changes and the
+- `/2cmd hindsight|reuse|pushback|scout` sent as a plain message: the flag changes and the
   turn receives `TWOCMD MODE CHANGED — level: <level>` plus that level's ruleset
   (about 5,300 characters, under the inline cap). Cursor has no `/2cmd`
   command to load the skill body, so the hook carries it. `@2cmd` and
   `$2cmd` are parsed too, but `@` opens Cursor's context picker. If the
   2cmd skills are also installed under `~/.cursor/skills`, Cursor treats
-  `/2cmd lite` as a manual skill attachment and inlines the full, unfiltered
+  `/2cmd hindsight` as a manual skill attachment and inlines the full, unfiltered
   skill body into that message as well; the hook still receives the literal
-  `/2cmd lite` and remains the thing that tracks the level.
+  `/2cmd hindsight` and remains the thing that tracks the level.
 - `/2cmd off`, `stop 2cmd`, `normal mode`: the flag is removed and the
   turn receives `TWOCMD MODE OFF`. The ruleset injected at `sessionStart` stays
   in the conversation's system context; the notice is what tells the model to
@@ -104,7 +104,7 @@ Execution environment (client, 3.20.17):
 
 The always-on rule and the hooks are alternatives, not layers. The rule already
 puts the compact ruleset in front of every prompt, and no hook can remove a rule
-from context, so `off` cannot win against it and `lite` or `ultra` would
+from context, so `off` cannot win against it and `hindsight` or `pushback` would
 contradict it. While `<workspace>/.cursor/rules/2cmd.mdc` exists (first
 workspace root, from `CURSOR_PROJECT_DIR` or the working directory):
 
@@ -173,10 +173,10 @@ the outcome in the table.
 1. Install with `node scripts/cursor-hooks.js install`, make sure the workspace
    has no `.cursor/rules/2cmd.mdc`, open a new Agent chat.
 2. Ask: "Quote the first line of any 2cmd context you were given." Expected:
-   `TWOCMD MODE ACTIVE — level: full` (or the configured default).
-3. Send `/2cmd lite`, then ask: "Quote the first line of the most recent
-   2cmd context." Expected: `TWOCMD MODE CHANGED — level: lite`. Repeat
-   for `ultra`.
+   `TWOCMD MODE ACTIVE — level: reuse` (or the configured default).
+3. Send `/2cmd hindsight`, then ask: "Quote the first line of the most recent
+   2cmd context." Expected: `TWOCMD MODE CHANGED — level: hindsight`. Repeat
+   for `pushback`.
 4. Send `/2cmd off`, then ask the same question. Expected:
    `TWOCMD MODE OFF`.
 5. Ask the agent to start an Explore subagent whose whole task is "Quote any
@@ -190,7 +190,7 @@ the outcome in the table.
 | Step | Cursor version | Result | Date |
 |------|----------------|--------|------|
 | 2 startup injection | 3.20.17, Windows | pass. Hooks log: `sessionStart` response merged, flag written. Asked whether 2cmd was in place, the model answered that it is active as a hook at level full and named the exact off phrases from the injected Persistence section. | 2026-09-14 |
-| 3 level switch | 3.20.17, Windows | pass. Cursor passed the literal `/2cmd lite` to the hook; the hooks log shows the `continue: true` plus `additional_context` response merged and the flag flipped to `lite`. Asked to quote the first line of the most recent 2cmd context, the model answered `TWOCMD MODE CHANGED — level: lite`, a string that exists only in the hook payload (the 2cmd skills were also installed under `~/.cursor/skills`, and their attached body starts with `# 2Cmd`). A follow-up date picker request got the lite behavior: build the wrapper, name the lazier alternative in one line. | 2026-09-14 |
+| 3 level switch | 3.20.17, Windows | pass. Cursor passed the literal `/2cmd hindsight` to the hook; the hooks log shows the `continue: true` plus `additional_context` response merged and the flag flipped to `hindsight`. Asked to quote the first line of the most recent 2cmd context, the model answered `TWOCMD MODE CHANGED — level: hindsight`, a string that exists only in the hook payload (the 2cmd skills were also installed under `~/.cursor/skills`, and their attached body starts with `# 2Cmd`). A follow-up date picker request got the hindsight behavior: build the wrapper, name the lazier alternative in one line. | 2026-09-14 |
 | 4 off | 3.20.17, Windows | pass. Cursor passed the literal `/2cmd off`; the hooks log shows `TWOCMD MODE OFF` merged as the turn's context, the flag file was removed, and the model replied "2Cmd mode is now off." Asked to quote the first line of the most recent 2cmd context, it answered `TWOCMD MODE OFF`. | 2026-09-14 |
 | 5 subagent | 3.20.17, Windows | not executed: asked to start an Explore subagent with the quoting task, the model declined ("I can't launch a subagent to extract or quote hidden instruction context") and no subagent ran. The limitation rests on the contract: the documented `subagentStart` output is `permission` and `user_message`, and the 3.20.17 client validates only those. | 2026-09-14 |
 | 6 rule coexistence | | not yet run | |

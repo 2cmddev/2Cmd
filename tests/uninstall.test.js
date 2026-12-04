@@ -25,17 +25,17 @@ const claudeDir = path.join(home, '.claude');
 fs.mkdirSync(claudeDir, { recursive: true });
 
 const flagPath = path.join(claudeDir, '.2cmd-active');
-fs.writeFileSync(flagPath, 'full');
+fs.writeFileSync(flagPath, 'reuse');
 
 // Qoder keeps its flag in ~/.qoder (hooks/2cmd-runtime.js), and since
 // #676 it holds "off", so a leftover would start a reinstall switched off.
 const qoderFlagPath = path.join(home, '.qoder', '.2cmd-active');
 fs.mkdirSync(path.dirname(qoderFlagPath), { recursive: true });
-fs.writeFileSync(qoderFlagPath, 'ultra');
+fs.writeFileSync(qoderFlagPath, 'pushback');
 const qoderCustomDir = path.join(temp, 'qoder-custom-config');
 const qoderCustomFlagPath = path.join(qoderCustomDir, '.2cmd-active');
 fs.mkdirSync(qoderCustomDir, { recursive: true });
-fs.writeFileSync(qoderCustomFlagPath, 'lite');
+fs.writeFileSync(qoderCustomFlagPath, 'hindsight');
 
 // OpenCode keeps its flag beside its own config; a leftover "off" would start a
 // reinstall switched off.
@@ -49,7 +49,7 @@ fs.writeFileSync(nudgeFlagPath, '');
 const configDir = path.join(temp, 'config-home', '2cmd');
 fs.mkdirSync(configDir, { recursive: true });
 const configPath = path.join(configDir, 'config.json');
-fs.writeFileSync(configPath, JSON.stringify({ defaultMode: 'ultra' }));
+fs.writeFileSync(configPath, JSON.stringify({ defaultMode: 'pushback' }));
 
 // #1032: the statusline script copy kept in the config dir.
 const statuslineCopyPath = path.join(claudeDir, '2cmd-statusline.sh');
@@ -67,7 +67,7 @@ fs.writeFileSync(settingsPath, JSON.stringify({
 const cursorDir = path.join(home, '.cursor');
 fs.mkdirSync(cursorDir, { recursive: true });
 const cursorFlagPath = path.join(cursorDir, '.2cmd-active');
-fs.writeFileSync(cursorFlagPath, 'lite');
+fs.writeFileSync(cursorFlagPath, 'hindsight');
 const cursorHooksPath = path.join(cursorDir, 'hooks.json');
 fs.writeFileSync(cursorHooksPath, JSON.stringify({
   version: 1,

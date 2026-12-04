@@ -364,7 +364,7 @@ async function main() {
     if (forward) bridge.stdin.write(Buffer.from(forward, 'latin1'))
     for (const { click, row, shortcut } of actions) {
       if (shortcut) {
-        const now = early ?? data?.pending ?? data?.mode ?? 'full'
+        const now = early ?? data?.pending ?? data?.mode ?? 'reuse'
         act({ mode: RUNTIME_MODES[(RUNTIME_MODES.indexOf(now) + 1) % RUNTIME_MODES.length] }).catch(() => say(t.saveFail))
       } else {
         const hit = hits.find(h => h.row === row && click >= h.from && click <= h.to)

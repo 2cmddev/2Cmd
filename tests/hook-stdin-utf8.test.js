@@ -8,7 +8,7 @@ const { spawnSync } = require('node:child_process');
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-hook-utf8-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const env = { ...process.env, CLAUDE_CONFIG_DIR: dir, TWOCMD_DEFAULT_MODE: 'lite', TWOCMD_MAP: '0' };
+  const env = { ...process.env, CLAUDE_CONFIG_DIR: dir, TWOCMD_DEFAULT_MODE: 'hindsight', TWOCMD_MAP: '0' };
   for (const key of ['CLAUDE_PROJECT_DIR', 'CLAUDE_PLUGIN_ROOT', 'PLUGIN_DATA', 'COPILOT_PLUGIN_DATA', 'QODER_SESSION_ID', 'CURSOR_VERSION', 'CURSOR_PROJECT_DIR', 'CODEBUDDY_PLUGIN_ROOT', 'CODEBUDDY_CONFIG_DIR', 'TWOCMD_SUBAGENT_MATCHER']) delete env[key];
   return { dir, env, flag: path.join(dir, '.2cmd-active') };
 }
@@ -31,29 +31,29 @@ function run(script, payload, env, bom = false) {
 
 test('compaction keeps its live level when the BOM is split between stdin chunks', t => {
   const { env, flag } = fixture(t);
-  fs.writeFileSync(flag, 'ultra');
+  fs.writeFileSync(flag, 'pushback');
   const stdout = run('2cmd-activate.js', { source: 'compact' }, env, true);
-  assert.equal(fs.readFileSync(flag, 'utf8'), 'ultra');
-  assert.match(stdout, /level: ultra/i);
+  assert.equal(fs.readFileSync(flag, 'utf8'), 'pushback');
+  assert.match(stdout, /level: pushback/i);
 });
 
 test('mode commands still parse a BOM split between stdin chunks', t => {
   const { env, flag } = fixture(t);
-  fs.writeFileSync(flag, 'full');
-  const stdout = run('2cmd-mode-tracker.js', { prompt: '/2cmd ultra' }, env, true);
-  assert.equal(fs.readFileSync(flag, 'utf8'), 'ultra');
-  assert.match(stdout, /level: ultra/i);
+  fs.writeFileSync(flag, 'reuse');
+  const stdout = run('2cmd-mode-tracker.js', { prompt: '/2cmd pushback' }, env, true);
+  assert.equal(fs.readFileSync(flag, 'utf8'), 'pushback');
+  assert.match(stdout, /level: pushback/i);
 });
 
 for (const [agentType, matches] of [['révision-🧪', true], ['different-agent', false]]) {
   test(`subagent matching keeps split UTF-8 intact: ${agentType}`, t => {
     const { env, flag } = fixture(t);
-    fs.writeFileSync(flag, 'ultra');
+    fs.writeFileSync(flag, 'pushback');
     env.TWOCMD_SUBAGENT_MATCHER = '^révision-🧪$';
     const stdout = run('2cmd-subagent.js', { agent_type: agentType }, env);
     if (matches) {
       const output = JSON.parse(stdout);
-      assert.match(output.hookSpecificOutput.additionalContext, /level: ultra/i);
+      assert.match(output.hookSpecificOutput.additionalContext, /level: pushback/i);
     } else assert.equal(stdout, '');
   });
 }

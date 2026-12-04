@@ -106,8 +106,8 @@ function readme(lang) {
     : `<a href="${lang === DEFAULT ? readmeFile(code) : code === DEFAULT ? '../../README.md' : path.basename(readmeFile(code))}">${LANGS[code].label}</a>`).join(' · ')
   const row = (label, tools, more) => `  <tr>\n    <td align="center"><b>${label}</b></td>\n${tools.map(([name, file, doc]) =>
     `    <td align="center"><a href="${install(doc)}">${img(file, 36)}<br><sub>${name}</sub></a></td>`).concat(more || []).join('\n')}\n  </tr>`
-  const modes = ['lite', 'full', 'ultra', 'scout'].map(m =>
-    `| **${L[m]}**${m === 'full' ? ` (${R.isDefault})` : ''} | \`/2cmd ${m}\` | ${L['tip' + m[0].toUpperCase() + m.slice(1)]} |`)
+  const modes = ['hindsight', 'reuse', 'pushback', 'scout'].map(m =>
+    `| **${L[m]}**${m === 'reuse' ? ` (${R.isDefault})` : ''} | \`/2cmd ${m}\` | ${L['tip' + m[0].toUpperCase() + m.slice(1)]} |`)
   const support = SUPPORT.map(r => {
     const name = r.name === 'more' ? `[${S.more}](${install()})<br><sub>${S.moreTip}</sub>` : `[${r.name.replace(/ /g, '&nbsp;')}](${install(r.doc)})`
     const add = S.adds[r.add] || `\`${r.add}\``

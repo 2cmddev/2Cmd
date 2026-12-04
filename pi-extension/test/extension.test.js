@@ -74,22 +74,22 @@ test("/2cmd updates session mode and injects instructions", async () => withTemp
   const ctx = createCommandContext();
 
   await events.get("session_start")({ reason: "startup" }, ctx);
-  await commands.get("2cmd").handler("ultra", ctx);
+  await commands.get("2cmd").handler("pushback", ctx);
 
   assert.deepEqual(appendedEntries.at(-1), {
     customType: "2cmd-mode",
-    data: { mode: "ultra" },
+    data: { mode: "pushback" },
   });
 
   const result = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
   assert.ok(result.systemPrompt.includes("TWOCMD MODE ACTIVE"));
-  assert.ok(result.systemPrompt.includes("ultra"));
+  assert.ok(result.systemPrompt.includes("pushback"));
 }));
 
 test("before_agent_start guards missing event and missing systemPrompt (#439, #440)", async () => withTempConfig(async () => {
   const { events } = createPiHarness();
   const ctx = createCommandContext();
-  await events.get("session_start")({ reason: "startup" }, ctx); // currentMode -> default (full)
+  await events.get("session_start")({ reason: "startup" }, ctx); // currentMode -> default (reuse)
 
   // #439: a null/undefined event must not crash, and still injects the ruleset.
   for (const bad of [undefined, null]) {
@@ -133,7 +133,7 @@ test("session_start restores latest persisted mode", async () => withTempConfig(
   const ctx = createCommandContext({
     sessionManager: {
       getEntries: () => [
-        { type: "custom", customType: "2cmd-mode", data: { mode: "lite" } },
+        { type: "custom", customType: "2cmd-mode", data: { mode: "hindsight" } },
       ],
     },
   });
@@ -141,18 +141,18 @@ test("session_start restores latest persisted mode", async () => withTempConfig(
   await events.get("session_start")({ reason: "resume" }, ctx);
   const result = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
 
-  assert.ok(result.systemPrompt.includes("lite"));
+  assert.ok(result.systemPrompt.includes("hindsight"));
 }));
 
 test("session_tree restores the selected branch's mode without persisting it", async () => withTempConfig(async () => {
   const { events, commands, appendedEntries } = createPiHarness();
-  const lite = { type: "custom", customType: "2cmd-mode", data: { mode: "lite" } };
+  const hindsight = { type: "custom", customType: "2cmd-mode", data: { mode: "hindsight" } };
   const off = { type: "custom", customType: "2cmd-mode", data: { mode: "off" } };
-  let branch = [lite, off];
+  let branch = [hindsight, off];
   const statusWrites = [];
   const notifications = [];
   const ctx = createCommandContext({
-    sessionManager: { getBranch: () => branch, getEntries: () => [lite, off] },
+    sessionManager: { getBranch: () => branch, getEntries: () => [hindsight, off] },
     ui: {
       notify: (text) => notifications.push(text),
       setStatus: (_key, text) => statusWrites.push(text),
@@ -161,11 +161,11 @@ test("session_tree restores the selected branch's mode without persisting it", a
   });
 
   await events.get("session_start")({ reason: "resume" }, ctx);
-  await commands.get("2cmd").handler("default ultra", ctx);
+  await commands.get("2cmd").handler("default pushback", ctx);
   assert.equal(await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx), undefined);
   const notificationCount = notifications.length;
 
-  for (const [entries, mode] of [[[lite], "lite"], [[lite, off], "off"], [[], "ultra"]]) {
+  for (const [entries, mode] of [[[hindsight], "hindsight"], [[hindsight, off], "off"], [[], "pushback"]]) {
     branch = entries;
     await events.get("session_tree")?.({ type: "session_tree" }, ctx);
     const result = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
@@ -185,13 +185,13 @@ test("session_tree restores the selected branch's mode without persisting it", a
 test("OMP session_switch and session_branch restore the target session's mode", async () => withTempConfig(async () => {
   // OMP keeps the legacy Pi events instead of re-emitting session_start on /new, /resume, /fork and /branch.
   const { events, appendedEntries } = createPiHarness();
-  const lite = { type: "custom", customType: "2cmd-mode", data: { mode: "lite" } };
+  const hindsight = { type: "custom", customType: "2cmd-mode", data: { mode: "hindsight" } };
   const off = { type: "custom", customType: "2cmd-mode", data: { mode: "off" } };
   let branch = [off];
   const ctx = createCommandContext({ sessionManager: { getBranch: () => branch } });
 
   await events.get("session_start")({ type: "session_start" }, ctx);
-  for (const [type, entries, mode] of [["session_switch", [lite], "lite"], ["session_branch", [off], "off"], ["session_switch", [], "full"]]) {
+  for (const [type, entries, mode] of [["session_switch", [hindsight], "hindsight"], ["session_branch", [off], "off"], ["session_switch", [], "reuse"]]) {
     branch = entries;
     await events.get(type)?.({ type }, ctx);
     const result = await events.get("before_agent_start")({ systemPrompt: ["BASE"] }, ctx);
@@ -237,7 +237,7 @@ test("normal mode disables persistent instructions", async () => withTempConfig(
   const ctx = createCommandContext();
 
   await events.get("session_start")({ reason: "startup" }, ctx);
-  await commands.get("2cmd").handler("ultra", ctx);
+  await commands.get("2cmd").handler("pushback", ctx);
   await events.get("input")({ text: "normal mode", source: "interactive" }, ctx);
 
   const disabled = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
@@ -249,7 +249,7 @@ test("a request mentioning normal mode stays active", async () => withTempConfig
   const ctx = createCommandContext();
 
   await events.get("session_start")({ reason: "startup" }, ctx);
-  await commands.get("2cmd").handler("ultra", ctx);
+  await commands.get("2cmd").handler("pushback", ctx);
   await events.get("input")({ text: "add a normal mode toggle next to dark mode", source: "interactive" }, ctx);
 
   const result = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
@@ -260,7 +260,7 @@ test("status bar renders the mode and flips active on agent_start", async () => 
   const { events } = createPiHarness();
   const statusWrites = [];
   const ctx = createCommandContext({
-    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "ultra" } }] },
+    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "pushback" } }] },
     ui: { notify() {}, setStatus: (key, text) => statusWrites.push({ key, text }), theme: { fg: (_color, text) => text } },
   });
 
@@ -289,7 +289,7 @@ test("status bar stays silent when ui lacks a theme", async () => withTempConfig
   const { events } = createPiHarness();
   const calls = [];
   const ctx = createCommandContext({
-    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "ultra" } }] },
+    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "pushback" } }] },
     ui: { notify() {}, setStatus: (_key, text) => calls.push(text) }, // setStatus present, theme absent
   });
 
@@ -304,7 +304,7 @@ test("TWOCMD_HIDE_STATUS hides the indicator but keeps 2cmd active (#324)", asyn
   const { events } = createPiHarness();
   const statusWrites = [];
   const ctx = createCommandContext({
-    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "ultra" } }] },
+    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "pushback" } }] },
     ui: { notify() {}, setStatus: (key, text) => statusWrites.push({ key, text }), theme: { fg: (_c, t) => t } },
   });
 
@@ -338,7 +338,7 @@ test("TWOCMD_HIDE_STATUS=0 does not hide the indicator", async () => withTempCon
   const { events } = createPiHarness();
   const statusWrites = [];
   const ctx = createCommandContext({
-    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "ultra" } }] },
+    sessionManager: { getEntries: () => [{ type: "custom", customType: "2cmd-mode", data: { mode: "pushback" } }] },
     ui: { notify() {}, setStatus: (key, text) => statusWrites.push({ key, text }), theme: { fg: (_c, t) => t } },
   });
 
@@ -353,14 +353,14 @@ test("/2cmd autocompletes modes, commands and default <mode>", () => {
   const complete = (prefix) => commands.get("2cmd").getArgumentCompletions(prefix);
 
   assert.deepEqual(complete("").map((item) => item.value),
-    ["off", "lite", "full", "ultra", "scout", "status", "default off", "default lite", "default full", "default ultra", "default scout"]);
-  assert.deepEqual(complete("fu").map((item) => item.value), ["full"]);
-  assert.deepEqual(complete("default ").map((item) => item.value), ["default off", "default lite", "default full", "default ultra", "default scout"]);
-  assert.deepEqual(complete("default l").map((item) => item.value), ["default lite"]);
+    ["off", "hindsight", "reuse", "pushback", "scout", "status", "default off", "default hindsight", "default reuse", "default pushback", "default scout"]);
+  assert.deepEqual(complete("re").map((item) => item.value), ["reuse"]);
+  assert.deepEqual(complete("default ").map((item) => item.value), ["default off", "default hindsight", "default reuse", "default pushback", "default scout"]);
+  assert.deepEqual(complete("default h").map((item) => item.value), ["default hindsight"]);
   assert.deepEqual(complete("default").map((item) => item.value),
-    ["default off", "default lite", "default full", "default ultra", "default scout"], "never a bare default: Enter would submit it without a mode");
+    ["default off", "default hindsight", "default reuse", "default pushback", "default scout"], "never a bare default: Enter would submit it without a mode");
   assert.equal(complete("status x"), null, "no command takes a second word after status");
-  assert.equal(complete("lite x"), null);
+  assert.equal(complete("hindsight x"), null);
   assert.equal(complete("bogus"), null, "nothing matches an unknown prefix");
   for (const { value } of complete("")) {
     assert.notEqual(parse2CmdCommand(value).type, "invalid", `Enter on "${value}" must run a valid command`);

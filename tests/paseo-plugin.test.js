@@ -31,7 +31,7 @@ test('Paseo agents map to their session, other agents and bad ids are refused', 
 
   assert.equal((await answer({ op: 'state', id: 'a-claude' })).mode, null); // no 2Cmd run yet
   assert.equal((await answer({ op: 'state', id: 'a-new' })).mode, null); // before the first message
-  await assert.rejects(answer({ op: 'mode', id: 'a-new', mode: 'full' }), /no session yet/);
+  await assert.rejects(answer({ op: 'mode', id: 'a-new', mode: 'reuse' }), /no session yet/);
   await assert.rejects(answer({ op: 'state', id: 'a-other' }), /refused/);
   await assert.rejects(answer({ op: 'state', id: 'missing' }), /refused/);
   assert.ok((await answer({ op: 'start' })).t); // the texts, no agent needed

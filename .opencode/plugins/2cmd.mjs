@@ -63,7 +63,7 @@ function persistMode(args) {
   }
   // Bare /2cmd switches 2cmd on, or keeps the level when it already is (#639).
   if (!wanted && readMode() !== 'off') return;
-  const mode = wanted ? normalizeMode(wanted) : (getDefaultMode() === 'off' ? 'full' : getDefaultMode());
+  const mode = wanted ? normalizeMode(wanted) : (getDefaultMode() === 'off' ? 'reuse' : getDefaultMode());
   if (!mode) return;
   writeMode(mode);
   console.log('2cmd ' + mode);

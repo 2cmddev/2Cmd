@@ -87,18 +87,18 @@ test('面板的模式、复制、看板和设置都能用，其他请求一律�
   assert.match(texts.footer, /Codex/);
   assert.equal((await ask({ op: 'state', id: OTHER })).mode, null, 'the plugin has not run there');
 
-  live(ID, { mode: 'full', transcript: write(), cwd: '/work/shop' });
+  live(ID, { mode: 'reuse', transcript: write(), cwd: '/work/shop' });
   let state = await ask({ op: 'state', id: ID });
-  assert.deepEqual([state.mode, state.pending, state.cells[1][1], state.cells[2][1]], ['full', null, '1.1k', '80%']);
+  assert.deepEqual([state.mode, state.pending, state.cells[1][1], state.cells[2][1]], ['reuse', null, '1.1k', '80%']);
   assert.deepEqual(state.buttons.map(b => b.text), ['$2cmd:2cmd-review fix', '$2cmd:2cmd-review commit', '$2cmd:2cmd-review push']);
   assert.equal((await ask({ op: 'mode', id: ID, mode: 'scout' })).pending, 'scout');
   assert.equal(fs.readFileSync(pending, 'utf8'), 'scout');
-  assert.equal((await ask({ op: 'mode', id: ID, mode: 'full' })).pending, null, 'picking the current mode cancels');
+  assert.equal((await ask({ op: 'mode', id: ID, mode: 'reuse' })).pending, null, 'picking the current mode cancels');
   assert.ok(!fs.existsSync(pending));
-  live(ID, { mode: 'lite', transcript: write(), cwd: '/work/shop' });
+  live(ID, { mode: 'hindsight', transcript: write(), cwd: '/work/shop' });
   await ask({ op: 'state', id: ID });
   live(ID, { mode: 'off', transcript: write(), cwd: '/work/shop' });
-  assert.equal((await ask({ op: 'state', id: ID })).resume, 'lite');
+  assert.equal((await ask({ op: 'state', id: ID })).resume, 'hindsight');
 
   await ask({ op: 'copy', id: ID });
   await ask({ op: 'board' });

@@ -44,9 +44,9 @@
 
 | Chế độ | Lệnh | Làm gì |
 |---|---|---|
-| **Góp ý sau** | `/2cmd lite` | AI làm xong rồi mới góp ý |
-| **Tái sử dụng** (mặc định) | `/2cmd full` | Ưu tiên dùng lại, chỉ viết mới khi cần |
-| **Phản biện** | `/2cmd ultra` | Chỉ ra phần thừa, rồi như Tái sử dụng |
+| **Góp ý sau** | `/2cmd hindsight` | AI làm xong rồi mới góp ý |
+| **Tái sử dụng** (mặc định) | `/2cmd reuse` | Ưu tiên dùng lại, chỉ viết mới khi cần |
+| **Phản biện** | `/2cmd pushback` | Chỉ ra phần thừa, rồi như Tái sử dụng |
 | **Tham khảo** | `/2cmd scout` | Chọn ý tưởng bên ngoài (cần tìm kiếm web) |
 
 `/2cmd off` tắt · `/2cmd-review` duyệt thay đổi; thêm fix, commit hoặc push để làm tiếp (các nút Sửa · Commit · Push trên bảng đưa chúng vào ô nhập) · `/2cmd-audit` duyệt toàn bộ dự án

@@ -70,7 +70,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await ui.find({ key: 'level' }))?.text).toBe('停用')
   expect(await ui.find({ key: 'track' })).toBeUndefined()
   await ui.press({ key: 'details' })
-  await check(['on', 'lite', 'full', 'ultra', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
+  await check(['on', 'hindsight', 'reuse', 'pushback', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
   for (const [key, label] of [['fix', '审改'], ['commit', '审提'], ['push', '审提推'], ['board', '看板'], ['details', '收起']]) {
     expect((await ui.find({ key }))?.props.label).toBe(label)
   }
@@ -91,14 +91,14 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await track())?.alt).toBe('当前状态: 停用')
   expect(await power()).toBe('启用')
 
-  // 点“启用”：没有记录时选 full。不发消息，斜纹不动，等下条消息生效。
+  // 点“启用”：没有记录时选 reuse。不发消息，斜纹不动，等下条消息生效。
   await ui.press({ key: 'power' })
-  expect(files[pendingPath]).toBe('full')
+  expect(files[pendingPath]).toBe('reuse')
   expect((await track())?.source).toBe(switchSvg(-1, 1, false))
   expect((await track())?.alt).toBe('下条消息生效: 不造车')
   expect(await power()).toBe('停用')
   expect(await waiting()).toBe(true)
-  await check(['off', 'lite', 'full', 'ultra', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
+  await check(['off', 'hindsight', 'reuse', 'pushback', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
 
   // AI 完成当前这一轮，不会让面板跳回旧档位。
   await $.turn.complete({ answer: '', durationMs: 1000 } as never)
@@ -111,9 +111,9 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect(await waiting()).toBe(false)
 
   // 反复切换只保留最后一次；切回当前档位就取消。
-  await ui.press({ key: 'level-ultra' })
+  await ui.press({ key: 'level-pushback' })
   expect((await track())?.source).toBe(switchSvg(1, 2, false))
-  await ui.press({ key: 'level-full' })
+  await ui.press({ key: 'level-reuse' })
   expect(files[pendingPath]).toBe('')
   expect(await waiting()).toBe(false)
   expect((await track())?.source).toBe(switchSvg(2, 1))
@@ -124,24 +124,24 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await track())?.source).toBe(switchSvg(1, 1))
   await ui.redraw(props)
   expect((await track())?.source).toBe(switchSvg(1, 1))
-  await ui.press({ key: 'level-ultra' })
-  for (const [level, color] of [['lite', 'success'], ['full', 'suggestion'], ['ultra', 'claude'], ['scout', 'autoAccept']]) {
+  await ui.press({ key: 'level-pushback' })
+  for (const [level, color] of [['hindsight', 'success'], ['reuse', 'suggestion'], ['pushback', 'claude'], ['scout', 'autoAccept']]) {
     const button = await ui.find({ key: `level-${level}` })
     const text = button?.children[0] as any
     expect(text.props.color).toBe(color)
-    expect(Boolean(text.props.bold)).toBe(level === 'ultra')
-    expect(button?.props.dimColor).toBe(level === 'ultra' ? undefined : true)
+    expect(Boolean(text.props.bold)).toBe(level === 'pushback')
+    expect(button?.props.dimColor).toBe(level === 'pushback' ? undefined : true)
   }
   await send()
 
-  // 停用也等下条消息生效；再启用时恢复停用前的 ultra。
+  // 停用也等下条消息生效；再启用时恢复停用前的 pushback。
   await ui.press({ key: 'power' })
   expect((await track())?.source).toBe(switchSvg(2, -1, false))
   expect((await track())?.alt).toBe('下条消息生效: 停用')
   await send()
   expect((await track())?.alt).toBe('当前状态: 停用')
   await ui.press({ key: 'power' })
-  expect(files[pendingPath]).toBe('ultra')
+  expect(files[pendingPath]).toBe('pushback')
   expect(sent).toEqual([])
 
   // 收起后也会提示。
@@ -204,7 +204,7 @@ for (const language of [undefined, ...LANGUAGES]) {
     const ui = await $.ui.mount({ plugin: '2cmd', surface: 'desktop', component: 'AbovePrompt', props })
     expect((await ui.find({ key: 'level' }))?.text).toBe(t.modeOff)
     await ui.press({ key: 'details' })
-    for (const [key, label] of [['power', t.turnOn], ['level-lite', t.lite], ['level-full', t.full], ['level-ultra', t.ultra], ['level-scout', t.scout], ['fix', t.reviewFix], ['commit', t.reviewCommit], ['push', t.reviewPush], ['board', t.board], ['details', t.collapse]]) {
+    for (const [key, label] of [['power', t.turnOn], ['level-hindsight', t.hindsight], ['level-reuse', t.reuse], ['level-pushback', t.pushback], ['level-scout', t.scout], ['fix', t.reviewFix], ['commit', t.reviewCommit], ['push', t.reviewPush], ['board', t.board], ['details', t.collapse]]) {
       expect((await ui.find({ key }))?.props.label).toBe(label)
     }
     const svgs = (await ui.findAll({ type: 'Svg' })).map(x => x.props)

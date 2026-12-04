@@ -18,11 +18,11 @@ Same steps in the Claude Code Desktop app's Code tab: type the two `/plugin` com
 
 On Windows, run `node claude-desktop/board.mjs` from the checkout to open the 2Cmd dashboard in your browser. It reads local Claude Code session statistics from `~/.claude/projects` (or `$CLAUDE_CONFIG_DIR/projects`) and refreshes each time it opens.
 
-CodeBuddy installs the same plugin with the same two `/plugin` commands and switches levels with `/2cmd ultra` and so on. It reads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json) first, so it gets the skills and three hooks (start, level switch, subagents), and keeps the level in the plugin's own data folder.
+CodeBuddy installs the same plugin with the same two `/plugin` commands and switches levels with `/2cmd pushback` and so on. It reads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json) first, so it gets the skills and three hooks (start, level switch, subagents), and keeps the level in the plugin's own data folder.
 
 ## WorkBuddy
 
-WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. In WorkBuddy AI the marketplace is added under **Skills → Bundles → +**. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hook that starts each conversation at the default level. WorkBuddy AI's desktop app (tested with 5.11.7) does not run the prompt hook, so `/2cmd ultra` works through the skill for that conversation only, and typed switches such as `stop 2cmd` do nothing. `node` must be on PATH.
+WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. In WorkBuddy AI the marketplace is added under **Skills → Bundles → +**. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hook that starts each conversation at the default level. WorkBuddy AI's desktop app (tested with 5.11.7) does not run the prompt hook, so `/2cmd pushback` works through the skill for that conversation only, and typed switches such as `stop 2cmd` do nothing. `node` must be on PATH.
 
 For the desktop dashboard on Windows, run `node workbuddy/install.mjs` from the checkout, then fully quit and reopen WorkBuddy. Open **Discover → 2Cmd**. The script builds a snapshot of tokens, turns, and elapsed time from local WorkBuddy sessions. Run the same command to refresh it.
 
@@ -44,7 +44,7 @@ Needs DSH 0.2.2-rc.5 or a later 0.2 version, and Node 24.9+.
 dsh plugin --profile web add "git+https://github.com/2cmddev/2Cmd.git#main&path:/dsh"
 ```
 
-The panel and a one-line message box appear after the first message; the new-session page keeps DSH's own look. Click a mode in the panel to switch without sending a message, or send `/2cmd ultra` and so on. Settings (currency, panel buttons, voice channel) are in DSH settings under **2Cmd**. The board keeps each session's title, folder, model and stats in `~/.dsh/2cmd` (or `DSH_HOME`), never the messages.
+The panel and a one-line message box appear after the first message; the new-session page keeps DSH's own look. Click a mode in the panel to switch without sending a message, or send `/2cmd pushback` and so on. Settings (currency, panel buttons, voice channel) are in DSH settings under **2Cmd**. The board keeps each session's title, folder, model and stats in `~/.dsh/2cmd` (or `DSH_HOME`), never the messages.
 
 Optional voice input: turn on **Voice Input** under DSH's **Plugins**; the microphone sits left of the send button and the text is never sent for you. For recognition on the Mac itself (macOS 13+), build the helper with Apple's command line tools, then restart DSH:
 
@@ -86,7 +86,7 @@ In an interactive Copilot CLI session, use the slash equivalents:
 Copilot CLI namespaces plugin commands by plugin name. For example:
 
 ```text
-/2cmd:2cmd ultra
+/2cmd:2cmd pushback
 /2cmd:2cmd-review
 ```
 
@@ -98,7 +98,7 @@ pi install git:github.com/2cmddev/2Cmd
 
 ## Kimi Code
 
-In Kimi Code, run `/plugins install https://github.com/2cmddev/2Cmd`, then `/reload` or start a new session. The plugin puts [`AGENTS.md`](AGENTS.md) into the system prompt every turn and adds the six skills, which Kimi also offers as `/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain` and `/2cmd-help`. Level switching (`/2cmd lite`) loads the skill for that turn; there is no persistent mode flag in Kimi.
+In Kimi Code, run `/plugins install https://github.com/2cmddev/2Cmd`, then `/reload` or start a new session. The plugin puts [`AGENTS.md`](AGENTS.md) into the system prompt every turn and adds the six skills, which Kimi also offers as `/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain` and `/2cmd-help`. Level switching (`/2cmd hindsight`) loads the skill for that turn; there is no persistent mode flag in Kimi.
 
 ## Oh My Pi (omp)
 
@@ -127,7 +127,7 @@ Run from a checkout instead (the plugin reuses `hooks/` and `skills/`):
 { "plugins": ["./.opencode/plugins"] }
 ```
 
-Injects the ruleset every turn at the active level; adds the `/2cmd` commands (see [Commands](skills/2cmd-help/SKILL.md)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/scout/off` levels.
+Injects the ruleset every turn at the active level; adds the `/2cmd` commands (see [Commands](skills/2cmd-help/SKILL.md)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `hindsight/reuse/pushback/scout/off` levels.
 
 The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of the checkout's `.opencode/plugins` directory. A `plugins` entry must name a **directory**, not a file: OpenCode 2 rejects a path to `2cmd.mjs` with `configured plugin path must be a directory`. Opening this repo in OpenCode 2 needs no entry at all: it loads `.opencode/plugins/index.js` on its own.
 
@@ -148,7 +148,7 @@ Qwen Code installs the same extension: `qwen extensions install 2cmddev/2Cmd:2cm
 
 ## ZCode
 
-In ZCode, open **Plugins → Add → Add plugin marketplace**, enter `2cmddev/2Cmd` (or the path of a local checkout), then install and enable **2cmd** and start a new session. ZCode loads [`.zcode-plugin/plugin.json`](.zcode-plugin/plugin.json): the six skills and two hooks (`SessionStart`, `UserPromptSubmit`) that set the mode and switch it with `/2cmd ultra` and so on. The mode is kept in the plugin's own data folder. ZCode has no subagent-start hook, so subagents do not get the rules. `node` must be on PATH.
+In ZCode, open **Plugins → Add → Add plugin marketplace**, enter `2cmddev/2Cmd` (or the path of a local checkout), then install and enable **2cmd** and start a new session. ZCode loads [`.zcode-plugin/plugin.json`](.zcode-plugin/plugin.json): the six skills and two hooks (`SessionStart`, `UserPromptSubmit`) that set the mode and switch it with `/2cmd pushback` and so on. The mode is kept in the plugin's own data folder. ZCode has no subagent-start hook, so subagents do not get the rules. `node` must be on PATH.
 
 Optional, macOS: quit ZCode and double-click `zcode/2Cmd ZCode.command` to open it with a one-line message box and the 2Cmd panel above it (Node 22.5+ for the usage stats). Keep the Terminal window open; open ZCode the usual way to go back to its own look.
 
@@ -187,7 +187,7 @@ Paseo installs the plugin from that folder, so keep the checkout. Each Claude Co
 
 Qoder auto-loads `AGENTS.md` from the repo root as always-on context, so running 2cmd from a checkout works with zero setup. For per-project rules, copy [`.qoder/rules/2cmd.md`](.qoder/rules/2cmd.md) into your project's `.qoder/rules/`. The six 2cmd skills (`/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`) are available via Qoder's Skill system; the plugin manifest at [`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json) points at the `skills/` directory.
 
-For full plugin-tier support (automatic mode activation + ruleset injection on every prompt), install 2cmd as a Qoder plugin (`qodercli plugins install <path-to-2cmd>`): the manifest loads [`hooks/qoder-hooks.json`](hooks/qoder-hooks.json) and Qoder fills in `${QODER_PLUGIN_ROOT}`. Without the plugin, copy those hooks into your `.qoder/settings.json` and replace `${QODER_PLUGIN_ROOT}` with the path to your 2cmd checkout. Qoder's `UserPromptSubmit` hook activates the default mode on first prompt and injects the ruleset every turn; `PreToolUse` with `task|Task` matcher injects the ruleset into subagents. Level switches (`/2cmd lite|full|ultra|scout|off`) work automatically.
+For full plugin-tier support (automatic mode activation + ruleset injection on every prompt), install 2cmd as a Qoder plugin (`qodercli plugins install <path-to-2cmd>`): the manifest loads [`hooks/qoder-hooks.json`](hooks/qoder-hooks.json) and Qoder fills in `${QODER_PLUGIN_ROOT}`. Without the plugin, copy those hooks into your `.qoder/settings.json` and replace `${QODER_PLUGIN_ROOT}` with the path to your 2cmd checkout. Qoder's `UserPromptSubmit` hook activates the default mode on first prompt and injects the ruleset every turn; `PreToolUse` with `task|Task` matcher injects the ruleset into subagents. Level switches (`/2cmd hindsight|reuse|pushback|scout|off`) work automatically.
 
 ## Antigravity
 
@@ -195,7 +195,7 @@ For full plugin-tier support (automatic mode activation + ruleset injection on e
 agy plugin install https://github.com/2cmddev/2Cmd
 ```
 
-The same install covers the Antigravity app, CLI and IDE. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json): the six skills, called as slash commands such as `/2cmd-review`, and two hooks from [`hooks.json`](hooks.json) (`SessionStart` and `PreInvocation`, through `hooks/2cmd-antigravity.js`). They start each conversation at the default level and switch it with `/2cmd ultra`, `/2cmd off` and so on. Antigravity keeps every added rule in the conversation, so the rules go in only at the start and when the level changes. The level is kept per conversation in `~/.gemini/2cmd`. No hook reaches subagents, so they do not get the rules. `node` must be on PATH.
+The same install covers the Antigravity app, CLI and IDE. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json): the six skills, called as slash commands such as `/2cmd-review`, and two hooks from [`hooks.json`](hooks.json) (`SessionStart` and `PreInvocation`, through `hooks/2cmd-antigravity.js`). They start each conversation at the default level and switch it with `/2cmd pushback`, `/2cmd off` and so on. Antigravity keeps every added rule in the conversation, so the rules go in only at the start and when the level changes. The level is kept per conversation in `~/.gemini/2cmd`. No hook reaches subagents, so they do not get the rules. `node` must be on PATH.
 
 In the Antigravity desktop app (2.34.0+, Node 24.9+), open **Plugins → 2Cmd** in the left sidebar for the workspace board and panel settings. From a conversation's side panel, choose **+ → 2Cmd** for its mode and usage. Review buttons send their text when clicked. The desktop pages use MCP Apps. The CLI and IDE use the skills and hooks.
 
@@ -249,7 +249,7 @@ Enable the plugin (off by default): `/plugins` → Plugins → Space on `2cmd`, 
 enabled = ["2cmd"]
 ```
 
-Start a new session (or reload plugins). Skills show as `/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`. Verify with `grok inspect`. Grok can auto-invoke 2cmd for coding tasks from its skill description; use `/2cmd` (or `/2cmd lite`, `/2cmd full`, `/2cmd ultra`, `/2cmd scout`) when activation needs to be explicit. Grok lifecycle hooks are not used because their SessionStart output cannot inject instructions.
+Start a new session (or reload plugins). Skills show as `/2cmd`, `/2cmd-review`, `/2cmd-audit`, `/2cmd-debt`, `/2cmd-gain`, `/2cmd-help`. Verify with `grok inspect`. Grok can auto-invoke 2cmd for coding tasks from its skill description; use `/2cmd` (or `/2cmd hindsight`, `/2cmd reuse`, `/2cmd pushback`, `/2cmd scout`) when activation needs to be explicit. Grok lifecycle hooks are not used because their SessionStart output cannot inject instructions.
 
 `AGENTS.md` still works instruction-only from a checkout without the plugin.
 
@@ -268,11 +268,11 @@ git clone https://github.com/2cmddev/2Cmd
 node 2cmd/scripts/cursor-hooks.js install
 ```
 
-Merges two native hooks into `~/.cursor/hooks.json` (add `--project` to write `<project>/.cursor/hooks.json` instead) and keeps any hooks you already have there. The entries run `node` from that checkout, so leave it where it is or re-run the install after moving it. Cursor reloads the file on save; open a new chat and the ruleset for your default level arrives through `sessionStart`. Send `/2cmd lite`, `/2cmd full`, `/2cmd ultra` or `/2cmd off` as a plain message to switch the level for the rest of the conversation; `/2cmd` reports it. Cursor's `subagentStart` cannot inject context, so subagents run without the ruleset, and cloud agents never fire `sessionStart`. The always-on rule (`.cursor/rules/2cmd.mdc`) and the hooks are alternatives: while the rule is in a workspace the hooks inject nothing and the mode commands answer with a notice, so delete the rule to let the hooks manage the level. Contract, verification record and limitations: [docs/cursor-hooks.md](docs/cursor-hooks.md). Uninstall: `node 2cmd/scripts/cursor-hooks.js uninstall`.
+Merges two native hooks into `~/.cursor/hooks.json` (add `--project` to write `<project>/.cursor/hooks.json` instead) and keeps any hooks you already have there. The entries run `node` from that checkout, so leave it where it is or re-run the install after moving it. Cursor reloads the file on save; open a new chat and the ruleset for your default level arrives through `sessionStart`. Send `/2cmd hindsight`, `/2cmd reuse`, `/2cmd pushback` or `/2cmd off` as a plain message to switch the level for the rest of the conversation; `/2cmd` reports it. Cursor's `subagentStart` cannot inject context, so subagents run without the ruleset, and cloud agents never fire `sessionStart`. The always-on rule (`.cursor/rules/2cmd.mdc`) and the hooks are alternatives: while the rule is in a workspace the hooks inject nothing and the mode commands answer with a notice, so delete the rule to let the hooks manage the level. Contract, verification record and limitations: [docs/cursor-hooks.md](docs/cursor-hooks.md). Uninstall: `node 2cmd/scripts/cursor-hooks.js uninstall`.
 
 ## Settings
 
-Set the level for every new session with the `TWOCMD_DEFAULT_MODE` env var (`lite`/`full`/`ultra`/`scout`/`off`), or a `defaultMode` field in `~/.config/2cmd/config.json` (`%APPDATA%\2cmd\config.json` on Windows). The default is `full`.
+Set the level for every new session with the `TWOCMD_DEFAULT_MODE` env var (`hindsight`/`reuse`/`pushback`/`scout`/`off`), or a `defaultMode` field in `~/.config/2cmd/config.json` (`%APPDATA%\2cmd\config.json` on Windows). The default is `reuse`.
 
 While active, the ruleset is also injected into every subagent spawned via the Agent tool. To scope that to specific agent types (say, keep it off read-only search agents), set the `TWOCMD_SUBAGENT_MATCHER` env var to a regex tested against the subagent's `agent_type`. It is unanchored and case-insensitive: `explore|general` matches either, `^general$` is exact, and plugin agent types look like `plugin:name`. Unset means inject into every subagent (the default); an invalid regex, or a subagent whose type the platform doesn't report, also falls back to injecting.
 

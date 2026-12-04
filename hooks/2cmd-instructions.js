@@ -6,9 +6,9 @@ const path = require('path');
 const { DEFAULT_MODE, normalizeMode, normalizePersistedMode } = require('./2cmd-config');
 
 const INDEPENDENT_MODES = new Set(['review']);
-// lite leaves the work alone, so it gets only this rule. Picking a level with a command loads all of
-// SKILL.md, so the lite row there must match.
-const LITE_RULE = "Do not use the other rules of this skill, including any loaded earlier in this session. Do the task the way you would without this skill. When it is done, briefly list improvements worth making and any leaner option. Do not apply them: the user decides. If nothing is worth changing, say nothing. Subagents only do the task and make no suggestions.";
+// hindsight leaves the work alone, so it gets only this rule. Picking a level with a command loads all of
+// SKILL.md, so the hindsight row there must match.
+const HINDSIGHT_RULE = "Do not use the other rules of this skill, including any loaded earlier in this session. Do the task the way you would without this skill. When it is done, briefly list improvements worth making and any leaner option. Do not apply them: the user decides. If nothing is worth changing, say nothing. Subagents only do the task and make no suggestions.";
 const SKILL_PATH = path.join(__dirname, '..', 'skills', '2cmd', 'SKILL.md');
 
 function filterSkillBodyForMode(body, mode) {
@@ -16,7 +16,7 @@ function filterSkillBodyForMode(body, mode) {
   const withoutFrontmatter = String(body || '').replace(/^---[\s\S]*?---\s*/, '');
 
   // Only the intensity table rows and worked examples are mode-specific, and
-  // both are keyed by a mode name (lite/full/ultra/scout). A bullet whose label is
+  // both are keyed by a mode name (hindsight/reuse/pushback/scout). A bullet whose label is
   // not a mode — e.g. "No unrequested abstractions: ..." — is a normal rule
   // and must be kept verbatim.
   return withoutFrontmatter
@@ -28,9 +28,9 @@ function filterSkillBodyForMode(body, mode) {
         if (labelMode) return labelMode === effectiveMode;
       }
 
-      // Require a quoted value: every worked example is `- lite: "..."`. Without
+      // Require a quoted value: every worked example is `- hindsight: "..."`. Without
       // this, an ordinary rule bullet that happens to start with a mode word
-      // (e.g. "- Full: ...") is silently dropped in every other mode — it looks
+      // (e.g. "- Reuse: ...") is silently dropped in every other mode — it looks
       // like a worked example but is really prose meant to survive verbatim.
       const exampleLabel = line.match(/^-\s*([^:]+):\s*"/);
       if (exampleLabel) {
@@ -46,7 +46,7 @@ function filterSkillBodyForMode(body, mode) {
 function getFallbackInstructions(mode) {
   // Used only when SKILL.md cannot be read: the same rules as AGENTS.md.
   return 'TWOCMD MODE ACTIVE — level: ' + mode + '\n\n' +
-    'Switch level: `/2cmd lite|full|ultra|scout`. Off: "stop 2cmd" or "normal mode".\n\n' +
+    'Switch level: `/2cmd hindsight|reuse|pushback|scout`. Off: "stop 2cmd" or "normal mode".\n\n' +
     "You are a lazy senior developer. The best code is the code never written. You solve the whole problem with the least new code. End your reply with one or two lines: what you skipped or did not check, and any risk the user must know.\n" +
     "\n" +
     "Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.\n" +
@@ -88,7 +88,7 @@ function get2CmdInstructions(mode) {
 
   const effectiveMode = normalizeMode(configuredMode) || DEFAULT_MODE;
 
-  if (effectiveMode === 'lite') return 'TWOCMD MODE ACTIVE — level: lite\n\n' + LITE_RULE;
+  if (effectiveMode === 'hindsight') return 'TWOCMD MODE ACTIVE — level: hindsight\n\n' + HINDSIGHT_RULE;
 
   try {
     return 'TWOCMD MODE ACTIVE — level: ' + effectiveMode + '\n\n' +

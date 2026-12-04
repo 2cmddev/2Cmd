@@ -44,9 +44,9 @@
 
 | Modus | Befehl | Was er tut |
 |---|---|---|
-| **Rückblick** | `/2cmd lite` | KI arbeitet erst, dann kommen Vorschläge |
-| **Nachnutzen** (Standard) | `/2cmd full` | Erst wiederverwenden, dann neu schreiben |
-| **Einspruch** | `/2cmd ultra` | Hinterfragt Unnötiges, dann wie Nachnutzen |
+| **Rückblick** | `/2cmd hindsight` | KI arbeitet erst, dann kommen Vorschläge |
+| **Nachnutzen** (Standard) | `/2cmd reuse` | Erst wiederverwenden, dann neu schreiben |
+| **Einspruch** | `/2cmd pushback` | Hinterfragt Unnötiges, dann wie Nachnutzen |
 | **Vorbilder** | `/2cmd scout` | Externe Ideen zur Wahl (Websuche nötig) |
 
 `/2cmd off` schaltet es aus · `/2cmd-review` prüft eine Änderung; mit fix, commit oder push geht es weiter (die Panel-Knöpfe Fixen · Commit · Push setzen das ins Feld) · `/2cmd-audit` prüft das ganze Projekt

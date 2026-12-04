@@ -15,7 +15,7 @@ const { version: VERSION } = JSON.parse(readFileSync(new URL('./package.json', i
 
 export const name = '2cmd'
 export const inject = ['agents', 'connection']
-export const MODES = ['off', 'lite', 'full', 'ultra', 'scout']
+export const MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout']
 const KIND = 'plugin:2cmd'
 const OFF = 'TWOCMD MODE OFF\n\nFrom this message on, do not use any 2Cmd rules loaded earlier in this session.'
 
@@ -24,7 +24,8 @@ If the user's message is just /2cmd, with or without a level, reply with one sho
 // The whole message must be the command, so a sentence that mentions it changes nothing.
 const typedMode = ({ content }) => MODES.find(mode => new RegExp(`^\\s*/2cmd\\s+${mode}\\s*$`, 'i').test(content.map(block => block.text ?? '').join('')))
 
-const modeIn = event => (event?.type === 'user/message' && event.data.source.kind === KIND ? event.data.source.mode : undefined)
+// A mode saved before the rename (lite, full, ultra) counts as none, so the session gets the default rules again.
+const modeIn = event => (event?.type === 'user/message' && event.data.source.kind === KIND && MODES.includes(event.data.source.mode) ? event.data.source.mode : undefined)
 
 /** The mode last sent to the model. It is saved in the session itself, so it survives restarts and forks. */
 export const sentMode = session => modeIn(session.snapshotEvents().findLast(event => modeIn(event) !== undefined))
@@ -48,7 +49,7 @@ export function apply(ctx) {
     if (sent !== undefined) return sent
     // A new subagent starts in its parent's mode.
     const parent = session.header.origin === 'subagent' ? ctx.agents.get(session.header.parentSession)?.session : undefined
-    return parent ? currentMode(parent) : 'full'
+    return parent ? currentMode(parent) : 'reuse'
   }
 
   const pick = (session, mode) => {
@@ -95,7 +96,7 @@ export function apply(ctx) {
       mode,
       pending: pending.get(session.id) ?? null,
       // What 启用 goes back to.
-      resume: modeIn(session.snapshotEvents().findLast(event => ![undefined, 'off'].includes(modeIn(event)))) ?? (mode === 'off' ? 'full' : mode),
+      resume: modeIn(session.snapshotEvents().findLast(event => ![undefined, 'off'].includes(modeIn(event)))) ?? (mode === 'off' ? 'reuse' : mode),
       stats: statsOf(session.ownEvents()),
       // The text each button puts in the message box.
       buttons: normalizeButtons(readSettings().buttons, 'dsh').map(button => ({ ...button, text: buttonText(button, 'dsh') })),

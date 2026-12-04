@@ -48,19 +48,19 @@ test('Codex 的每个对话各用自己的模式，子任务也跟着自己的�
 test('重新打开 Codex 对话会保留模式，新对话用默认模式', (t) => {
   const s = setup(t);
   s.start(A);
-  s.send(A, '/2cmd lite');
-  assert.match(s.start(A, 'resume'), /level: lite/);
-  assert.match(s.start(B, 'resume'), /level: full/, 'nothing saved: the default');
-  assert.match(s.start(A, 'clear'), /level: full/);
+  s.send(A, '/2cmd hindsight');
+  assert.match(s.start(A, 'resume'), /level: hindsight/);
+  assert.match(s.start(B, 'resume'), /level: reuse/, 'nothing saved: the default');
+  assert.match(s.start(A, 'clear'), /level: reuse/);
 });
 
 test('只保存模式、记录文件和目录；子任务不会覆盖，编号也不能指向其他文件', (t) => {
   const s = setup(t);
   s.start(A, 'startup', { transcript_path: null, cwd: '/work' });
   s.send(A, 'SECRET text', { transcript_path: '/log/a.jsonl', cwd: '/work' });
-  assert.deepEqual(s.saved(A), { mode: 'full', transcript: '/log/a.jsonl', cwd: '/work' });
+  assert.deepEqual(s.saved(A), { mode: 'reuse', transcript: '/log/a.jsonl', cwd: '/work' });
   s.send(A, 'task', { transcript_path: '/log/child.jsonl', cwd: '/child', agent_id: 'child' });
-  assert.deepEqual(s.saved(A), { mode: 'full', transcript: '/log/a.jsonl', cwd: '/work' });
+  assert.deepEqual(s.saved(A), { mode: 'reuse', transcript: '/log/a.jsonl', cwd: '/work' });
   for (const bad of ['../x', 'a/b', '', 'x'.repeat(101), 5]) s.start(bad);
   assert.deepEqual(s.files(), [`${A}.json`]);
 });

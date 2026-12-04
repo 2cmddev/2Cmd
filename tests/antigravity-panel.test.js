@@ -33,7 +33,7 @@ test('Antigravity 桌面端：对话面板、看板和全页设置', { skip: (ol
   const data = path.join(home, '.gemini', '2cmd');
   fs.mkdirSync(path.join(data, 'live'), { recursive: true });
   fs.mkdirSync(path.join(data, 'seen'), { recursive: true });
-  fs.writeFileSync(path.join(data, 'live', `${ID}.json`), JSON.stringify({ mode: 'full', cwd: '' }));
+  fs.writeFileSync(path.join(data, 'live', `${ID}.json`), JSON.stringify({ mode: 'reuse', cwd: '' }));
   fs.writeFileSync(path.join(data, 'seen', ID), 'x');
   fs.writeFileSync(path.join(data, 'rates.json'), JSON.stringify({ updated: Date.now(), data: { EUR: 0.9 } }));
   const logs = path.join(home, '.gemini', 'antigravity', 'brain', ID, '.system_generated', 'logs');
@@ -110,12 +110,12 @@ test('Antigravity 桌面端：对话面板、看板和全页设置', { skip: (ol
   await until(`document.querySelectorAll('.twocmd-stats strong').length === 4`);
   assert.deepEqual(await inner(`[...document.querySelectorAll('.twocmd-stats strong')].slice(1).map(n => n.textContent)`), ['2.5k', '75%', '4s']);
   assert.match(await inner(`document.querySelector('.twocmd-hint').textContent`), /latest|最近/, 'says which conversation it shows');
-  assert.equal(await inner(`document.querySelector('[data-key=full]').getAttribute('aria-pressed')`), 'true');
+  assert.equal(await inner(`document.querySelector('[data-key=reuse]').getAttribute('aria-pressed')`), 'true');
 
   // A mode waits for the next message, where the hook picks it up.
-  await inner(`document.querySelector('[data-key=ultra]').click()`);
-  await until(`document.querySelector('[data-key=ultra]').getAttribute('aria-pressed') === 'true'`);
-  assert.equal(fs.readFileSync(path.join(data, 'pending', ID), 'utf8'), 'ultra');
+  await inner(`document.querySelector('[data-key=pushback]').click()`);
+  await until(`document.querySelector('[data-key=pushback]').getAttribute('aria-pressed') === 'true'`);
+  assert.equal(fs.readFileSync(path.join(data, 'pending', ID), 'utf8'), 'pushback');
 
   // Review sends Antigravity's skill command, as its tooltip says.
   assert.match(await inner(`document.querySelector('[data-key=b1]').dataset.tip`), /send|发送/i);

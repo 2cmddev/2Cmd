@@ -77,7 +77,7 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
     return {
       mode, // null: the 2Cmd plugin has not run in this conversation
       pending: pendingMode(id),
-      resume: resume.get(id) ?? 'full',
+      resume: resume.get(id) ?? 'reuse',
       model: stats.model,
       cells: [
         [t.cost, cost ? cash(cost.total, m, pack) : '–', cost ? fill(t.costSub, { last: cash(cost.last, m, pack), avg: cash(cost.avg, m, pack) }) : ''],

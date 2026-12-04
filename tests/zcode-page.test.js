@@ -51,7 +51,7 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   t.mock.method(globalThis, 'fetch', () => Promise.reject(new Error('offline test')));
   fs.mkdirSync(path.join(home, '.zcode', '2cmd', 'live'), { recursive: true });
   fs.mkdirSync(path.join(home, '.zcode', 'cli', 'db'), { recursive: true });
-  fs.writeFileSync(path.join(home, '.zcode', '2cmd', 'live', `${ID}.json`), JSON.stringify({ mode: 'full', cwd: '/w' }));
+  fs.writeFileSync(path.join(home, '.zcode', '2cmd', 'live', `${ID}.json`), JSON.stringify({ mode: 'reuse', cwd: '/w' }));
   usageDatabase(path.join(home, '.zcode', 'cli', 'db', 'db.sqlite'));
   fs.writeFileSync(path.join(home, 'mock.html'), mock);
   const url = pathToFileURL(path.join(home, 'mock.html')).href;
@@ -113,9 +113,9 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   assert.ok(Math.abs(middle) <= 1, String(middle) + await page(`JSON.stringify(['#box','#editor','#hint','[data-testid=v4-composer-send]','#editor>p'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [s, r.top, r.height] }))`));
 
   // A mode picked on the panel waits in ZCode's 2Cmd folder for the next message.
-  await page(`document.querySelector('.twocmd-panel [data-key=ultra]').click()`);
-  await until(`document.querySelector('.twocmd-panel [data-key=ultra]').getAttribute('aria-pressed') === 'true'`);
-  assert.equal(fs.readFileSync(path.join(home, '.zcode', '2cmd', 'pending', ID), 'utf8'), 'ultra');
+  await page(`document.querySelector('.twocmd-panel [data-key=pushback]').click()`);
+  await until(`document.querySelector('.twocmd-panel [data-key=pushback]').getAttribute('aria-pressed') === 'true'`);
+  assert.equal(fs.readFileSync(path.join(home, '.zcode', '2cmd', 'pending', ID), 'utf8'), 'pushback');
 
   // Review puts ZCode's skill command in the box; nothing is sent.
   await page(`[...document.querySelectorAll('.twocmd-panel button')].find(b => b.textContent === '审改').click()`);

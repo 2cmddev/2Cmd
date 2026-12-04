@@ -146,7 +146,7 @@ export function metricsSvg(cols: Col[], turnCosts: number[], width = 720): strin
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>${STYLE}</style>${body}</svg>`
 }
 
-// 桌面端按钮不支持文字颜色，所以颜色画在底图上：绿、蓝、珊瑚橙、紫，对应 lite、full、ultra、scout。
+// 桌面端按钮不支持文字颜色，所以颜色画在底图上：绿、蓝、珊瑚橙、紫，对应 hindsight、reuse、pushback、scout。
 // 四种颜色的亮度相近；太亮会让按钮上的浅色文字看不清。
 export const SWITCH_COLORS = ['#45a16b', '#598ad9', '#d97757', '#9a73d9']
 
