@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 
 const LANGUAGES = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'vi']
 const KEYS = ['board', 'turnOff', 'hindsight', 'reuse', 'pushback', 'scout', 'tipOff', 'tipHindsight', 'tipReuse', 'tipPushback', 'tipScout',
-  'reviewFix', 'reviewCommit', 'reviewPush', 'tipFix', 'tipCommit', 'tipPush', 'filled', 'current']
+  'reviewFix', 'reviewCommit', 'reviewPush', 'tipFix', 'tipCommit', 'tipPush', 'current']
 
 // Only Orca needs these: the panel sits beside the agents' terminals, not in one.
 const ORCA = {

@@ -224,7 +224,7 @@ function draw() {
 }
 
 step('connecting')
-ask('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: '2cmd', version: '0.0.5' }, appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] } }).then(async (result) => {
+ask('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: '2cmd', version: '0.0.6' }, appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] } }).then(async (result) => {
   theme(result?.hostContext)
   post({ method: 'ui/notifications/initialized' })
   step(`connected; host offers: ${Object.keys(result?.hostCapabilities ?? {}).join(', ') || 'nothing'}; asking 2Cmd`)

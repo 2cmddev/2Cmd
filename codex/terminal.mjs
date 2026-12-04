@@ -330,7 +330,6 @@ async function main() {
     }
     // Pasted, so Codex takes it as one piece of text at the cursor instead of keystrokes that open its popups.
     bridge.stdin.write(screen.flags.paste ? `\x1b[200~${button.text} \x1b[201~` : `${button.text} `)
-    say(t.filled)
   }
 
   let quiet = null

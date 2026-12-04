@@ -322,7 +322,7 @@
       const commands = state.buttons.map(item => item.text).filter(text => host.command.includes(text?.[0]))
       const use = item => (item.kind === 'copy'
         ? ask('copy', { id }).then(() => say(t.copied), () => say(t.settingsFailed))
-        : say(put(root, item.text, commands) ? t.filled : t.voiceInsert))
+        : put(root, item.text, commands) || say(t.voiceInsert))
       const bar = el('div', { className: 'twocmd-bar' },
         open && (mode === 'off'
           ? button(t.turnOn, t.tipOn, () => pick(state.resume), { 'data-key': 'power' })

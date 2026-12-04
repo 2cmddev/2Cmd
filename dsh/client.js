@@ -272,8 +272,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     const put = (text) => {
       const rest = input.draft.trim().replace(/^\/\S+(?:(?<=2cmd-review)\s+(?:fix|commit|push)(?=\s|$))?\s*/, '') // replaces a command already there, as commandDraft() does
       if (text.startsWith('/')) inputActions.setDraft(rest ? `${text} ${rest}` : `${text} `)
-      else if (!inputActions.insertText(text, inputActions.captureInsertion())) return setNote(t.voiceInsert)
-      setNote(t.filled)
+      else if (!inputActions.insertText(text, inputActions.captureInsertion())) setNote(t.voiceInsert)
     }
     const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
     const hints = { fix: t.tipFix, commit: t.tipCommit, push: t.tipPush, copy: t.tipCopy, review: t.tipReview, audit: t.tipAudit }

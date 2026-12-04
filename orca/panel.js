@@ -34,7 +34,7 @@
     if (!a) return false
     try {
       const { accepted } = await orca.plugin.request('send', { terminalId: a.terminalId, text, enter }, { timeoutMs: 10000 })
-      $('status').textContent = accepted ? (enter ? t.sent.replace('{agent}', nameOf(a)) : t.filled) : t.failed
+      $('status').textContent = accepted ? (enter ? t.sent.replace('{agent}', nameOf(a)) : '') : t.failed
       return accepted
     } catch {
       $('status').textContent = t.failed
