@@ -413,7 +413,7 @@ function rows() {
     h('div', { className: 'tool', title: r.name === 'more' ? S.moreTip : '' }, h('span', {}, r.icons.map(f => icon(f))), h('b', {}, r.name === 'more' ? S.more : r.name), h('i', {}, { desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind])),
     h('div', {}, r.add.includes(' ') ? h('code', {}, r.add) : S.adds[r.add]),
     h('div', {}, S.uses[r.use]),
-    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.full ? S.full : S.part), r.note && h('small', {}, S.notes[r.note])))))
+    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.use === 'enhanced' ? S.enhanced : r.full ? S.full : S.part), r.note && h('small', {}, S.notes[r.note])))))
 }
 
 function chat(fresh) {

@@ -111,7 +111,7 @@ function readme(lang) {
   const support = SUPPORT.map(r => {
     const name = r.name === 'more' ? `[${S.more}](${install()})<br><sub>${S.moreTip}</sub>` : `[${r.name.replace(/ /g, '&nbsp;')}](${install(r.doc)})`
     const add = S.adds[r.add] || `\`${r.add}\``
-    const level = (r.full ? S.full : S.part) + (r.note ? `<br><sub>${S.notes[r.note]}</sub>` : '')
+    const level = r.use === 'enhanced' ? S.enhanced : (r.full ? S.full : S.part) + (r.note ? `<br><sub>${S.notes[r.note]}</sub>` : '')
     const kind = r.name === 'more' ? '' : `&nbsp;<sub>${{ desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind]}</sub>`
     return `| ${r.icons.map(file => img(file, 20)).join(' ')}&nbsp;${name}${kind} | ${add} | ${S.uses[r.use]} | ${level} |`
   })
