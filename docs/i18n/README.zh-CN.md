@@ -66,9 +66,9 @@
 | <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | 克隆仓库后运行启动器 | /2cmd · 增强版面板 | 完整支持<br><sub>面板需用增强版启动</sub> |
 | <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | 克隆仓库后运行启动器 | /2cmd · 增强版面板 | 完整支持<br><sub>非官方；面板需用增强版启动</sub> |
 | <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | 面板 · /2cmd | 完整支持 |
-| <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>桌面端</sub> | `agy plugin install` | /2cmd | 部分支持<br><sub>因条款无法修改界面</sub> |
-| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面端</sub> | 插件 → + | /2cmd | 部分支持<br><sub>暂无面板</sub> |
-| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面端</sub> | 技能 → 套件 → + | /2cmd（单个对话） | 部分支持<br><sub>暂无面板，模式只在当前对话生效</sub> |
+| <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>桌面端</sub> | `agy plugin install` | /2cmd · 增强版面板 | 完整支持<br><sub>面板需用增强版启动</sub> |
+| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面端</sub> | 插件 → + | /2cmd · 增强版面板 | 完整支持<br><sub>面板需用增强版启动</sub> |
+| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面端</sub> | 技能 → 套件 → + | /2cmd · 增强版面板 | 完整支持<br><sub>面板需用增强版启动</sub> |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[其他 20 多个](../../INSTALL.md)<br><sub>Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等</sub> | 按各工具的方式，见安装说明 | /2cmd | 部分支持<br><sub>暂无面板</sub> |
 
 [详细安装教程 →](../../INSTALL.md)

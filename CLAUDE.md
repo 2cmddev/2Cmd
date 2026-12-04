@@ -138,14 +138,14 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
 - [ ] WorkBuddy AI（腾讯，国际版，5.11.7，`com.workbuddy.workbuddy-ai`，数据在 `~/.workbuddy-ai`；本机没找到国内版 WorkBuddy，`~/.workbuddy` 只剩少量文件）：插件系统和 CodeBuddy 一样（`installed_plugins.json`、`known_marketplaces.json`、`cache/`、`data/`），它自带插件的钩子用 `${CODEBUDDY_PLUGIN_ROOT}`。2026-12-01 加了 `.codebuddy-plugin/plugin.json`（文档说它优先，`.workbuddy-plugin`、`.claude-plugin` 是兼容的）和 `hooks/codebuddy-hooks.json`（SessionStart、UserPromptSubmit、SubagentStart）。清单里不放 `userConfig`，WorkBuddy 会严格检查。模式改存 `CODEBUDDY_PLUGIN_DATA`（插件数据目录，更新后保留），不和 CodeBuddy 命令行共用 `~/.codebuddy`；设了 `CODEBUDDY_CONFIG_DIR` 时仍以它为准。CodeBuddy 也改读这份清单，不再加载 Claude 专用的 band。
   - 没有命令行：本机的 `codebuddy`（2.187）是另一套插件系统，用的是 `~/.codebuddy`。安装要用户在 WorkBuddy AI 的插件页点“+”添加插件源。
   - **更新（版本号不变时）**：先把仓库同步到 `~/.workbuddy-ai/2cmd-marketplace/plugins/2cmd`，在“套件 → 2cmd → ⋯ → 刷新”，再在 2cmd 卡片“⋯ → 卸载”。卸载**不删** `~/.workbuddy-ai/plugins/cache/2cmd`，同版本重装会沿用旧文件，所以要确认已卸载后删掉这个文件夹，再点“安装”。装完核对 `cache/2cmd/2cmd/0.0.1` 和仓库一致。界面有时不刷新，退出重开就好。
-  - 没做面板：程序不开源，也没找到它的服务条款，先只做模式和命令。
+  - 面板：起初因程序不开源、没找到服务条款，只做模式和命令；2026-12-04 按用户要求做了启动器版（`workbuddy/launch.mjs`：左栏 2Cmd 入口、单行输入框和上方面板），macOS 已验证，Windows 待用户测。
   - 测试：`tests/workbuddy-plugin.test.js`。
   - 2026-12-01 真机（WorkBuddy AI 5.11.7）：在“技能 → 套件 → +（添加市场）”填本地路径 `~/.workbuddy-ai/2cmd-marketplace`（要保留），然后安装、启用。对话开始的钩子运行了，记成 reuse，存到 `~/.workbuddy-ai`（它传的 `CODEBUDDY_CONFIG_DIR` 就是这个目录，所以没碰 `~/.codebuddy`）。**发消息的钩子不运行**：发 `/2cmd pushback` 和直接打字 “stop 2cmd” 后记录都没变。所以 `/2cmd pushback` 只能靠技能在当前对话里生效，不会记住；打字切换无效；每个新对话从默认档开始。子代理钩子没测。
 - 左栏 2Cmd 页（2026-12-03，Windows 迁移包做好入口，内页在 Mac 上移植）：WorkBuddy 和 Antigravity 桌面端的启动器（`workbuddy/launch.mjs`、`antigravity/launch.mjs`，Windows 和 macOS）在左栏加 2Cmd 一行（`*/sidebar.js`），点开是和 Codex、ZCode 共用的 2Cmd 页（`codex/app-page.js` 加 `codex/page.js` 的设置；主机 `antigravity`、`workbuddy` 只有页面，不改输入框）。Antigravity 页：更新、看板、货币、价格、面板按钮（数据和侧边面板同在 `~/.gemini/2cmd`）。WorkBuddy 启动器两个平台都先找 WorkBuddy AI（国际版，数据 `~/.workbuddy-ai`）再找 WorkBuddy（国内版，`~/.workbuddy`），按找到的版本选数据文件夹；Windows 上 `WorkBuddy AI.exe` 的安装位置是猜的，没验证过。WorkBuddy 页也一样（用户 2026-12-03 要求：除了工具区，各应用 2Cmd 页内容统一），看板读 WorkBuddy 自己的会话（`workbuddy/data.mjs` 用 `workbuddy/board.mjs` 读会话，在浏览器打开）。入口位置：WorkBuddy 在“发现”前（Windows），没有“发现”就在最后一个入口后（Mac 的 WorkBuddy AI）；Antigravity 在 `a[href="/customizations"]` 所在行后（Windows 叫 Customizations，Mac 叫 Plugins）。2026-12-03 Mac 真机验证：两边入口、打开、检查更新、离开都正常。
 - [ ] Antigravity（Google，2026-12-01 开始做）：`.antigravity-plugin/plugin.json`（Antigravity 优先读它；根目录的 `plugin.json` 和 Grok 共用，不要往里加字段）加根目录 `hooks.json`（Antigravity 的格式：按分组写、不带 `hooks` 外层，命令在插件目录里运行，所以写 `node ./hooks/...`）。`hooks/2cmd-antigravity.js` 把 Antigravity 的输入转给现有的 `2cmd-activate.js` 和 `2cmd-mode-tracker.js`（环境变量 `TWOCMD_HOST=antigravity`），再把结果转成 `injectSteps`。
   - Antigravity 没有“用户发消息”事件，只有 `PreInvocation`（每次调用模型前，一轮里可能好几次），而且加进去的内容会一直留在对话里。所以每条消息只看一次（`~/.gemini/2cmd/seen/<对话>` 记着上一条消息的哈希，不存原文），只有开头和切换模式时才加规则。同一句话连发两次，第二次不处理，因为模式没变，不影响结果。
   - 模式按对话存在 `~/.gemini/2cmd/live/`。它可能给钩子设 `PLUGIN_DATA`，所以 runtime 先排除 Antigravity 再认 Codex。
-  - 条款禁止“修改或绕过运行时”，**不做 Codex/ZCode 那种增强版**。面板以后用官方的 MCP Apps 侧栏（`aux_pane`，2.34 起）。
+  - 条款禁止“修改或绕过运行时”，起初定为不做增强版。**2026-12-04 用户改了决定**：做启动器版（`antigravity/launch.mjs`），网站支持表标“完整支持，面板需用增强版启动”。条款风险已向用户说明，由用户承担这个选择。
   - 已做：`agy plugin validate` 通过（识别到 6 个技能、1 组钩子）；`tests/antigravity-plugin.test.js`。2026-12-01 用 `agy plugin install` 装进用户的 Antigravity（App 2.37，CLI 1.5.18；装在 `~/.gemini/config/plugins/2cmd`，装前的设置备份 `~/.gemini/backup-2cmd-20261201-183154`）。真机结果：从程序坞打开也能找到 `node`；新对话记成 reuse；发 `/2cmd pushback` 后记录变成 pushback，`/2cmd` 同时被当技能执行，回复带“Skipped…Risk…”收尾。钩子收到的 `cwd` 是空的，看板上就没有项目名。
   - 还没确认：`invocationNum` 是按轮还是按对话算（我们不依赖它）、加进去的规则用户看不看得到、插件钩子要不要用户确认、子代理。
   - 侧栏面板（2026-12-01，用户选了“先做官方侧栏，以后再考虑增强版”）。**2026-12-01 两次尝试后暂停**（用户决定），注册文件在 `antigravity/mcp_config.json`，插件不加载面板。要恢复：移回根目录，重新安装。已查到的：
@@ -158,6 +158,13 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
     - Antigravity 只能从面板直接发消息，不能只填进输入框，所以审改、审提、审提推、审查、全审和自定义按钮是马上发送，提示也这么写。复制和看板在服务端用 `pbcopy`/`open`，只支持 macOS。设置还没做（币种、按钮用默认值）。
     - 测试：`tests/antigravity-panel.test.js`（无界面 Chrome 模拟宿主，跑真实页面和服务），通过；真机上不通。
   - 参考过的项目（2026-12-01）：INK-Q/agy-fast（MIT，全走官方接口，只用 SessionStart 钩子，本地离线分析 `transcript.jsonl` 的轮数和 Token，并按安装时间对比前后效果，可用来重测 2Cmd 的效果）；WhiteBr1ck/agy-powertools（MIT）和 RMvdesi/obsidian-prism（GPL-3.0）都用调试端口注入界面，powertools 还有额度用完自动换号，违反条款，不跟。自定义代理会按 4 倍扣额度，插件里不加代理。
+- [x] Grok Build 桌面端（2026-12-04 查过，**不做界面**，用户定的）：就是改了名的 Cursor 3.32.25（程序名、包标识、数据目录都还是 Cursor）。
+  - 启动器做不了：正式版禁用了调试开关，`--remote-debugging-pipe`、`--remote-debugging-port`、`--inspect` 都报 “Debugger switches work only in development builds”。
+  - Agents 窗口（代码里叫 glass）不给扩展留位置；它的 MCP Apps 写死只有 `inline`，只能在对话里插卡片（要 AI 调工具，会滚走），没做。
+  - IDE 窗口能用 VS Code 扩展加侧栏视图，做过一版（模式按钮写 `~/.cursor/2cmd-pending/next`、检查更新），用户看过后决定放弃，代码已删。
+  - 规则照旧靠 Cursor hook（`scripts/cursor-hooks.js`）。它会加载 Claude Code 里装的插件（日志 `loadClaudePlugin 2cmd@2cmd`），所以同时装 `~/.cursor/hooks.json` 可能注入两遍，还没在真机确认。
+  - `scripts/cursor-hooks.js install` 会拒绝含中文的路径（当成 shell 特殊字符），本机是从 `~/.cursor/2cmd` 这份克隆装的。
+- [x] grok 命令行（xAI，1.0.100，2026-12-04 查过，维持现状）：`SessionStart` 和 `UserPromptSubmit` 钩子的输出都不交给模型，所以规则只靠技能。唯一的界面位置是底部状态栏（`[ui.status_line]` 指向一个命令，最多 5 行，只能看不能点，插件不能自己开），能多显示的只有当前档位，用户决定不做。
 - [ ] ZCode（智谱开源的桌面端，Apache-2.0，源码在 zai-org/ZCode）：`.zcode-plugin/plugin.json` 加 `hooks/zcode-hooks.json`，ZCode 会优先读它，市场清单沿用 `.claude-plugin/marketplace.json`。钩子靠 `ZCODE_PLUGIN_ROOT` 认出 ZCode（它也设 `CLAUDE_*`，不能当成 Claude Code），模式存在插件数据目录 `ZCODE_PLUGIN_DATA`。ZCode 只读 JSON 输出，纯文本会被丢掉。它没有子代理启动事件，所以子代理拿不到规则。钩子收到的 `transcript_path` 是只有本条消息的临时文件，花费和 Token 拿不到。插件钩子不用单独信任，启用插件就算信任。
   - 已做：`tests/zcode-plugin.test.js` 按 ZCode 的方式跑两个钩子；ZCode 自带的命令行 `plugins validate` 通过，装上后列出 2 个钩子和 6 个技能。
   - **ZCode 自带的命令行（`/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs`）不认 `ZCODE_DATA_BASE_DIR`**，`plugins install/enable/marketplace` 会直接改用户真实的 `~/.zcode`。2026-12-01 误装过一次，已卸载并删掉残留。除了 `plugins validate`，这些命令都要先问用户。
