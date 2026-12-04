@@ -81,9 +81,9 @@ Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các cô
 | Số dòng code | **−63%** |
 | Token đầu ra | **−55%** |
 | Thời gian | **−52%** |
-| Kiểm tra ẩn đạt | **100%** |
+| Đúng và an toàn | **+4%** |
 
-Cùng mô hình, 44 tác vụ, so với không cài plugin; mọi bài kiểm tra ẩn đều đạt. [Xem chi tiết →](../../docs/showcase.md)
+Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: lần đầu 100% so với 96%, lần mới nhất cả hai đều 100%. [Xem chi tiết →](../../docs/showcase.md)
 
 Đang phát triển, chưa phát hành.
 

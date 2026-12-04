@@ -31,8 +31,8 @@
     adds: { clone: '克隆仓库后运行启动器', market: '插件 → 添加插件市场', plus: '插件 → +', skills: '技能 → 套件 → +', guide: '按各工具的方式，见安装说明' },
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd', chat: '/2cmd（单个对话）' },
     notes: { t3: '非官方；面板需用增强版启动', enhanced: '面板需用增强版启动', terminal: '面板需用 2cmd-codex 命令启动', terms: '因条款无法修改界面', nopanel: '暂无面板', chat: '暂无面板，模式只在当前对话生效' } },
-  mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '隐藏检查全部通过',
-  method: '同一模型，44 个任务，对比不装插件；隐藏检查全部通过。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
+  mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
+  method: '同一模型，44 个任务，对比不装插件。隐藏检查：第一轮 100% 对 96%，最新一轮两组都是 100%。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
   // Only in the READMEs that build.js writes.
   readme: {

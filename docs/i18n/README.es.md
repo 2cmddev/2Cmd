@@ -81,9 +81,9 @@ Las que tienen panel son compatibles del todo; las demás tienen los cuatro modo
 | Líneas de código | **−63%** |
 | Tokens de salida | **−55%** |
 | Tiempo | **−52%** |
-| Pruebas ocultas superadas | **100%** |
+| Correcto y seguro | **+4%** |
 
-Mismo modelo, 44 tareas, frente a sin plugin; todas las pruebas ocultas superadas. [Ver las pruebas →](../../docs/showcase.md)
+Mismo modelo, 44 tareas, frente a sin plugin. Pruebas ocultas: 100 % frente a 96 % en la primera ronda, ambos 100 % en la última. [Ver las pruebas →](../../docs/showcase.md)
 
 En desarrollo, aún sin publicar.
 

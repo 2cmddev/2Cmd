@@ -81,9 +81,9 @@ Les outils avec panneau sont pris en charge complètement ; les autres ont les q
 | Lignes de code | **−63%** |
 | Tokens de sortie | **−55%** |
 | Temps | **−52%** |
-| Tests cachés réussis | **100%** |
+| Juste et sûr | **+4%** |
 
-Même modèle, 44 tâches, contre sans plugin ; tous les tests cachés réussis. [Voir les tests →](../../docs/showcase.md)
+Même modèle, 44 tâches, contre sans plugin. Tests cachés : 100 % contre 96 % au premier passage, 100 % des deux côtés au dernier. [Voir les tests →](../../docs/showcase.md)
 
 En développement, pas encore publié.
 

@@ -30,8 +30,8 @@
     adds: { clone: '複製儲存庫後執行啟動器', market: '外掛 → 新增外掛市集', plus: '外掛 → +', skills: '技能 → 套件 → +', guide: '依各工具的方式，見安裝說明' },
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增強版面板', cmd: '/2cmd', chat: '/2cmd（單一對話）' },
     notes: { t3: '非官方；面板需用增強版啟動', enhanced: '面板需用增強版啟動', terminal: '面板需用 2cmd-codex 指令啟動', terms: '因條款無法修改介面', nopanel: '暫無面板', chat: '暫無面板，模式只在目前對話生效' } },
-  mLines: '程式碼行數', mTokens: '輸出 Token', mCost: '花費', mTime: '用時', mSafe: '隱藏檢查全部通過',
-  method: '同一模型，44 個任務，對比不裝外掛；隱藏檢查全部通過。', methodLink: '實測詳情 →', installGuide: '詳細安裝教學 →',
+  mLines: '程式碼行數', mTokens: '輸出 Token', mCost: '花費', mTime: '用時', mSafe: '準確率 / 安全性',
+  method: '同一模型，44 個任務，對比不裝外掛。隱藏檢查：第一輪 100% 對 96%，最新一輪兩組都是 100%。', methodLink: '實測詳情 →', installGuide: '詳細安裝教學 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支援更多桌面版、多語言並重做操作體驗，獨立成新品牌。感謝原作者！',
   // Only in the READMEs that build.js writes.
   readme: {

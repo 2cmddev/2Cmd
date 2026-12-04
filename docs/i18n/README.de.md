@@ -81,9 +81,9 @@ Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und di
 | Codezeilen | **−63%** |
 | Output-Tokens | **−55%** |
 | Zeit | **−52%** |
-| Versteckte Prüfungen bestanden | **100%** |
+| Korrekt & sicher | **+4%** |
 
-Gleiches Modell, 44 Aufgaben, gegen ohne Plugin; alle versteckten Prüfungen bestanden. [Zu den Tests →](../../docs/showcase.md)
+Gleiches Modell, 44 Aufgaben, gegen ohne Plugin. Versteckte Prüfungen: im ersten Lauf 100 % statt 96 %, im neuesten beide 100 %. [Zu den Tests →](../../docs/showcase.md)
 
 In Entwicklung, noch nicht veröffentlicht.
 

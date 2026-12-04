@@ -30,8 +30,8 @@
     adds: { clone: '저장소를 clone한 뒤 런처 실행', market: '플러그인 → 마켓플레이스 추가', plus: '플러그인 → +', skills: '스킬 → 묶음 → +', guide: '도구마다 방식이 다름: 설치 안내 참고' },
     uses: { panel: '패널 · /2cmd', enhanced: '/2cmd · 확장 패널', cmd: '/2cmd', chat: '/2cmd (대화별)' },
     notes: { t3: '비공식, 패널은 확장판으로 실행해야 함', enhanced: '확장 실행기로 패널 사용', terminal: '패널은 2cmd-codex 명령으로 실행', terms: '약관상 화면을 바꿀 수 없음', nopanel: '아직 패널 없음', chat: '패널 없음, 모드는 해당 대화에서만 유지' } },
-  mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '숨은 검사 통과',
-  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사 모두 통과.', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
+  mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '정확성 / 안전성',
+  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사: 첫 회 100% 대 96%, 최근 회는 둘 다 100%.', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
   credits: '2Cmd는 Ponytail을 저희가 쓰려고 다듬은 버전에서 시작했습니다. 더 많은 데스크톱 앱과 언어를 지원하고 사용 흐름을 새로 만들면서 독립 브랜드가 되었습니다. 원작자에게 감사드립니다!',
   // Only in the READMEs that build.js writes.
   readme: {

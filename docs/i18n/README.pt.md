@@ -81,9 +81,9 @@ As que têm painel têm suporte completo; as outras têm os quatro modos e os co
 | Linhas de código | **−63%** |
 | Tokens de saída | **−55%** |
 | Tempo | **−52%** |
-| Testes ocultos aprovados | **100%** |
+| Correto e seguro | **+4%** |
 
-Mesmo modelo, 44 tarefas, contra sem plugin; todos os testes ocultos aprovados. [Ver os testes →](../../docs/showcase.md)
+Mesmo modelo, 44 tarefas, contra sem plugin. Testes ocultos: 100% contra 96% na primeira rodada, ambos 100% na mais recente. [Ver os testes →](../../docs/showcase.md)
 
 Em desenvolvimento, ainda não lançado.
 

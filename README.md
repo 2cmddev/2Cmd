@@ -81,9 +81,9 @@ Tools with the panel have full support; the others get the four modes and the re
 | Lines of code | **−63%** |
 | Output tokens | **−55%** |
 | Time | **−52%** |
-| Hidden checks passed | **100%** |
+| Correct & safe | **+4%** |
 
-Same model, 44 tasks, against no plugin; every hidden check passed. [See the tests →](docs/showcase.md)
+Same model, 44 tasks, against no plugin. Hidden checks: 100% vs 96% in the first run, both 100% in the latest. [See the tests →](docs/showcase.md)
 
 In development, not released yet.
 

@@ -30,8 +30,8 @@
     adds: { clone: 'Clone the repo, then run its launcher', market: 'Plugins → Add marketplace', plus: 'Plugins → +', skills: 'Skills → Bundles → +', guide: 'Each in its own way: see the install guide' },
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · enhanced panel', cmd: '/2cmd', chat: '/2cmd (per chat)' },
     notes: { t3: 'Unofficial; panel needs the enhanced launch', enhanced: 'Panel through the enhanced launcher', terminal: 'Panel through the 2cmd-codex command', terms: 'Its terms bar changing the interface', nopanel: 'No panel yet', chat: 'No panel; modes last for one chat' } },
-  mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Hidden checks passed',
-  method: 'Same model, 44 tasks, against no plugin; every hidden check passed.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
+  mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Correct & safe',
+  method: 'Same model, 44 tasks, against no plugin. Hidden checks: 100% vs 96% in the first run, both 100% in the latest.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
   credits: '2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!',
   // Only in the READMEs that build.js writes.
   readme: {
