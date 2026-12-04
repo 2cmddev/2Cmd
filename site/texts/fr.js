@@ -27,7 +27,7 @@
   desktopGroup: 'Bureau', shellGroup: 'ADE',
   supportTitle: 'Outils pris en charge', supportSub: 'Les outils avec panneau sont pris en charge complètement ; les autres ont les quatre modes et les commandes de revue.',
   support: { tool: 'Outil', add: 'Ajout', use: 'Usage', level: 'Prise en charge', full: 'Complète', part: 'Commandes', enhanced: 'Panneau amélioré', more: 'Plus de 20 autres', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code et d’autres',
-    adds: { clone: 'Clonez le dépôt, puis lancez son lanceur', market: 'Plugins → Ajouter une marketplace', plus: 'Plugins → +', skills: 'Skills → Lots → +', guide: 'Chacun à sa façon : voir le guide d’installation' },
+    adds: { clone: 'Clonez le dépôt, puis lancez son lanceur', market: 'Plugins → Ajouter une marketplace', skills: 'Skills → Lots → +', guide: 'Chacun à sa façon : voir le guide d’installation' },
     uses: { panel: 'Panneau · /2cmd', enhanced: '/2cmd · panneau amélioré', cmd: '/2cmd' },
   },
   mLines: 'Lignes de code', mTokens: 'Tokens de sortie', mCost: 'Coût', mTime: 'Temps', mSafe: 'Juste et sûr',

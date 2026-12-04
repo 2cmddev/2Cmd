@@ -553,7 +553,8 @@ export const register: Register = (on, options) => {
       const mode = MODES.indexOf(shown)
       return stack(
         <Box flexDirection="column" width={width}>
-        <Box flexDirection="row" alignItems="center" gap={2} width={width}>
+        {/* 桌面端按钮自带内边距，间隔 1 就够，省下的位置让最右边的按钮不被截掉。 */}
+        <Box flexDirection="row" alignItems="center" gap={e.surface === 'desktop' ? 1 : 2} width={width}>
           {/* A click opens the four levels: one click, one turn, no stops on levels nobody wanted. */}
           {/* 桌面端用和滑块一样的背景；其他界面显示不了背景，用圆点。 */}
           <Box key="chip" flexDirection="row" alignItems="center">

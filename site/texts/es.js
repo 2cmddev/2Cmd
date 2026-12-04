@@ -27,7 +27,7 @@
   desktopGroup: 'Escritorio', shellGroup: 'ADE',
   supportTitle: 'Herramientas compatibles', supportSub: 'Las que tienen panel son compatibles del todo; las demás tienen los cuatro modos y los comandos de revisión.',
   support: { tool: 'Herramienta', add: 'Añadir', use: 'Uso', level: 'Soporte', full: 'Completo', part: 'Comandos', enhanced: 'Panel mejorado', more: 'Más de 20 más', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code y otras',
-    adds: { clone: 'Clona el repo y ejecuta su lanzador', market: 'Plugins → Añadir marketplace', plus: 'Plugins → +', skills: 'Skills → Paquetes → +', guide: 'Cada una a su manera: ver la guía de instalación' },
+    adds: { clone: 'Clona el repo y ejecuta su lanzador', market: 'Plugins → Añadir marketplace', skills: 'Skills → Paquetes → +', guide: 'Cada una a su manera: ver la guía de instalación' },
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · panel mejorado', cmd: '/2cmd' },
   },
   mLines: 'Líneas de código', mTokens: 'Tokens de salida', mCost: 'Coste', mTime: 'Tiempo', mSafe: 'Correcto y seguro',

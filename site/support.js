@@ -11,8 +11,7 @@ window.SUPPORT = [
   { icons: ['t3.png'], name: 'T3 Code', kind: 'shell', add: 'clone', use: 'enhanced', full: true, doc: 't3-code' },
   { icons: ['paseo.png'], name: 'Paseo', kind: 'shell', add: 'paseo plugin install', use: 'panel', full: true, doc: 'paseo' },
   { icons: ['antigravity.png'], name: 'Antigravity', kind: 'desktop', add: 'agy plugin install', use: 'enhanced', full: true, doc: 'antigravity' },
-  { icons: ['workbuddy.png'], name: 'WorkBuddy · CodeBuddy', kind: 'desktop', add: 'plus', use: 'enhanced', full: true, doc: 'workbuddy' },
-  { icons: ['workbuddy.png'], name: 'WorkBuddy AI', kind: 'desktop', add: 'skills', use: 'enhanced', full: true, doc: 'workbuddy' },
+  { icons: ['workbuddy.png'], name: 'WorkBuddy', kind: 'desktop', add: 'skills', use: 'enhanced', full: true, doc: 'workbuddy' },
   { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd' },
 ]
 

@@ -67,8 +67,7 @@
 | <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | 저장소를 clone한 뒤 런처 실행 | /2cmd · 확장 패널 | 확장 패널 |
 | <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | 패널 · /2cmd | 완전 지원 |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>데스크톱</sub> | `agy plugin install` | /2cmd · 확장 패널 | 확장 패널 |
-| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>데스크톱</sub> | 플러그인 → + | /2cmd · 확장 패널 | 확장 패널 |
-| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>데스크톱</sub> | 스킬 → 묶음 → + | /2cmd · 확장 패널 | 확장 패널 |
+| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>데스크톱</sub> | 스킬 → 묶음 → + | /2cmd · 확장 패널 | 확장 패널 |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[그 밖에 20여 개](../../INSTALL.md)<br><sub>Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code 등</sub> | 도구마다 방식이 다름: 설치 안내 참고 | /2cmd | 명령 지원 |
 
 [자세한 설치 안내 →](../../INSTALL.md)

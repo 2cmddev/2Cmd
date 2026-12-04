@@ -27,7 +27,7 @@
   desktopGroup: 'Desktop', shellGroup: 'ADE',
   supportTitle: 'Ferramentas compatíveis', supportSub: 'As que têm painel têm suporte completo; as outras têm os quatro modos e os comandos de revisão.',
   support: { tool: 'Ferramenta', add: 'Adicionar', use: 'Uso', level: 'Suporte', full: 'Completo', part: 'Comandos', enhanced: 'Painel avançado', more: 'Mais de 20 outras', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code e outras',
-    adds: { clone: 'Clone o repositório e rode o iniciador', market: 'Plugins → Adicionar marketplace', plus: 'Plugins → +', skills: 'Skills → Pacotes → +', guide: 'Cada uma do seu jeito: veja o guia de instalação' },
+    adds: { clone: 'Clone o repositório e rode o iniciador', market: 'Plugins → Adicionar marketplace', skills: 'Skills → Pacotes → +', guide: 'Cada uma do seu jeito: veja o guia de instalação' },
     uses: { panel: 'Painel · /2cmd', enhanced: '/2cmd · painel avançado', cmd: '/2cmd' },
   },
   mLines: 'Linhas de código', mTokens: 'Tokens de saída', mCost: 'Custo', mTime: 'Tempo', mSafe: 'Correto e seguro',

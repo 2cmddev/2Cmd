@@ -1,7 +1,7 @@
 {
   "name": "2cmd",
   "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "author": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"

@@ -27,7 +27,7 @@
   desktopGroup: '데스크톱', shellGroup: 'ADE',
   supportTitle: '지원 도구', supportSub: '패널이 있는 도구는 완전 지원, 나머지는 네 가지 모드와 리뷰 명령을 쓸 수 있습니다.',
   support: { tool: '도구', add: '추가', use: '사용', level: '지원', full: '완전 지원', part: '명령 지원', enhanced: '확장 패널', more: '그 밖에 20여 개', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code 등',
-    adds: { clone: '저장소를 clone한 뒤 런처 실행', market: '플러그인 → 마켓플레이스 추가', plus: '플러그인 → +', skills: '스킬 → 묶음 → +', guide: '도구마다 방식이 다름: 설치 안내 참고' },
+    adds: { clone: '저장소를 clone한 뒤 런처 실행', market: '플러그인 → 마켓플레이스 추가', skills: '스킬 → 묶음 → +', guide: '도구마다 방식이 다름: 설치 안내 참고' },
     uses: { panel: '패널 · /2cmd', enhanced: '/2cmd · 확장 패널', cmd: '/2cmd' },
   },
   mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '정확성 / 안전성',

@@ -27,7 +27,7 @@
   desktopGroup: 'Máy tính', shellGroup: 'ADE',
   supportTitle: 'Công cụ hỗ trợ', supportSub: 'Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các công cụ khác có bốn chế độ và lệnh duyệt code.',
   support: { tool: 'Công cụ', add: 'Thêm', use: 'Dùng', level: 'Hỗ trợ', full: 'Đầy đủ', part: 'Hỗ trợ lệnh', enhanced: 'Bảng nâng cao', more: 'Hơn 20 công cụ khác', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code và các công cụ khác',
-    adds: { clone: 'Clone repo rồi chạy trình khởi chạy', market: 'Plugin → Thêm marketplace', plus: 'Plugin → +', skills: 'Kỹ năng → Bộ → +', guide: 'Mỗi công cụ một cách: xem hướng dẫn cài đặt' },
+    adds: { clone: 'Clone repo rồi chạy trình khởi chạy', market: 'Plugin → Thêm marketplace', skills: 'Kỹ năng → Bộ → +', guide: 'Mỗi công cụ một cách: xem hướng dẫn cài đặt' },
     uses: { panel: 'Bảng · /2cmd', enhanced: '/2cmd · bảng nâng cao', cmd: '/2cmd' },
   },
   mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Đúng và an toàn',

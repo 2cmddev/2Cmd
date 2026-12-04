@@ -27,7 +27,7 @@
   desktopGroup: 'デスクトップ', shellGroup: 'ADE',
   supportTitle: '対応ツール', supportSub: 'パネルがあるツールは完全対応。その他は 4 つのモードとレビューコマンドが使えます。',
   support: { tool: 'ツール', add: '追加', use: '使い方', level: '対応', full: '完全対応', part: 'コマンド対応', enhanced: '拡張パネル', more: 'ほか 20 以上', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code など',
-    adds: { clone: 'リポジトリを clone して起動スクリプトを実行', market: 'プラグイン → マーケットプレイス追加', plus: 'プラグイン → +', skills: 'スキル → セット → +', guide: 'ツールごとの方法はインストール手順へ' },
+    adds: { clone: 'リポジトリを clone して起動スクリプトを実行', market: 'プラグイン → マーケットプレイス追加', skills: 'スキル → セット → +', guide: 'ツールごとの方法はインストール手順へ' },
     uses: { panel: 'パネル · /2cmd', enhanced: '/2cmd · 拡張パネル', cmd: '/2cmd' },
   },
   mLines: 'コード行数', mTokens: '出力トークン', mCost: 'コスト', mTime: '時間', mSafe: '正確性 / 安全性',

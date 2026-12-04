@@ -67,8 +67,7 @@
 | <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 拡張パネル |
 | <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | パネル · /2cmd | 完全対応 |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>デスクトップ</sub> | `agy plugin install` | /2cmd · 拡張パネル | 拡張パネル |
-| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | プラグイン → + | /2cmd · 拡張パネル | 拡張パネル |
-| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;AI](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | スキル → セット → + | /2cmd · 拡張パネル | 拡張パネル |
+| <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | スキル → セット → + | /2cmd · 拡張パネル | 拡張パネル |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[ほか 20 以上](../../INSTALL.md)<br><sub>Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code など</sub> | ツールごとの方法はインストール手順へ | /2cmd | コマンド対応 |
 
 [詳しいインストール手順 →](../../INSTALL.md)

@@ -27,7 +27,7 @@
   desktopGroup: 'Desktop', shellGroup: 'ADE',
   supportTitle: 'Unterstützte Tools', supportSub: 'Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und die Review-Befehle.',
   support: { tool: 'Tool', add: 'Hinzufügen', use: 'Nutzung', level: 'Unterstützung', full: 'Voll', part: 'Befehle', enhanced: 'Erweitertes Panel', more: 'Über 20 weitere', moreTip: 'Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code und andere',
-    adds: { clone: 'Repo klonen, dann den Starter ausführen', market: 'Plugins → Marktplatz hinzufügen', plus: 'Plugins → +', skills: 'Skills → Pakete → +', guide: 'Je Tool anders: siehe Installationsanleitung' },
+    adds: { clone: 'Repo klonen, dann den Starter ausführen', market: 'Plugins → Marktplatz hinzufügen', skills: 'Skills → Pakete → +', guide: 'Je Tool anders: siehe Installationsanleitung' },
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · erweitertes Panel', cmd: '/2cmd' },
   },
   mLines: 'Codezeilen', mTokens: 'Output-Tokens', mCost: 'Kosten', mTime: 'Zeit', mSafe: 'Korrekt & sicher',
