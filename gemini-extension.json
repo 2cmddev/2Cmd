@@ -1,6 +1,6 @@
 {
   "name": "2cmd",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
   "contextFileName": "AGENTS.md"
 }

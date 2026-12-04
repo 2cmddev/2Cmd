@@ -49,7 +49,6 @@ export const fr: Strings = {
   btnSlot: "Bouton {n}",
   btnNote: "Tableau et Moins restent affichés. Un bouton met seulement du texte dans la zone ; vous l’envoyez.",
   btnTitle: "Boutons du panneau",
-  filled: "Dans la zone de saisie. Complétez, puis envoyez.",
   tipTool: "Dans la zone : la revue de code de l’outil",
   toolReview: "Revue native",
   tipReview: "Dans la zone : revue du changement",

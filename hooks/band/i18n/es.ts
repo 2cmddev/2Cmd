@@ -49,7 +49,6 @@ export const es: Strings = {
   btnSlot: "Botón {n}",
   btnNote: "Panel y Menos siempre se muestran. Un botón solo pone texto en el cuadro; lo envías tú.",
   btnTitle: "Botones del panel",
-  filled: "En el cuadro. Añade detalles y envía.",
   tipTool: "Al cuadro: revisión de la herramienta",
   toolReview: "Revisión",
   tipReview: "Al cuadro: revisar el cambio",

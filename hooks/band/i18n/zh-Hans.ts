@@ -49,7 +49,6 @@ export const zhHans: Strings = {
   btnSlot: "按钮 {n}",
   btnNote: "看板和收起固定显示。按钮只会把文字放进输入框，由你发送。",
   btnTitle: "面板按钮",
-  filled: "已放进输入框，可补充后发送",
   tipTool: "放进输入框：用工具自带的 Code Review",
   toolReview: "自带审查",
   tipReview: "放进输入框：审查这次改动，发送后用 Token",

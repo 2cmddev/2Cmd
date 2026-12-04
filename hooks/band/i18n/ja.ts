@@ -49,7 +49,6 @@ export const ja: Strings = {
   btnSlot: "ボタン {n}",
   btnNote: "ボードと折りたたみは常に表示。ボタンは入力欄に文字を入れるだけで、送信はあなたが行います。",
   btnTitle: "パネルのボタン",
-  filled: "入力欄に入れました。補足して送信してください",
   tipTool: "入力欄に入れる：ツール標準のコードレビュー",
   toolReview: "標準レビュー",
   tipReview: "入力欄へ：今回の変更を確認",

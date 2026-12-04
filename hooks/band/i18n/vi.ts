@@ -49,7 +49,6 @@ export const vi: Strings = {
   btnSlot: "Nút {n}",
   btnNote: "Bảng và Thu gọn luôn hiện. Nút chỉ đưa chữ vào ô nhập; bạn tự gửi.",
   btnTitle: "Nút trên bảng",
-  filled: "Đã đưa vào ô nhập. Bổ sung rồi gửi.",
   tipTool: "Đưa vào ô: công cụ duyệt mã sẵn có",
   toolReview: "Duyệt mã",
   tipReview: "Đưa vào ô: duyệt thay đổi, tốn token khi gửi",

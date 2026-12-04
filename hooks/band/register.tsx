@@ -478,8 +478,7 @@ export const register: Register = (on, options) => {
     const put = async (text: string) => {
       const { text: draft } = await $.prompt.read()
       const command = commandDraft(text, draft)
-      const done = await $.prompt.fill(command === undefined ? { text, mode: 'insert' } : { text: command })
-      if (done.isFilled) $.ui.toast(t.filled)
+      await $.prompt.fill(command === undefined ? { text, mode: 'insert' } : { text: command })
     }
     const board = () => openBoard($, loc).catch(() => $.ui.toast(`2Cmd: ${t.boardFail}`))
     const copy = async () => {

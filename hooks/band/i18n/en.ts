@@ -48,7 +48,6 @@ export const en = {
   btnSlot: "Button {n}",
   btnNote: "Board and Less always show. A button only puts text in the message box; you send it.",
   btnTitle: "Panel buttons",
-  filled: "In the message box. Add details, then send.",
   tipTool: "Puts the tool’s own /code-review in the box",
   toolReview: "Code review",
   tipReview: "Puts a change review in the box",

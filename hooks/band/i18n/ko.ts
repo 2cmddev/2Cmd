@@ -49,7 +49,6 @@ export const ko: Strings = {
   btnSlot: "버튼 {n}",
   btnNote: "보드와 접기는 항상 표시됩니다. 버튼은 입력창에 글자만 넣고, 보내기는 직접 합니다.",
   btnTitle: "패널 버튼",
-  filled: "입력창에 넣었습니다. 보충한 뒤 보내세요",
   tipTool: "입력창에 넣기: 도구 기본 코드 리뷰",
   toolReview: "기본 리뷰",
   tipReview: "입력창에: 이번 변경 리뷰",

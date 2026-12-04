@@ -49,7 +49,6 @@ export const zhHant: Strings = {
   btnSlot: "按鈕 {n}",
   btnNote: "看板和收起固定顯示。按鈕只會把文字放進輸入框，由你傳送。",
   btnTitle: "面板按鈕",
-  filled: "已放進輸入框，可補充後傳送",
   tipTool: "放進輸入框：用工具內建的 Code Review",
   toolReview: "內建審查",
   tipReview: "放進輸入框：審查這次改動，傳送後用 Token",

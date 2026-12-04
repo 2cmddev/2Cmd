@@ -49,7 +49,6 @@ export const de: Strings = {
   btnSlot: "Button {n}",
   btnNote: "Board und Weniger bleiben. Ein Button setzt nur Text ins Feld; senden tun Sie.",
   btnTitle: "Panel-Schaltflächen",
-  filled: "Im Eingabefeld. Ergänzen, dann senden.",
   tipTool: "Ins Feld: das eigene Code-Review des Tools",
   toolReview: "Code-Review",
   tipReview: "Ins Feld: Änderung prüfen",
