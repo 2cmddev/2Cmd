@@ -27,7 +27,7 @@
   },
   desktopGroup: '桌面端', shellGroup: 'ADE',
   supportTitle: '支持的工具', supportSub: '有面板的是完整支持；其他工具可用四个模式和审查命令。',
-  support: { tool: '工具', add: '添加', use: '入口', level: '支持程度', full: '完整支持', part: '部分支持', enhanced: '面板增强版', more: '其他 20 多个', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等',
+  support: { tool: '工具', add: '添加', use: '入口', level: '支持程度', full: '完整支持', part: '部分支持', enhanced: '面板增强', more: '其他 20 多个', moreTip: 'Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code 等',
     adds: { clone: '克隆仓库后运行启动器', market: '插件 → 添加插件市场', plus: '插件 → +', skills: '技能 → 套件 → +', guide: '按各工具的方式，见安装说明' },
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd' },
     notes: { nopanel: '暂无面板' } },
