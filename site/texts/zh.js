@@ -1,7 +1,7 @@
 // Every word on the Simplified Chinese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['zh'] = {
   seoTitle: '2Cmd：Claude Code、Codex 插件，少写代码、省 Token、省钱',
-  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 62%、输出 Token 少 54%、花费少 35%，隐藏检查全部通过。',
+  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 63%、输出 Token 少 55%、花费少 35%，隐藏检查全部通过。',
   navInstall: '安装', navMeasured: '实测', navDemo: '演示',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 的意思是“第二控制台”。', nameTag: '在你输入框上方的第二个控制台。', install: '开始安装', star: '在 GitHub 点星',
   off: '停用', turnOn: '启用', hindsight: '马后炮', reuse: '不造车', pushback: '唱反调', scout: '找对标',
@@ -31,8 +31,8 @@
     adds: { clone: '克隆仓库后运行启动器', market: '插件 → 添加插件市场', plus: '插件 → +', skills: '技能 → 套件 → +', guide: '按各工具的方式，见安装说明' },
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd', chat: '/2cmd（单个对话）' },
     notes: { t3: '非官方；面板需用增强版启动', enhanced: '面板需用增强版启动', terminal: '面板需用 2cmd-codex 命令启动', terms: '因条款无法修改界面', nopanel: '暂无面板', chat: '暂无面板，模式只在当前对话生效' } },
-  mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
-  method: '同一模型，44 个任务，对比不装插件；隐藏检查通过率 100%，不装插件 96%。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
+  mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '隐藏检查全部通过',
+  method: '同一模型，44 个任务，对比不装插件；隐藏检查全部通过。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
   // Only in the READMEs that build.js writes.
   readme: {

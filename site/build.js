@@ -115,7 +115,7 @@ function readme(lang) {
     const kind = r.name === 'more' ? '' : `&nbsp;<sub>${{ desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind]}</sub>`
     return `| ${r.icons.map(file => img(file, 20)).join(' ')}&nbsp;${name}${kind} | ${add} | ${S.uses[r.use]} | ${level} |`
   })
-  const measured = [[L.mCost, '−35%'], [L.mLines, '−62%'], [L.mTokens, '−54%'], [L.mTime, '−48%'], [L.mSafe, '100% vs 96%']]
+  const measured = [[L.mCost, '−35%'], [L.mLines, '−63%'], [L.mTokens, '−55%'], [L.mTime, '−52%'], [L.mSafe, '100%']]
   return `<!-- Built by site/build.js from site/texts/ and site/support.js. Edit those, then run: node site/build.js -->
 <p align="center"><img src="${up}assets/icon.svg" width="120" alt="2Cmd"></p>
 

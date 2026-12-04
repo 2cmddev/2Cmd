@@ -38,7 +38,7 @@
 <sub><a href="../../INSTALL.md">Hơn 20 công cụ khác →</a></sub>
 </div>
 
-2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 62% code, 54% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.
+2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 63% code, 55% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.
 
 ## Bốn chế độ
 
@@ -78,12 +78,12 @@ Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các cô
 | Chỉ số | 2Cmd so với không cài plugin |
 |---|--:|
 | Chi phí | **−35%** |
-| Số dòng code | **−62%** |
-| Token đầu ra | **−54%** |
-| Thời gian | **−48%** |
-| Đúng và an toàn | **100% vs 96%** |
+| Số dòng code | **−63%** |
+| Token đầu ra | **−55%** |
+| Thời gian | **−52%** |
+| Kiểm tra ẩn đạt | **100%** |
 
-Cùng mô hình, 44 tác vụ, so với không cài plugin; kiểm tra ẩn đạt 100% so với 96%. [Xem chi tiết →](../../docs/showcase.md)
+Cùng mô hình, 44 tác vụ, so với không cài plugin; mọi bài kiểm tra ẩn đều đạt. [Xem chi tiết →](../../docs/showcase.md)
 
 Đang phát triển, chưa phát hành.
 

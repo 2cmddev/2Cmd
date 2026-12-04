@@ -1,7 +1,7 @@
 // Every word on the Vietnamese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['vi'] = {
   seoTitle: '2Cmd: plugin cho Claude Code và Codex, ít code, ít token hơn',
-  seoDescription: '2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 62% code, 54% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.',
+  seoDescription: '2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 63% code, 55% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.',
   navInstall: 'Cài đặt', navMeasured: 'Đo thực tế', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd nghĩa là “bảng điều khiển thứ hai”.', nameTag: 'Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.', install: 'Bắt đầu', star: 'Gắn sao trên GitHub',
   off: 'Đã tắt', turnOn: 'Bật', hindsight: 'Góp ý sau', reuse: 'Tái sử dụng', pushback: 'Phản biện', scout: 'Tham khảo',
@@ -30,8 +30,8 @@
     adds: { clone: 'Clone repo rồi chạy trình khởi chạy', market: 'Plugin → Thêm marketplace', plus: 'Plugin → +', skills: 'Kỹ năng → Bộ → +', guide: 'Mỗi công cụ một cách: xem hướng dẫn cài đặt' },
     uses: { panel: 'Bảng · /2cmd', enhanced: '/2cmd · bảng nâng cao', cmd: '/2cmd', chat: '/2cmd (từng cuộc trò chuyện)' },
     notes: { t3: 'Không chính thức; bảng cần chạy bản nâng cao', enhanced: 'Bảng qua trình khởi chạy nâng cao', terminal: 'Bảng qua lệnh 2cmd-codex', terms: 'Điều khoản không cho sửa giao diện', nopanel: 'Chưa có bảng', chat: 'Không có bảng; chế độ chỉ áp dụng trong một cuộc trò chuyện' } },
-  mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Đúng và an toàn',
-  method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin; kiểm tra ẩn đạt 100% so với 96%.', methodLink: 'Xem chi tiết →', installGuide: 'Hướng dẫn cài đặt chi tiết →',
+  mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Kiểm tra ẩn đạt',
+  method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin; mọi bài kiểm tra ẩn đều đạt.', methodLink: 'Xem chi tiết →', installGuide: 'Hướng dẫn cài đặt chi tiết →',
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',
   // Only in the READMEs that build.js writes.
   readme: {

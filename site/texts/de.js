@@ -1,7 +1,7 @@
 // Every word on the German page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['de'] = {
   seoTitle: '2Cmd: Plugin für Claude Code und Codex, weniger Code und Tokens',
-  seoDescription: '2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 62 % weniger Code, 54 % weniger Output-Tokens, 35 % geringere Kosten, alle versteckten Prüfungen bestanden.',
+  seoDescription: '2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 63 % weniger Code, 55 % weniger Output-Tokens, 35 % geringere Kosten, alle versteckten Prüfungen bestanden.',
   navInstall: 'Installieren', navMeasured: 'Gemessen', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd steht für „zweite Kommandokonsole“.', nameTag: 'Eine zweite Konsole direkt über deinem Eingabefeld.', install: 'Loslegen', star: 'Stern auf GitHub',
   off: 'Aus', turnOn: 'An', hindsight: 'Rückblick', reuse: 'Nachnutzen', pushback: 'Einspruch', scout: 'Vorbilder',
@@ -30,8 +30,8 @@
     adds: { clone: 'Repo klonen, dann den Starter ausführen', market: 'Plugins → Marktplatz hinzufügen', plus: 'Plugins → +', skills: 'Skills → Pakete → +', guide: 'Je Tool anders: siehe Installationsanleitung' },
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · erweitertes Panel', cmd: '/2cmd', chat: '/2cmd (pro Chat)' },
     notes: { t3: 'Inoffiziell; Panel braucht den erweiterten Start', enhanced: 'Panel über den erweiterten Starter', terminal: 'Panel über den Befehl 2cmd-codex', terms: 'Die Nutzungsbedingungen verbieten Änderungen an der Oberfläche', nopanel: 'Noch kein Panel', chat: 'Kein Panel; Modi gelten für einen Chat' } },
-  mLines: 'Codezeilen', mTokens: 'Output-Tokens', mCost: 'Kosten', mTime: 'Zeit', mSafe: 'Korrekt & sicher',
-  method: 'Gleiches Modell, 44 Aufgaben, gegen ohne Plugin; versteckte Prüfungen zu 100 % bestanden statt 96 %.', methodLink: 'Zu den Tests →', installGuide: 'Ausführliche Installationsanleitung →',
+  mLines: 'Codezeilen', mTokens: 'Output-Tokens', mCost: 'Kosten', mTime: 'Zeit', mSafe: 'Versteckte Prüfungen bestanden',
+  method: 'Gleiches Modell, 44 Aufgaben, gegen ohne Plugin; alle versteckten Prüfungen bestanden.', methodLink: 'Zu den Tests →', installGuide: 'Ausführliche Installationsanleitung →',
   credits: '2Cmd begann als unsere eigene Anpassung von Ponytail. Nach tiefen Änderungen, Unterstützung für mehr Desktop-Apps und Sprachen und einem besseren Ablauf wurde daraus eine eigene Marke. Danke an den Autor!',
   // Only in the READMEs that build.js writes.
   readme: {

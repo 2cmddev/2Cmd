@@ -1,7 +1,7 @@
 // Every word on the Japanese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ja'] = {
   seoTitle: '2Cmd：Claude Code・Codex 用プラグイン、コードもトークンも節約',
-  seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 62% 減、出力トークン 54% 減、コスト 35% 減、隠しチェックはすべて合格。',
+  seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 63% 減、出力トークン 55% 減、コスト 35% 減、隠しチェックはすべて合格。',
   navInstall: 'インストール', navMeasured: '実測', navDemo: 'デモ',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd は「第二のコンソール」の意味です。', nameTag: '入力欄のすぐ上にある、もう一つのコンソール。', install: 'はじめる', star: 'GitHub でスター',
   off: 'オフ', turnOn: '有効化', hindsight: '後出し', reuse: '再利用優先', pushback: 'ツッコミ', scout: '参考探し',
@@ -30,8 +30,8 @@
     adds: { clone: 'リポジトリを clone して起動スクリプトを実行', market: 'プラグイン → マーケットプレイス追加', plus: 'プラグイン → +', skills: 'スキル → セット → +', guide: 'ツールごとの方法はインストール手順へ' },
     uses: { panel: 'パネル · /2cmd', enhanced: '/2cmd · 拡張パネル', cmd: '/2cmd', chat: '/2cmd（会話ごと）' },
     notes: { t3: '非公式。パネルは拡張版での起動が必要', enhanced: 'パネルは拡張ランチャーから', terminal: 'パネルは 2cmd-codex コマンドで起動', terms: '規約により画面を変更できない', nopanel: 'まだパネルなし', chat: 'パネルなし、モードはその会話だけ有効' } },
-  mLines: 'コード行数', mTokens: '出力トークン', mCost: 'コスト', mTime: '時間', mSafe: '正確性 / 安全性',
-  method: '同じモデル、44 タスク、プラグインなしと比較。隠しチェック合格率 100%（なしは 96%）。', methodLink: 'テストの詳細 →', installGuide: '詳しいインストール手順 →',
+  mLines: 'コード行数', mTokens: '出力トークン', mCost: 'コスト', mTime: '時間', mSafe: '隠しチェック合格',
+  method: '同じモデル、44 タスク、プラグインなしと比較。隠しチェックはすべて合格。', methodLink: 'テストの詳細 →', installGuide: '詳しいインストール手順 →',
   credits: '2Cmd は Ponytail を自分たち用に改良したものから始まりました。より多くのデスクトップアプリ、多言語、作り直した操作性に対応し、独立したブランドになりました。原作者に感謝します！',
   // Only in the READMEs that build.js writes.
   readme: {

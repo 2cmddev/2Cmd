@@ -1,7 +1,7 @@
 // Every word on the Korean page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ko'] = {
   seoTitle: '2Cmd: Claude Code·Codex 플러그인, 코드와 토큰 절약',
-  seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 62% 감소, 출력 토큰 54% 감소, 비용 35% 절감, 숨은 검사 모두 통과.',
+  seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 63% 감소, 출력 토큰 55% 감소, 비용 35% 절감, 숨은 검사 모두 통과.',
   navInstall: '설치', navMeasured: '실측', navDemo: '데모',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd는 “두 번째 콘솔”이라는 뜻입니다.', nameTag: '입력창 바로 위에 있는 두 번째 콘솔입니다.', install: '시작하기', star: 'GitHub에서 스타',
   off: '꺼짐', turnOn: '켜기', hindsight: '뒷북', reuse: '재사용 우선', pushback: '딴지', scout: '참고 찾기',
@@ -30,8 +30,8 @@
     adds: { clone: '저장소를 clone한 뒤 런처 실행', market: '플러그인 → 마켓플레이스 추가', plus: '플러그인 → +', skills: '스킬 → 묶음 → +', guide: '도구마다 방식이 다름: 설치 안내 참고' },
     uses: { panel: '패널 · /2cmd', enhanced: '/2cmd · 확장 패널', cmd: '/2cmd', chat: '/2cmd (대화별)' },
     notes: { t3: '비공식, 패널은 확장판으로 실행해야 함', enhanced: '확장 실행기로 패널 사용', terminal: '패널은 2cmd-codex 명령으로 실행', terms: '약관상 화면을 바꿀 수 없음', nopanel: '아직 패널 없음', chat: '패널 없음, 모드는 해당 대화에서만 유지' } },
-  mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '정확성 / 안전성',
-  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사 통과율 100% (없음 96%).', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
+  mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '숨은 검사 통과',
+  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사 모두 통과.', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
   credits: '2Cmd는 Ponytail을 저희가 쓰려고 다듬은 버전에서 시작했습니다. 더 많은 데스크톱 앱과 언어를 지원하고 사용 흐름을 새로 만들면서 독립 브랜드가 되었습니다. 원작자에게 감사드립니다!',
   // Only in the READMEs that build.js writes.
   readme: {

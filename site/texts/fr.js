@@ -1,7 +1,7 @@
 // Every word on the French page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['fr'] = {
   seoTitle: '2Cmd : plugin pour Claude Code et Codex, moins de code et de tokens',
-  seoDescription: '2Cmd est un plugin gratuit et open source pour Claude Code, Codex, ZCode, DeepSeek Harness et plus de 20 outils de code par IA. Quatre modes font réutiliser à l’IA le code de votre projet : 62 % de code en moins, 54 % de tokens de sortie en moins, 35 % de coût en moins, tous les tests cachés réussis.',
+  seoDescription: '2Cmd est un plugin gratuit et open source pour Claude Code, Codex, ZCode, DeepSeek Harness et plus de 20 outils de code par IA. Quatre modes font réutiliser à l’IA le code de votre projet : 63 % de code en moins, 55 % de tokens de sortie en moins, 35 % de coût en moins, tous les tests cachés réussis.',
   navInstall: 'Installer', navMeasured: 'Mesures', navDemo: 'Démo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd signifie « seconde console de commande ».', nameTag: 'Une deuxième console juste au-dessus de votre zone de saisie.', install: 'Commencer', star: 'Étoile sur GitHub',
   off: 'Inactif', turnOn: 'Activer', hindsight: 'Après-coup', reuse: 'Réutiliser', pushback: 'Objection', scout: 'Repérage',
@@ -30,8 +30,8 @@
     adds: { clone: 'Clonez le dépôt, puis lancez son lanceur', market: 'Plugins → Ajouter une marketplace', plus: 'Plugins → +', skills: 'Skills → Lots → +', guide: 'Chacun à sa façon : voir le guide d’installation' },
     uses: { panel: 'Panneau · /2cmd', enhanced: '/2cmd · panneau amélioré', cmd: '/2cmd', chat: '/2cmd (par chat)' },
     notes: { t3: 'Non officiel ; le panneau demande le lancement amélioré', enhanced: 'Panneau via le lanceur amélioré', terminal: 'Panneau via la commande 2cmd-codex', terms: 'Ses conditions interdisent de modifier l’interface', nopanel: 'Pas encore de panneau', chat: 'Pas de panneau ; les modes durent un chat' } },
-  mLines: 'Lignes de code', mTokens: 'Tokens de sortie', mCost: 'Coût', mTime: 'Temps', mSafe: 'Juste et sûr',
-  method: 'Même modèle, 44 tâches, contre sans plugin ; tests cachés réussis à 100 % contre 96 %.', methodLink: 'Voir les tests →', installGuide: "Guide d'installation complet →",
+  mLines: 'Lignes de code', mTokens: 'Tokens de sortie', mCost: 'Coût', mTime: 'Temps', mSafe: 'Tests cachés réussis',
+  method: 'Même modèle, 44 tâches, contre sans plugin ; tous les tests cachés réussis.', methodLink: 'Voir les tests →', installGuide: "Guide d'installation complet →",
   credits: '2Cmd est né de notre propre réglage de Ponytail. Après de profonds changements, plus d’apps de bureau, plus de langues et un meilleur flux de travail, il est devenu une marque à part. Merci à son auteur !',
   // Only in the READMEs that build.js writes.
   readme: {

@@ -1,6 +1,6 @@
 # Benchmark
 
-> Except `results/2026-12-02-agentic-2cmd.md` (2Cmd itself), these figures were measured on the earlier project some of 2Cmd's code comes from; in those files "2Cmd" and its version numbers mean that earlier project.
+> Except `results/2026-12-02-agentic-2cmd.md` and `results/2026-12-04-agentic-2cmd.md` (2Cmd itself), these figures were measured on the earlier project some of 2Cmd's code comes from; in those files "2Cmd" and its version numbers mean that earlier project.
 
 ## Current numbers: 2Cmd 5 (2026-10-07)
 

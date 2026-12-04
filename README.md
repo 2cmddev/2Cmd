@@ -38,7 +38,7 @@
 <sub><a href="INSTALL.md">20-odd more →</a></sub>
 </div>
 
-2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 62% less code, 54% fewer output tokens, 35% lower cost, every hidden check passed.
+2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 63% less code, 55% fewer output tokens, 35% lower cost, every hidden check passed.
 
 ## Four modes
 
@@ -78,12 +78,12 @@ Tools with the panel have full support; the others get the four modes and the re
 | Measure | 2Cmd vs no plugin |
 |---|--:|
 | Cost | **−35%** |
-| Lines of code | **−62%** |
-| Output tokens | **−54%** |
-| Time | **−48%** |
-| Correct & safe | **100% vs 96%** |
+| Lines of code | **−63%** |
+| Output tokens | **−55%** |
+| Time | **−52%** |
+| Hidden checks passed | **100%** |
 
-Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%. [See the tests →](docs/showcase.md)
+Same model, 44 tasks, against no plugin; every hidden check passed. [See the tests →](docs/showcase.md)
 
 In development, not released yet.
 

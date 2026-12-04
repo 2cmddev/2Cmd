@@ -1,7 +1,7 @@
 // Every word on the English page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['en'] = {
   seoTitle: '2Cmd: Claude Code & Codex plugin for less code and fewer tokens',
-  seoDescription: '2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project\'s own code: 62% less code, 54% fewer output tokens, 35% lower cost, every hidden check passed.',
+  seoDescription: '2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project\'s own code: 63% less code, 55% fewer output tokens, 35% lower cost, every hidden check passed.',
   navInstall: 'Install', navMeasured: 'Measured', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd means “second command console”.', nameTag: 'A second console right above your message box.', install: 'Get started', star: 'Star on GitHub',
   off: 'Off', turnOn: 'On', hindsight: 'Hindsight', reuse: 'Reuse First', pushback: 'Pushback', scout: 'Scout',
@@ -30,8 +30,8 @@
     adds: { clone: 'Clone the repo, then run its launcher', market: 'Plugins → Add marketplace', plus: 'Plugins → +', skills: 'Skills → Bundles → +', guide: 'Each in its own way: see the install guide' },
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · enhanced panel', cmd: '/2cmd', chat: '/2cmd (per chat)' },
     notes: { t3: 'Unofficial; panel needs the enhanced launch', enhanced: 'Panel through the enhanced launcher', terminal: 'Panel through the 2cmd-codex command', terms: 'Its terms bar changing the interface', nopanel: 'No panel yet', chat: 'No panel; modes last for one chat' } },
-  mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Correct & safe',
-  method: 'Same model, 44 tasks, against no plugin; hidden checks passed 100% vs 96%.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
+  mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Hidden checks passed',
+  method: 'Same model, 44 tasks, against no plugin; every hidden check passed.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
   credits: '2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!',
   // Only in the READMEs that build.js writes.
   readme: {

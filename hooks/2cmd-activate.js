@@ -64,7 +64,8 @@ function activate(mode) {
   // 2. Emit the 2cmd ruleset, filtered to the active intensity level.
   let output = get2CmdInstructions(mode);
 
-  // 2b. Codebase map: what already exists, so "reuse first" costs no search. Fail open: the map
+  // 2b. Opening snapshot (2cmd-map.js): branch and uncommitted files, check commands, top-level folders
+  // and the codebase map, so the opening `git status`, `ls` and searches are not needed. Fail open: the map
   // gets 3 s, well inside the 15 s hook limit, so a stalled map never costs the rules (#1079, #1157).
   // shortcut: a map slower than 3 s is still dropped; a cached per-repo map would lift that if it shows up.
   // hindsight leaves the work alone, and the map tells the AI to reuse code, so it gets no map.

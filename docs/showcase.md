@@ -5,20 +5,20 @@ The same model on the same task, once without any plugin and once with 2Cmd, com
 
 - **怎么测 / How**：无界面的 Claude Code（Opus 5.5，默认推理强度）在一份真实代码库的副本里完成任务，每个任务每组跑 3 遍。一共 44 个任务：12 个是在真实的 FastAPI + React 项目里加功能，18 个带隐藏检查（代码对不对、安不安全），14 个是“帮我做个 X”这类开放需求。
   Headless Claude Code (Opus 5.5, default effort) works in a copy of a real codebase, 3 runs per task and arm. 44 tasks: 12 feature tickets in a real FastAPI + React repo, 18 with hidden correctness and safety checks, 14 open "build me" requests.
-- **测试工具和原始结果 / Harness and raw results**：[`benchmarks/agentic`](../benchmarks/agentic/README.md) · [`2026-12-02-agentic-2cmd.md`](../benchmarks/results/2026-12-02-agentic-2cmd.md)
+- **测试工具和原始结果 / Harness and raw results**：[`benchmarks/agentic`](../benchmarks/agentic/README.md) · [`2026-12-04-agentic-2cmd.md`](../benchmarks/results/2026-12-04-agentic-2cmd.md)（下面的例子出自 [`12-02`](../benchmarks/results/2026-12-02-agentic-2cmd.md) 那一轮 / examples below are from the 12-02 run）
 
 ## 总体结果 / Results
 
 | 2Cmd ÷ 不装插件 / 2Cmd ÷ no plugin | 全部 44 个任务 / All 44 tasks | 只看 12 个模板任务 / 12 template tasks |
 |---|--:|--:|
-| 代码行数 / Lines of code | **38%**（少 62% / −62%） | 29% |
-| 输出 Token / Output tokens | **46%**（少 54% / −54%） | 37% |
-| 花费 / Cost | **65%**（少 35% / −35%） | 54% |
-| 用时 / Time | **52%**（少 48% / −48%） | 43% |
-| 隐藏检查（代码对不对、安不安全）/ Hidden checks (correct and safe) | **100%**（不装插件 96% / no plugin 96%） | – |
+| 代码行数 / Lines of code | **37%**（少 63% / −63%） | 32% |
+| 输出 Token / Output tokens | **45%**（少 55% / −55%） | 37% |
+| 花费 / Cost | **65%**（少 35% / −35%） | 53% |
+| 用时 / Time | **48%**（少 52% / −52%） | 41% |
+| 隐藏检查（代码对不对、安不安全）/ Hidden checks (correct and safe) | **全部通过 / all passed**（54/54） | – |
 
-每个任务先取 3 遍的中位数，再对所有任务求几何平均。44 个任务里，2Cmd 有 39 个写的代码更少，没有一个更多，41 个更快。模板任务是在真实的 FastAPI + React 项目里加功能，隐藏检查不在这 12 个里。
-Median of 3 runs per task, then the geometric mean over tasks. 2Cmd wrote less code in 39 of 44 tasks and more in none; it was faster in 41. The template tasks add features to the real FastAPI + React repo; none of the hidden checks are among them.
+每个任务先取 3 遍的中位数，再对所有任务求几何平均。44 个任务里，2Cmd 有 39 个写的代码更少，没有一个更多，44 个全部更快。模板任务是在真实的 FastAPI + React 项目里加功能，隐藏检查不在这 12 个里。
+Median of 3 runs per task, then the geometric mean over tasks. 2Cmd wrote less code in 39 of 44 tasks and more in none; it was faster in all 44. The template tasks add features to the real FastAPI + React repo; none of the hidden checks are among them.
 
 ## 例 1：日期选择器 / A date picker
 

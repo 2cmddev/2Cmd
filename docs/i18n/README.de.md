@@ -38,7 +38,7 @@
 <sub><a href="../../INSTALL.md">Über 20 weitere →</a></sub>
 </div>
 
-2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 62 % weniger Code, 54 % weniger Output-Tokens, 35 % geringere Kosten, alle versteckten Prüfungen bestanden.
+2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 63 % weniger Code, 55 % weniger Output-Tokens, 35 % geringere Kosten, alle versteckten Prüfungen bestanden.
 
 ## Vier Modi
 
@@ -78,12 +78,12 @@ Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und di
 | Messgröße | 2Cmd gegen ohne Plugin |
 |---|--:|
 | Kosten | **−35%** |
-| Codezeilen | **−62%** |
-| Output-Tokens | **−54%** |
-| Zeit | **−48%** |
-| Korrekt & sicher | **100% vs 96%** |
+| Codezeilen | **−63%** |
+| Output-Tokens | **−55%** |
+| Zeit | **−52%** |
+| Versteckte Prüfungen bestanden | **100%** |
 
-Gleiches Modell, 44 Aufgaben, gegen ohne Plugin; versteckte Prüfungen zu 100 % bestanden statt 96 %. [Zu den Tests →](../../docs/showcase.md)
+Gleiches Modell, 44 Aufgaben, gegen ohne Plugin; alle versteckten Prüfungen bestanden. [Zu den Tests →](../../docs/showcase.md)
 
 In Entwicklung, noch nicht veröffentlicht.
 
