@@ -1,5 +1,5 @@
-import type { PluginButtonContentProps, PluginButtonRegistration, PluginClientContext, PluginSidebarItemProps, PluginSurfaceProps } from "@getpaseo/plugin/client";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import type { PluginButtonContentProps, PluginButtonRegistration, PluginClientContext, PluginScreenProps, PluginSidebarItemProps, PluginSurfaceProps } from "@getpaseo/plugin/client";
+import { ScrollView, SidebarRow } from "@getpaseo/plugin/client/ui";
 import icon from "./client/icon.svg";
 import { Panel } from "./client/panel";
 import { Settings } from "./client/settings";
@@ -17,19 +17,31 @@ export default function contribute(client: PluginClientContext) {
     icon: { svg: icon },
     Component: (props: PluginSurfaceProps) => <Settings {...props} language={language()} />,
   });
-  // A row under the sidebar's top items (New workspace, History, Search, Plan) that opens the settings.
+  // 2Cmd's own page in the main area, like History, opened from a row under the sidebar's top items
+  // (New workspace, History, Search, Plan) and from ⌘K. The same settings stay in Settings → Plugins → 2Cmd.
+  client.addScreen({
+    id: "page",
+    title: "2Cmd",
+    Component: (props: PluginScreenProps) => (
+      <ScrollView contentContainerStyle={{ padding: 24, width: "100%", maxWidth: 760, alignSelf: "center" }}>
+        <Settings {...props} language={language()} />
+      </ScrollView>
+    ),
+  });
   client.addSidebarHeaderItem({
     id: "settings",
     title: "2Cmd",
-    Component: (_: PluginSidebarItemProps) => <SidebarRow icon={{ svg: icon }} onPress={() => client.openSettings("settings")} />,
+    Component: ({ currentScreen, openScreen }: PluginSidebarItemProps) => (
+      <SidebarRow icon={{ svg: icon }} active={currentScreen?.screenId === "page"} onPress={() => openScreen({ screenId: "page" })} />
+    ),
   });
   client.addCommandCenterItem({
     id: "settings",
     title: "2Cmd",
     icon: { svg: icon },
     context: "global",
-    onSelect({ openSettings }) {
-      openSettings("settings");
+    onSelect({ openScreen }) {
+      openScreen({ screenId: "page" });
     },
   });
 
