@@ -9,11 +9,11 @@ const stamp = (ms) => {
   return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`
 }
 
-/** Saves a session's current totals, without any chat content except its title. */
-export function saveTask(session, stats, mode) {
+/** Projects a session's current totals, without any chat content except its title. */
+export function taskOf(session, stats, mode) {
   if (stats.turns === 0 || stats.started === null) return
   const title = session.snapshotEvents().findLast(event => event.type === 'session/title')?.data.title
-  const task = {
+  return {
     started: stamp(stats.started),
     project: basename(session.header.cwd ?? '') || '–',
     name: title ?? '',
@@ -28,7 +28,11 @@ export function saveTask(session, stats, mode) {
     mode,
     model: stats.model,
   }
-  writeJson(pathOf('sessions', `${encodeURIComponent(session.id)}.json`), task)
+}
+
+export function saveTask(session, stats, mode) {
+  const task = taskOf(session, stats, mode)
+  if (task) writeJson(pathOf('sessions', `${encodeURIComponent(session.id)}.json`), task)
 }
 
 export function readTasks() {

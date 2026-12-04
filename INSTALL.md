@@ -14,13 +14,19 @@ The Claude Code and Codex plugins (and the Cursor hooks) run two tiny Node.js li
 ```
 (You have to send two separate prompts for the install to work) 
 
-Same steps in the Claude Code Desktop app's Code tab: type the two `/plugin` commands above into the prompt box, or click the **+** button next to it, choose **Plugins** → **Add plugin** to browse your configured marketplaces, and manage marketplaces from **Customize** in the sidebar.
+Same steps in the Claude Code Desktop app's Code tab: type the two `/plugin` commands above into the prompt box, or click the **+** button next to it, choose **Plugins** → **Add plugin** to browse your configured marketplaces, and manage marketplaces from **Customize** in the sidebar. In a local Code session, 2Cmd draws a panel directly above the prompt through the Mods API. Click **Board** there to open the task board.
+
+On Windows, run `node claude-desktop/board.mjs` from the checkout to open the 2Cmd dashboard in your browser. It reads local Claude Code session statistics from `~/.claude/projects` (or `$CLAUDE_CONFIG_DIR/projects`) and refreshes each time it opens.
 
 CodeBuddy installs the same plugin with the same two `/plugin` commands and switches levels with `/2cmd ultra` and so on. It reads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json) first, so it gets the skills and three hooks (start, level switch, subagents), and keeps the level in the plugin's own data folder.
 
 ## WorkBuddy
 
 WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, open **Plugins**, click **+**, add `2cmddev/2Cmd` (or the path of a local checkout) as a marketplace, then install **2cmd** and start a new conversation. In WorkBuddy AI the marketplace is added under **Skills → Bundles → +**. It loads [`.codebuddy-plugin/plugin.json`](.codebuddy-plugin/plugin.json): the six skills and the hook that starts each conversation at the default level. WorkBuddy AI's desktop app (tested with 5.11.7) does not run the prompt hook, so `/2cmd ultra` works through the skill for that conversation only, and typed switches such as `stop 2cmd` do nothing. `node` must be on PATH.
+
+For the desktop dashboard on Windows, run `node workbuddy/install.mjs` from the checkout, then fully quit and reopen WorkBuddy. Open **Discover → 2Cmd**. The script builds a snapshot of tokens, turns, and elapsed time from local WorkBuddy sessions. Run the same command to refresh it.
+
+For a **2Cmd** entry in the left list, fully quit WorkBuddy from the tray and run `node workbuddy/launch.mjs "D:\WorkBuddy\WorkBuddy.exe"`, using the path to your installation; without a path it looks for WorkBuddy and WorkBuddy AI in the usual places (on macOS, quit the app and run `node workbuddy/launch.mjs`). Keep the launcher running. The entry sits above **Discover** (on macOS, below **Experts · Skills · Connectors**) and opens the 2Cmd page: check for updates, and a live board of local WorkBuddy sessions opened in your browser. It uses a private pipe. Tested on WorkBuddy 5.11.3 (Windows) and WorkBuddy AI 5.11.7 (macOS).
 
 ## DeepSeek Harness (DSH)
 
@@ -190,6 +196,10 @@ agy plugin install https://github.com/2cmddev/2Cmd
 ```
 
 The same install covers the Antigravity app, CLI and IDE. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json): the six skills, called as slash commands such as `/2cmd-review`, and two hooks from [`hooks.json`](hooks.json) (`SessionStart` and `PreInvocation`, through `hooks/2cmd-antigravity.js`). They start each conversation at the default level and switch it with `/2cmd ultra`, `/2cmd off` and so on. Antigravity keeps every added rule in the conversation, so the rules go in only at the start and when the level changes. The level is kept per conversation in `~/.gemini/2cmd`. No hook reaches subagents, so they do not get the rules. `node` must be on PATH.
+
+In the Antigravity desktop app (2.34.0+, Node 24.9+), open **Plugins → 2Cmd** in the left sidebar for the workspace board and panel settings. From a conversation's side panel, choose **+ → 2Cmd** for its mode and usage. Review buttons send their text when clicked. The desktop pages use MCP Apps. The CLI and IDE use the skills and hooks.
+
+Install the plugin, fully quit Antigravity, and run `node antigravity/launch.mjs` from the checkout (Windows or macOS) to put **2Cmd** directly below **Customizations** (**Plugins** on macOS). It opens the 2Cmd page over the main area: check for updates, the board, currency, model prices and the panel's buttons. Keep the launcher's terminal open. Opening Antigravity normally restores the stock sidebar. The launcher uses a private debugging pipe to the app it starts.
 
 ## Hermes Agent
 

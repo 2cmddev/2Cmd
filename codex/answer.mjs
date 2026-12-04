@@ -13,14 +13,26 @@ import { pathOf, readJson, readSettings } from '../dsh/store.js'
 import { checkUpdate, siteUrl } from '../dsh/update.js'
 
 const { RUNTIME_MODES, normalizeMode } = createRequire(import.meta.url)('../hooks/2cmd-config.js')
+// The person's browser or default app for a link or a file.
+const opener = target => (process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', target]] : process.platform === 'darwin' ? ['/usr/bin/open', [target]] : ['xdg-open', [target]])
+const run = (file, args, input) => new Promise((resolve, reject) => {
+  const child = spawn(file, args, { stdio: ['pipe', 'ignore', 'ignore'] })
+  child.on('error', reject)
+  child.on('close', code => (code === 0 ? resolve() : reject(new Error(`${basename(file)} failed`))))
+  child.stdin.on('error', () => {})
+  child.stdin.end(input)
+})
+/** Opens a link or a file in the person's browser or default app. */
+export const openTarget = target => run(...opener(target))
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 /**
  * host: the button commands to use; app: its name in the texts; waiting: shown until the plugin has run in a
  * conversation; idPattern: what a conversation id looks like; eventsOf(id, live): its turns, in dsh/stats.js events.
  * liveOf(id) ({ mode, cwd, transcript }) and pendingPath(id) are where the hooks keep the mode, if not in TWOCMD_DATA.
+ * inline: the board and the copied text are returned (Antigravity's panel shows them itself) instead of opened here.
  */
-export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf = id => readJson(pathOf('live', `${id}.json`)), pendingPath = id => pathOf('pending', id) }) {
+export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf = id => readJson(pathOf('live', `${id}.json`)), pendingPath = id => pathOf('pending', id), inline = false }) {
   // The texts come from DSH; only its name differs.
   const { strings: STRINGS } = JSON.parse(readFileSync(new URL('../dsh/bundle.json', import.meta.url), 'utf8').replaceAll('DeepSeek Harness', app))
 
@@ -89,13 +101,6 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
     renameSync(temporary, file)
   }
 
-  const run = (file, args, input) => new Promise((resolve, reject) => {
-    const child = spawn(file, args, { stdio: ['pipe', 'ignore', 'ignore'] })
-    child.on('error', reject)
-    child.on('close', code => (code === 0 ? resolve() : reject(new Error(`${basename(file)} failed`))))
-    child.stdin.on('error', () => {})
-    child.stdin.end(input)
-  })
 
   /** One request from the panel. Anything that is not exactly one of these is refused. */
   return async function answer(request, { system = run } = {}) {
@@ -113,15 +118,17 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
     // Check for updates, when the person asks; a newer version is installed again from 2Cmd's site.
     if (op === 'update') return checkUpdate(VERSION)
     if (op === 'site') {
-      await system('/usr/bin/open', [siteUrl(pack)])
+      await system(...opener(siteUrl(pack)))
       return {}
     }
     if (op === 'board') {
       const { currency, rate } = money()
       const tasks = readTasks().map(task => ({ ...task, cost: typeof task.cost === 'number' ? task.cost * rate : null }))
+      const html = boardHtml(tasks, Date.now(), { lang: pack, t }, currency === 'USD' ? undefined : currency)
+      if (inline) return { html }
       mkdirSync(pathOf(), { recursive: true, mode: 0o700 })
-      writeFileSync(pathOf('board.html'), boardHtml(tasks, Date.now(), { lang: pack, t }, currency === 'USD' ? undefined : currency), { mode: 0o600 })
-      await system('/usr/bin/open', [pathOf('board.html')])
+      writeFileSync(pathOf('board.html'), html, { mode: 0o600 })
+      await system(...opener(pathOf('board.html')))
       return {}
     }
     if (typeof id === 'string' && idPattern.test(id)) {
@@ -129,7 +136,9 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
       else if (op === 'copy') {
         const { model, cells, mode } = state(id, t, pack)
         const rows = [[t.model, model || '–'], ...cells, [t.mode, mode ?? '–'], [t.session, id]]
-        await system('/usr/bin/pbcopy', [], ['## 2Cmd', '', '| | |', '|---|---|', ...rows.map(([label, value, sub]) => `| ${label} | ${value}${sub ? ` · ${sub}` : ''} |`)].join('\n'))
+        const text = ['## 2Cmd', '', '| | |', '|---|---|', ...rows.map(([label, value, sub]) => `| ${label} | ${value}${sub ? ` · ${sub}` : ''} |`)].join('\n')
+        if (inline) return { text }
+        await system('/usr/bin/pbcopy', [], text)
         return {}
       } else if (op !== 'state') throw new Error('refused')
       return state(id, t, pack)

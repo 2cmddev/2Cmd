@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 const readJSON = rel => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -49,4 +49,69 @@ test('modes live in the plugin data folder, apart from the CodeBuddy CLI', () =>
   assert.equal(fs.readFileSync(path.join(data, '.2cmd-active'), 'utf8'), 'ultra');
   assert.match(runHook('SubagentStart', env, {}), /TWOCMD MODE ACTIVE — level: ultra/);
   fs.rmSync(home, { recursive: true, force: true });
+});
+
+test('desktop extension installs a standalone board with deduplicated local usage', async t => {
+  const config = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-wb-board-'));
+  t.after(() => fs.rmSync(config, { recursive: true, force: true }));
+  const folder = path.join(config, 'projects', 'example');
+  fs.mkdirSync(folder, { recursive: true });
+  const cwd = path.join(config, 'sample');
+  const title = 'sample </script> project';
+  const user = time => ({ timestamp: Date.parse(`2026-12-04T01:00:${time}Z`), cwd, type: 'message', role: 'user', content: 'PRIVATE_CONTENT' });
+  const reply = (time, messageId, outputTokens) => ({ ...user(time), role: 'assistant', providerData: { messageId, model: 'sample', usage: { inputTokens: 10, outputTokens } } });
+  const file = path.join(folder, 'session.jsonl');
+  fs.writeFileSync(file, [user('00'), reply('01', 'one', 2), { ...reply('03', 'one', 5), type: 'function_call', role: undefined }, user('04'), reply('06', 'two', 6), { ...user('07'), type: 'ai-title', aiTitle: title }].map(JSON.stringify).join('\n') + '\n{"partial"');
+
+  const { taskFromRecord } = await import('../workbuddy/board.mjs');
+  const task = await taskFromRecord(file);
+  assert.deepEqual([task.project, task.name, task.tokens, task.turns, task.cost, task.agentMinutes], ['sample', title, 31, 2, null, 5 / 60]);
+
+  const install = () => spawnSync(process.execPath, [path.join(root, 'workbuddy', 'install.mjs')], { env: { ...process.env, WORKBUDDY_CONFIG_DIR: config }, encoding: 'utf8' });
+  const result = install();
+  assert.equal(result.status, 0, result.stderr);
+  const extension = path.join(config, 'extensions-dev', 'twocmd');
+  const configFile = path.join(extension, 'extension.json');
+  const entry = JSON.parse(fs.readFileSync(configFile, 'utf8')).ui.entry;
+  assert.equal(entry.placement, 'more');
+  const html = fs.readFileSync(path.join(extension, entry.url), 'utf8');
+  assert.doesNotMatch(html, /PRIVATE_CONTENT|sample <\/script>/);
+  assert.deepEqual(JSON.parse(html.match(/id="board-data">([^<]+)<\/script>/)[1]).tasks, [task]);
+  assert.equal(install().status, 0, 'rerunning refreshes the same extension');
+  fs.writeFileSync(configFile, '{"description":"other extension"}');
+  assert.notEqual(install().status, 0, 'an unrelated extension keeps its files');
+});
+
+const chrome = process.env.CHROME_PATH || path.join(process.env.ProgramFiles ?? '', 'Google', 'Chrome', 'Application', 'chrome.exe');
+test('sidebar shortcut appears before Discover and opens the native dashboard', { skip: !fs.existsSync(chrome), timeout: 15000 }, async t => {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-wb-nav-'));
+  const { connect } = await import('../codex/pipe.mjs');
+  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  const exited = new Promise(resolve => app.once('exit', resolve));
+  const browser = connect(app.stdio[3], app.stdio[4]);
+  t.after(async () => {
+    await browser.ask('Browser.close', {}, undefined, 2000).catch(() => app.kill());
+    await exited;
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  });
+  const { targetId } = await browser.ask('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await browser.ask('Target.attachToTarget', { targetId, flatten: true });
+  const source = fs.readFileSync(path.join(root, 'workbuddy', 'sidebar.js'), 'utf8');
+  const { result, exceptionDetails } = await browser.ask('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression: `(async () => {
+    document.body.innerHTML = '<aside data-view-id="sidebar"><div class="conversation-list-tabs" style="display:flex"><button data-track-id="expert_menu_click" style="order:3">Experts</button><button class="conversation-list-tab-button-more" style="order:5">Discover</button></div></aside><main data-view-id="main-content"></main>';
+    const opened = [];
+    globalThis.twoCmdPage = () => { opened.push('page'); document.querySelector('[data-twocmd-menu]').setAttribute('aria-pressed', 'true'); };
+    (${source})('');
+    const shortcut = document.querySelector('[data-twocmd-workbuddy-nav]');
+    shortcut.click();
+    for (let i = 0; i < 40 && shortcut.getAttribute('aria-selected') !== 'true'; i++) await new Promise(r => setTimeout(r, 40));
+    const discover = shortcut.nextElementSibling;
+    const windows = [discover.textContent, shortcut.style.order, shortcut.getBoundingClientRect().right <= discover.getBoundingClientRect().left, opened, shortcut.getAttribute('aria-selected')];
+    // WorkBuddy AI on macOS has no Discover: the row follows the last entry, in its order.
+    discover.remove();
+    for (let i = 0; i < 40 && shortcut.previousElementSibling?.textContent !== 'Experts'; i++) await new Promise(r => setTimeout(r, 40));
+    return [...windows, shortcut.previousElementSibling.textContent, shortcut.style.order];
+  })()` }, sessionId);
+  assert.ok(!exceptionDetails, exceptionDetails?.exception?.description);
+  assert.deepEqual(result.value, ['Discover', '5', true, ['page'], 'true', 'Experts', '3']);
 });

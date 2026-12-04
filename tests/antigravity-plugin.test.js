@@ -32,6 +32,10 @@ test('manifest and hooks use what Antigravity reads', () => {
   assert.equal(manifest.name, '2cmd');
   assert.equal(manifest.version, readJSON('package.json').version);
   assert.ok(fs.existsSync(path.join(root, manifest.logo)));
+  const { command, args } = readJSON('mcp_config.json').mcpServers.panel;
+  assert.equal(command, 'node');
+  assert.deepEqual(args, ['${PLUGIN_ROOT}/antigravity/server.mjs']);
+  assert.ok(fs.existsSync(args[0].replace('${PLUGIN_ROOT}', root)));
   assert.deepEqual(Object.keys(hooks['2cmd']).sort(), ['PreInvocation', 'SessionStart']);
   for (const handlers of Object.values(hooks['2cmd'])) assert.match(handlers[0].command, /^node \.\/hooks\/2cmd-antigravity\.js$/);
 });

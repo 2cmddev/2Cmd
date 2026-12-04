@@ -28,13 +28,14 @@ addEventListener('message', (e) => {
 });
 </script>`;
 
-test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (oldNode && 'needs Node 24') || (!chrome && 'needs Chrome'), timeout: 90000 }, async (t) => {
+test('Antigravity 桌面端：对话面板、看板和全页设置', { skip: (oldNode && 'needs Node 24') || (!chrome && 'needs Chrome'), timeout: 90000 }, async (t) => {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-agy-panel-')));
   const data = path.join(home, '.gemini', '2cmd');
   fs.mkdirSync(path.join(data, 'live'), { recursive: true });
   fs.mkdirSync(path.join(data, 'seen'), { recursive: true });
   fs.writeFileSync(path.join(data, 'live', `${ID}.json`), JSON.stringify({ mode: 'full', cwd: '' }));
   fs.writeFileSync(path.join(data, 'seen', ID), 'x');
+  fs.writeFileSync(path.join(data, 'rates.json'), JSON.stringify({ updated: Date.now(), data: { EUR: 0.9 } }));
   const logs = path.join(home, '.gemini', 'antigravity', 'brain', ID, '.system_generated', 'logs');
   fs.mkdirSync(logs, { recursive: true });
   const step = (i, type, extra) => JSON.stringify({ step_index: i, source: type === 'USER_INPUT' ? 'USER_EXPLICIT' : 'MODEL', type, status: 'DONE', content: 'PRIVATE', ...extra });
@@ -44,16 +45,22 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
   ].join('\n') + '\n');
   fs.writeFileSync(path.join(home, 'host.html'), host);
 
-  const server = spawn(process.execPath, [path.join(__dirname, '..', 'antigravity', 'server.mjs')], { env: { ...process.env, HOME: home }, stdio: ['pipe', 'pipe', 'ignore'] });
+  const server = spawn(process.execPath, [path.join(__dirname, '..', 'antigravity', 'server.mjs')], { env: { ...process.env, HOME: home, USERPROFILE: home }, stdio: ['pipe', 'pipe', 'ignore'] });
   const pending = new Map();
   createInterface({ input: server.stdout }).on('line', (line) => { const m = JSON.parse(line); pending.get(m.id)?.(m); pending.delete(m.id); });
   let n = 0;
   const rpc = (method, params) => new Promise((resolve) => { const id = ++n; pending.set(id, resolve); server.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n'); });
   await rpc('initialize', { protocolVersion: '2025-06-18' });
+  assert.deepEqual((await rpc('tools/list')).result.tools, [], 'the CLI must not see desktop tools');
+  assert.ok((await rpc('tools/call', { name: 'answer', arguments: { request: { op: 'board' } } })).error);
+  await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: { extensions: { 'io.modelcontextprotocol/ui': {} } } });
   const panel = (await rpc('resources/read', { uri: 'ui://2cmd/panel.html' })).result.contents[0];
+  const workspace = (await rpc('resources/read', { uri: 'ui://2cmd/workspace.html' })).result.contents[0];
   assert.equal(panel.mimeType, 'text/html;profile=mcp-app');
+  assert.equal(workspace.mimeType, panel.mimeType);
   const tools = (await rpc('tools/list')).result.tools;
   assert.deepEqual(tools.find(tool => tool.name === 'panel')._meta['com.google.antigravity/ui'].entrypoints, [{ type: 'aux_pane', title: '2Cmd' }]);
+  assert.deepEqual(tools.find(tool => tool.name === 'workspace')._meta['com.google.antigravity/ui'].entrypoints, [{ type: 'global', title: '2Cmd' }]);
   assert.equal(tools.find(tool => tool.name === 'answer')._meta.ui.visibility.join(), 'app', 'the model never sees the data tool');
   assert.equal(tools.find(tool => tool.name === 'panel')._meta.ui.visibility, undefined, 'the side-pane menu lists only tools the model can see');
 
@@ -91,9 +98,9 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
     assert.ok(!exceptionDetails, `${expression}: ${exceptionDetails?.exception?.description}`);
     return result.value;
   };
-  const until = async (expression, what = expression) => {
+  const until = async (expression, what = expression, read = inner) => {
     for (let i = 0; i < 80; i++) {
-      if (await inner(expression)) return;
+      if (await read(expression)) return;
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     assert.fail(`never true: ${what}`);
@@ -116,6 +123,51 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
   const { result: sent } = await browser.ask('Runtime.evaluate', { expression: 'JSON.stringify(sent)', returnByValue: true }, sessionId);
   assert.deepEqual(JSON.parse(sent.value), ['/2cmd-review commit']);
 
+  await inner(`document.querySelector('[data-key=board]').click()`);
+  await until(`document.querySelector('dialog[open] iframe')?.srcdoc.includes('board-data')`);
+  assert.equal(fs.existsSync(path.join(data, 'board.html')), false, 'the board stays inside the panel');
+
+  // The full page has its own board and settings and does not send messages to a conversation.
+  await browser.ask('Runtime.evaluate', { expression: `f.style.width = '100%'; f.srcdoc = ${JSON.stringify(workspace.text)}` }, sessionId);
+  await until(`document.querySelector('.workspace iframe')?.srcdoc.includes('board-data')`);
+  await inner(`document.querySelectorAll('.workspace-header button')[1].click()`);
+  await until(`document.querySelectorAll('.twocmd-column select').length === 3`);
+  await inner(`(() => { const kind = document.querySelector('.twocmd-column select'); kind.value = 'audit'; kind.dispatchEvent(new Event('change')); document.querySelector('.twocmd-row select').value = 'EUR'; document.querySelector('.twocmd-save').click(); return true })()`);
+  await until(`Boolean(document.querySelector('.twocmd-actions [role=status]').textContent)`);
+  const saved = JSON.parse(fs.readFileSync(path.join(data, 'settings.json'), 'utf8'));
+  assert.equal(saved.buttons[0].kind, 'audit');
+  assert.equal(saved.currency, 'EUR');
+  const { result: finalSent } = await browser.ask('Runtime.evaluate', { expression: 'JSON.stringify(sent)', returnByValue: true }, sessionId);
+  assert.deepEqual(JSON.parse(finalSent.value), ['/2cmd-review commit']);
+
   // Only field names of the call's metadata are kept, to see what Antigravity sends.
   assert.ok(fs.existsSync(path.join(data, 'panel-fields.json')));
+
+  // The optional launcher adds a 2Cmd row under Customizations that opens the 2Cmd page, and hides the plugin's own entry.
+  const nav = `<div role="navigation"><div data-testid="sidebar-navigation-items"><a href="/customizations">Customizations</a></div>
+    <div data-testid="plugins-section"><div data-testid="plugins-section-header">Plugins</div>
+    <div data-testid="plugin-sidebar-sortable-item"><a data-testid="plugin-sidebar-mcp-app-item" href="/view/mcp-app%2F2cmd_panel%2Fworkspace">2Cmd</a></div></div></div>`;
+  const script = fs.readFileSync(path.join(__dirname, '..', 'antigravity', 'sidebar.js'), 'utf8');
+  const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(__dirname, '..', 'assets', 'icon.svg')).toString('base64')}`;
+  const outer = async expression => {
+    const { result, exceptionDetails } = await browser.ask('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId);
+    assert.ok(!exceptionDetails, exceptionDetails?.exception?.description);
+    return result.value;
+  };
+  assert.deepEqual(await outer(`(() => {
+    document.body.insertAdjacentHTML('afterbegin', ${JSON.stringify(nav)});
+    let clicks = 0;
+    globalThis.twoCmdPage = () => clicks++;
+    (${script})(${JSON.stringify(logo)});
+    const direct = document.querySelector('a[href="/customizations"]').nextElementSibling;
+    direct.click();
+    return [direct.textContent, direct.querySelector('img')?.width, clicks, getComputedStyle(document.querySelector('[data-testid="plugins-section"]')).display];
+  })()`), ['2Cmd', 16, 1, 'none']);
+  await outer(`document.querySelector('[data-testid="plugins-section"]').insertAdjacentHTML('beforeend', '<div data-testid="plugin-sidebar-sortable-item"><a href="/other">Other</a></div>')`);
+  await until(`(() => {
+    const section = document.querySelector('[data-testid="plugins-section"]');
+    return getComputedStyle(section).display === 'block' && getComputedStyle(section.children[1]).display === 'none' && getComputedStyle(section.children[2]).display === 'block';
+  })()`, 'the section stays visible for other plugins', outer);
+  await outer(`document.querySelector('a[href="/customizations"]').remove()`);
+  await until(`!document.querySelector('[data-twocmd-antigravity-nav]') && getComputedStyle(document.querySelector('[data-testid="plugin-sidebar-sortable-item"]')).display === 'block'`, 'the original entry returns when the anchor is removed', outer);
 });

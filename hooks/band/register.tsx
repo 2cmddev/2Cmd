@@ -7,6 +7,7 @@ import type { PanelButton } from './buttons'
 import { fill, locale } from './i18n'
 import type { Locale } from './i18n'
 import type { Band } from './types'
+import { windowsBoardCommand } from './windows-board.mjs'
 import type { Col } from './metrics'
 import {
   GREP_DEFS,
@@ -226,8 +227,13 @@ async function writeBoard($: EngineInterface, dir: string, loc: Locale) {
 async function openBoard($: EngineInterface, loc: Locale) {
   const file = await writeBoard($, await ledgerDir($), loc)
   const windows = (await $.env.get('OS')) === 'Windows_NT'
-  const mac = !windows && (await $.process.run(['uname'])).stdout.trim() === 'Darwin'
-  await $.process.run(windows ? ['cmd', '/c', 'start', '', file] : [mac ? 'open' : 'xdg-open', file])
+  if (windows) {
+    const { argv, env } = windowsBoardCommand(file)
+    if ((await $.process.run(argv, { env })).exitCode !== 0) throw new Error('Could not open the Windows board')
+    return
+  }
+  const mac = (await $.process.run(['uname'])).stdout.trim() === 'Darwin'
+  await $.process.run([mac ? 'open' : 'xdg-open', file])
 }
 
 // Sets the band up for a session (level, project, task row, cost baseline); returns the definitions that exist now.

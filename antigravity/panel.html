@@ -12,13 +12,28 @@ body{margin:0;padding:10px;background:transparent;color:var(--color-text-primary
 .twocmd-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
 .twocmd-stats>div:nth-child(3){padding-left:0;border-left:0}
 .twocmd-hint{display:block;margin-top:6px}
+body[data-view=workspace]{padding:0}
+.workspace{display:flex;flex-direction:column;min-height:100vh}
+.workspace-header{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 20px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.workspace-header button[aria-pressed=true]{background:color-mix(in srgb,currentColor 12%,transparent);font-weight:600}
+.workspace .twocmd-settings{width:min(760px,100%);max-height:none;margin:0 auto;border:none}
+.board-frame{display:block;width:100%;height:100%;border:0}
+.workspace .board-frame{flex:1;min-height:calc(100vh - 57px)}
+.twocmd dialog{box-sizing:border-box;width:min(960px,100% - 20px);max-height:calc(100% - 20px);padding:10px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;color:inherit;background:Canvas}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.twocmd dialog .board-frame{height:calc(90vh - 52px)}
+.twocmd dialog textarea{width:100%;font-family:monospace}
+@media(max-width:560px){.workspace .twocmd-columns{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body data-view="panel">
 <section class="twocmd twocmd-panel" id="panel" aria-label="2Cmd"><small role="status" id="status"></small></section>
+<div class="twocmd"><dialog id="details"></dialog></div>
 <script>
 // The panel talks to its own MCP server (antigravity/server.mjs) through Antigravity, using MCP Apps messages.
 const MODES = ['lite', 'full', 'ultra', 'scout']
+const workspace = document.body.dataset.view === 'workspace'
+const SETTINGS = { en: 'Settings', 'zh-Hans': '设置', 'zh-Hant': '設定', ja: '設定', ko: '설정', es: 'Ajustes', fr: 'Paramètres', de: 'Einstellungen', pt: 'Configurações', ru: 'Настройки', vi: 'Cài đặt' }
 // shortcut: this one line is in three languages only; the rest comes from the 11 language packs.
 const LATEST = { 'zh-Hans': '显示的是最近发过消息的对话', 'zh-Hant': '顯示的是最近傳送過訊息的對話', en: 'Showing the conversation with the latest message' }
 // Antigravity can only send a message from here, not leave it in the box, so these buttons say so.
@@ -81,6 +96,92 @@ const el = (tag, props = {}, ...children) => {
 const button = (label, tip, onclick, more) => el('button', { type: 'button', 'data-tip': tip, 'aria-description': tip, onclick, ...more }, label)
 const say = (text) => { note = text; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note = ''; draw() }, 3000); draw() }
 
+function dialog(title, content) {
+  const view = document.getElementById('details')
+  view.setAttribute('aria-label', title)
+  view.replaceChildren(el('div', { className: 'dialog-head' }, el('strong', {}, title), button(t.close, t.close, () => view.close())), content)
+  if (!view.open) view.showModal()
+}
+
+async function boardFrame() {
+  const { result: { html } } = await server({ op: 'board' })
+  return el('iframe', { className: 'board-frame', title: t.board, sandbox: 'allow-scripts allow-downloads', srcdoc: html })
+}
+
+async function copy() {
+  try {
+    const { result: { text } } = await server({ op: 'copy' })
+    if (!text) return
+    try { await navigator.clipboard.writeText(text); say(t.copied) }
+    catch {
+      const field = el('textarea', { readOnly: true, rows: 10, value: text, 'aria-label': t.copy })
+      dialog(t.copy, field)
+      field.select()
+    }
+  } catch { say(t.copyFail) }
+}
+
+function settingsForm(data) {
+  const titles = { fix: t.btnFix, commit: t.btnCommit, push: t.btnPush, copy: t.btnCopy, review: t.btnReview, audit: t.btnAudit, prompt: t.btnCustom, none: t.btnNone }
+  const choice = (label, value, options) => el('select', { 'aria-label': label }, ...options.map(([id, name]) => el('option', { value: id, selected: value === id }, name)))
+  const currencyName = new Intl.DisplayNames([pack], { type: 'currency' })
+  const currency = choice(t.currency, data.currency, data.currencies.map(code => [code, `${currencyName.of(code)} (${code})`]))
+  const status = el('small', { role: 'status' })
+  const columns = data.buttons.map((item, index) => {
+    const heading = t.btnSlot.replace('{n}', index + 1)
+    const kind = choice(heading, item.kind, Object.entries(titles))
+    const name = el('input', { value: item.label ?? '', maxLength: 8, placeholder: t.btnName, 'aria-label': `${heading} · ${t.btnName}` })
+    const text = el('textarea', { value: item.text ?? '', maxLength: 4000, rows: 3, placeholder: t.btnText, 'aria-label': `${heading} · ${t.btnText}` })
+    const fields = el('div', {}, name, text)
+    const sync = () => { fields.hidden = kind.value !== 'prompt' }
+    kind.addEventListener('change', sync)
+    sync()
+    return { node: el('div', { className: 'twocmd-column' }, el('strong', {}, heading), kind, fields), value: () => kind.value === 'prompt' ? { kind: 'prompt', label: name.value.trim(), text: text.value.trim() } : { kind: kind.value } }
+  })
+  const view = el('section', { className: 'twocmd-settings', 'aria-label': t.btnTitle },
+    el('label', { className: 'twocmd-row' }, el('div', {}, t.currency, el('small', {}, t.currencyNote)), currency),
+    el('h2', {}, t.btnTitle), el('div', { className: 'twocmd-columns' }, ...columns.map(column => column.node)),
+    el('div', { className: 'twocmd-actions' }, status, button(t.btnSave, t.btnSave, save, { className: 'twocmd-save' })))
+
+  async function save() {
+    const buttons = columns.map(column => column.value())
+    if (buttons.some(item => item.kind === 'prompt' && (!item.label || !item.text))) { status.textContent = t.btnInvalid; return }
+    const controls = view.querySelectorAll('button,select,input,textarea')
+    for (const control of controls) control.disabled = true
+    const chosen = currency.value
+    try {
+      const { result } = await server({ op: 'change', change: { buttons, ...(chosen !== data.currency ? { currency: chosen } : {}) } })
+      data.currency = result.currency
+      status.textContent = result.shown !== chosen ? t.noRate : t.btnApplied
+    } catch { status.textContent = t.settingsFailed }
+    finally { for (const control of controls) control.disabled = false }
+  }
+  return view
+}
+
+async function openWorkspace() {
+  const view = document.getElementById('panel')
+  view.className = 'twocmd workspace'
+  view.replaceChildren()
+  let request = 0
+  const busyStatus = el('small', { role: 'status' })
+  const settingsLabel = SETTINGS[pack] ?? SETTINGS.en
+  const tabs = [button(t.board, t.tipBoard, () => openTab(0)), button(settingsLabel, settingsLabel, () => openTab(1))]
+  view.append(el('nav', { className: 'workspace-header', 'aria-label': '2Cmd' }, ...tabs, busyStatus))
+  async function openTab(index) {
+    const current = ++request
+    for (const [i, tab] of tabs.entries()) tab.setAttribute('aria-pressed', String(i === index))
+    busyStatus.textContent = ''
+    try {
+      const content = index === 0 ? await boardFrame() : settingsForm((await server({ op: 'settings' })).result)
+      if (current !== request) return
+      view.children[1]?.remove()
+      view.append(content)
+    } catch { if (current === request) busyStatus.textContent = index === 0 ? t.boardFail : t.settingsFailed }
+  }
+  await openTab(0)
+}
+
 async function refresh() {
   const reply = await server({ op: 'state' })
   state = reply.none ? undefined : reply.result
@@ -105,7 +206,7 @@ function draw() {
   const tips = { lite: t.tipLite, full: t.tipFull, ultra: t.tipUltra, scout: t.tipScout }
   const labels = { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit }
   const tip = item => (item.kind === 'copy' ? t.tipCopy : `${(SENDS[item.kind][pack] ?? SENDS[item.kind].en)}${item.kind === 'prompt' ? `: ${item.text.slice(0, 80)}` : ''}`)
-  const use = item => (item.kind === 'copy' ? act({ op: 'copy' }, t.copied) : send(item))
+  const use = item => (item.kind === 'copy' ? copy() : send(item))
   panel.replaceChildren(
     el('div', { className: 'twocmd-bar' },
       mode === 'off'
@@ -115,7 +216,7 @@ function draw() {
         { className: 'twocmd-mode', 'data-key': m, 'data-mode': m, 'data-live': String(live), 'aria-pressed': String(m === mode) })))),
     el('div', { className: 'twocmd-bar' },
       ...state.buttons.flatMap((item, i) => (item.kind === 'none' ? [] : [button(item.kind === 'prompt' ? item.label : labels[item.kind], tip(item), () => use(item), { 'data-key': `b${i}` })])),
-      button(t.board, t.tipBoard, () => act({ op: 'board' }), { 'data-key': 'board' })),
+      button(t.board, t.tipBoard, () => boardFrame().then(frame => dialog(t.board, frame)).catch(() => say(t.boardFail)), { 'data-key': 'board' })),
     el('small', { className: 'twocmd-note', role: 'status', title: status }, status),
     el('div', { className: 'twocmd-stats' }, ...state.cells.map(([label, value, sub]) => el('div', {}, el('small', {}, label), el('strong', {}, value), el('small', { title: sub }, sub || ' ')))),
     latest && el('small', { className: 'twocmd-hint' }, LATEST[pack] ?? LATEST.en))
@@ -132,6 +233,8 @@ ask('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: '2cmd', v
   } catch (error) {
     return step(`connected, but the call to 2Cmd failed: ${error.message}`)
   }
+  document.documentElement.lang = pack
+  if (workspace) return openWorkspace()
   draw()
   await refresh().catch(() => {})
   setInterval(() => { if (document.visibilityState === 'visible' && busy === 0) refresh().catch(() => {}) }, 2000)

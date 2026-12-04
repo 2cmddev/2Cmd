@@ -16,6 +16,9 @@
       on: 'bg-selected', // ZCode's own class for the open page's row
       colors: { bg: 'var(--color-background)', fg: 'var(--color-foreground)', sub: 'var(--color-foreground-subtle)', edge: '.5px solid var(--color-border)', radius: 'var(--radius-xl)' },
     },
+    // Their 2Cmd row comes from antigravity/sidebar.js and workbuddy/sidebar.js; colours are read from the main area.
+    antigravity: { main: () => document.querySelector('[data-sheet-inset]'), on: 'bg-sidebar-secondary' },
+    workbuddy: { main: () => document.querySelector('[data-view-id="main-content"]'), on: 'active' },
   }
   const app = APPS[config.host]
   if (!app) return
@@ -32,7 +35,19 @@
   const settings = el('div', { className: 'twocmd twocmd-settings' })
   const page = el('div', { id: 'twocmd-apppage', hidden: true },
     el('div', { className: 'twocmd-ascroll' }, el('div', { className: 'twocmd-ainner' }, el('h1', { innerHTML: `${LOGO}<span>2Cmd</span>` }), settings)))
-  for (const [name, value] of Object.entries(app.colors)) page.style.setProperty(`--twocmd-${name}`, value)
+  // Without named colours: the first solid background behind the main area, and its text colour, read again on each
+  // opening so a theme change is followed.
+  const paint = () => {
+    const main = app.main()
+    let bg = 'Canvas'
+    for (let node = main; node; node = node.parentElement) {
+      const colour = getComputedStyle(node).backgroundColor
+      if (!/^rgba\(.*,\s*0\)$|^transparent$/.test(colour)) { bg = colour; break }
+    }
+    const fg = main ? getComputedStyle(main).color : 'CanvasText'
+    return { bg, fg, sub: `color-mix(in srgb, ${fg} 60%, transparent)` }
+  }
+  const colour = () => { for (const [name, value] of Object.entries(app.colors ?? paint())) page.style.setProperty(`--twocmd-${name}`, value) }
 
   const fit = () => {
     const box = app.main()?.getBoundingClientRect()
@@ -48,6 +63,7 @@
     if (!page.isConnected) document.body.append(page)
     page.hidden = false
     document.documentElement.dataset.twocmdPage = ''
+    colour()
     fit()
     mark()
     if (globalThis.twoCmd) globalThis.twoCmd.showSettings(settings) // codex/page.js's own settings

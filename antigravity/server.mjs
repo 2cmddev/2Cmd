@@ -24,11 +24,11 @@ const WAITING = {
   vi: 'Hãy gửi một tin nhắn trong cuộc trò chuyện',
 }
 const ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/
-const answer = createAnswer({ host: 'antigravity', app: 'Antigravity', waiting: WAITING, idPattern: ID, eventsOf: id => eventsOf(recordPath(id)) })
+const answer = createAnswer({ host: 'antigravity', app: 'Antigravity', waiting: WAITING, idPattern: ID, eventsOf: id => eventsOf(recordPath(id)), inline: true })
 
 // The conversation the panel is about. Antigravity's docs do not say whether a call names it, so a few likely
 // fields are tried first, then the conversation the hooks last saw a message in.
-const NAMES = ['conversationId', 'conversation_id', 'threadId', 'thread_id', 'cascadeId', 'trajectoryId']
+const NAMES = ['antigravity.google/root_conversation_id', 'conversationId', 'conversation_id', 'threadId', 'thread_id', 'cascadeId', 'trajectoryId']
 function conversationOf(meta) {
   for (const value of [meta, ...Object.values(meta ?? {})]) {
     for (const name of NAMES) if (typeof value?.[name] === 'string' && ID.test(value[name])) return { id: value[name], latest: false }
@@ -56,19 +56,29 @@ function note(meta) {
   } catch { /* only for checking */ }
 }
 
-const URI = 'ui://2cmd/panel.html'
-const page = () => readFileSync(new URL('./panel.html', import.meta.url), 'utf8')
-  .replace('/*CSS*/', readFileSync(new URL('../codex/panel.css', import.meta.url), 'utf8'))
+const PANEL_URI = 'ui://2cmd/panel.html'
+const WORKSPACE_URI = 'ui://2cmd/workspace.html'
+const MIME = 'text/html;profile=mcp-app'
+const page = uri => readFileSync(new URL('./panel.html', import.meta.url), 'utf8')
+  .replace('/*CSS*/', () => readFileSync(new URL('../codex/panel.css', import.meta.url), 'utf8'))
+  .replace('data-view="panel"', uri === WORKSPACE_URI ? 'data-view="workspace"' : 'data-view="panel"')
 const hints = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
+const entry = (resourceUri, type) => ({ ui: { resourceUri }, 'com.google.antigravity/ui': { entrypoints: [{ type, title: '2Cmd' }] } })
+const emptyInput = { type: 'object', properties: {}, additionalProperties: false }
 const TOOLS = [
   {
     // Visible to the model as well: Antigravity's side-pane menu does not list an app-only tool.
     name: 'panel', title: '2Cmd', description: 'Opens the 2Cmd panel in the side pane. Call it only when the user asks to open or show the 2Cmd panel.',
-    annotations: { ...hints, readOnlyHint: true }, inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    _meta: { ui: { resourceUri: URI }, 'com.google.antigravity/ui': { entrypoints: [{ type: 'aux_pane', title: '2Cmd' }] } },
+    annotations: { ...hints, readOnlyHint: true }, inputSchema: emptyInput,
+    _meta: entry(PANEL_URI, 'aux_pane'),
   },
   {
-    name: 'answer', title: '2Cmd panel', description: 'Internal to the 2Cmd side panel; do not call it.',
+    name: 'workspace', title: '2Cmd', description: 'Opens the workspace-wide 2Cmd board and settings. Call only when the user asks to open them.',
+    annotations: { ...hints, readOnlyHint: true }, inputSchema: emptyInput,
+    _meta: entry(WORKSPACE_URI, 'global'),
+  },
+  {
+    name: 'answer', title: '2Cmd panel', description: 'Internal to the 2Cmd interface; do not call it.',
     annotations: hints, _meta: { ui: { visibility: ['app'] } },
     inputSchema: { type: 'object', properties: { request: { type: 'object' } }, required: ['request'], additionalProperties: false },
   },
@@ -76,8 +86,10 @@ const TOOLS = [
 
 async function call(name, args, meta) {
   if (name === 'panel') return { content: [{ type: 'text', text: '2Cmd panel opened.' }] }
+  if (name === 'workspace') return { content: [{ type: 'text', text: '2Cmd workspace opened.' }] }
   const request = args?.request
   if (!request || typeof request !== 'object' || Array.isArray(request)) throw new RpcError(-32602, 'Bad request')
+  if (!['start', 'state', 'mode', 'copy', 'board', 'settings', 'change'].includes(request.op)) throw new RpcError(-32602, 'Unknown request')
   note(meta)
   const which = ['state', 'mode', 'copy'].includes(request.op) ? conversationOf(meta) : undefined
   if (['state', 'mode', 'copy'].includes(request.op) && !which) return { content: [{ type: 'text', text: 'none' }], structuredContent: { none: true } }
@@ -88,27 +100,33 @@ async function call(name, args, meta) {
 
 class RpcError extends Error { constructor(code, message) { super(message); this.code = code } }
 const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
+let uiClient = false
 
 async function handle(method, params = {}) {
   // server/discover is the newer way to ask the same thing before initialize.
   if (method === 'initialize' || method === 'server/discover') {
     const ui = params.capabilities?.extensions?.['io.modelcontextprotocol/ui']
+    // The CLI ignores app-only tool visibility. Advertise no UI tools to text-only clients.
+    uiClient ||= Boolean(ui)
     log(`client ${params.protocolVersion ?? '-'} capabilities: ${Object.keys(params.capabilities ?? {}).join(',') || '-'}; extensions: ${Object.keys(params.capabilities?.extensions ?? {}).join(',') || '-'}; ui mimeTypes: ${(ui?.mimeTypes ?? []).join(',') || '-'}`)
     return { protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
       // The MCP Apps extension, declared as the spec's capability negotiation describes.
-      capabilities: { tools: {}, resources: {}, extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: ['text/html;profile=mcp-app'] } } },
+      capabilities: { tools: {}, resources: {}, extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: [MIME] } } },
       serverInfo: { name: '2cmd', title: '2Cmd', version: '0.0.1' } }
   }
   if (method === 'ping') return {}
-  if (method === 'tools/list') return { tools: TOOLS }
-  if (method === 'resources/list') return { resources: [{ uri: URI, name: '2Cmd panel', mimeType: 'text/html;profile=mcp-app' }] }
+  if (method === 'tools/list') return { tools: uiClient ? TOOLS : [] }
+  if (method === 'resources/list') return { resources: uiClient ? [
+    { uri: PANEL_URI, name: '2Cmd panel', mimeType: MIME },
+    { uri: WORKSPACE_URI, name: '2Cmd workspace', mimeType: MIME },
+  ] : [] }
   if (method === 'resources/templates/list') return { resourceTemplates: [] }
   if (method === 'resources/read') {
-    if (params.uri !== URI) throw new RpcError(-32002, 'Resource not found')
-    return { contents: [{ uri: URI, mimeType: 'text/html;profile=mcp-app', text: page(), _meta: { ui: { csp: { connectDomains: [], resourceDomains: [] }, prefersBorder: false } } }] }
+    if (!uiClient || ![PANEL_URI, WORKSPACE_URI].includes(params.uri)) throw new RpcError(-32002, 'Resource not found')
+    return { contents: [{ uri: params.uri, mimeType: MIME, text: page(params.uri), _meta: { ui: { csp: { connectDomains: [], resourceDomains: [] }, prefersBorder: false } } }] }
   }
   if (method === 'tools/call') {
-    if (!TOOLS.some(tool => tool.name === params.name)) throw new RpcError(-32602, 'Unknown tool')
+    if (!uiClient || !TOOLS.some(tool => tool.name === params.name)) throw new RpcError(-32602, 'Unknown tool')
     try {
       return await call(params.name, params.arguments, params._meta)
     } catch (error) {
