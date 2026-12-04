@@ -321,6 +321,7 @@ def score_workspace(task_id, arm, model, workdir: Path):
 def _base_cmd(claude, prompt, model):
     return [claude, "-p", prompt, "--model", MODELS.get(model, model),
             "--permission-mode", "bypassPermissions", "--output-format", "json",
+            "--no-session-persistence",  # the numbers come from the JSON output; saved sessions only fill the app's list
             "--setting-sources", "project,local", "--strict-mcp-config",
             "--disallowedTools", "Bash"]
 

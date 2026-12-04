@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "2cmd",
-  "description": "2Cmd (unofficial): 2Cmd with a better panel in 11 languages.",
+  "description": "2Cmd: AI coding that writes less code and reuses what your project already has.",
   "owner": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "2cmd",
-      "description": "2Cmd (unofficial): less unnecessary code, reuse first, with a better panel in 11 languages. Do not enable it together with the official 2Cmd. 让 AI 少写多余代码，支持 11 种语言。",
+      "description": "2Cmd: less unnecessary code, reuse first, with a panel above the prompt in 11 languages. 让 AI 少写多余代码，优先复用，输入框上方的面板支持 11 种语言。",
       "source": "./",
       "category": "productivity"
     }
