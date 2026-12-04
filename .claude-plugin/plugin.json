@@ -1,6 +1,6 @@
 {
   "name": "2cmd",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "2Cmd (unofficial): less unnecessary code, reuse first, with a better panel in 11 languages. Do not enable it together with the official 2Cmd. 让 AI 少写多余代码，支持 11 种语言。",
   "author": {
     "name": "2cmddev",

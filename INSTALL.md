@@ -274,6 +274,8 @@ Merges two native hooks into `~/.cursor/hooks.json` (add `--project` to write `<
 
 Set the level for every new session with the `TWOCMD_DEFAULT_MODE` env var (`hindsight`/`reuse`/`pushback`/`scout`/`off`), or a `defaultMode` field in `~/.config/2cmd/config.json` (`%APPDATA%\2cmd\config.json` on Windows). The default is `reuse`.
 
+Your own rules go in `rules.md` next to that `config.json` (`~/.config/2cmd/rules.md`, or `%APPDATA%\2cmd\rules.md` on Windows). Each session start adds them after 2Cmd's rules, up to 16 KB, in the apps that run 2Cmd's session-start hook (Claude Code, Codex, Copilot CLI, CodeBuddy, WorkBuddy, ZCode, Antigravity, and Cursor without the always-on rule file). The file sits outside the plugin folder, so updates never overwrite it.
+
 While active, the ruleset is also injected into every subagent spawned via the Agent tool. To scope that to specific agent types (say, keep it off read-only search agents), set the `TWOCMD_SUBAGENT_MATCHER` env var to a regex tested against the subagent's `agent_type`. It is unanchored and case-insensitive: `explore|general` matches either, `^general$` is exact, and plugin agent types look like `plugin:name`. Unset means inject into every subagent (the default); an invalid regex, or a subagent whose type the platform doesn't report, also falls back to injecting.
 
 ## Skills CLI
@@ -301,6 +303,12 @@ JetBrains Junie can read `AGENTS.md` once you point it there in Settings → Too
 Amp (Sourcegraph) reads `AGENTS.md` from the working directory and parent directories up to `$HOME`, which this repo ships, so it works with no setup (`~/.config/amp/AGENTS.md` works globally).
 
 Jules (Google) reads `AGENTS.md` from the repository root, which this repo ships, so it picks up the ruleset with no setup.
+
+## Updating and self-check
+
+Each change to the rules or hooks raises the version (0.0.1, 0.0.2, …), so the app's own plugin update and the panel's **Check for updates** see it. In Claude Code run `/plugin marketplace update 2cmd`, then `/plugin update 2cmd@2cmd`; in other apps use their plugin page or install command again.
+
+To see which apps on this machine hold a copy of 2Cmd and whether each copy is current, run `node scripts/doctor.js` from a checkout. It checks the node version, lists every copy with its version, marks copies whose rules differ from the checkout, and reads files only.
 
 ## Uninstall
 

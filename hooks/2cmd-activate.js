@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { getDefaultMode, getClaudeDir, isShellSafe } = require('./2cmd-config');
+const { getConfigDir, getDefaultMode, getClaudeDir, isShellSafe } = require('./2cmd-config');
 const { get2CmdInstructions } = require('./2cmd-instructions');
 const {
   clearMode,
@@ -63,6 +63,13 @@ function activate(mode) {
 
   // 2. Emit the 2cmd ruleset, filtered to the active intensity level.
   let output = get2CmdInstructions(mode);
+
+  // 2a. The person's own additions, kept outside the plugin folder so an update never overwrites them.
+  // shortcut: 16 KB at most, so a stray big file cannot flood the context.
+  try {
+    const own = fs.readFileSync(path.join(getConfigDir(), 'rules.md'), 'utf8').slice(0, 16384).trim();
+    if (own) output += '\n\n## Your own rules (2cmd/rules.md, next to config.json)\n\n' + own;
+  } catch (e) { /* none */ }
 
   // 2b. Opening snapshot (2cmd-map.js): branch and uncommitted files, check commands, top-level folders
   // and the codebase map, so the opening `git status`, `ls` and searches are not needed. Fail open: the map
