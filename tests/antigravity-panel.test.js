@@ -58,7 +58,7 @@ test('Antigravity 侧栏面板：模式、统计、审查和看板', { skip: (ol
   assert.equal(tools.find(tool => tool.name === 'panel')._meta.ui.visibility, undefined, 'the side-pane menu lists only tools the model can see');
 
   const { connect } = await import('../codex/pipe.mjs');
-  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-sandbox', `--user-data-dir=${path.join(home, 'profile')}`, '--window-size=500,700', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--no-sandbox', `--user-data-dir=${path.join(home, 'profile')}`, '--window-size=500,700', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const exited = new Promise(resolve => app.on('exit', resolve));
   t.after(async () => {
     server.kill();

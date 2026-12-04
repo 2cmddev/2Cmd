@@ -59,7 +59,7 @@ test('ZCode：单行、对话里的面板、左侧菜单和用量', { skip: (old
   const { connect, addScript } = await import('../codex/pipe.mjs');
   const { answer } = await import('../zcode/data.mjs');
   const mouse = '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4';
-  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-sandbox', mouse, `--user-data-dir=${path.join(home, 'profile')}`, '--window-size=1100,700', 'about:blank'],
+  const app = spawn(chrome, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--no-sandbox', mouse, `--user-data-dir=${path.join(home, 'profile')}`, '--window-size=1100,700', 'about:blank'],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const exited = new Promise(resolve => app.on('exit', resolve));
   t.after(async () => {
