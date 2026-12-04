@@ -562,16 +562,19 @@ export const register: Register = (on, options) => {
               <Text color={LEVEL_COLORS[shown]}>{e.surface === 'desktop' ? '' : '● '}{names[shown] ?? shown}</Text>
             </Button>)}
           </Box>
-          {!live && <Text dimColor>{t.pending}</Text>}
-          <Text>${b.spent.toFixed(2)}</Text>
-          {last !== undefined && <Text dimColor>{fill(t.last, { v: `$${last.toFixed(2)}` })}</Text>}
-          <Text dimColor>{elapsed(b.busyMs)}</Text>
-          {hasOpen && <Text color="warning">⚠ {fill(t.callersWarn, { n: b.openCallers.length })}</Text>}
-          {testsText !== '' && (
-            <Text color={testsColor} dimColor={b.tests.state === 'stale'}>
-              {testsText}
-            </Text>
-          )}
+          {/* 数字不换行：这一组不被挤窄，每项只占一行；位置不够时由右边的空白让出。 */}
+          <Box key="metrics" flexDirection="row" alignItems="center" gap={2} flexShrink={0}>
+            {!live && <Text dimColor wrap="truncate-end">{t.pending}</Text>}
+            <Text wrap="truncate-end">${b.spent.toFixed(2)}</Text>
+            {last !== undefined && <Text dimColor wrap="truncate-end">{fill(t.last, { v: `$${last.toFixed(2)}` })}</Text>}
+            <Text dimColor wrap="truncate-end">{elapsed(b.busyMs)}</Text>
+            {hasOpen && <Text color="warning" wrap="truncate-end">⚠ {fill(t.callersWarn, { n: b.openCallers.length })}</Text>}
+            {testsText !== '' && (
+              <Text color={testsColor} dimColor={b.tests.state === 'stale'} wrap="truncate-end">
+                {testsText}
+              </Text>
+            )}
+          </Box>
           <Box flexGrow={1} />
           {/* 收起时位置不够，不放复制。 */}
           {actions.filter(a => a.kind !== 'copy').map(a => a.node)}
