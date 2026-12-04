@@ -65,16 +65,35 @@ const ms = r => (r.timestamp ? Date.parse(r.timestamp) : NaN);
 const toolResult = r => (r.toolResult !== undefined ? r.toolResult
   : Array.isArray(r.message && r.message.content) && r.message.content.some(b => b && b.type === 'tool_result'));
 
+// 2Cmd's hooks start their output with the rules they put in, e.g. "TWOCMD MODE ACTIVE — level: reuse" or
+// "TWOCMD MODE OFF"; PONYTAIL is the project 2Cmd grew from. Only hook output counts, not a file or tool
+// result that happens to quote it. Levels from before the rename get their new names.
+const MARK = /(TWOCMD|PONYTAIL) MODE (ACTIVE|CHANGED|OFF)(?: — level: ([a-z]+))?/g;
+const RENAMED = { lite: 'hindsight', full: 'reuse', ultra: 'pushback' };
+const marksOf = r => (r.type === 'attachment' && r.attachment && /^hook/.test(r.attachment.type)
+  ? [...JSON.stringify(r.attachment).matchAll(MARK)].map(m => (m[1] !== 'TWOCMD' ? 'other' : m[2] === 'OFF' ? 'off' : RENAMED[m[3]] || m[3] || 'reuse'))
+  : []);
+
+// The session's level for the board: off when 2Cmd never put rules in, else the last level it used. A
+// session that also ran with 2Cmd off, or with the earlier project's rules, is neither: it stays "import".
+function levelOf(records) {
+  const marks = records.flatMap(r => r.marks || []);
+  if (marks.length === 0) return 'off';
+  if (marks.includes('other') || (marks.includes('off') && marks.some(m => m !== 'off'))) return 'import';
+  return marks[marks.length - 1];
+}
+
 // Only what the numbers need from one record: a long session's transcript can pass 500 MB.
 function slim(r) {
   const m = r.message || {};
+  const marks = marksOf(r);
   const c = human(r) ? m.content : undefined;
   const text = typeof c === 'string' ? c.slice(0, 500)
     : Array.isArray(c) ? c.filter(b => b && b.type === 'text').slice(0, 1).map(b => ({ type: 'text', text: String(b.text).slice(0, 500) })) : undefined;
   return {
     type: r.type, timestamp: r.timestamp, turnOrigin: r.turnOrigin, origin: r.origin && { kind: r.origin.kind },
     isMeta: r.isMeta, toolResult: toolResult(r),
-    sessionId: r.sessionId, customTitle: r.customTitle, totalCostUSD: r.totalCostUSD,
+    sessionId: r.sessionId, customTitle: r.customTitle, totalCostUSD: r.totalCostUSD, marks: marks.length ? marks : undefined,
     message: { id: m.id, model: m.model, usage: m.usage, content: text },
   };
 }
@@ -172,6 +191,7 @@ function sessionStats(records, subagentRecords = [], sessionId = '') {
     agentMs,
     tokens,
     output,
+    level: levelOf(records),
   };
 }
 
@@ -182,16 +202,23 @@ const field = v => { const s = v === null || v === undefined ? '' : String(v); r
 
 function csvRow(sessionId, project, s) {
   return [`${sessionId.slice(0, 8)}-${s.startedMs}`, stamp(s.startedMs), project, s.name, s.cost === null ? '' : s.cost.toFixed(2), s.turns,
-    (s.agentMs / 60000).toFixed(1), s.tokens, s.output, '', '', '', '', '', 'import', s.model].map(field).join(',');
+    (s.agentMs / 60000).toFixed(1), s.tokens, s.output, '', '', '', '', '', s.level || 'import', s.model].map(field).join(',');
 }
 
 // New rows go in after the ledger's own: a newer header replaces an older one, and a session
-// already recorded anywhere in the ledger (same session id prefix) is never imported twice.
+// already recorded anywhere in the ledger (same session id prefix) is never imported twice. A row an
+// earlier import marked "import" (2Cmd on or off unknown) is the one exception: it is imported again.
 const sessionOf = row => row.slice(0, 9);
+// The level is the field before the model, and a model id has no comma.
+const unknownLevel = row => row.split(',').at(-2) === 'import';
 function mergeRows(existing, rows, have = new Set()) {
-  const kept = existing.split('\n').filter(l => l !== '' && !l.startsWith('key,'));
-  const added = rows.filter(r => !have.has(sessionOf(r)) && !kept.some(l => sessionOf(l) === sessionOf(r)));
-  return { text: [CSV_HEADER, ...kept, ...added].join('\n') + '\n', added: added.length };
+  const lines = existing.split('\n').filter(l => l !== '' && !l.startsWith('key,'));
+  const known = lines.filter(l => !unknownLevel(l));
+  const added = rows.filter(r => !have.has(sessionOf(r)) && !known.some(l => sessionOf(l) === sessionOf(r)));
+  const redone = new Set(added.map(sessionOf));
+  const kept = lines.filter(l => !redone.has(sessionOf(l)));
+  const fresh = added.filter(r => !lines.some(l => sessionOf(l) === sessionOf(r) && l === r)).length;
+  return { text: [CSV_HEADER, ...kept, ...added].join('\n') + '\n', added: fresh };
 }
 
 const TEMP = [os.tmpdir(), '/tmp/', '/private/tmp/', '/var/folders/', '/private/var/folders/'];
@@ -256,7 +283,7 @@ function run() {
   fs.mkdirSync(dir, { recursive: true });
   const have = new Set();
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.csv'))) {
-    try { fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach(l => l && !l.startsWith('key,') && have.add(sessionOf(l))); } catch (e) {}
+    try { fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach(l => l && !l.startsWith('key,') && !unknownLevel(l) && have.add(sessionOf(l))); } catch (e) {}
   }
   let added = 0;
   for (const [project, rows] of byProject) {

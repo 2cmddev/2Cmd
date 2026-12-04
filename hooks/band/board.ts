@@ -33,10 +33,62 @@ export type Task = {
   turns: number
   agentMinutes: number
   tokens: number
+  output?: number // output tokens; not every host logs them
   reuse: number | null
   tests: string
   level: string
+  mode?: string // hosts whose rows say "import" keep the 2Cmd mode here (DSH, Codex, ZCode)
   model: string
+}
+
+// With and without 2Cmd, from the person's own tasks. Tasks are paired by project and model, each pair
+// gives the ratio of its medians, and the pairs are averaged weighted by their smaller side. With fewer than
+// COMPARE_MIN tasks on either side the board says so instead of a number.
+// shortcut: a pairing, not a controlled test: the two sides still did different work. benchmarks/ is the controlled one.
+export const COMPARE_MIN = 10
+export type Comparison = { on: number; off: number; change?: { cost: number | null; output: number | null; turns: number | null } }
+
+const median = (xs: number[]) => {
+  const v = [...xs].sort((a, b) => a - b)
+  return v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2
+}
+
+export function compareModes(tasks: Task[]): Comparison {
+  const pairs = new Map<string, { on: Task[]; off: Task[] }>()
+  for (const t of tasks) {
+    const mode = t.mode ?? t.level
+    if (!mode || mode === 'import') continue // nobody knows whether 2Cmd was on
+    const key = `${t.project}\n${t.model}`
+    if (!pairs.has(key)) pairs.set(key, { on: [], off: [] })
+    pairs.get(key)![mode === 'off' ? 'off' : 'on'].push(t)
+  }
+  const both = [...pairs.values()].filter(p => p.on.length > 0 && p.off.length > 0)
+  const on = both.reduce((n, p) => n + p.on.length, 0)
+  const off = both.reduce((n, p) => n + p.off.length, 0)
+  if (on < COMPARE_MIN || off < COMPARE_MIN) return { on, off }
+  // Lower is better for all three; a task without the value (no price, no output count) stays out.
+  const change = (pick: (t: Task) => number | null) => {
+    let weight = 0
+    let sum = 0
+    for (const p of both) {
+      const a = p.on.map(pick).filter((v): v is number => v !== null && v > 0)
+      const b = p.off.map(pick).filter((v): v is number => v !== null && v > 0)
+      if (!a.length || !b.length) continue
+      const w = Math.min(a.length, b.length)
+      sum += w * Math.log(median(a) / median(b))
+      weight += w
+    }
+    return weight ? Math.exp(sum / weight) - 1 : null
+  }
+  return {
+    on,
+    off,
+    change: {
+      cost: change(t => t.cost),
+      output: change(t => (t.output && t.turns ? t.output / t.turns : null)),
+      turns: change(t => t.turns),
+    },
+  }
 }
 
 // RFC 4180 rows: quoted fields may hold commas, doubled quotes and line breaks.
@@ -83,6 +135,7 @@ export function tasksFrom(text: string): Task[] {
     turns: num(row, 'turns'),
     agentMinutes: num(row, 'agent_minutes'),
     tokens: num(row, 'tokens_total'),
+    output: num(row, 'tokens_output'),
     reuse: at(row, 'reuse_pct') === '' ? null : num(row, 'reuse_pct'),
     tests: at(row, 'tests'),
     level: at(row, 'level'),
@@ -172,6 +225,7 @@ td.name{white-space:normal;min-width:140px;width:100%;max-width:0}.task{overflow
 .pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
 td.empty{text-align:center;color:var(--faint);padding:32px}
+.cmp-card{padding:20px 22px;margin-bottom:14px}.cmp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 8px}.cmp-label{color:var(--muted);font-size:13px}.cmp-value{font-size:28px}
 .heat{padding:20px 22px}.heat .sub{margin:2px 0 14px}
 #heat{display:block;width:100%;height:auto}.cell-empty{fill:var(--empty)}.glow-cell{opacity:calc(var(--glow) * .45)}.day{fill:var(--faint);font:12px ${MONO_CSS}}
 .heroes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.hero-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.hero-label i{font-style:normal;font-size:11px}.hero-value{font-size:30px;margin-top:4px;white-space:nowrap}.hero-sub{font-size:12px;color:var(--faint);margin-top:2px}.hero-sub b{color:var(--ok);font-weight:500;margin-right:6px}
@@ -194,7 +248,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;overflow:visible;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}
 .side-label{display:none}.side-foot{margin:0 0 0 auto;padding:0;border:0}.side-foot .nav-item{flex:none}#projects{overflow:visible;margin:0;padding:0}.brand{padding:2px 10px}#projects{display:flex;gap:4px;flex-wrap:wrap}.nav-item{width:auto}
 main{padding:16px}.search{width:160px}.big{font-size:32px}}
-@media (max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.top .actions{width:100%;justify-content:space-between}.list-head{flex-wrap:wrap}.search{width:100%}}`
+@media (max-width:520px){.kpis,.cmp-row{grid-template-columns:minmax(0,1fr)}.top .actions{width:100%;justify-content:space-between}.list-head{flex-wrap:wrap}.search{width:100%}}`
 
 // The page draws itself from the JSON block: project picker, period, charts and table need no reload.
 // Names only ever reach the page as text (textContent), never as HTML.
@@ -314,6 +368,21 @@ const APP = `(function () {
       card.append(h('div', 'kpi-label', M.label), value, h('div', 'kpi-note', note), sparkline(perDay(list, keys, M.pick), i, k))
       wrap.append(card)
     })
+  }
+
+  // Lower is better for all three, so a fall is drawn in the "up" (good) colour.
+  function compare() {
+    var c = D.compare[state.project] || { on: 0, off: 0 }, box = byId('compare'); box.textContent = ''
+    // Always all time, whatever the period buttons say: a period rarely holds enough tasks for both sides.
+    box.append(h('h3', '', T.cmpTitle + ' · ' + T.allTime))
+    if (!c.change) { box.append(h('div', 'sub', F(T.cmpShort, { on: c.on, off: c.off, n: D.compareMin }))); return }
+    var row = h('div', 'cmp-row')
+    ;[['cost', T.cmpCost], ['output', T.cmpOutput], ['turns', T.cmpTurns]].forEach(function (m) {
+      var v = c.change[m[0]], cell = h('div', 'cmp')
+      cell.append(h('div', 'cmp-label', m[1]), h('div', 'cmp-value num ' + (v === null ? '' : v <= 0 ? 'up' : 'down'), v === null ? '–' : (v <= 0 ? '↓' : '↑') + Math.abs(Math.round(v * 100)) + '%'))
+      row.append(cell)
+    })
+    box.append(row, h('div', 'sub', F(T.cmpNote, { on: c.on, off: c.off })))
   }
 
   function chart() {
@@ -478,7 +547,7 @@ const APP = `(function () {
     shapes.forEach(function (s) { svg('path', { d: s.d, fill: s.fill }, g) })
   }
 
-  function render() { sidebar(); header(); kpis(); chart(); table(); heat(); card() }
+  function render() { sidebar(); header(); kpis(); compare(); chart(); table(); heat(); card() }
 
   function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click() }
   // The saved card carries its own copy of the logo, so it stands alone.
@@ -619,6 +688,8 @@ const SEARCH_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"
 export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 'lang' | 't'>, currency?: string, panel?: { host: Host; buttons: PanelButton[] }): string {
   const settings = panel && { ...panel, kinds: buttonKinds(panel.host), defaults: DEFAULT_BUTTONS, maxLabel: MAX_LABEL, labels: { fix: t.reviewFix, commit: t.reviewCommit, push: t.reviewPush, copy: t.copy, review: t.review, audit: t.audit, tool: t.toolReview }, texts: COMMANDS[panel.host] }
   const days = (n: number) => fill(t.days, { n })
+  // For all projects ('') and for each one: the sidebar picks which one shows.
+  const compare = Object.fromEntries(['', ...new Set(tasks.map(x => x.project))].map(p => [p, compareModes(p ? tasks.filter(x => x.project === p) : tasks)]))
   const seg = (attr: string, items: [string, string][], on: string) =>
     items.map(([value, label]) => `<button type="button" data-${attr}="${value}"${value === on ? ' class="on"' : ''}>${label}</button>`).join('')
   return `<!doctype html><html lang="${lang}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2Cmd · ${esc(t.board)}</title><link rel="icon" href="${FAVICON}"><style>${CSS}</style></head>
@@ -629,6 +700,7 @@ export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 
 <div class="top"><div><div class="crumb">${esc(t.board)} / <b id="crumb"></b></div><h1 id="title"></h1><p id="subtitle"></p></div>
 <div class="actions"><div class="seg" role="group" aria-label="${esc(t.period)}">${seg('period', [['7', esc(days(7))], ['30', esc(days(30))], ['90', esc(days(90))], ['0', esc(t.all)]], '30')}</div><button type="button" class="btn" id="share">${esc(t.share)}</button></div></div>
 <section class="kpis" id="kpis"></section>
+<section class="card cmp-card" id="compare"></section>
 <section class="card chart-card"><div class="chart-head"><div><div class="label" id="chart-sub"></div><div class="big num" id="chart-total"></div></div>
 <div class="seg" role="group" aria-label="${esc(t.metric)}">${seg('metric', [['time', esc(t.time)], ['cost', esc(t.cost)], ['tokens', esc(t.tokens)]], 'time')}</div></div>
 <div class="chart-wrap"><svg id="stream" role="img" aria-label="${esc(t.perDay)}"></svg><div class="tip" id="tip" hidden></div></div><div class="legend" id="legend"></div></section>
@@ -643,6 +715,6 @@ export function boardHtml(tasks: Task[], now: number, { lang, t }: Pick<Locale, 
 </main></div>
 <dialog id="share-dialog"><div class="dlg-head"><b>${esc(t.share)}</b><div class="dlg-actions"><button type="button" class="btn" id="save-png">${esc(t.savePng)}</button><button type="button" class="btn" id="save-svg">${esc(t.saveSvg)}</button><button type="button" class="btn" id="share-close">${esc(t.close)}</button></div></div><div class="dlg-body">${card(t)}</div></dialog>
 ${settings ? `<dialog id="btn-dialog" aria-label="${esc(t.btnTitle)}"><div class="dlg-head"><b>${esc(t.btnTitle)}</b><div class="dlg-actions"><button type="button" class="btn" id="btn-reset">${esc(t.btnReset)}</button><button type="button" class="btn" id="btn-close">${esc(t.close)}</button></div></div><div class="dlg-body"><p class="btn-help">${esc(t.btnNote)}</p><div class="btn-head"><span></span><span>${esc(t.btnKind)}</span><span>${esc(t.btnName)}</span><span>${esc(t.btnText)}</span></div><div id="btn-rows"></div><textarea id="btn-command" readonly rows="2" aria-label="${esc(t.btnCommand)}"></textarea><div class="btn-foot"><span id="btn-note" role="status"></span><button type="button" class="btn primary" id="btn-ok">${esc(t.btnConfirm)}</button></div></div></dialog>` : ''}
-<script type="application/json" id="board-data">${json({ now, tasks, lang, t, currency, panel: settings })}</script>
+<script type="application/json" id="board-data">${json({ now, tasks, lang, t, currency, panel: settings, compare, compareMin: COMPARE_MIN })}</script>
 <script>${APP}</script></body></html>`
 }

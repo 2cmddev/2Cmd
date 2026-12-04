@@ -1,6 +1,7 @@
 import { describe, expect, mock, test } from 'claude-code/testing'
 
-import { boardHtml, parseCsv, tasksFrom } from '../hooks/band/board'
+import { COMPARE_MIN, boardHtml, compareModes, parseCsv, tasksFrom } from '../hooks/band/board'
+import type { Task } from '../hooks/band/board'
 import { locale } from '../hooks/band/i18n'
 import type { Band } from '../hooks/band/types'
 import {
@@ -44,7 +45,7 @@ describe('board', () => {
     expect(rows.length).toBe(3)
     expect(rows[1]?.[3]).toBe('Fix "cart", totals\nand tax')
     const tasks = tasksFrom(CSV)
-    expect(tasks[0]).toEqual({ started: '2026-10-15 12:00', project: 'shop', name: 'Fix "cart", totals\nand tax', cost: 3.1, turns: 6, agentMinutes: 26, tokens: 1_200_000, reuse: 83, tests: '14 passed', level: 'reuse', model: '' })
+    expect(tasks[0]).toEqual({ started: '2026-10-15 12:00', project: 'shop', name: 'Fix "cart", totals\nand tax', cost: 3.1, turns: 6, agentMinutes: 26, tokens: 1_200_000, output: 85000, reuse: 83, tests: '14 passed', level: 'reuse', model: '' })
     expect(tasks[1]?.reuse).toBeNull()
     expect(tasksFrom('not,a,ledger\n1,2,3')).toEqual([])
   })
@@ -69,6 +70,32 @@ describe('board', () => {
     expect(html).toContain('<html lang="en" data-theme="dark">')
     expect(html).toContain(':root[data-theme=light]{')
     expect(html).toContain(':root[data-theme=system]{')
+  })
+
+  test('with vs without 2Cmd: paired by project and model, and only with enough tasks on both sides', () => {
+    const near = (a: number | null | undefined, b: number) => expect(Math.abs((a ?? NaN) - b) < 1e-9).toBe(true)
+    const task = (project: string, model: string, level: string, cost: number, turns = 4, output = 400): Task =>
+      ({ started: '2026-10-15 12:00', project, name: '', cost, turns, agentMinutes: 1, tokens: 1000, output, reuse: null, tests: '', level, model })
+    const many = (n: number, ...args: Parameters<typeof task>) => Array.from({ length: n }, () => task(...args))
+    // shop/opus: with costs half as much. blog/sonnet: no task without 2Cmd, so it is not compared at all.
+    const tasks = [...many(10, 'shop', 'opus', 'reuse', 1, 2, 100), ...many(10, 'shop', 'opus', 'off', 2, 4, 400), ...many(30, 'blog', 'sonnet', 'pushback', 9)]
+    const c = compareModes(tasks)
+    expect([c.on, c.off]).toEqual([10, 10])
+    near(c.change?.cost, -0.5)
+    near(c.change?.turns, -0.5)
+    near(c.change?.output, -0.5) // 50 vs 100 output tokens per turn
+    expect(compareModes(tasks.slice(1))).toEqual({ on: COMPARE_MIN - 1, off: 10 })
+    // Rows that do not know (import) never count; DSH-style rows carry the mode on its own.
+    const dsh = tasks.map(t => ({ ...t, level: 'import', mode: t.level }))
+    near(compareModes([...dsh, ...many(5, 'shop', 'opus', 'import', 100)]).change?.cost, -0.5)
+    // Two pairs weigh by their smaller side: 10 tasks at -50% outweigh 2 at +100%.
+    const mixed = compareModes([...tasks, ...many(2, 'cli', 'haiku', 'reuse', 2), ...many(8, 'cli', 'haiku', 'off', 1)])
+    near(mixed.change?.cost, Math.exp((10 * Math.log(0.5) + 2 * Math.log(2)) / 12) - 1)
+    // The page gets one comparison per project and one for all.
+    const data = dataOf(boardHtml(tasks, Date.UTC(2026, 9, 15, 12, 0), EN))
+    expect(Object.keys(data.compare).sort()).toEqual(['', 'blog', 'shop'])
+    expect(data.compare.blog).toEqual({ on: 0, off: 0 })
+    expect(data.compareMin).toBe(COMPARE_MIN)
   })
 
   test('an empty board still loads and says there are no sessions yet', () => {

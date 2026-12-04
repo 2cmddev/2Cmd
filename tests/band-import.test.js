@@ -7,7 +7,7 @@ const os = require('os');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const { CSV_HEADER, replyCost, sessionStats, csvRow, mergeRows, run } = require('../hooks/2cmd-band-import');
+const { CSV_HEADER, replyCost, sessionStats, csvRow, mergeRows, readRecords, run } = require('../hooks/2cmd-band-import');
 
 // The import writes the band's own columns.
 const metrics = fs.readFileSync(path.join(root, 'hooks', 'band', 'metrics.ts'), 'utf8');
@@ -79,12 +79,28 @@ assert.equal(sessionStats(records.filter(r => !r.origin)), null);
 
 // CSV: the band's format, an older header replaced, a recorded session never imported twice.
 const row = csvRow('abcd1234-0000', 'shop', s);
-assert.ok(row.startsWith(`abcd1234-${s.startedMs},`) && row.endsWith(',import,claude-opus-5-5'));
+assert.ok(row.startsWith(`abcd1234-${s.startedMs},`) && row.endsWith(',off,claude-opus-5-5'), 'no 2Cmd rules: off');
+
+// On or off comes from 2Cmd's own hook output only; old level names get their new ones.
+const hook = (text, event = 'SessionStart') => ({ type: 'attachment', attachment: { type: 'hook_success', hookEvent: event, content: text, stdout: text } });
+const quoted = { ...tool('00:30'), message: { content: [{ type: 'tool_result', content: 'TWOCMD MODE ACTIVE \u2014 level: reuse' }] } };
+const level = (...extra) => sessionStats([...records, ...extra].map(r => readRecordsLike(r))).level;
+const readRecordsLike = r => { const f = path.join(os.tmpdir(), `2cmd-level-${process.pid}.jsonl`); fs.writeFileSync(f, JSON.stringify(r)); try { return readRecords(f)[0]; } finally { fs.rmSync(f); } };
+assert.equal(level(quoted), 'off', 'a tool result quoting the rules is not 2Cmd being on');
+assert.equal(level(hook('TWOCMD MODE ACTIVE \u2014 level: full\n\n# 2Cmd')), 'reuse');
+assert.equal(level(hook('TWOCMD MODE ACTIVE \u2014 level: reuse'), hook('TWOCMD MODE CHANGED \u2014 level: ultra', 'UserPromptSubmit')), 'pushback', 'the last level used');
+assert.equal(level(hook('TWOCMD MODE ACTIVE')), 'reuse', 'an early hook without a level ran the default');
+assert.equal(level(hook('TWOCMD MODE ACTIVE \u2014 level: reuse'), hook('TWOCMD MODE OFF', 'UserPromptSubmit')), 'import', 'on and off in one session: neither');
+assert.equal(level(hook('PONYTAIL MODE ACTIVE \u2014 level: full')), 'import', 'the earlier project\'s rules: neither');
 const old = 'key,started,project,name\nabcd1234-1,2026-10-01 10:00,shop,Live\n';
 const merged = mergeRows(old, [row, csvRow('ffff0000-0000', 'shop', s)]);
 assert.equal(merged.added, 1);
 assert.equal(merged.text.split('\n')[0], CSV_HEADER);
 assert.equal(mergeRows('', [row], new Set(['abcd1234-'])).added, 0, 'a session in another project file is not imported again');
+const unknown = row.replace(',off,', ',import,');
+const redone = mergeRows(`${CSV_HEADER}\n${unknown}\n`, [row]);
+assert.deepEqual([redone.added, redone.text], [1, `${CSV_HEADER}\n${row}\n`], 'a row an earlier import could not place is replaced');
+assert.equal(mergeRows(`${CSV_HEADER}\n${unknown}\n`, [unknown]).added, 0, 'the same row again is not new');
 
 // End to end: transcripts under CLAUDE_CONFIG_DIR, the ledger under XDG_CONFIG_HOME.
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-import-'));
