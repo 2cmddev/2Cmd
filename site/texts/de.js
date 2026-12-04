@@ -35,6 +35,7 @@
   credits: '2Cmd begann als unsere eigene Anpassung von Ponytail. Nach tiefen Änderungen, Unterstützung für mehr Desktop-Apps und Sprachen und einem besseren Ablauf wurde daraus eine eigene Marke. Danke an den Autor!',
   // Only in the READMEs that build.js writes.
   readme: {
+    nameNote: '2Cmd steht für „zweite Kommandokonsole“: eine zweite Konsole neben deinem KI-Coding-Tool. Leicht zu merken, praktisch im Alltag.',
     worksWith: "Läuft mit",
     modes: "Vier Modi",
     mode: "Modus",

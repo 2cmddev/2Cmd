@@ -3,6 +3,8 @@
 
 <h1 align="center">2Cmd</h1>
 
+<p align="center">2Cmd значит «вторая командная консоль»: вторая консоль рядом с вашим ИИ-инструментом для кода. Легко запомнить, удобно пользоваться.</p>
+
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <b>Русский</b> · <a href="README.vi.md">Tiếng Việt</a></p>

@@ -35,6 +35,7 @@
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',
   // Only in the READMEs that build.js writes.
   readme: {
+    nameNote: '2Cmd nghĩa là “bảng điều khiển thứ hai”: một bảng điều khiển nữa bên cạnh công cụ lập trình AI của bạn. Dễ nhớ, dễ dùng.',
     worksWith: "Dùng được với",
     modes: "Bốn chế độ",
     mode: "Chế độ",

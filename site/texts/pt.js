@@ -35,6 +35,7 @@
   credits: '2Cmd começou como nossa versão ajustada do Ponytail. Depois de mudanças profundas, mais apps desktop, mais idiomas e um fluxo melhor, virou uma marca própria. Obrigado ao autor!',
   // Only in the READMEs that build.js writes.
   readme: {
+    nameNote: '2Cmd significa “segundo console de comandos”: um segundo console ao lado da sua ferramenta de IA para programar. Fácil de lembrar e de usar.',
     worksWith: "Funciona com",
     modes: "Quatro modos",
     mode: "Modo",

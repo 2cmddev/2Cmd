@@ -35,6 +35,7 @@
   credits: '2Cmd는 Ponytail을 저희가 쓰려고 다듬은 버전에서 시작했습니다. 더 많은 데스크톱 앱과 언어를 지원하고 사용 흐름을 새로 만들면서 독립 브랜드가 되었습니다. 원작자에게 감사드립니다!',
   // Only in the READMEs that build.js writes.
   readme: {
+    nameNote: '2Cmd는 “두 번째 콘솔”이라는 뜻입니다. AI 코딩 도구 옆에 두는 또 하나의 콘솔로, 기억하기 쉽고 쓰기 편합니다.',
     worksWith: "함께 쓰는 도구",
     modes: "네 가지 모드",
     mode: "모드",

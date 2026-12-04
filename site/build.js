@@ -121,6 +121,8 @@ function readme(lang) {
 
 <h1 align="center">2Cmd</h1>
 
+<p align="center">${R.nameNote}</p>
+
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center">${langBar}</p>

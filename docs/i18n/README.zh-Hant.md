@@ -3,6 +3,8 @@
 
 <h1 align="center">2Cmd</h1>
 
+<p align="center">2Cmd 的意思是「第二控制台」：AI 程式設計工具旁邊的第二個控制台，2Cmd 好記又實用。</p>
+
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
@@ -57,12 +59,12 @@
 |---|---|---|---|
 | <img src="../../assets/tools/claude-desktop.svg" width="20" height="20" alt="">&nbsp;[Claude](../../INSTALL.md#claude-code)&nbsp;<sub>桌面版</sub> | `/plugin install` | 面板 · /2cmd | 完整支援 |
 | <img src="../../assets/tools/claude-code.svg" width="20" height="20" alt="">&nbsp;[Claude&nbsp;Code](../../INSTALL.md#claude-code)&nbsp;<sub>CLI</sub> | `/plugin install` | 面板 · /2cmd | 完整支援 |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex](../../INSTALL.md#codex)&nbsp;<sub>桌面版</sub> | `codex plugin add` | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用增強版啟動＼�</sub> |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用 2cmd-codex 指令啟動＼�</sub> |
-| <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>桌面版</sub> | 外掛 → 新增外掛市集 | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用增強版啟動＼�</sub> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex](../../INSTALL.md#codex)&nbsp;<sub>桌面版</sub> | `codex plugin add` | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用增強版啟動</sub> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用 2cmd-codex 指令啟動</sub> |
+| <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>桌面版</sub> | 外掛 → 新增外掛市集 | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用增強版啟動</sub> |
 | <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>桌面版</sub> | `dsh plugin add` | 面板 · /2cmd | 完整支援 |
-| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | 複製儲存庫後執行啟動器 | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用增強版啟動＼�</sub> |
-| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | 複製儲存庫後執行啟動器 | /2cmd · 增強版面板 | 完整支援<br><sub>非官方；面板需用增強版啟動＼�</sub> |
+| <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | 複製儲存庫後執行啟動器 | /2cmd · 增強版面板 | 完整支援<br><sub>面板需用增強版啟動</sub> |
+| <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | 複製儲存庫後執行啟動器 | /2cmd · 增強版面板 | 完整支援<br><sub>非官方；面板需用增強版啟動</sub> |
 | <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | 面板 · /2cmd | 完整支援 |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>桌面版</sub> | `agy plugin install` | /2cmd | 部分支援<br><sub>因條款無法修改介面</sub> |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy&nbsp;·&nbsp;CodeBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>桌面版</sub> | 外掛 → + | /2cmd | 部分支援<br><sub>暫無面板</sub> |

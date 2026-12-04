@@ -3,6 +3,8 @@
 
 <h1 align="center">2Cmd</h1>
 
+<p align="center">2Cmd는 “두 번째 콘솔”이라는 뜻입니다. AI 코딩 도구 옆에 두는 또 하나의 콘솔로, 기억하기 쉽고 쓰기 편합니다.</p>
+
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
