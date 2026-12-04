@@ -3,7 +3,7 @@
   seoTitle: '2Cmd：Claude Code、Codex 外掛，少寫程式、省 Token、省錢',
   seoDescription: '2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 62%、輸出 Token 少 54%、花費少 35%，隱藏檢查全部通過。',
   navInstall: '安裝', navMeasured: '實測', navDemo: '展示',
-  h1: '<b>2Cmd</b>', install: '開始安裝', star: '在 GitHub 按星',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 的意思是「第二控制台」：AI 程式設計工具旁邊的第二個控制台。', nameTag: '2Cmd 好記又實用。', install: '開始安裝', star: '在 GitHub 按星',
   off: '停用', turnOn: '啟用', lite: '馬後炮', full: '不造輪子', ultra: '唱反調', scout: '找參考',
   tipOff: '本對話停用規則，AI 照常寫程式', tipOn: '啟用規則，恢復停用前的檔位',
   tipLite: 'AI 完成工作後，再提建議', tipFull: '優先重用現有程式碼，必要時才寫新的', tipUltra: '開工前先指出沒必要的，其餘同不造輪子', tipScout: '先找外部參考，你選好再開工（需網路搜尋）',
@@ -35,7 +35,6 @@
   credits: '2Cmd 源自 Ponytail 的自用改版，因支援更多桌面版、多語言並重做操作體驗，獨立成新品牌。感謝原作者！',
   // Only in the READMEs that build.js writes.
   readme: {
-    nameNote: '2Cmd 的意思是「第二控制台」：AI 程式設計工具旁邊的第二個控制台，2Cmd 好記又實用。',
     worksWith: "適用於",
     modes: "四個模式",
     mode: "模式",

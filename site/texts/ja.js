@@ -3,7 +3,7 @@
   seoTitle: '2Cmd：Claude Code・Codex 用プラグイン、コードもトークンも節約',
   seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 62% 減、出力トークン 54% 減、コスト 35% 減、隠しチェックはすべて合格。',
   navInstall: 'インストール', navMeasured: '実測', navDemo: 'デモ',
-  h1: '<b>2Cmd</b>', install: 'はじめる', star: 'GitHub でスター',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd は「第二のコンソール」の意味です。AI コーディングツールの横に置く、もう一つのコンソール。', nameTag: '覚えやすく、使いやすい。', install: 'はじめる', star: 'GitHub でスター',
   off: 'オフ', turnOn: '有効化', lite: '後出し', full: '再利用優先', ultra: 'ツッコミ', scout: '参考探し',
   tipOff: 'この会話ではルールを使わず通常どおり', tipOn: 'ルールを有効にし、前回のモードに戻す',
   tipLite: 'AI は作業を終えてから改善案を出す', tipFull: '既存コードを優先し、必要な時だけ新規作成', tipUltra: '不要な点を先に指摘し、以降は再利用優先と同じ', tipScout: '外部の参考から選んで作業（要ウェブ検索）',
@@ -35,7 +35,6 @@
   credits: '2Cmd は Ponytail を自分たち用に改良したものから始まりました。より多くのデスクトップアプリ、多言語、作り直した操作性に対応し、独立したブランドになりました。原作者に感謝します！',
   // Only in the READMEs that build.js writes.
   readme: {
-    nameNote: '2Cmd は「第二のコンソール」の意味です。AI コーディングツールの横に置く、もう一つのコンソール。覚えやすく、使いやすい。',
     worksWith: "使えるツール",
     modes: "4 つのモード",
     mode: "モード",

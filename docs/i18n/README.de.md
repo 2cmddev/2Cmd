@@ -3,7 +3,7 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd steht für „zweite Kommandokonsole“: eine zweite Konsole neben deinem KI-Coding-Tool. Leicht zu merken, praktisch im Alltag.</p>
+<p align="center">2Cmd steht für „zweite Kommandokonsole“: eine zweite Konsole neben deinem KI-Coding-Tool.<br>Leicht zu merken, praktisch im Alltag.</p>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 

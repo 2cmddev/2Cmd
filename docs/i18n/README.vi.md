@@ -3,7 +3,7 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd nghĩa là “bảng điều khiển thứ hai”: một bảng điều khiển nữa bên cạnh công cụ lập trình AI của bạn. Dễ nhớ, dễ dùng.</p>
+<p align="center">2Cmd nghĩa là “bảng điều khiển thứ hai”: một bảng điều khiển nữa bên cạnh công cụ lập trình AI của bạn.<br>Dễ nhớ, dễ dùng.</p>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 

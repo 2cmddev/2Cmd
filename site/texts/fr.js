@@ -3,7 +3,7 @@
   seoTitle: '2Cmd : plugin pour Claude Code et Codex, moins de code et de tokens',
   seoDescription: '2Cmd est un plugin gratuit et open source pour Claude Code, Codex, ZCode, DeepSeek Harness et plus de 20 outils de code par IA. Quatre modes font réutiliser à l’IA le code de votre projet : 62 % de code en moins, 54 % de tokens de sortie en moins, 35 % de coût en moins, tous les tests cachés réussis.',
   navInstall: 'Installer', navMeasured: 'Mesures', navDemo: 'Démo',
-  h1: '<b>2Cmd</b>', install: 'Commencer', star: 'Étoile sur GitHub',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd signifie « seconde console de commande » : une deuxième console à côté de votre outil de code IA.', nameTag: 'Facile à retenir, pratique à utiliser.', install: 'Commencer', star: 'Étoile sur GitHub',
   off: 'Inactif', turnOn: 'Activer', lite: 'Après-coup', full: 'Réutiliser', ultra: 'Objection', scout: 'Repérage',
   tipOff: 'Sans règles dans ce chat, IA habituelle', tipOn: 'Active les règles avec le dernier mode',
   tipLite: 'L’IA termine, puis suggère des idées', tipFull: 'Réutilise d’abord, code neuf si besoin', tipUltra: 'Questionne l’inutile, puis comme Réutiliser', tipScout: 'Des idées au choix (recherche web requise)',
@@ -35,7 +35,6 @@
   credits: '2Cmd est né de notre propre réglage de Ponytail. Après de profonds changements, plus d’apps de bureau, plus de langues et un meilleur flux de travail, il est devenu une marque à part. Merci à son auteur !',
   // Only in the READMEs that build.js writes.
   readme: {
-    nameNote: '2Cmd signifie « seconde console de commande » : une deuxième console à côté de votre outil de code IA. Facile à retenir, pratique à utiliser.',
     worksWith: "Fonctionne avec",
     modes: "Quatre modes",
     mode: "Mode",

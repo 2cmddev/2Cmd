@@ -3,7 +3,7 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd は「第二のコンソール」の意味です。AI コーディングツールの横に置く、もう一つのコンソール。覚えやすく、使いやすい。</p>
+<p align="center">2Cmd は「第二のコンソール」の意味です。AI コーディングツールの横に置く、もう一つのコンソール。<br>覚えやすく、使いやすい。</p>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 

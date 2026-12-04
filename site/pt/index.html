@@ -79,7 +79,9 @@ nav .end{margin-left:auto;display:flex;gap:10px}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr auto;grid-template-areas:'title stats' 'cta stats';align-items:start;column-gap:48px;padding:28px 0 32px}
-.hero h1{grid-area:title}
+.hero .title{grid-area:title}
+.hero .name{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6;max-width:520px}
+.hero .name span{display:block;text-wrap:balance}
 .hero .cta{grid-area:cta;align-self:end}
 h1{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1.12;letter-spacing:-.025em;font-weight:650;max-width:22ch}
 h1 b{display:inline-block;font-family:var(--mono);font-size:1.6em;line-height:.8;letter-spacing:-.03em}
@@ -294,7 +296,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   </nav>
 
   <section class="hero">
-    <h1 data-t="h1" data-html><b>2Cmd</b></h1>
+    <div class="title">
+      <h1 data-t="h1" data-html><b>2Cmd</b></h1>
+      <p class="name"><span data-t="nameMeaning">2Cmd significa “segundo console de comandos”: um segundo console ao lado da sua ferramenta de IA para programar.</span><span data-t="nameTag">Fácil de lembrar e de usar.</span></p>
+    </div>
     <div class="measured" id="measured">
       <div><b>−35%</b><span data-t="mCost">Custo</span></div>
       <div><b>−62%</b><span data-t="mLines">Linhas de código</span></div>

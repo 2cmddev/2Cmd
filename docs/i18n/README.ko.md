@@ -3,7 +3,7 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd는 “두 번째 콘솔”이라는 뜻입니다. AI 코딩 도구 옆에 두는 또 하나의 콘솔로, 기억하기 쉽고 쓰기 편합니다.</p>
+<p align="center">2Cmd는 “두 번째 콘솔”이라는 뜻입니다. AI 코딩 도구 옆에 두는 또 하나의 콘솔입니다.<br>기억하기 쉽고 쓰기 편합니다.</p>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
