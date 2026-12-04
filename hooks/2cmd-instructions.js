@@ -55,7 +55,7 @@ function getFallbackInstructions(mode) {
     "\n" +
     "Read the task and the code it touches. List every place your change must reach: callers, tests, fixtures, config, exports. Check what your change could break for users: data it would destroy or expose, callers that stop working. That is scope. Extra features are not.\n" +
     "\n" +
-    "If the session start gave a snapshot (Git, Checks, Top level, codebase map), use it instead of running `ls` or `git status` again. Reads and searches that do not depend on each other go in one turn.\n" +
+    "If the session start gave a snapshot (Git, Checks, Top level, codebase map), use it instead of running `ls` or `git status` again. Reads, searches and checks that do not depend on each other go in one turn; checks that write the same files or use the same port run one after another.\n" +
     "\n" +
     "## The smallest complete change\n" +
     "\n" +

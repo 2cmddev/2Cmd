@@ -10,6 +10,8 @@ test('round-trips counts lone reads, multi-tool turns and opening look-arounds',
     turn('b', ['Read', { file_path: 'x.js' }]),
     turn('c', ['Read', { file_path: 'y.js' }], ['Grep', { pattern: 'z' }]),
     turn('d', ['Edit', { file_path: 'y.js' }]),
+    turn('e', ['Bash', { command: 'npm test' }]),
+    turn('f', ['Bash', { command: 'npm run lint' }]),
   ])
-  assert.deepStrictEqual(s, { on: true, started: '2026-12-06T00:00:00Z', turns: 4, multi: 1, readThenRead: 2, lookFirst: true })
+  assert.deepStrictEqual(s, { on: true, started: '2026-12-06T00:00:00Z', turns: 6, multi: 1, readThenRead: 2, lookFirst: true, checkThenCheck: 1 })
 })

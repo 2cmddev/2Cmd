@@ -13,6 +13,8 @@ const READS = new Set(['Read', 'Grep', 'Glob', 'LS'])
 const LOOK = /^\s*(cd [^;&]+&&\s*)?(ls|find|tree|git (status|log))\b/
 const readOnly = /^\s*(cd [^;&]+&&\s*)?(ls|cat|head|tail|sed -n|grep|rg|find|tree|wc|git (status|log|diff|show))\b/
 const isRead = t => READS.has(t.name) || (t.name === 'Bash' && readOnly.test(t.input?.command || ''))
+const CHECK = /\b(npm (run )?(test|lint|typecheck|check|build)|pnpm|yarn (test|lint)|pytest|tsc|eslint|ruff|mypy|cargo (test|check|clippy|build)|go (test|vet|build)|make (test|check|lint)|node --test|vitest|jest)\b/
+const isCheck = t => t.name === 'Bash' && CHECK.test(t.input?.command || '')
 const isLook = t => t.name === 'Glob' || t.name === 'LS' || (t.name === 'Bash' && LOOK.test(t.input?.command || ''))
 
 export function sessionOf(lines) {
@@ -40,6 +42,7 @@ export function sessionOf(lines) {
     multi: list.filter(t => t.length > 1).length,
     readThenRead: list.filter((t, i) => t.length === 1 && isRead(t[0]) && list[i + 1]?.every(isRead)).length,
     lookFirst: list.slice(0, 3).some(t => t.some(isLook)),
+    checkThenCheck: list.filter((t, i) => t.length === 1 && isCheck(t[0]) && list[i + 1]?.length === 1 && isCheck(list[i + 1][0]) && list[i + 1][0].input.command !== t[0].input.command).length,
   }
 }
 
@@ -58,15 +61,16 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const s = sessionOf(readFileSync(file, 'utf8').split('\n'))
     if (s.turns < 3 || !s.started) continue
     const key = `${s.started.slice(0, 10) >= since ? 'after' : 'before'} ${s.on ? '2Cmd on' : '2Cmd off'}`
-    const g = groups[key] ??= { sessions: 0, turns: 0, multi: 0, readThenRead: 0, lookFirst: 0 }
-    g.sessions++; g.turns += s.turns; g.multi += s.multi; g.readThenRead += s.readThenRead; g.lookFirst += s.lookFirst
+    const g = groups[key] ??= { sessions: 0, turns: 0, multi: 0, readThenRead: 0, lookFirst: 0, checkThenCheck: 0 }
+    g.sessions++; g.turns += s.turns; g.multi += s.multi; g.readThenRead += s.readThenRead; g.lookFirst += s.lookFirst; g.checkThenCheck += s.checkThenCheck
   }
-  const pct = (a, b) => b ? `${Math.round(100 * a / b)}%` : '–'
+  const pct = (a, b) => b ? `${(100 * a / b).toFixed(a < b / 10 ? 1 : 0)}%` : '–' // small shares keep a decimal
   console.log(`Split at ${since}. Lower is better except "several tools in one turn".`)
   console.table(Object.fromEntries(Object.entries(groups).sort().map(([k, g]) => [k, {
     sessions: g.sessions, 'tool turns': g.turns,
     'several tools in one turn': pct(g.multi, g.turns),
     'lone read, then another read': pct(g.readThenRead, g.turns),
+    'lone check, then another check': pct(g.checkThenCheck, g.turns),
     'ls/find/git status in first 3 turns': pct(g.lookFirst, g.sessions),
   }])))
 }
