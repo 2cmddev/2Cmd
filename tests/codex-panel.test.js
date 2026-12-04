@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const OPEN = (process.platform === 'darwin' ? '/usr/bin/open' : process.platform === 'win32' ? 'rundll32' : 'xdg-open')
 
 const opts = { skip: Number(process.versions.node.split('.')[0]) < 24 }; // like the DSH code it uses
 const ID = '019a0000-0000-7000-8000-00000000000a';
@@ -102,7 +103,7 @@ test('面板的模式、复制、看板和设置都能用，其他请求一律�
 
   await ask({ op: 'copy', id: ID });
   await ask({ op: 'board' });
-  assert.deepEqual(calls.map(call => call[0]), ['/usr/bin/pbcopy', '/usr/bin/open']);
+  assert.deepEqual(calls.map(call => call[0]), ['/usr/bin/pbcopy', OPEN]); // the board opens with each system's own command
   assert.match(calls[0][2], /\| Token \| 1\.1k/);
   const board = fs.readFileSync(calls[1][1][0], 'utf8');
   assert.match(board, /"project":"shop"/);

@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
+const OPEN = (process.platform === 'darwin' ? '/usr/bin/open' : process.platform === 'win32' ? 'rundll32' : 'xdg-open')
 
 const oldNode = Number(process.versions.node.split('.')[0]) < 24;
 const chrome = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(file => file && fs.existsSync(file));
@@ -147,7 +148,7 @@ test('面板、设置、左侧按钮和单行布局在真实浏览器里能用',
   await key('b0');
   await key('board');
   for (let i = 0; i < 50 && system.length < 2; i++) await new Promise(resolve => setTimeout(resolve, 100));
-  assert.deepEqual(system.map(([file]) => file).sort(), ['/usr/bin/open', '/usr/bin/pbcopy']);
+  assert.deepEqual(system.map(([file]) => file).sort(), [OPEN, '/usr/bin/pbcopy'].sort()); // the board opens with each system's own command
 
   // Review and audit only fill the box: a draft is kept and commands do not stack.
   await page(`window.sent = 0; document.addEventListener('keydown', () => sent++); document.querySelector('#editor').innerHTML = '<p>DRAFT</p>'`);
