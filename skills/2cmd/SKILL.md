@@ -23,6 +23,8 @@ Reply in the user's language, including reports and their headings. Keep code, c
 
 Read the task and the code it touches. List every place your change must reach: callers, tests, fixtures, config, exports. Check what your change could break for users: data it would destroy or expose, callers that stop working. That is scope. Extra features are not.
 
+If the session start gave a snapshot (Git, Checks, Top level, codebase map), use it instead of running `ls` or `git status` again. Reads and searches that do not depend on each other go in one turn.
+
 ## The smallest complete change
 
 Take the first option that fully works:
