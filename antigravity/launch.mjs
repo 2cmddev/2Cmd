@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Optional: opens the Antigravity app with a 2Cmd row in its left list, which opens the 2Cmd page (settings, update,
-// board). Antigravity's files are not changed and no port is opened. Windows and macOS.
+// board), and in a chat the 2Cmd panel over a one-line message box. Antigravity's files are not changed and no port is opened. Windows and macOS.
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -35,9 +35,9 @@ if (!ready) {
 const read = url => readFileSync(new URL(url, import.meta.url), 'utf8')
 const svg = read('../assets/icon.svg')
 const logo = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
-// The row, then the page and its settings, shared with Codex and ZCode. Semicolons keep the three scripts apart.
+// The row, then the panel over the message box and the page, shared with Codex and ZCode. Semicolons keep the three scripts apart.
 const source = `(${read('./sidebar.js')})(${JSON.stringify(logo)});
-(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css'), protocol: 'https:', host: 'antigravity', logo: svg })});
+(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 'https:', host: 'antigravity', logo: svg })});
 (${read('../codex/app-page.js')})(${JSON.stringify({ host: 'antigravity', logo: svg })})`
 const quit = () => browser.ask('Browser.close', {}, undefined, 2000).catch(() => app.kill())
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, quit)

@@ -51,6 +51,39 @@ test('modes live in the plugin data folder, apart from the CodeBuddy CLI', () =>
   fs.rmSync(home, { recursive: true, force: true });
 });
 
+test('each conversation keeps its mode where the WorkBuddy panel reads it, and takes the panel\'s choice', () => {
+  const { home, env } = setup();
+  const live = path.join(home, '.workbuddy-ai', '2cmd');
+  runHook('SessionStart', env, { source: 'startup' });
+  assert.equal(JSON.parse(fs.readFileSync(path.join(live, 'live', 's1.json'), 'utf8')).mode, 'reuse');
+  // The panel's pick (workbuddy/data.mjs through codex/answer.mjs) waits in pending/ until the next message.
+  fs.mkdirSync(path.join(live, 'pending'));
+  fs.writeFileSync(path.join(live, 'pending', 's1'), 'pushback');
+  assert.match(runHook('UserPromptSubmit', env, { prompt: 'hello' }), /TWOCMD MODE CHANGED — level: pushback/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(live, 'live', 's1.json'), 'utf8')).mode, 'pushback');
+  assert.equal(fs.existsSync(path.join(live, 'pending', 's1')), false);
+  fs.rmSync(home, { recursive: true, force: true });
+});
+
+test('Windows launcher finds the app next to WorkBuddy.exe (5.11) or the version activation.record names (5.12)', async () => {
+  const { workBuddyExecutable } = await import('../workbuddy/executable.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-wb-exe-'));
+  const put = (file, text = '') => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); };
+  const old = path.join(dir, 'old', 'WorkBuddy AI.exe');
+  put(old); put(path.join(dir, 'old', 'resources', 'app.asar'));
+  assert.equal(workBuddyExecutable(old), old);
+  const stub = path.join(dir, 'new', 'WorkBuddy.exe');
+  put(stub); put(path.join(dir, 'new', 'activation.record'), 'WB-ACTIVATION-1\r\nx\r\ny\r\n5.12.3\r\n');
+  assert.equal(workBuddyExecutable(stub), undefined, 'the version folder is missing');
+  const app = path.join(dir, 'new', 'versions', '5.12.3', 'WorkBuddy-app.exe');
+  put(app); put(path.join(dir, 'new', 'versions', '5.12.3', 'resources', 'app.asar'));
+  assert.equal(workBuddyExecutable(stub), app);
+  put(path.join(dir, 'new', 'activation.record'), 'WB-ACTIVATION-1\n\n\n../../x\n');
+  assert.equal(workBuddyExecutable(stub), undefined, 'a version that is not a version number is refused');
+  assert.equal(workBuddyExecutable(path.join(dir, 'other.exe')), undefined);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('desktop extension installs a standalone board with deduplicated local usage', async t => {
   const config = fs.mkdtempSync(path.join(os.tmpdir(), '2cmd-wb-board-'));
   t.after(() => fs.rmSync(config, { recursive: true, force: true }));

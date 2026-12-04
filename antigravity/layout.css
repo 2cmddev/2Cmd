@@ -1,0 +1,13 @@
+/* Antigravity one-line box: only moves Antigravity's own parts. Every rule needs data-twocmd=antigravity, which
+   codex/page.js removes when the result does not fit. + and Send move up onto the line of the text; the rest stays below. */
+.surface-composer[data-twocmd=antigravity]{background:transparent!important;box-shadow:none!important}
+.surface-composer[data-twocmd=antigravity] :is([data-testid=holiday-snow-overlay],[data-testid=holiday-frost-overlay]){display:none!important}
+.surface-composer[data-twocmd=antigravity]>.surface-composer-card{position:relative!important;background:transparent!important}
+.surface-composer[data-twocmd=antigravity]>.surface-composer-card>:has([contenteditable][role=combobox]){box-sizing:border-box!important;padding-inline:40px 48px!important;border-radius:14px!important;background:var(--color-card,Canvas)!important;box-shadow:0 0 0 1px var(--color-card-border,color-mix(in srgb,currentColor 18%,transparent))!important}
+.surface-composer[data-twocmd=antigravity] [contenteditable][role=combobox]{line-height:24px!important;padding-block:10px!important}
+.surface-composer[data-twocmd=antigravity] [contenteditable][role=combobox]+.absolute{inset-block-start:10px!important;line-height:24px!important}
+.surface-composer[data-twocmd=antigravity]>.surface-composer-card>.agy-composer-footer{position:static!important;margin-block-start:4px!important}
+/* The middle of the first line: the 44px box starts about 4px below the card. */
+.surface-composer[data-twocmd=antigravity]>.surface-composer-card>.agy-composer-footer>:first-child>button:first-child,.surface-composer[data-twocmd=antigravity]>.surface-composer-card>.agy-composer-footer>:last-child>div:last-child{position:absolute!important;top:26px!important;translate:0 -50%}
+.surface-composer[data-twocmd=antigravity]>.surface-composer-card>.agy-composer-footer>:first-child>button:first-child{left:6px!important}
+.surface-composer[data-twocmd=antigravity]>.surface-composer-card>.agy-composer-footer>:last-child>div:last-child{right:6px!important}

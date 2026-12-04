@@ -1,0 +1,16 @@
+/* WorkBuddy one-line box: only moves WorkBuddy's own parts. Every rule needs data-twocmd=workbuddy, which codex/page.js
+   removes when the result does not fit. + and Send move up onto the line of the text; the rest of the row stays below. */
+.cr-input-container[data-twocmd=workbuddy]{position:relative!important;min-height:0!important;padding-top:4px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.cr-input-container[data-twocmd=workbuddy]>.cr-resize-handle{display:none!important}
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-editor-host{box-sizing:border-box!important;min-height:44px!important;max-height:40vh;overflow-y:auto;padding:10px 48px!important;border-radius:14px!important;background:var(--cr-bg-elevated,Canvas)!important;box-shadow:0 0 0 1px var(--wb-color-border-primary,var(--cr-border-default,color-mix(in srgb,currentColor 18%,transparent)))!important}
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-editor-host>div{min-height:24px!important}
+.cr-input-container[data-twocmd=workbuddy] [data-slate-editor]{min-height:24px!important;line-height:24px!important}
+.cr-input-container[data-twocmd=workbuddy] [data-slate-editor] :is([data-slate-node],[data-slate-string],[data-slate-placeholder],p){line-height:inherit!important}
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-toolbar{position:static!important;padding:2px 8px!important;margin-top:4px!important}
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-toolbar>.cr-input-toolbar__right{position:static!important;background:transparent!important}
+/* 4px above the box, then half of its 44px: the middle of the first line. */
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-toolbar>.cr-input-toolbar__left>.cr-add-menu,.cr-input-container[data-twocmd=workbuddy]>.cr-input-toolbar>.cr-input-toolbar__right>.cr-input-toolbar__send{position:absolute!important;top:26px!important;translate:0 -50%}
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-toolbar>.cr-input-toolbar__left>.cr-add-menu{left:14px!important}
+.cr-input-container[data-twocmd=workbuddy]>.cr-input-toolbar>.cr-input-toolbar__right>.cr-input-toolbar__send{right:14px!important}
+/* The "made by AI" line under the box: its space goes to the panel. */
+.conversation-input-area:has([data-twocmd=workbuddy]) [data-testid=conversation-disclaimer]{display:none!important}

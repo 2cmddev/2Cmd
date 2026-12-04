@@ -72,7 +72,13 @@ const projectStatePath = projectDir
 const codexData = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), '2cmd');
 // ZCode's optional panel (zcode/) works the same way, from a fixed folder it can find without the plugin's id.
 const zcodeData = path.join(os.homedir(), '.zcode', '2cmd');
-const sessionData = isCodex ? codexData : isZCode ? zcodeData : isAntigravity ? antigravityData : null;
+// WorkBuddy's panel (workbuddy/) too, in the app's own folder (~/.workbuddy-ai/2cmd for WorkBuddy AI), found from its
+// config dir or from the plugin data dir inside it (<app>/plugins/data/<plugin>). The CodeBuddy CLI gets the same.
+const pluginData = process.env.CODEBUDDY_PLUGIN_DATA || '';
+const codebuddyHome = process.env.CODEBUDDY_CONFIG_DIR
+  || (path.basename(path.dirname(pluginData)) === 'data' && path.basename(path.resolve(pluginData, '..', '..')) === 'plugins' ? path.resolve(pluginData, '..', '..', '..') : stateDir);
+const codebuddyData = path.join(codebuddyHome, '2cmd');
+const sessionData = isCodex ? codexData : isZCode ? zcodeData : isAntigravity ? antigravityData : isCodeBuddy ? codebuddyData : null;
 let session = null; // { file, mode, transcript, cwd }
 
 function saveSession(mode) {

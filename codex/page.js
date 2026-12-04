@@ -170,10 +170,54 @@
       rail: '[data-app-sidebar]',
     },
   }
-  // Apps with only the 2Cmd page (its entry: antigravity/sidebar.js, workbuddy/sidebar.js): no message box is changed.
-  const PAGE_ONLY = { flag: 'page', pageOnly: true, watch: ['data-twocmd-none'], boxes: () => [], menu: () => undefined }
-  HOSTS.antigravity = { ...PAGE_ONLY, rail: '[data-testid=sidebar-navigation-items]' }
-  HOSTS.workbuddy = { ...PAGE_ONLY, rail: '[data-view-id=sidebar]' }
+  const UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/
+  // WorkBuddy and Antigravity: their 2Cmd row comes from workbuddy/sidebar.js and antigravity/sidebar.js. In a chat, + and
+  // Send sit on the line of the text (workbuddy/layout.css, antigravity/layout.css); the rest of the row stays below.
+  HOSTS.workbuddy = {
+    flag: 'workbuddy',
+    pageBoard: true, // its 2Cmd page also opens the board
+    chatOnly: true, // the new-task page keeps WorkBuddy's own box
+    watch: ['data-conversation-input-id'],
+    boxes: () => [...document.querySelectorAll('.conversation-input[data-conversation-input-id] .cr-input-container')].flatMap(box => [{ box, root: box.closest('.conversation-input') }]),
+    // Its conversation id, which is also the session id its hooks get; only once a message has been sent.
+    id: (root) => {
+      const id = root.dataset.conversationInputId
+      return UUID.test(id) && root.closest('.conversation-shell__main')?.querySelector('[data-user-message-id]') ? id : undefined
+    },
+    parts: (box) => {
+      const parts = { left: box.querySelector(':scope > .cr-input-toolbar > .cr-input-toolbar__left > .cr-add-menu'), input: box.querySelector(':scope > .cr-input-editor-host > div'), right: box.querySelector(':scope > .cr-input-toolbar > .cr-input-toolbar__right > .cr-input-toolbar__send') }
+      return parts.left && parts.right && parts.input?.querySelector('[data-slate-editor][contenteditable=true]') && !box.matches('.cr-input-container--voice-recording') ? parts : undefined
+    },
+    moved: () => [],
+    editor: root => [...root.querySelectorAll('.cr-input-editor-host [data-slate-editor][contenteditable=true]')].find(visible),
+    command: '/',
+    menu: () => undefined,
+    rail: '[data-view-id=sidebar]',
+  }
+  HOSTS.antigravity = {
+    flag: 'antigravity',
+    pageBoard: true,
+    chatOnly: true,
+    watch: ['data-cascade-id'],
+    boxes: () => [...document.querySelectorAll('[data-testid=agent-input-box] > .surface-composer')].map(box => ({ box, root: box.parentElement })),
+    // The open conversation (its cascade id is the conversation id its hooks get), once it has a message of the person's.
+    id: () => {
+      const view = [...document.querySelectorAll('[data-testid=conversation-view][data-cascade-id]')].find(visible)
+      const id = view?.dataset.cascadeId
+      return UUID.test(id ?? '') && view.querySelector('[data-testid=user-message]') ? id : undefined
+    },
+    parts: (box) => {
+      const card = box.querySelector(':scope > .surface-composer-card')
+      const footer = card?.querySelector(':scope > .agy-composer-footer')
+      const parts = { left: footer?.querySelector(':scope > :first-child > button:first-child'), input: card?.querySelector(':scope > * [contenteditable][role=combobox]'), right: footer?.querySelector(':scope > :last-child > div:last-child') }
+      return parts.left && parts.input && parts.right ? parts : undefined
+    },
+    moved: () => [],
+    editor: root => [...root.querySelectorAll('.surface-composer-card [contenteditable][role=combobox]')].find(visible),
+    command: '/',
+    menu: () => undefined,
+    rail: '[data-testid=sidebar-navigation-items]',
+  }
   const host = HOSTS[config.host ?? 'codex']
 
   const arrange = (box, root) => {
@@ -429,11 +473,11 @@
     function draw(data) {
       const [uiTitle, uiNote] = UI_TEXT[pack] ?? UI_TEXT.en
       const ui = el('input', { type: 'checkbox', role: 'switch', checked: uiOn, 'aria-label': uiTitle, onchange: () => setUi(ui.checked) })
-      // Apps without a panel open the board from the page, in the browser, as the panel's Board button does.
-      const board = host.pageOnly && row(t.localBoard, [t.tipBoard], button(t.board, t.tipBoard, () => ask('board').catch(() => { status.textContent = t.boardFail })))
+      // Their page also opens the board, as the panel's Board button does: a new task has no panel yet.
+      const board = host.pageBoard && row(t.localBoard, [t.tipBoard], button(t.board, t.tipBoard, () => ask('board').catch(() => { status.textContent = t.boardFail })))
       view.replaceChildren(...[
         // The whole row is the switch's label, so a click anywhere on it turns 2Cmd on or off.
-        !host.pageOnly && el('label', { className: 'twocmd-row twocmd-switch-row' }, el('div', {}, uiTitle, el('small', {}, uiNote)), ui),
+        el('label', { className: 'twocmd-row twocmd-switch-row' }, el('div', {}, uiTitle, el('small', {}, uiNote)), ui),
         updateRow(),
         board,
         row(t.currency, [data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) }),

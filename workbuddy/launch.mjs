@@ -1,5 +1,5 @@
 // Optional: opens WorkBuddy or WorkBuddy AI (Windows or macOS) with a 2Cmd row in its left list, which opens the 2Cmd
-// page (update, board, currency, prices, panel buttons). WorkBuddy's files are not changed and no port is opened.
+// page (update, board, currency, prices, panel buttons), and in a chat the 2Cmd panel over a one-line message box. WorkBuddy's files are not changed and no port is opened.
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -7,6 +7,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { addScript, connect } from '../codex/pipe.mjs'
 import { answerFor } from './data.mjs'
+import { workBuddyExecutable } from './executable.mjs'
 
 function stop(message) {
   console.error(message)
@@ -23,12 +24,15 @@ const macApp = name => {
   const exe = existsSync(app) && spawnSync('/usr/bin/defaults', ['read', `${app}/Contents/Info`, 'CFBundleExecutable'], { encoding: 'utf8' }).stdout.trim()
   return exe ? { appPath: join(app, 'Contents', 'MacOS', exe), resources: join(app, 'Contents', 'Resources'), name } : undefined
 }
-const winApp = path => existsSync(path) ? { appPath: path, resources: join(dirname(path), 'resources'), name: basename(path, '.exe') } : undefined
+const winApp = (path) => {
+  const exe = workBuddyExecutable(path)
+  return exe && { appPath: exe, resources: join(dirname(exe), 'resources'), name: basename(path, '.exe') }
+}
 const found = mac ? NAMES.map(macApp).find(Boolean)
   : process.argv[2] ? winApp(resolve(process.argv[2]))
     : [process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'Programs'), process.env.ProgramFiles].filter(Boolean)
       .flatMap(dir => NAMES.map(name => join(dir, name, `${name}.exe`))).map(winApp).find(Boolean)
-if (process.argv.length > (mac ? 2 : 3) || !found || (!mac && !/^workbuddy( ai)?\.exe$/i.test(basename(found.appPath)))) {
+if (process.argv.length > (mac ? 2 : 3) || !found) {
   stop(mac ? 'WorkBuddy AI or WorkBuddy is not in /Applications. 没有在“应用程序”里找到 WorkBuddy AI 或 WorkBuddy。'
     : 'Usage: node workbuddy/launch.mjs [path-to-WorkBuddy.exe]。请提供 WorkBuddy.exe 或 WorkBuddy AI.exe 的路径。')
 }
@@ -38,9 +42,9 @@ const renderer = pathToFileURL(join(resources, 'app.asar', 'renderer', 'index.ht
 const read = url => readFileSync(new URL(url, import.meta.url), 'utf8')
 const svg = read('../assets/icon.svg')
 const icon = svg.replace('width="512" height="512"', 'width="16" height="16" aria-hidden="true"')
-// The row, then the page, shared with Codex and ZCode. Semicolons keep the three scripts apart.
+// The row, then the panel over the message box and the page, shared with Codex and ZCode. Semicolons keep the three scripts apart.
 const source = `(${read('./sidebar.js')})(${JSON.stringify(icon)});
-(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css'), protocol: 'file:', host: 'workbuddy', logo: svg })});
+(${read('../codex/page.js')})(${JSON.stringify({ css: read('../codex/panel.css') + read('./layout.css'), protocol: 'file:', host: 'workbuddy', logo: svg })});
 (${read('../codex/app-page.js')})(${JSON.stringify({ host: 'workbuddy', logo: svg })})`
 // WorkBuddy keeps its sessions in ~/.workbuddy, WorkBuddy AI in ~/.workbuddy-ai.
 const answer = await answerFor(process.env.WORKBUDDY_CONFIG_DIR || join(homedir(), /ai$/i.test(found.name) ? '.workbuddy-ai' : '.workbuddy'))

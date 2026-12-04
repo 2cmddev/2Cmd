@@ -26,6 +26,21 @@ const run = (file, args, input) => new Promise((resolve, reject) => {
 export const openTarget = target => run(...opener(target))
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
+// Shown until the plugin has run in a conversation, for apps where 2Cmd is a plugin (ZCode, WorkBuddy, Antigravity).
+export const PLUGIN_WAITING = {
+  en: 'Send a message to start. Still empty? Enable the 2Cmd plugin',
+  'zh-Hans': '发消息后显示；没有就检查 2Cmd 插件是否已启用',
+  'zh-Hant': '傳送訊息後顯示；沒有就檢查 2Cmd 外掛是否已啟用',
+  ja: 'メッセージ送信後に表示。出ない場合は 2Cmd プラグインを有効に',
+  ko: '메시지를 보내면 표시됩니다. 없으면 2Cmd 플러그인을 켜세요',
+  es: 'Envía un mensaje. ¿Sigue vacío? Activa el plugin 2Cmd',
+  fr: 'Envoyez un message. Toujours vide ? Activez le plugin 2Cmd',
+  de: 'Nachricht senden. Noch leer? Das 2Cmd-Plugin aktivieren',
+  pt: 'Envie uma mensagem. Continua vazio? Ative o plugin 2Cmd',
+  ru: 'Отправьте сообщение. Всё ещё пусто? Включите плагин 2Cmd',
+  vi: 'Hãy gửi một tin nhắn. Vẫn trống? Hãy bật plugin 2Cmd',
+}
+
 /**
  * host: the button commands to use; app: its name in the texts; waiting: shown until the plugin has run in a
  * conversation; idPattern: what a conversation id looks like; eventsOf(id, live): its turns, in dsh/stats.js events.

@@ -1,7 +1,6 @@
-import { createReadStream, readFileSync } from 'node:fs'
-import { readdir } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { createInterface } from 'node:readline'
 import { boardHtml } from '../dsh/board.js'
 import { taskOf } from '../dsh/ledger.js'
 import { statsOf } from '../dsh/stats.js'
@@ -13,13 +12,12 @@ const footers = {
   'zh-Hant': 'Token、輪數和用時來自 WorkBuddy 本機會話紀錄。',
 }
 
-export async function taskFromRecord(file) {
+/** A WorkBuddy session record's turns, in dsh/stats.js events, with its folder and title. */
+export function recordEvents(text) {
   const events = []
   const replies = new Map()
   let turn = 0, last, cwd, title
-  const input = createReadStream(file, { encoding: 'utf8' })
-  const lines = createInterface({ input, crlfDelay: Infinity })
-  for await (const line of lines) {
+  for (const line of text.split('\n')) {
     let entry
     try { entry = JSON.parse(line) } catch { continue }
     const timestamp = entry?.timestamp
@@ -47,6 +45,11 @@ export async function taskFromRecord(file) {
     }
   }
   if (last !== undefined) events.push({ type: 'turn/end', time: last, data: { turn } })
+  return { events, cwd, title }
+}
+
+export async function taskFromRecord(file) {
+  const { events, cwd, title } = recordEvents(await readFile(file, 'utf8'))
   const stats = statsOf(events)
   // WorkBuddy reports credits. Provider list prices would give the board a different cost.
   return taskOf({ header: { cwd }, snapshotEvents: () => [{ type: 'session/title', data: { title } }] }, { ...stats, cost: null }, '')
