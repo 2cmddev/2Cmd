@@ -173,8 +173,7 @@
   // Apps with only the 2Cmd page (its entry: antigravity/sidebar.js, workbuddy/sidebar.js): no message box is changed.
   const PAGE_ONLY = { flag: 'page', pageOnly: true, watch: ['data-twocmd-none'], boxes: () => [], menu: () => undefined }
   HOSTS.antigravity = { ...PAGE_ONLY, rail: '[data-testid=sidebar-navigation-items]' }
-  // WorkBuddy shows no panel and its records carry credits, not prices: the page has the update and the board.
-  HOSTS.workbuddy = { ...PAGE_ONLY, rail: '[data-view-id=sidebar]', boardOnly: true }
+  HOSTS.workbuddy = { ...PAGE_ONLY, rail: '[data-view-id=sidebar]' }
   const host = HOSTS[config.host ?? 'codex']
 
   const arrange = (box, root) => {
@@ -432,7 +431,7 @@
       const ui = el('input', { type: 'checkbox', role: 'switch', checked: uiOn, 'aria-label': uiTitle, onchange: () => setUi(ui.checked) })
       // Apps without a panel open the board from the page, in the browser, as the panel's Board button does.
       const board = host.pageOnly && row(t.localBoard, [t.tipBoard], button(t.board, t.tipBoard, () => ask('board').catch(() => { status.textContent = t.boardFail })))
-      view.replaceChildren(...(host.boardOnly ? [updateRow(), board, status] : [
+      view.replaceChildren(...[
         // The whole row is the switch's label, so a click anywhere on it turns 2Cmd on or off.
         !host.pageOnly && el('label', { className: 'twocmd-row twocmd-switch-row' }, el('div', {}, uiTitle, el('small', {}, uiNote)), ui),
         updateRow(),
@@ -442,10 +441,10 @@
         choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
         row(t.priceTitle, [fill(t.priceNote, { n: data.models, d: date(data.pricesUpdated) })], button(t.updateNow, t.updateNow, () => change({ refresh: true }))),
         row(t.btnTitle, [t.btnNote]),
-        ...buttonColumns(data)]).filter(Boolean))
+        ...buttonColumns(data)].filter(Boolean))
     }
     try {
-      draw(host.boardOnly ? {} : await ask('settings'))
+      draw(await ask('settings'))
     } catch {
       view.replaceChildren(el('p', {}, t.settingsFailed))
     }

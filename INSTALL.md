@@ -26,7 +26,7 @@ WorkBuddy and WorkBuddy AI use the same plugin system as CodeBuddy. In the app, 
 
 For the desktop dashboard on Windows, run `node workbuddy/install.mjs` from the checkout, then fully quit and reopen WorkBuddy. Open **Discover → 2Cmd**. The script builds a snapshot of tokens, turns, and elapsed time from local WorkBuddy sessions. Run the same command to refresh it.
 
-For a **2Cmd** entry in the left list, fully quit WorkBuddy from the tray and run `node workbuddy/launch.mjs "D:\WorkBuddy\WorkBuddy.exe"`, using the path to your installation; without a path it looks for WorkBuddy and WorkBuddy AI in the usual places (on macOS, quit the app and run `node workbuddy/launch.mjs`). Keep the launcher running. The entry sits above **Discover** (on macOS, below **Experts · Skills · Connectors**) and opens the 2Cmd page: check for updates, and a live board of local WorkBuddy sessions opened in your browser. It uses a private pipe. Tested on WorkBuddy 5.11.3 (Windows) and WorkBuddy AI 5.11.7 (macOS).
+For a **2Cmd** entry in the left list, fully quit WorkBuddy from the tray and run `node workbuddy/launch.mjs "D:\WorkBuddy\WorkBuddy.exe"`, using the path to your installation; without a path it looks for WorkBuddy and WorkBuddy AI in the usual places (on macOS, quit the app and run `node workbuddy/launch.mjs`). Keep the launcher running. The entry sits above **Discover** (on macOS, below **Experts · Skills · Connectors**) and opens the 2Cmd page: check for updates, a live board of local WorkBuddy sessions opened in your browser, currency, model prices and panel buttons. It uses a private pipe. Tested on WorkBuddy 5.11.3 (Windows) and WorkBuddy AI 5.11.7 (macOS).
 
 ## DeepSeek Harness (DSH)
 

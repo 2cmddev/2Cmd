@@ -9,13 +9,14 @@ export const LOGO_PATHS = '<defs><linearGradient id="pt-arrow" gradientUnits="us
 
 
 
-/** Each host's skill commands; `tool` is the host's own code review, which DSH, Codex, ZCode and Antigravity do not have. */
+/** Each host's skill commands; `tool` is the host's own code review, which DSH, Codex, ZCode, Antigravity and WorkBuddy do not have. */
 export const COMMANDS = {
   claude: { fix: '/2cmd:2cmd-review fix', commit: '/2cmd:2cmd-review commit', push: '/2cmd:2cmd-review push', review: '/2cmd:2cmd-review', audit: '/2cmd:2cmd-audit', tool: '/code-review' },
   dsh: { fix: '/2cmd-review fix', commit: '/2cmd-review commit', push: '/2cmd-review push', review: '/2cmd-review', audit: '/2cmd-audit' },
   codex: { fix: '$2cmd:2cmd-review fix', commit: '$2cmd:2cmd-review commit', push: '$2cmd:2cmd-review push', review: '$2cmd:2cmd-review', audit: '$2cmd:2cmd-audit' },
   zcode: { fix: '/2cmd-review fix', commit: '/2cmd-review commit', push: '/2cmd-review push', review: '/2cmd-review', audit: '/2cmd-audit' },
   antigravity: { fix: '/2cmd-review fix', commit: '/2cmd-review commit', push: '/2cmd-review push', review: '/2cmd-review', audit: '/2cmd-audit' },
+  workbuddy: { fix: '/2cmd-review fix', commit: '/2cmd-review commit', push: '/2cmd-review push', review: '/2cmd-review', audit: '/2cmd-audit' },
 }
 
 

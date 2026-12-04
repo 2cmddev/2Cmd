@@ -1,5 +1,5 @@
-// Answers the 2Cmd page in WorkBuddy (workbuddy/launch.mjs): the update check, and the board from WorkBuddy's own
-// session records (workbuddy/board.mjs), opened in the browser.
+// Answers the 2Cmd page in WorkBuddy (workbuddy/launch.mjs): the same settings as the other apps' 2Cmd page, and the
+// board from WorkBuddy's own session records (workbuddy/board.mjs), opened in the browser.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { workbuddyBoard } from './board.mjs'

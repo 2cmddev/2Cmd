@@ -1,5 +1,5 @@
 // Optional: opens WorkBuddy or WorkBuddy AI (Windows or macOS) with a 2Cmd row in its left list, which opens the 2Cmd
-// page (update, board). WorkBuddy's files are not changed and no port is opened.
+// page (update, board, currency, prices, panel buttons). WorkBuddy's files are not changed and no port is opened.
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'

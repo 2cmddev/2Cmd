@@ -17,8 +17,9 @@
       colors: { bg: 'var(--color-background)', fg: 'var(--color-foreground)', sub: 'var(--color-foreground-subtle)', edge: '.5px solid var(--color-border)', radius: 'var(--radius-xl)' },
     },
     // Their 2Cmd row comes from antigravity/sidebar.js and workbuddy/sidebar.js; colours are read from the main area.
-    antigravity: { main: () => document.querySelector('[data-sheet-inset]'), on: 'bg-sidebar-secondary' },
-    workbuddy: { main: () => document.querySelector('[data-view-id="main-content"]'), on: 'active' },
+    // active: the app's own selected row, drawn like the rows around it while the 2Cmd page is open.
+    antigravity: { main: () => document.querySelector('[data-sheet-inset]'), on: 'bg-sidebar-secondary', active: '[data-testid="sidebar-navigation-items"] .bg-sidebar-secondary:not([data-twocmd-menu])', like: '[data-testid="automations-button"]' },
+    workbuddy: { main: () => document.querySelector('[data-view-id="main-content"]'), on: 'active', active: '[data-view-id="sidebar"] .conversation-list-tab-button.active:not([data-twocmd-menu])' },
   }
   const app = APPS[config.host]
   if (!app) return
@@ -53,7 +54,22 @@
     const box = app.main()?.getBoundingClientRect()
     if (box?.width) Object.assign(page.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
   }
+  // The app's selected row takes the look of an unselected one beside it, and gets its own back when the page closes.
+  const LOOK = ['background-color', 'font-weight', 'color', 'box-shadow']
+  let dimmed = []
+  const dim = () => {
+    const rows = page.hidden || !app.active ? [] : [...document.querySelectorAll(app.active)]
+    for (const node of dimmed) if (!rows.includes(node)) for (const name of LOOK) node.style.removeProperty(name)
+    for (const node of rows) {
+      const like = (app.like && document.querySelector(app.like)) || [...node.parentElement.children].find(other => other !== node && other.tagName === node.tagName && !other.matches(app.active) && !other.hasAttribute('data-twocmd-menu'))
+      if (!like) continue
+      const look = getComputedStyle(like)
+      for (const name of LOOK) if (node.style.getPropertyValue(name) !== look.getPropertyValue(name)) node.style.setProperty(name, look.getPropertyValue(name), 'important')
+    }
+    dimmed = rows
+  }
   const mark = () => {
+    dim()
     const button = row()
     if (!button) return
     if (button.classList.contains(app.on) === page.hidden) button.classList.toggle(app.on, !page.hidden)
