@@ -3,7 +3,7 @@
   seoTitle: '2Cmd：Claude Code、Codex 插件，少写代码、省 Token、省钱',
   seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 62%、输出 Token 少 54%、花费少 35%，隐藏检查全部通过。',
   navInstall: '安装', navMeasured: '实测', navDemo: '演示',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 的意思是“第二控制台”：AI 编程工具旁边的第二个控制台。', nameTag: '2Cmd 好记又实用。', install: '开始安装', star: '在 GitHub 点星',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 的意思是“第二控制台”。', nameTag: '在你输入框上方的第二个控制台。', install: '开始安装', star: '在 GitHub 点星',
   off: '停用', turnOn: '启用', lite: '马后炮', full: '不造车', ultra: '唱反调', scout: '找对标',
   tipOff: '本对话停用规则，AI 照常写代码', tipOn: '启用规则，恢复停用前的档位',
   tipLite: 'AI 执行完工作后，再提建议', tipFull: '优先复用现成代码，必要时才会写新代码', tipUltra: '开工前，先指出没必要的，其余同不造车', tipScout: '先找外部借鉴，你选好再开工（需联网搜索）',

@@ -3,7 +3,7 @@
   seoTitle: '2Cmd: Claude Code·Codex 플러그인, 코드와 토큰 절약',
   seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 62% 감소, 출력 토큰 54% 감소, 비용 35% 절감, 숨은 검사 모두 통과.',
   navInstall: '설치', navMeasured: '실측', navDemo: '데모',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd는 “두 번째 콘솔”이라는 뜻입니다. AI 코딩 도구 옆에 두는 또 하나의 콘솔입니다.', nameTag: '기억하기 쉽고 쓰기 편합니다.', install: '시작하기', star: 'GitHub에서 스타',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd는 “두 번째 콘솔”이라는 뜻입니다.', nameTag: '입력창 바로 위에 있는 두 번째 콘솔입니다.', install: '시작하기', star: 'GitHub에서 스타',
   off: '꺼짐', turnOn: '켜기', lite: '뒷북', full: '재사용 우선', ultra: '딴지', scout: '참고 찾기',
   tipOff: '이 대화에서는 규칙 없이 평소대로 작업', tipOn: '규칙을 켜고 이전 모드로 돌아가기',
   tipLite: 'AI가 작업을 마친 뒤 개선점을 제안', tipFull: '기존 코드를 먼저 쓰고 필요할 때만 새로 작성', tipUltra: '불필요한 점 먼저 지적, 이후 재사용 우선과 동일', tipScout: '외부 사례 중에서 직접 선택 (웹 검색 필요)',

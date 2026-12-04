@@ -3,7 +3,7 @@
   seoTitle: '2Cmd: Plugin für Claude Code und Codex, weniger Code und Tokens',
   seoDescription: '2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 62 % weniger Code, 54 % weniger Output-Tokens, 35 % geringere Kosten, alle versteckten Prüfungen bestanden.',
   navInstall: 'Installieren', navMeasured: 'Gemessen', navDemo: 'Demo',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd steht für „zweite Kommandokonsole“: eine zweite Konsole neben deinem KI-Coding-Tool.', nameTag: 'Leicht zu merken, praktisch im Alltag.', install: 'Loslegen', star: 'Stern auf GitHub',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd steht für „zweite Kommandokonsole“.', nameTag: 'Eine zweite Konsole direkt über deinem Eingabefeld.', install: 'Loslegen', star: 'Stern auf GitHub',
   off: 'Aus', turnOn: 'An', lite: 'Rückblick', full: 'Nachnutzen', ultra: 'Einspruch', scout: 'Vorbilder',
   tipOff: 'Chat ohne Regeln, KI arbeitet wie immer', tipOn: 'Regeln an, mit dem letzten Modus',
   tipLite: 'KI arbeitet erst, dann kommen Vorschläge', tipFull: 'Erst wiederverwenden, dann neu schreiben', tipUltra: 'Hinterfragt Unnötiges, dann wie Nachnutzen', tipScout: 'Externe Ideen zur Wahl (Websuche nötig)',

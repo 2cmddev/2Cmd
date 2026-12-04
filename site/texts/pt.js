@@ -3,7 +3,7 @@
   seoTitle: '2Cmd: plugin para Claude Code e Codex, menos código e menos tokens',
   seoDescription: '2Cmd é um plugin gratuito e de código aberto para Claude Code, Codex, ZCode, DeepSeek Harness e mais de 20 ferramentas de programação com IA. Quatro modos fazem a IA reutilizar o código do seu projeto: 62% menos código, 54% menos tokens de saída, 35% menos custo e todos os testes ocultos aprovados.',
   navInstall: 'Instalar', navMeasured: 'Medido', navDemo: 'Demo',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd significa “segundo console de comandos”: um segundo console ao lado da sua ferramenta de IA para programar.', nameTag: 'Fácil de lembrar e de usar.', install: 'Começar', star: 'Estrela no GitHub',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd significa “segundo console de comandos”.', nameTag: 'Um segundo console logo acima da sua caixa de mensagem.', install: 'Começar', star: 'Estrela no GitHub',
   off: 'Inativo', turnOn: 'Ligar', lite: 'Revisão', full: 'Reusar', ultra: 'Objeção', scout: 'Explorar',
   tipOff: 'Sem regras neste chat, IA como sempre', tipOn: 'Ativa as regras com o último modo',
   tipLite: 'A IA termina e depois sugere melhorias', tipFull: 'Reutiliza antes, código novo se preciso', tipUltra: 'Questiona o excesso e segue como Reusar', tipScout: 'Ideias externas (requer pesquisa na web)',

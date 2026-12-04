@@ -3,7 +3,7 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd significa “segundo console de comandos”: um segundo console ao lado da sua ferramenta de IA para programar.<br>Fácil de lembrar e de usar.</p>
+<p align="center">2Cmd significa “segundo console de comandos”.<br>Um segundo console logo acima da sua caixa de mensagem.</p>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 

@@ -3,7 +3,7 @@
   seoTitle: '2Cmd: plugin cho Claude Code và Codex, ít code, ít token hơn',
   seoDescription: '2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 62% code, 54% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.',
   navInstall: 'Cài đặt', navMeasured: 'Đo thực tế', navDemo: 'Demo',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd nghĩa là “bảng điều khiển thứ hai”: một bảng điều khiển nữa bên cạnh công cụ lập trình AI của bạn.', nameTag: 'Dễ nhớ, dễ dùng.', install: 'Bắt đầu', star: 'Gắn sao trên GitHub',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd nghĩa là “bảng điều khiển thứ hai”.', nameTag: 'Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.', install: 'Bắt đầu', star: 'Gắn sao trên GitHub',
   off: 'Đã tắt', turnOn: 'Bật', lite: 'Góp ý sau', full: 'Tái sử dụng', ultra: 'Phản biện', scout: 'Tham khảo',
   tipOff: 'Tắt quy tắc, AI làm việc bình thường', tipOn: 'Bật quy tắc, dùng lại chế độ trước',
   tipLite: 'AI làm xong rồi mới góp ý', tipFull: 'Ưu tiên dùng lại, chỉ viết mới khi cần', tipUltra: 'Chỉ ra phần thừa, rồi như Tái sử dụng', tipScout: 'Chọn ý tưởng bên ngoài (cần tìm kiếm web)',

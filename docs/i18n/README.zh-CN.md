@@ -3,7 +3,7 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd 的意思是“第二控制台”：AI 编程工具旁边的第二个控制台。<br>2Cmd 好记又实用。</p>
+<p align="center">2Cmd 的意思是“第二控制台”。<br>在你输入框上方的第二个控制台。</p>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
