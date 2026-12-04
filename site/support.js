@@ -13,7 +13,7 @@ window.SUPPORT = [
   { icons: ['antigravity.png'], name: 'Antigravity', kind: 'desktop', add: 'agy plugin install', use: 'enhanced', full: true, doc: 'antigravity' },
   { icons: ['workbuddy.png'], name: 'WorkBuddy · CodeBuddy', kind: 'desktop', add: 'plus', use: 'enhanced', full: true, doc: 'workbuddy' },
   { icons: ['workbuddy.png'], name: 'WorkBuddy AI', kind: 'desktop', add: 'skills', use: 'enhanced', full: true, doc: 'workbuddy' },
-  { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd', note: 'nopanel' },
+  { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd' },
 ]
 
 // The tools above the demo and at the top of the READMEs: [name, icon, INSTALL.md section].

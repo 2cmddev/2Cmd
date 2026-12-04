@@ -246,7 +246,6 @@ html{scroll-behavior:smooth}
 .row .lv em{flex:none;font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .row .lv em.full{background:rgba(69,161,107,.16);color:#7fd19b}
 .row .lv em.part{background:rgba(255,255,255,.06);color:var(--muted)}
-.row .lv small{color:var(--muted);font-size:12px}
 
 /* Measured */
 .measured{grid-area:stats;align-self:stretch;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:1px;margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--line)}
@@ -434,7 +433,7 @@ function rows() {
     h('div', { className: 'tool', title: r.name === 'more' ? S.moreTip : '' }, h('span', {}, r.icons.map(f => icon(f))), h('b', {}, r.name === 'more' ? S.more : r.name), h('i', {}, { desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind])),
     h('div', {}, r.add.includes(' ') ? h('code', {}, r.add) : S.adds[r.add]),
     h('div', {}, S.uses[r.use]),
-    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.use === 'enhanced' ? S.enhanced : r.full ? S.full : S.part), r.note && h('small', {}, S.notes[r.note])))))
+    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.use === 'enhanced' ? S.enhanced : r.full ? S.full : S.part)))))
 }
 
 function chat(fresh) {
