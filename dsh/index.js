@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { boardHtml, buttonText, normalizeButtons } from './board.js'
 import { readTasks, saveTask } from './ledger.js'
 import { money, refreshWhenDue } from './market.js'
-import { changeSettings, settingsFor } from './settings.js'
+import { changeSettings, chosenLanguage, settingsFor } from './settings.js'
 import { statsOf } from './stats.js'
 import { readSettings } from './store.js'
 import { checkUpdate, siteUrl } from './update.js'
@@ -122,7 +122,7 @@ export function apply(ctx) {
     path: '/api/2cmd.strings',
     methods: ['GET'],
     requestBody: 'buffered',
-    fetch: async () => json(STRINGS),
+    fetch: async () => json({ ...STRINGS, chosen: chosenLanguage() }), // chosen: the language set in 2Cmd's settings
   })
 
   ctx.connection.fetch.register({

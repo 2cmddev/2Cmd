@@ -1,7 +1,7 @@
 // Every word on the English page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['en'] = {
   seoTitle: '2Cmd: Claude Code & Codex plugin for less code and fewer tokens',
-  seoDescription: '2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project\'s own code: 63% less code, 55% fewer output tokens, 35% lower cost, every hidden check passed.',
+  seoDescription: '2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project\'s own code: {lines}% less code, {tokens}% fewer output tokens, {cost}% lower cost, every hidden check passed.',
   navInstall: 'Install', navMeasured: 'Measured', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd means “second command console”.', nameTag: 'A second console right above your message box.', install: 'Get started', star: 'Star on GitHub',
   off: 'Off', turnOn: 'On', hindsight: 'Hindsight', reuse: 'Reuse First', pushback: 'Pushback', scout: 'Scout',
@@ -31,10 +31,18 @@
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · enhanced panel', cmd: '/2cmd' },
   },
   mLines: 'Lines of code', mTokens: 'Output tokens', mCost: 'Cost', mTime: 'Time', mSafe: 'Correct & safe',
-  method: 'Same model, 44 tasks, against no plugin. Hidden checks: 100% vs 96% in the first run, both 100% in the latest.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
+  method: 'Same model, 44 tasks, against no plugin. Hidden checks: 2Cmd passed all of them in each of the three runs; no plugin passed 96%, 100% and 96%.', methodLink: 'See the tests →', installGuide: 'Full install guide →',
   credits: '2Cmd began as our own tuning of Ponytail. After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author!',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "Your AI writes {lines}% less code and costs {cost}% less, with the same correct result.",
+    installTitle: "Install",
+    installSplit: "send the two commands separately",
+    exampleTitle: "One example",
+    noPlugin: "No plugin",
+    exNone: "6 files, 569 lines: a hand-drawn calendar, a popover and a new dependency",
+    ex2cmd: "1 file, 10 lines: the project's own `Input` and the browser's date input",
+    exMore: "More examples →",
     worksWith: "Works with",
     modes: "Four modes",
     mode: "Mode",

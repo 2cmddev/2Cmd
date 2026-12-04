@@ -120,11 +120,15 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     const s = Math.round(ms / 1000)
     return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`
   }
+  // The language chosen in 2Cmd's settings, or 'auto' for DSH's own. Set when the texts load and when it changes.
+  let chosen = 'auto'
   // DSH calls Simplified Chinese "zh"; its other language codes match ours.
-  const packFor = (strings, language) => [
-    language,
+  const packFor = (strings, appLanguage) => {
+    const language = chosen === 'auto' ? appLanguage : chosen
+    return [language,
     /^zh-(hant|tw|hk|mo)/i.test(language) ? 'zh-Hant' : language.startsWith('zh') ? 'zh-Hans' : language.split('-')[0],
   ].find(id => Object.hasOwn(strings, id)) ?? 'en'
+  }
 
   async function request(url, options) {
     const response = await fetch(url, { credentials: 'same-origin', ...options })
@@ -132,7 +136,10 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     return response.json()
   }
   let strings
-  const loadStrings = () => (strings ??= request('/api/2cmd.strings').catch((error) => {
+  const loadStrings = () => (strings ??= request('/api/2cmd.strings').then((all) => {
+    chosen = all.chosen ?? 'auto'
+    return all
+  }, (error) => {
     strings = undefined
     throw error
   }))
@@ -741,6 +748,7 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     const [texts, setTexts] = useState()
     const [data, setData] = useState()
     const [open, setOpen] = useState(false)
+    const [langOpen, setLangOpen] = useState(false)
     const [busy, setBusy] = useState(false)
     const [note, setNote] = useState('')
     const ui = useUi()
@@ -754,12 +762,15 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
     const names = new Intl.DisplayNames([pack], { type: 'currency' })
     const label = code => `${names.of(code)} (${code})`
     const date = ms => new Intl.DateTimeFormat(pack, { dateStyle: 'medium' }).format(ms)
+    // Each language in its own words, so a person who cannot read the current one still finds theirs.
+    const languageLabel = id => (id === 'auto' ? t.languageAuto : new Intl.DisplayNames([id], { type: 'language' }).of(id))
     const save = async (body) => {
       setBusy(true)
       setNote('')
       try {
         const next = await request('/api/2cmd.settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
         setData(next)
+        chosen = next.language ?? 'auto' // every 2Cmd text redraws in it, through the event below
         if (body.refresh) setNote(next.failed ? t.updateFailed : t.updateDone)
         if (body.buttons) setNote(t.btnApplied)
         window.dispatchEvent(new Event('2cmd-settings'))
@@ -776,6 +787,18 @@ ${DOCK} [data-composer-stat=activity],${DOCK} [data-composer-stat=usage]{display
         h('div', null, uiTitle, h('small', null, uiNote)),
         h('input', { type: 'checkbox', role: 'switch', className: 'pt-toggle', checked: ui, onChange: event => setUi(event.target.checked) })),
       h(UpdateRow, { t, pack }),
+      h('div', { className: 'pt-row' },
+        h('div', null, t.language, h('small', null, t.languageNote)),
+        h(Menu, {
+          open: langOpen, align: 'end', portal: true, selectedId: data.language,
+          items: data.languages.map(id => ({ id, label: languageLabel(id) })),
+          onClose: () => setLangOpen(false),
+          onSelect: (language) => {
+            setLangOpen(false)
+            void save({ language })
+          },
+          anchor: h('button', { type: 'button', className: 'pt-select', 'aria-label': `${t.language}: ${languageLabel(data.language)}`, 'aria-haspopup': 'menu', 'aria-expanded': langOpen, disabled: busy, onClick: () => setLangOpen(!langOpen) }, languageLabel(data.language), h(IconChevronDownOutlineRegular)),
+        })),
       h('div', { className: 'pt-row' },
         h('div', null, t.currency,
           h('small', null, data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) })),

@@ -1,6 +1,9 @@
 // Text for DSH's settings page and voice input, which Claude Code does not have.
 export const SETTINGS = {
   "en": {
+    language: "Language",
+    languageAuto: "Follow the app",
+    languageNote: "The language of 2Cmd's panel and pages. The AI replies in the language you write in.",
     currency: "Currency",
     currencyNote: "Model prices are in US dollars. Other currencies are converted and approximate.",
     rateDate: "Converted from US dollars at the latest rate, so amounts are approximate. Rates updated {d}.",
@@ -45,6 +48,9 @@ export const SETTINGS = {
     voiceSystem: "macOS (this Mac only)",
   },
   "zh-Hans": {
+    language: "语言",
+    languageAuto: "跟随应用",
+    languageNote: "2Cmd 面板和页面的语言。AI 用你写的语言回复。",
     currency: "货币",
     currencyNote: "模型价格以美元计算，其他货币按汇率换算，仅供参考。",
     rateDate: "按最近的汇率从美元换算，仅供参考。汇率更新于 {d}。",
@@ -89,6 +95,9 @@ export const SETTINGS = {
     voiceSystem: "macOS 系统语音（仅本机）",
   },
   "zh-Hant": {
+    language: "語言",
+    languageAuto: "跟隨應用程式",
+    languageNote: "2Cmd 面板和頁面的語言。AI 用你寫的語言回覆。",
     currency: "貨幣",
     currencyNote: "模型價格以美元計算，其他貨幣按匯率換算，僅供參考。",
     rateDate: "按最近的匯率從美元換算，僅供參考。匯率更新於 {d}。",
@@ -133,6 +142,9 @@ export const SETTINGS = {
     voiceSystem: "macOS 系統語音（僅本機）",
   },
   "ja": {
+    language: "言語",
+    languageAuto: "アプリに合わせる",
+    languageNote: "2Cmd のパネルとページの言語。AI はあなたが書いた言語で返答します。",
     currency: "通貨",
     currencyNote: "モデル料金は米ドル建てです。他の通貨は為替レートで換算した目安です。",
     rateDate: "最新の為替レートで米ドルから換算した目安です。レート更新日：{d}",
@@ -177,6 +189,9 @@ export const SETTINGS = {
     voiceSystem: "macOS（この Mac のみ）",
   },
   "ko": {
+    language: "언어",
+    languageAuto: "앱 설정 따르기",
+    languageNote: "2Cmd 패널과 페이지의 언어입니다. AI는 당신이 쓴 언어로 답합니다.",
     currency: "통화",
     currencyNote: "모델 요금은 미국 달러 기준입니다. 다른 통화는 환율로 환산한 참고용 금액입니다.",
     rateDate: "최신 환율로 미국 달러에서 환산한 참고용 금액입니다. 환율 업데이트: {d}",
@@ -221,6 +236,9 @@ export const SETTINGS = {
     voiceSystem: "macOS(이 Mac에서만)",
   },
   "es": {
+    language: "Idioma",
+    languageAuto: "Según la app",
+    languageNote: "El idioma del panel y las páginas de 2Cmd. La IA responde en el idioma en que escribes.",
     currency: "Moneda",
     currencyNote: "Los precios de los modelos están en dólares. Otras monedas se convierten y son aproximadas.",
     rateDate: "Convertido desde dólares con el último tipo de cambio; es aproximado. Tipos actualizados: {d}.",
@@ -265,6 +283,9 @@ export const SETTINGS = {
     voiceSystem: "macOS (solo este Mac)",
   },
   "fr": {
+    language: "Langue",
+    languageAuto: "Comme l'app",
+    languageNote: "La langue du panneau et des pages de 2Cmd. L'IA répond dans la langue où vous écrivez.",
     currency: "Devise",
     currencyNote: "Les tarifs des modèles sont en dollars. Les autres devises sont converties et approximatives.",
     rateDate: "Converti depuis le dollar au dernier taux, à titre indicatif. Taux mis à jour : {d}.",
@@ -309,6 +330,9 @@ export const SETTINGS = {
     voiceSystem: "macOS (sur ce Mac uniquement)",
   },
   "de": {
+    language: "Sprache",
+    languageAuto: "Wie die App",
+    languageNote: "Die Sprache von 2Cmds Panel und Seiten. Die KI antwortet in der Sprache, in der du schreibst.",
     currency: "Währung",
     currencyNote: "Modellpreise sind in US-Dollar. Andere Währungen werden umgerechnet und sind Näherungswerte.",
     rateDate: "Mit dem neuesten Kurs aus US-Dollar umgerechnet, daher Näherungswerte. Kurse vom {d}.",
@@ -353,6 +377,9 @@ export const SETTINGS = {
     voiceSystem: "macOS (nur auf diesem Mac)",
   },
   "pt": {
+    language: "Idioma",
+    languageAuto: "Igual ao app",
+    languageNote: "O idioma do painel e das páginas do 2Cmd. A IA responde no idioma em que você escreve.",
     currency: "Moeda",
     currencyNote: "Os preços dos modelos são em dólares. Outras moedas são convertidas e aproximadas.",
     rateDate: "Convertido do dólar pela cotação mais recente; valor aproximado. Cotações atualizadas: {d}.",
@@ -397,6 +424,9 @@ export const SETTINGS = {
     voiceSystem: "macOS (somente neste Mac)",
   },
   "ru": {
+    language: "Язык",
+    languageAuto: "Как в приложении",
+    languageNote: "Язык панели и страниц 2Cmd. ИИ отвечает на том языке, на котором вы пишете.",
     currency: "Валюта",
     currencyNote: "Цены моделей указаны в долларах США. Суммы в других валютах пересчитаны и приблизительны.",
     rateDate: "Пересчитано из долларов США по последнему курсу, суммы приблизительны. Курсы обновлены: {d}.",
@@ -441,6 +471,9 @@ export const SETTINGS = {
     voiceSystem: "macOS (только на этом Mac)",
   },
   "vi": {
+    language: "Ngôn ngữ",
+    languageAuto: "Theo ứng dụng",
+    languageNote: "Ngôn ngữ của bảng và các trang 2Cmd. AI trả lời bằng ngôn ngữ bạn viết.",
     currency: "Tiền tệ",
     currencyNote: "Giá mô hình tính bằng đô la Mỹ. Các loại tiền khác được quy đổi và chỉ là ước tính.",
     rateDate: "Quy đổi từ đô la Mỹ theo tỷ giá mới nhất, chỉ là ước tính. Cập nhật tỷ giá: {d}.",

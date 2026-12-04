@@ -17,7 +17,7 @@ bug fixes, security and privacy cases, changes that must reach every caller,
 small apps), 3 runs each, against the same agent without the skill. 18 of the tasks have hidden checks for correctness and
 safety. Each figure is the geometric mean of the per-task medians. They are
 measured, not computed from the current repo.
-Source: `benchmarks/results/2026-12-04-agentic-2cmd.md`.
+Source: `benchmarks/results/2026-12-04-agentic-2cmd-0.0.6.md`.
 
 Reply in the user's language, including reports and their headings. Keep code, commands and file names as they are.
 
@@ -30,11 +30,11 @@ no-skill baseline; the label carries the exact figure:
   2cmd gain           benchmark · 44 tasks × 3 runs · Opus 5.5
 
   no-skill        ████████████████████  100%
-  Lines of code   ███████·············   37%   ▼ 63%
-  Output tokens   █████████···········   45%   ▼ 55%
-  Cost            █████████████·······   65%   ▼ 35%
-  Time            ██████████··········   48%   ▼ 52%
-  Hidden checks passed   54/54  (no-skill 54/54)
+  Lines of code   ███████·············   36%   ▼ 64%
+  Output tokens   █████████···········   46%   ▼ 54%
+  Cost            ██████████████······   68%   ▼ 32%
+  Time            ██████████··········   49%   ▼ 51%
+  Hidden checks passed   54/54  (no-skill 52/54)
 
   This repo:  /2cmd-debt  (shortcuts you deferred)
               /2cmd-audit (what's still cuttable)

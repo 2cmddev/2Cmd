@@ -1,7 +1,7 @@
 // Every word on the Spanish page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['es'] = {
   seoTitle: '2Cmd: plugin para Claude Code y Codex, menos código y menos tokens',
-  seoDescription: '2Cmd es un plugin gratuito y de código abierto para Claude Code, Codex, ZCode, DeepSeek Harness y más de 20 herramientas de programación con IA. Cuatro modos hacen que la IA reutilice el código de tu proyecto: 63 % menos código, 55 % menos tokens de salida, 35 % menos coste y todas las pruebas ocultas superadas.',
+  seoDescription: '2Cmd es un plugin gratuito y de código abierto para Claude Code, Codex, ZCode, DeepSeek Harness y más de 20 herramientas de programación con IA. Cuatro modos hacen que la IA reutilice el código de tu proyecto: {lines} % menos código, {tokens} % menos tokens de salida, {cost} % menos coste y todas las pruebas ocultas superadas.',
   navInstall: 'Instalar', navMeasured: 'Medido', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd significa «segunda consola de comandos».', nameTag: 'Una segunda consola justo encima de tu cuadro de mensaje.', install: 'Empezar', star: 'Estrella en GitHub',
   off: 'Inactivo', turnOn: 'Encender', hindsight: 'Repaso', reuse: 'Reutilizar', pushback: 'Réplica', scout: 'Explorar',
@@ -31,10 +31,18 @@
     uses: { panel: 'Panel · /2cmd', enhanced: '/2cmd · panel mejorado', cmd: '/2cmd' },
   },
   mLines: 'Líneas de código', mTokens: 'Tokens de salida', mCost: 'Coste', mTime: 'Tiempo', mSafe: 'Correcto y seguro',
-  method: 'Mismo modelo, 44 tareas, frente a sin plugin. Pruebas ocultas: 100 % frente a 96 % en la primera ronda, ambos 100 % en la última.', methodLink: 'Ver las pruebas →', installGuide: 'Guía de instalación completa →',
+  method: 'Mismo modelo, 44 tareas, frente a sin plugin. Pruebas ocultas: 2Cmd las superó todas en las tres rondas; sin plugin, 96 %, 100 % y 96 %.', methodLink: 'Ver las pruebas →', installGuide: 'Guía de instalación completa →',
   credits: '2Cmd nació como nuestra versión ajustada de Ponytail. Tras cambios profundos, más apps de escritorio, más idiomas y un mejor flujo de trabajo, se convirtió en su propia marca. ¡Gracias a su autor!',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "Tu IA escribe un {lines} % menos de código y cuesta un {cost} % menos, con el mismo resultado correcto.",
+    installTitle: "Instalación",
+    installSplit: "envía los dos comandos por separado",
+    exampleTitle: "Un ejemplo",
+    noPlugin: "Sin plugin",
+    exNone: "6 archivos, 569 líneas: un calendario hecho a mano, un popover y una dependencia nueva",
+    ex2cmd: "1 archivo, 10 líneas: el `Input` del propio proyecto y el selector de fecha del navegador",
+    exMore: "Más ejemplos →",
     worksWith: "Funciona con",
     modes: "Cuatro modos",
     mode: "Modo",

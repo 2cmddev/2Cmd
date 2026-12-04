@@ -390,6 +390,8 @@
 
     const currencyName = code => `${new Intl.DisplayNames([pack], { type: 'currency' }).of(code)} (${code})`
     const date = ms => new Intl.DateTimeFormat(pack, { dateStyle: 'medium' }).format(ms)
+    // Each language in its own words, so a person who cannot read the current one still finds theirs.
+    const languageName = code => new Intl.DisplayNames([code], { type: 'language' }).of(code)
     const row = (title, notes, ...controls) => el('div', { className: 'twocmd-row' }, el('div', {}, title, ...notes.filter(Boolean).map(text => el('small', {}, text))), ...controls)
     const choice = (label, value, options, onchange) => {
       const select = el('select', { 'aria-label': label, onchange: () => onchange(select.value) }, ...options.map(([id, name]) => el('option', { value: id, selected: id === value }, name)))
@@ -403,6 +405,7 @@
       let text
       try {
         const data = await ask('change', { change: body })
+        if (body.language) { await relang(); return showSettings(view) } // every word on the page changes
         text = body.refresh ? (data.failed ? t.updateFailed : t.updateDone) : body.buttons ? t.btnApplied : ''
         draw(data)
         for (const panel of panels.values()) panel.sync().catch(() => {})
@@ -480,6 +483,7 @@
         el('label', { className: 'twocmd-row twocmd-switch-row' }, el('div', {}, uiTitle, el('small', {}, uiNote)), ui),
         updateRow(),
         board,
+        row(t.language, [t.languageNote], choice(t.language, data.language, data.languages.map(id => [id, id === 'auto' ? t.languageAuto : languageName(id)]), language => change({ language }))),
         row(t.currency, [data.shown !== data.currency ? t.noRate : data.currency === 'USD' ? t.currencyNote : fill(t.rateDate, { d: date(data.ratesUpdated) }),
           data.currency !== 'USD' && 'Rates By Exchange Rate API: https://www.exchangerate-api.com'], // the free rates require this
         choice(t.currency, data.currency, data.currencies.map(id => [id, currencyName(id)]), currency => change({ currency }))),
@@ -566,18 +570,20 @@
     }, 100)
   }
 
+  // Take the texts again and draw the panels anew: T3 Code sets its own language after it starts, and the settings
+  // can choose another one.
+  async function relang() {
+    ({ t, pack } = await ask('start'))
+    Object.assign(globalThis.twoCmd, { t, pack })
+    for (const [root, panel] of panels) { panel.node.remove(); panels.delete(root) }
+    later()
+  }
+
   async function start() {
     const lang = document.documentElement.lang
     ;({ t, pack } = await ask('start'))
     globalThis.twoCmd = { ask, t, pack, showSettings, sync: () => { for (const panel of panels.values()) panel.sync().catch(() => {}) } } // for an app's own 2Cmd page
     document.head.append(el('style', {}, config.css))
-    // T3 Code sets its own language after it starts: take the texts again, and draw the panels anew in it.
-    const relang = async () => {
-      ({ t, pack } = await ask('start'))
-      Object.assign(globalThis.twoCmd, { t, pack })
-      for (const [root, panel] of panels) { panel.node.remove(); panels.delete(root) }
-      later()
-    }
     if (host.pageLanguage) {
       new MutationObserver(relang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
       if (document.documentElement.lang !== lang) relang()

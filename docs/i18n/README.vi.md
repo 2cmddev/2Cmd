@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd nghĩa là “bảng điều khiển thứ hai”.<br>Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.</p>
+<p align="center"><b>AI viết ít hơn 64% code và tốn ít hơn 32% chi phí, kết quả vẫn đúng như vậy.</b></p>
+
+<p align="center">2Cmd nghĩa là “bảng điều khiển thứ hai”.Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>Số dòng code</sub></td>
+    <td align="center"><b>−32%</b><br><sub>Chi phí</sub></td>
+    <td align="center"><b>−54%</b><br><sub>Token đầu ra</sub></td>
+    <td align="center"><b>−51%</b><br><sub>Thời gian</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <b>Tiếng Việt</b></p>
+
+<p align="center"><img src="../../assets/screenshot-en.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">Dùng được với</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">Hơn 20 công cụ khác →</a></sub>
 </div>
 
-2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 63% code, 55% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.
+2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 64% code, 54% token đầu ra, 32% chi phí, mọi bài kiểm tra ẩn đều đạt.
+
+## Cài đặt
+
+**Claude Code** <sub>gửi hai lệnh riêng</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[Hướng dẫn cài đặt chi tiết →](../../INSTALL.md)
 
 ## Bốn chế độ
 
@@ -50,6 +83,16 @@
 | **Tham khảo** | `/2cmd scout` | Chọn ý tưởng bên ngoài (cần tìm kiếm web) |
 
 `/2cmd off` tắt · `/2cmd-review` duyệt thay đổi; thêm fix, commit hoặc push để làm tiếp (các nút Sửa · Commit · Push trên bảng đưa chúng vào ô nhập) · `/2cmd-audit` duyệt toàn bộ dự án
+
+## Một ví dụ
+
+> Add a date picker component to the frontend.
+
+| Không plugin | 2Cmd |
+|---|---|
+| 6 tệp, 569 dòng: tự vẽ lịch, thêm popover và một thư viện phụ thuộc mới | **1 tệp, 10 dòng: dùng `Input` có sẵn của dự án và ô chọn ngày của trình duyệt** |
+
+[Thêm ví dụ →](../../docs/showcase.md)
 
 ## Công cụ hỗ trợ
 
@@ -76,13 +119,13 @@ Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các cô
 
 | Chỉ số | 2Cmd so với không cài plugin |
 |---|--:|
-| Chi phí | **−35%** |
-| Số dòng code | **−63%** |
-| Token đầu ra | **−55%** |
-| Thời gian | **−52%** |
+| Số dòng code | **−64%** |
+| Chi phí | **−32%** |
+| Token đầu ra | **−54%** |
+| Thời gian | **−51%** |
 | Đúng và an toàn | **+4%** |
 
-Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: lần đầu 100% so với 96%, lần mới nhất cả hai đều 100%. [Xem chi tiết →](../../docs/showcase.md)
+Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: 2Cmd đạt hết trong cả ba lần chạy; không plugin đạt 96%, 100% và 96%. [Xem chi tiết →](../../docs/showcase.md)
 
 Đang phát triển, chưa phát hành.
 

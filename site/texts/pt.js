@@ -1,7 +1,7 @@
 // Every word on the Portuguese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['pt'] = {
   seoTitle: '2Cmd: plugin para Claude Code e Codex, menos código e menos tokens',
-  seoDescription: '2Cmd é um plugin gratuito e de código aberto para Claude Code, Codex, ZCode, DeepSeek Harness e mais de 20 ferramentas de programação com IA. Quatro modos fazem a IA reutilizar o código do seu projeto: 63% menos código, 55% menos tokens de saída, 35% menos custo e todos os testes ocultos aprovados.',
+  seoDescription: '2Cmd é um plugin gratuito e de código aberto para Claude Code, Codex, ZCode, DeepSeek Harness e mais de 20 ferramentas de programação com IA. Quatro modos fazem a IA reutilizar o código do seu projeto: {lines}% menos código, {tokens}% menos tokens de saída, {cost}% menos custo e todos os testes ocultos aprovados.',
   navInstall: 'Instalar', navMeasured: 'Medido', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd significa “segundo console de comandos”.', nameTag: 'Um segundo console logo acima da sua caixa de mensagem.', install: 'Começar', star: 'Estrela no GitHub',
   off: 'Inativo', turnOn: 'Ligar', hindsight: 'Revisão', reuse: 'Reusar', pushback: 'Objeção', scout: 'Explorar',
@@ -31,10 +31,18 @@
     uses: { panel: 'Painel · /2cmd', enhanced: '/2cmd · painel avançado', cmd: '/2cmd' },
   },
   mLines: 'Linhas de código', mTokens: 'Tokens de saída', mCost: 'Custo', mTime: 'Tempo', mSafe: 'Correto e seguro',
-  method: 'Mesmo modelo, 44 tarefas, contra sem plugin. Testes ocultos: 100% contra 96% na primeira rodada, ambos 100% na mais recente.', methodLink: 'Ver os testes →', installGuide: 'Guia de instalação completo →',
+  method: 'Mesmo modelo, 44 tarefas, contra sem plugin. Testes ocultos: o 2Cmd passou em todos nas três rodadas; sem plugin, 96%, 100% e 96%.', methodLink: 'Ver os testes →', installGuide: 'Guia de instalação completo →',
   credits: '2Cmd começou como nossa versão ajustada do Ponytail. Depois de mudanças profundas, mais apps desktop, mais idiomas e um fluxo melhor, virou uma marca própria. Obrigado ao autor!',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "Sua IA escreve {lines}% menos código e custa {cost}% menos, com o mesmo resultado correto.",
+    installTitle: "Instalação",
+    installSplit: "envie os dois comandos separadamente",
+    exampleTitle: "Um exemplo",
+    noPlugin: "Sem plugin",
+    exNone: "6 arquivos, 569 linhas: um calendário feito à mão, um popover e uma dependência nova",
+    ex2cmd: "1 arquivo, 10 linhas: o `Input` do próprio projeto e o campo de data do navegador",
+    exMore: "Mais exemplos →",
     worksWith: "Funciona com",
     modes: "Quatro modos",
     mode: "Modo",

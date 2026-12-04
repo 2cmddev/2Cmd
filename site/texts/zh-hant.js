@@ -1,9 +1,9 @@
 // Every word on the Traditional Chinese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['zh-hant'] = {
   seoTitle: '2Cmd：Claude Code、Codex 外掛，少寫程式、省 Token、省錢',
-  seoDescription: '2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 63%、輸出 Token 少 55%、花費少 35%，隱藏檢查全部通過。',
+  seoDescription: '2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 {lines}%、輸出 Token 少 {tokens}%、花費少 {cost}%，隱藏檢查全部通過。',
   navInstall: '安裝', navMeasured: '實測', navDemo: '展示',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 的意思是「第二控制台」。', nameTag: '在你輸入框上方的第二個控制台。', install: '開始安裝', star: '在 GitHub 按星',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 就是「二當家」。', nameTag: '在你輸入框上方的第二個控制台。', install: '開始安裝', star: '在 GitHub 按星',
   off: '停用', turnOn: '啟用', hindsight: '馬後炮', reuse: '不造輪子', pushback: '唱反調', scout: '找參考',
   tipOff: '本對話停用規則，AI 照常寫程式', tipOn: '啟用規則，恢復停用前的檔位',
   tipHindsight: 'AI 完成工作後，再提建議', tipReuse: '優先重用現有程式碼，必要時才寫新的', tipPushback: '開工前先指出沒必要的，其餘同不造輪子', tipScout: '先找外部參考，你選好再開工（需網路搜尋）',
@@ -31,10 +31,18 @@
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增強版面板', cmd: '/2cmd' },
   },
   mLines: '程式碼行數', mTokens: '輸出 Token', mCost: '花費', mTime: '用時', mSafe: '準確率 / 安全性',
-  method: '同一模型，44 個任務，對比不裝外掛。隱藏檢查：第一輪 100% 對 96%，最新一輪兩組都是 100%。', methodLink: '實測詳情 →', installGuide: '詳細安裝教學 →',
+  method: '同一模型，44 個任務，對比不裝外掛。隱藏檢查：2Cmd 三輪全部通過；不裝外掛三輪分別是 96%、100%、96%。', methodLink: '實測詳情 →', installGuide: '詳細安裝教學 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支援更多桌面版、多語言並重做操作體驗，獨立成新品牌。感謝原作者！',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "讓 AI 寫程式少寫 {lines}% 的程式碼、少花 {cost}% 的錢，結果一樣正確。",
+    installTitle: "安裝",
+    installSplit: "兩條指令分開傳送",
+    exampleTitle: "一個例子",
+    noPlugin: "不裝外掛",
+    exNone: "6 個檔案，569 行：自己畫日曆、彈出層，還加了一個相依套件",
+    ex2cmd: "1 個檔案，10 行：用專案裡現成的 `Input` 和瀏覽器內建的日期控制項",
+    exMore: "更多例子 →",
     worksWith: "適用於",
     modes: "四個模式",
     mode: "模式",

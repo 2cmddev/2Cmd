@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd는 “두 번째 콘솔”이라는 뜻입니다.<br>입력창 바로 위에 있는 두 번째 콘솔입니다.</p>
+<p align="center"><b>AI가 쓰는 코드는 64% 줄이고 비용은 32% 낮춥니다. 결과는 똑같이 정확합니다.</b></p>
+
+<p align="center">2Cmd는 “두 번째 콘솔”이라는 뜻입니다.입력창 바로 위에 있는 두 번째 콘솔입니다.</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>코드 줄 수</sub></td>
+    <td align="center"><b>−32%</b><br><sub>비용</sub></td>
+    <td align="center"><b>−54%</b><br><sub>출력 토큰</sub></td>
+    <td align="center"><b>−51%</b><br><sub>시간</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<p align="center"><img src="../../assets/screenshot-en.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">함께 쓰는 도구</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">그 밖에 20여 개 →</a></sub>
 </div>
 
-2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 63% 감소, 출력 토큰 55% 감소, 비용 35% 절감, 숨은 검사 모두 통과.
+2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 64% 감소, 출력 토큰 54% 감소, 비용 32% 절감, 숨은 검사 모두 통과.
+
+## 설치
+
+**Claude Code** <sub>두 명령은 따로 보내세요</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[자세한 설치 안내 →](../../INSTALL.md)
 
 ## 네 가지 모드
 
@@ -50,6 +83,16 @@
 | **참고 찾기** | `/2cmd scout` | 외부 사례 중에서 직접 선택 (웹 검색 필요) |
 
 `/2cmd off` 끄기 · `/2cmd-review` 변경을 리뷰합니다. fix, commit, push를 붙이면 수정·커밋·푸시까지 (패널의 「수정 · 커밋 · 푸시」 버튼이 입력창에 넣어 줍니다) · `/2cmd-audit` 프로젝트 전체 리뷰
+
+## 예시 하나
+
+> Add a date picker component to the frontend.
+
+| 플러그인 없음 | 2Cmd |
+|---|---|
+| 파일 6개, 569줄: 달력을 직접 그리고 팝오버와 새 의존성까지 추가 | **파일 1개, 10줄: 프로젝트에 있던 `Input`과 브라우저 기본 날짜 입력을 사용** |
+
+[더 많은 예시 →](../../docs/showcase.md)
 
 ## 지원 도구
 
@@ -76,13 +119,13 @@
 
 | 항목 | 2Cmd vs 플러그인 없음 |
 |---|--:|
-| 비용 | **−35%** |
-| 코드 줄 수 | **−63%** |
-| 출력 토큰 | **−55%** |
-| 시간 | **−52%** |
+| 코드 줄 수 | **−64%** |
+| 비용 | **−32%** |
+| 출력 토큰 | **−54%** |
+| 시간 | **−51%** |
 | 정확성 / 안전성 | **+4%** |
 
-같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사: 첫 회 100% 대 96%, 최근 회는 둘 다 100%. [테스트 자세히 →](../../docs/showcase.md)
+같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사: 2Cmd는 세 번 모두 전부 통과, 플러그인 없음은 96%, 100%, 96%. [테스트 자세히 →](../../docs/showcase.md)
 
 개발 중이며 아직 정식 출시 전입니다.
 

@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd steht für „zweite Kommandokonsole“.<br>Eine zweite Konsole direkt über deinem Eingabefeld.</p>
+<p align="center"><b>Deine KI schreibt 64 % weniger Code und kostet 32 % weniger, bei gleich korrektem Ergebnis.</b></p>
+
+<p align="center">2Cmd steht für „zweite Kommandokonsole“.Eine zweite Konsole direkt über deinem Eingabefeld.</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>Codezeilen</sub></td>
+    <td align="center"><b>−32%</b><br><sub>Kosten</sub></td>
+    <td align="center"><b>−54%</b><br><sub>Output-Tokens</sub></td>
+    <td align="center"><b>−51%</b><br><sub>Zeit</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <b>Deutsch</b> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<p align="center"><img src="../../assets/screenshot-en.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">Läuft mit</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">Über 20 weitere →</a></sub>
 </div>
 
-2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 63 % weniger Code, 55 % weniger Output-Tokens, 35 % geringere Kosten, alle versteckten Prüfungen bestanden.
+2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: 64 % weniger Code, 54 % weniger Output-Tokens, 32 % geringere Kosten, alle versteckten Prüfungen bestanden.
+
+## Installation
+
+**Claude Code** <sub>die beiden Befehle einzeln senden</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[Ausführliche Installationsanleitung →](../../INSTALL.md)
 
 ## Vier Modi
 
@@ -50,6 +83,16 @@
 | **Vorbilder** | `/2cmd scout` | Externe Ideen zur Wahl (Websuche nötig) |
 
 `/2cmd off` schaltet es aus · `/2cmd-review` prüft eine Änderung; mit fix, commit oder push geht es weiter (die Panel-Knöpfe Fixen · Commit · Push setzen das ins Feld) · `/2cmd-audit` prüft das ganze Projekt
+
+## Ein Beispiel
+
+> Add a date picker component to the frontend.
+
+| Ohne Plugin | 2Cmd |
+|---|---|
+| 6 Dateien, 569 Zeilen: ein selbst gezeichneter Kalender, ein Popover und eine neue Abhängigkeit | **1 Datei, 10 Zeilen: das vorhandene `Input` des Projekts und das Datumsfeld des Browsers** |
+
+[Weitere Beispiele →](../../docs/showcase.md)
 
 ## Unterstützte Tools
 
@@ -76,13 +119,13 @@ Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und di
 
 | Messgröße | 2Cmd gegen ohne Plugin |
 |---|--:|
-| Kosten | **−35%** |
-| Codezeilen | **−63%** |
-| Output-Tokens | **−55%** |
-| Zeit | **−52%** |
+| Codezeilen | **−64%** |
+| Kosten | **−32%** |
+| Output-Tokens | **−54%** |
+| Zeit | **−51%** |
 | Korrekt & sicher | **+4%** |
 
-Gleiches Modell, 44 Aufgaben, gegen ohne Plugin. Versteckte Prüfungen: im ersten Lauf 100 % statt 96 %, im neuesten beide 100 %. [Zu den Tests →](../../docs/showcase.md)
+Gleiches Modell, 44 Aufgaben, gegen ohne Plugin. Versteckte Prüfungen: 2Cmd bestand in allen drei Läufen alle; ohne Plugin 96 %, 100 % und 96 %. [Zu den Tests →](../../docs/showcase.md)
 
 In Entwicklung, noch nicht veröffentlicht.
 

@@ -1,7 +1,7 @@
 // Every word on the Japanese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ja'] = {
   seoTitle: '2Cmd：Claude Code・Codex 用プラグイン、コードもトークンも節約',
-  seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 63% 減、出力トークン 55% 減、コスト 35% 減、隠しチェックはすべて合格。',
+  seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード {lines}% 減、出力トークン {tokens}% 減、コスト {cost}% 減、隠しチェックはすべて合格。',
   navInstall: 'インストール', navMeasured: '実測', navDemo: 'デモ',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd は「第二のコンソール」の意味です。', nameTag: '入力欄のすぐ上にある、もう一つのコンソール。', install: 'はじめる', star: 'GitHub でスター',
   off: 'オフ', turnOn: '有効化', hindsight: '後出し', reuse: '再利用優先', pushback: 'ツッコミ', scout: '参考探し',
@@ -31,10 +31,18 @@
     uses: { panel: 'パネル · /2cmd', enhanced: '/2cmd · 拡張パネル', cmd: '/2cmd' },
   },
   mLines: 'コード行数', mTokens: '出力トークン', mCost: 'コスト', mTime: '時間', mSafe: '正確性 / 安全性',
-  method: '同じモデル、44 タスク、プラグインなしと比較。隠しチェック：初回は 100% 対 96%、最新回は両方 100%。', methodLink: 'テストの詳細 →', installGuide: '詳しいインストール手順 →',
+  method: '同じモデル、44 タスク、プラグインなしと比較。隠しチェック：2Cmd は 3 回とも全部合格、プラグインなしは 96%、100%、96%。', methodLink: 'テストの詳細 →', installGuide: '詳しいインストール手順 →',
   credits: '2Cmd は Ponytail を自分たち用に改良したものから始まりました。より多くのデスクトップアプリ、多言語、作り直した操作性に対応し、独立したブランドになりました。原作者に感謝します！',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "AI が書くコードを {lines}% 減らし、費用を {cost}% 下げる。結果は同じく正確。",
+    installTitle: "インストール",
+    installSplit: "2 つのコマンドは別々に送信",
+    exampleTitle: "一つの例",
+    noPlugin: "プラグインなし",
+    exNone: "6 ファイル、569 行：カレンダーを自作し、ポップオーバーと新しい依存パッケージも追加",
+    ex2cmd: "1 ファイル、10 行：プロジェクトにある `Input` とブラウザ標準の日付入力を利用",
+    exMore: "ほかの例 →",
     worksWith: "使えるツール",
     modes: "4 つのモード",
     mode: "モード",

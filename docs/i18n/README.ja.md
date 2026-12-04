@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd は「第二のコンソール」の意味です。<br>入力欄のすぐ上にある、もう一つのコンソール。</p>
+<p align="center"><b>AI が書くコードを 64% 減らし、費用を 32% 下げる。結果は同じく正確。</b></p>
+
+<p align="center">2Cmd は「第二のコンソール」の意味です。入力欄のすぐ上にある、もう一つのコンソール。</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>コード行数</sub></td>
+    <td align="center"><b>−32%</b><br><sub>コスト</sub></td>
+    <td align="center"><b>−54%</b><br><sub>出力トークン</sub></td>
+    <td align="center"><b>−51%</b><br><sub>時間</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<p align="center"><img src="../../assets/screenshot-en.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">使えるツール</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">ほか 20 以上 →</a></sub>
 </div>
 
-2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 63% 減、出力トークン 55% 減、コスト 35% 減、隠しチェックはすべて合格。
+2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 64% 減、出力トークン 54% 減、コスト 32% 減、隠しチェックはすべて合格。
+
+## インストール
+
+**Claude Code** <sub>2 つのコマンドは別々に送信</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[詳しいインストール手順 →](../../INSTALL.md)
 
 ## 4 つのモード
 
@@ -50,6 +83,16 @@
 | **参考探し** | `/2cmd scout` | 外部の参考から選んで作業（要ウェブ検索） |
 
 `/2cmd off` オフにする · `/2cmd-review` 変更をレビュー。fix・commit・push を付けると修正・コミット・プッシュまで（パネルの「修正 · コミット · プッシュ」ボタンで入力欄に入ります） · `/2cmd-audit` プロジェクト全体をレビュー
+
+## 一つの例
+
+> Add a date picker component to the frontend.
+
+| プラグインなし | 2Cmd |
+|---|---|
+| 6 ファイル、569 行：カレンダーを自作し、ポップオーバーと新しい依存パッケージも追加 | **1 ファイル、10 行：プロジェクトにある `Input` とブラウザ標準の日付入力を利用** |
+
+[ほかの例 →](../../docs/showcase.md)
 
 ## 対応ツール
 
@@ -76,13 +119,13 @@
 
 | 指標 | 2Cmd とプラグインなしの比較 |
 |---|--:|
-| コスト | **−35%** |
-| コード行数 | **−63%** |
-| 出力トークン | **−55%** |
-| 時間 | **−52%** |
+| コード行数 | **−64%** |
+| コスト | **−32%** |
+| 出力トークン | **−54%** |
+| 時間 | **−51%** |
 | 正確性 / 安全性 | **+4%** |
 
-同じモデル、44 タスク、プラグインなしと比較。隠しチェック：初回は 100% 対 96%、最新回は両方 100%。 [テストの詳細 →](../../docs/showcase.md)
+同じモデル、44 タスク、プラグインなしと比較。隠しチェック：2Cmd は 3 回とも全部合格、プラグインなしは 96%、100%、96%。 [テストの詳細 →](../../docs/showcase.md)
 
 開発中で、まだ正式リリースしていません。
 

@@ -15,6 +15,10 @@ window.SUPPORT = [
   { icons: ['copilot.png', 'gemini.svg', 'opencode.svg', 'cursor.svg', 'kimi.png'], name: 'more', kind: 'cli', add: 'guide', use: 'cmd' },
 ]
 
+// The measured savings (docs/showcase.md), the only copy: the texts' {lines}, {tokens}, {cost} and {time}, the page's
+// numbers and the READMEs all read them. safe: the hidden-checks figure as shown.
+window.MEASURED = { lines: 64, tokens: 54, cost: 32, time: 51, safe: '+4%' }
+
 // The tools above the demo and at the top of the READMEs: [name, icon, INSTALL.md section].
 window.TOP_TOOLS = {
   desktop: [['Claude', 'claude-desktop.svg', 'claude-code'], ['Codex', 'codex.svg', 'codex'], ['ZCode', 'zcode.png', 'zcode'], ['DeepSeek Harness', 'dsh.svg', 'deepseek-harness-dsh'], ['Antigravity', 'antigravity.png', 'antigravity'], ['WorkBuddy', 'workbuddy.png', 'workbuddy']],

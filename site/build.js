@@ -33,6 +33,12 @@ vm.runInNewContext(fs.readFileSync(path.join(here, 'support.js'), 'utf8'), sandb
 for (const lang of Object.keys(LANGS)) vm.runInNewContext(fs.readFileSync(path.join(here, 'texts', `${lang}.js`), 'utf8'), sandbox)
 const T = sandbox.window.T
 const SUPPORT = sandbox.window.SUPPORT
+const M = sandbox.window.MEASURED
+// The numbers go into the texts here, so a new benchmark run changes one line in support.js.
+const withNumbers = value => typeof value === 'string' ? value.replace(/\{(lines|tokens|cost|time)\}/g, (all, key) => M[key])
+  : value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withNumbers(v)])) : value
+for (const lang of Object.keys(T)) T[lang] = withNumbers(T[lang])
+const MEASURED_ROWS = [['mLines', `−${M.lines}%`], ['mCost', `−${M.cost}%`], ['mTokens', `−${M.tokens}%`], ['mTime', `−${M.time}%`], ['mSafe', M.safe]]
 
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const url = lang => ORIGIN + LANGS[lang].dir
@@ -64,6 +70,7 @@ function render(lang) {
     tag: meta.tag, lang, root, seo,
     title: escape(L.seoTitle), description: escape(L.seoDescription),
     short: meta.short,
+    measured: MEASURED_ROWS.map(([key, value]) => `      <div><b>${value}</b><span data-t="${key}"></span></div>`).join('\n'),
     langLinks: Object.keys(LANGS).map(code => `<a href="${root + LANGS[code].dir || './'}" hreflang="${LANGS[code].tag}" lang="${LANGS[code].tag}" data-lang="${code}"${code === lang ? ' aria-current="page"' : ''}>${LANGS[code].label}</a>`).join(''),
     // The root page sends a first visit to the visitor's language: code -> folder, English left out.
     langDirs: JSON.stringify(Object.fromEntries(Object.keys(LANGS).filter(code => code !== DEFAULT).map(code => [code, LANGS[code].dir]))),
@@ -115,17 +122,31 @@ function readme(lang) {
     const kind = r.name === 'more' ? '' : `&nbsp;<sub>${{ desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind]}</sub>`
     return `| ${r.icons.map(file => img(file, 20)).join(' ')}&nbsp;${name}${kind} | ${add} | ${S.uses[r.use]} | ${level} |`
   })
-  const measured = [[L.mCost, '−35%'], [L.mLines, '−63%'], [L.mTokens, '−55%'], [L.mTime, '−52%'], [L.mSafe, '+4%']]
+  const measured = MEASURED_ROWS.map(([key, value]) => [L[key], value])
+  const big = measured.slice(0, 4).map(([k, v]) => `    <td align="center"><b>${v}</b><br><sub>${k}</sub></td>`).join('\n')
+  const fence = lines => '```\n' + lines.join('\n') + '\n```'
   return `<!-- Built by site/build.js from site/texts/ and site/support.js. Edit those, then run: node site/build.js -->
 <p align="center"><img src="${up}assets/icon.svg" width="120" alt="2Cmd"></p>
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">${L.nameMeaning}<br>${L.nameTag}</p>
+<p align="center"><b>${R.tagline}</b></p>
+
+<p align="center">${L.nameMeaning}${L.nameTag}</p>
+
+<div align="center">
+<table>
+  <tr>
+${big}
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center">${langBar}</p>
+
+<p align="center"><img src="${up}assets/screenshot-${lang.startsWith('zh') ? 'zh' : 'en'}.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">${R.worksWith}</h3>
 
@@ -140,6 +161,18 @@ ${row('CLI', TOP_TOOLS.cli.slice(0, 2), `    <td align="center"><a href="${insta
 
 ${L.seoDescription}
 
+## ${R.installTitle}
+
+**Claude Code** <sub>${R.installSplit}</sub>
+
+${fence(['/plugin marketplace add 2cmddev/2Cmd', '/plugin install 2cmd@2cmd'])}
+
+**Codex**
+
+${fence(['codex plugin marketplace add 2cmddev/2Cmd', 'codex plugin add 2cmd@2cmd'])}
+
+[${L.installGuide}](${install()})
+
 ## ${R.modes}
 
 | ${R.mode} | ${R.command} | ${R.does} |
@@ -147,6 +180,16 @@ ${L.seoDescription}
 ${modes.join('\n')}
 
 \`/2cmd off\` ${R.cmdOff} · \`/2cmd-review\` ${R.cmdReview.replace('{buttons}', `${L.fix} · ${L.commit} · ${L.push}`)} · \`/2cmd-audit\` ${R.cmdAudit}
+
+## ${R.exampleTitle}
+
+> Add a date picker component to the frontend.
+
+| ${R.noPlugin} | 2Cmd |
+|---|---|
+| ${R.exNone} | **${R.ex2cmd}** |
+
+[${R.exMore}](${up}docs/showcase.md)
 
 ## ${L.supportTitle}
 

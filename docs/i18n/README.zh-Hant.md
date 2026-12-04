@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd 的意思是「第二控制台」。<br>在你輸入框上方的第二個控制台。</p>
+<p align="center"><b>讓 AI 寫程式少寫 64% 的程式碼、少花 32% 的錢，結果一樣正確。</b></p>
+
+<p align="center">2Cmd 就是「二當家」。在你輸入框上方的第二個控制台。</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>程式碼行數</sub></td>
+    <td align="center"><b>−32%</b><br><sub>花費</sub></td>
+    <td align="center"><b>−54%</b><br><sub>輸出 Token</sub></td>
+    <td align="center"><b>−51%</b><br><sub>用時</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<p align="center"><img src="../../assets/screenshot-zh.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">適用於</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">其他 20 多個 →</a></sub>
 </div>
 
-2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 63%、輸出 Token 少 55%、花費少 35%，隱藏檢查全部通過。
+2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 64%、輸出 Token 少 54%、花費少 32%，隱藏檢查全部通過。
+
+## 安裝
+
+**Claude Code** <sub>兩條指令分開傳送</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[詳細安裝教學 →](../../INSTALL.md)
 
 ## 四個模式
 
@@ -50,6 +83,16 @@
 | **找參考** | `/2cmd scout` | 先找外部參考，你選好再開工（需網路搜尋） |
 
 `/2cmd off` 停用 · `/2cmd-review` 審查改動；加 fix、commit 或 push 接著修復、提交、推送（面板上的「審改 · 審提 · 審提推」按鈕會把它們放進輸入框） · `/2cmd-audit` 審查整個專案
+
+## 一個例子
+
+> Add a date picker component to the frontend.
+
+| 不裝外掛 | 2Cmd |
+|---|---|
+| 6 個檔案，569 行：自己畫日曆、彈出層，還加了一個相依套件 | **1 個檔案，10 行：用專案裡現成的 `Input` 和瀏覽器內建的日期控制項** |
+
+[更多例子 →](../../docs/showcase.md)
 
 ## 支援的工具
 
@@ -76,13 +119,13 @@
 
 | 指標 | 2Cmd 對比不裝外掛 |
 |---|--:|
-| 花費 | **−35%** |
-| 程式碼行數 | **−63%** |
-| 輸出 Token | **−55%** |
-| 用時 | **−52%** |
+| 程式碼行數 | **−64%** |
+| 花費 | **−32%** |
+| 輸出 Token | **−54%** |
+| 用時 | **−51%** |
 | 準確率 / 安全性 | **+4%** |
 
-同一模型，44 個任務，對比不裝外掛。隱藏檢查：第一輪 100% 對 96%，最新一輪兩組都是 100%。 [實測詳情 →](../../docs/showcase.md)
+同一模型，44 個任務，對比不裝外掛。隱藏檢查：2Cmd 三輪全部通過；不裝外掛三輪分別是 96%、100%、96%。 [實測詳情 →](../../docs/showcase.md)
 
 正在開發，還沒有正式發布。
 

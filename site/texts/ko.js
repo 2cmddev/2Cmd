@@ -1,7 +1,7 @@
 // Every word on the Korean page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ko'] = {
   seoTitle: '2Cmd: Claude Code·Codex 플러그인, 코드와 토큰 절약',
-  seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 63% 감소, 출력 토큰 55% 감소, 비용 35% 절감, 숨은 검사 모두 통과.',
+  seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 {lines}% 감소, 출력 토큰 {tokens}% 감소, 비용 {cost}% 절감, 숨은 검사 모두 통과.',
   navInstall: '설치', navMeasured: '실측', navDemo: '데모',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd는 “두 번째 콘솔”이라는 뜻입니다.', nameTag: '입력창 바로 위에 있는 두 번째 콘솔입니다.', install: '시작하기', star: 'GitHub에서 스타',
   off: '꺼짐', turnOn: '켜기', hindsight: '뒷북', reuse: '재사용 우선', pushback: '딴지', scout: '참고 찾기',
@@ -31,10 +31,18 @@
     uses: { panel: '패널 · /2cmd', enhanced: '/2cmd · 확장 패널', cmd: '/2cmd' },
   },
   mLines: '코드 줄 수', mTokens: '출력 토큰', mCost: '비용', mTime: '시간', mSafe: '정확성 / 안전성',
-  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사: 첫 회 100% 대 96%, 최근 회는 둘 다 100%.', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
+  method: '같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사: 2Cmd는 세 번 모두 전부 통과, 플러그인 없음은 96%, 100%, 96%.', methodLink: '테스트 자세히 →', installGuide: '자세한 설치 안내 →',
   credits: '2Cmd는 Ponytail을 저희가 쓰려고 다듬은 버전에서 시작했습니다. 더 많은 데스크톱 앱과 언어를 지원하고 사용 흐름을 새로 만들면서 독립 브랜드가 되었습니다. 원작자에게 감사드립니다!',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "AI가 쓰는 코드는 {lines}% 줄이고 비용은 {cost}% 낮춥니다. 결과는 똑같이 정확합니다.",
+    installTitle: "설치",
+    installSplit: "두 명령은 따로 보내세요",
+    exampleTitle: "예시 하나",
+    noPlugin: "플러그인 없음",
+    exNone: "파일 6개, 569줄: 달력을 직접 그리고 팝오버와 새 의존성까지 추가",
+    ex2cmd: "파일 1개, 10줄: 프로젝트에 있던 `Input`과 브라우저 기본 날짜 입력을 사용",
+    exMore: "더 많은 예시 →",
     worksWith: "함께 쓰는 도구",
     modes: "네 가지 모드",
     mode: "모드",

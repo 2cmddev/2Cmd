@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd 的意思是“第二控制台”。<br>在你输入框上方的第二个控制台。</p>
+<p align="center"><b>让 AI 编程少写 64% 的代码、少花 32% 的钱，结果一样对。</b></p>
+
+<p align="center">2Cmd 就是“二当家”。在你输入框上方的第二个控制台。</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>代码行数</sub></td>
+    <td align="center"><b>−32%</b><br><sub>花费</sub></td>
+    <td align="center"><b>−54%</b><br><sub>输出 Token</sub></td>
+    <td align="center"><b>−51%</b><br><sub>用时</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<p align="center"><img src="../../assets/screenshot-zh.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">适用于</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">其他 20 多个 →</a></sub>
 </div>
 
-2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 63%、输出 Token 少 55%、花费少 35%，隐藏检查全部通过。
+2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 64%、输出 Token 少 54%、花费少 32%，隐藏检查全部通过。
+
+## 安装
+
+**Claude Code** <sub>两条命令分开发送</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[详细安装教程 →](../../INSTALL.md)
 
 ## 四个模式
 
@@ -50,6 +83,16 @@
 | **找对标** | `/2cmd scout` | 先找外部借鉴，你选好再开工（需联网搜索） |
 
 `/2cmd off` 停用 · `/2cmd-review` 审查改动；加 fix、commit 或 push 接着修复、提交、推送（面板上的「审改 · 审提 · 审提推」按钮会把它们放进输入框） · `/2cmd-audit` 审查整个项目
+
+## 一个例子
+
+> Add a date picker component to the frontend.
+
+| 不装插件 | 2Cmd |
+|---|---|
+| 6 个文件，569 行：自己画日历、弹出层，还加了一个依赖包 | **1 个文件，10 行：用项目里现成的 `Input` 和浏览器自带的日期控件** |
+
+[更多例子 →](../../docs/showcase.md)
 
 ## 支持的工具
 
@@ -76,13 +119,13 @@
 
 | 指标 | 2Cmd 对比不装插件 |
 |---|--:|
-| 花费 | **−35%** |
-| 代码行数 | **−63%** |
-| 输出 Token | **−55%** |
-| 用时 | **−52%** |
+| 代码行数 | **−64%** |
+| 花费 | **−32%** |
+| 输出 Token | **−54%** |
+| 用时 | **−51%** |
 | 准确率 / 安全性 | **+4%** |
 
-同一模型，44 个任务，对比不装插件。隐藏检查：第一轮 100% 对 96%，最新一轮两组都是 100%。 [实测详情 →](../../docs/showcase.md)
+同一模型，44 个任务，对比不装插件。隐藏检查：2Cmd 三轮全部通过；不装插件三轮分别是 96%、100%、96%。 [实测详情 →](../../docs/showcase.md)
 
 正在开发，还没有正式发布。
 

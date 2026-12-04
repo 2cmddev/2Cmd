@@ -114,7 +114,14 @@ test('面板的模式、复制、看板和设置都能用，其他请求一律�
   assert.deepEqual((await ask({ op: 'change', change: { buttons } })).buttons, buttons);
   assert.equal((await ask({ op: 'state', id: ID })).buttons[0].text, '写一个脚本');
 
-  for (const bad of [undefined, {}, { op: 'state' }, { op: 'state', id: '../x' }, { op: 'mode', id: ID, mode: 'review' }, { op: 'mode', id: ID }, { op: 'eval', id: ID }, { op: 'change', change: { currency: 'XXX' } }, { op: 'change' }]) {
+  // The language chosen in the settings wins over the app's; 'auto' goes back to the app's.
+  assert.equal((await ask({ op: 'settings' })).language, 'auto');
+  assert.equal((await ask({ op: 'change', change: { language: 'ja' } })).language, 'ja');
+  assert.equal((await ask({ op: 'start' })).pack, 'ja');
+  await ask({ op: 'change', change: { language: 'auto' } });
+  assert.equal((await ask({ op: 'start' })).pack, 'zh-Hans');
+
+  for (const bad of [undefined, {}, { op: 'state' }, { op: 'state', id: '../x' }, { op: 'mode', id: ID, mode: 'review' }, { op: 'mode', id: ID }, { op: 'eval', id: ID }, { op: 'change', change: { currency: 'XXX' } }, { op: 'change', change: { language: 'xx' } }, { op: 'change' }]) {
     await assert.rejects(answer(bad, { system }), /refused/, JSON.stringify(bad));
   }
   assert.equal(calls.length, 2);

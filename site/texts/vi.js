@@ -1,7 +1,7 @@
 // Every word on the Vietnamese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['vi'] = {
   seoTitle: '2Cmd: plugin cho Claude Code và Codex, ít code, ít token hơn',
-  seoDescription: '2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 63% code, 55% token đầu ra, 35% chi phí, mọi bài kiểm tra ẩn đều đạt.',
+  seoDescription: '2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn {lines}% code, {tokens}% token đầu ra, {cost}% chi phí, mọi bài kiểm tra ẩn đều đạt.',
   navInstall: 'Cài đặt', navMeasured: 'Đo thực tế', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd nghĩa là “bảng điều khiển thứ hai”.', nameTag: 'Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.', install: 'Bắt đầu', star: 'Gắn sao trên GitHub',
   off: 'Đã tắt', turnOn: 'Bật', hindsight: 'Góp ý sau', reuse: 'Tái sử dụng', pushback: 'Phản biện', scout: 'Tham khảo',
@@ -31,10 +31,18 @@
     uses: { panel: 'Bảng · /2cmd', enhanced: '/2cmd · bảng nâng cao', cmd: '/2cmd' },
   },
   mLines: 'Số dòng code', mTokens: 'Token đầu ra', mCost: 'Chi phí', mTime: 'Thời gian', mSafe: 'Đúng và an toàn',
-  method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: lần đầu 100% so với 96%, lần mới nhất cả hai đều 100%.', methodLink: 'Xem chi tiết →', installGuide: 'Hướng dẫn cài đặt chi tiết →',
+  method: 'Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: 2Cmd đạt hết trong cả ba lần chạy; không plugin đạt 96%, 100% và 96%.', methodLink: 'Xem chi tiết →', installGuide: 'Hướng dẫn cài đặt chi tiết →',
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "AI viết ít hơn {lines}% code và tốn ít hơn {cost}% chi phí, kết quả vẫn đúng như vậy.",
+    installTitle: "Cài đặt",
+    installSplit: "gửi hai lệnh riêng",
+    exampleTitle: "Một ví dụ",
+    noPlugin: "Không plugin",
+    exNone: "6 tệp, 569 dòng: tự vẽ lịch, thêm popover và một thư viện phụ thuộc mới",
+    ex2cmd: "1 tệp, 10 dòng: dùng `Input` có sẵn của dự án và ô chọn ngày của trình duyệt",
+    exMore: "Thêm ví dụ →",
     worksWith: "Dùng được với",
     modes: "Bốn chế độ",
     mode: "Chế độ",

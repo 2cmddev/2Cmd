@@ -3,11 +3,26 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center">2Cmd significa «segunda consola de comandos».<br>Una segunda consola justo encima de tu cuadro de mensaje.</p>
+<p align="center"><b>Tu IA escribe un 64 % menos de código y cuesta un 32 % menos, con el mismo resultado correcto.</b></p>
+
+<p align="center">2Cmd significa «segunda consola de comandos».Una segunda consola justo encima de tu cuadro de mensaje.</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>−64%</b><br><sub>Líneas de código</sub></td>
+    <td align="center"><b>−32%</b><br><sub>Coste</sub></td>
+    <td align="center"><b>−54%</b><br><sub>Tokens de salida</sub></td>
+    <td align="center"><b>−51%</b><br><sub>Tiempo</sub></td>
+  </tr>
+</table>
+</div>
 
 <p align="center"><a href="https://2cmd.dev">2cmd.dev</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>Español</b> · <a href="README.pt.md">Português</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<p align="center"><img src="../../assets/screenshot-en.png" width="800" alt="2Cmd"></p>
 
 <h3 align="center">Funciona con</h3>
 
@@ -38,7 +53,25 @@
 <sub><a href="../../INSTALL.md">Más de 20 más →</a></sub>
 </div>
 
-2Cmd es un plugin gratuito y de código abierto para Claude Code, Codex, ZCode, DeepSeek Harness y más de 20 herramientas de programación con IA. Cuatro modos hacen que la IA reutilice el código de tu proyecto: 63 % menos código, 55 % menos tokens de salida, 35 % menos coste y todas las pruebas ocultas superadas.
+2Cmd es un plugin gratuito y de código abierto para Claude Code, Codex, ZCode, DeepSeek Harness y más de 20 herramientas de programación con IA. Cuatro modos hacen que la IA reutilice el código de tu proyecto: 64 % menos código, 54 % menos tokens de salida, 32 % menos coste y todas las pruebas ocultas superadas.
+
+## Instalación
+
+**Claude Code** <sub>envía los dos comandos por separado</sub>
+
+```
+/plugin marketplace add 2cmddev/2Cmd
+/plugin install 2cmd@2cmd
+```
+
+**Codex**
+
+```
+codex plugin marketplace add 2cmddev/2Cmd
+codex plugin add 2cmd@2cmd
+```
+
+[Guía de instalación completa →](../../INSTALL.md)
 
 ## Cuatro modos
 
@@ -50,6 +83,16 @@
 | **Explorar** | `/2cmd scout` | Busca ideas fuera (requiere búsqueda web) |
 
 `/2cmd off` lo desactiva · `/2cmd-review` revisa un cambio; añade fix, commit o push para seguir (los botones Corregir · Commit · Push del panel los ponen en el cuadro) · `/2cmd-audit` revisa todo el proyecto
+
+## Un ejemplo
+
+> Add a date picker component to the frontend.
+
+| Sin plugin | 2Cmd |
+|---|---|
+| 6 archivos, 569 líneas: un calendario hecho a mano, un popover y una dependencia nueva | **1 archivo, 10 líneas: el `Input` del propio proyecto y el selector de fecha del navegador** |
+
+[Más ejemplos →](../../docs/showcase.md)
 
 ## Herramientas compatibles
 
@@ -76,13 +119,13 @@ Las que tienen panel son compatibles del todo; las demás tienen los cuatro modo
 
 | Medida | 2Cmd frente a sin plugin |
 |---|--:|
-| Coste | **−35%** |
-| Líneas de código | **−63%** |
-| Tokens de salida | **−55%** |
-| Tiempo | **−52%** |
+| Líneas de código | **−64%** |
+| Coste | **−32%** |
+| Tokens de salida | **−54%** |
+| Tiempo | **−51%** |
 | Correcto y seguro | **+4%** |
 
-Mismo modelo, 44 tareas, frente a sin plugin. Pruebas ocultas: 100 % frente a 96 % en la primera ronda, ambos 100 % en la última. [Ver las pruebas →](../../docs/showcase.md)
+Mismo modelo, 44 tareas, frente a sin plugin. Pruebas ocultas: 2Cmd las superó todas en las tres rondas; sin plugin, 96 %, 100 % y 96 %. [Ver las pruebas →](../../docs/showcase.md)
 
 En desarrollo, aún sin publicar.
 

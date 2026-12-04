@@ -1,9 +1,9 @@
 // Every word on the Simplified Chinese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['zh'] = {
   seoTitle: '2Cmd：Claude Code、Codex 插件，少写代码、省 Token、省钱',
-  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 63%、输出 Token 少 55%、花费少 35%，隐藏检查全部通过。',
+  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 {lines}%、输出 Token 少 {tokens}%、花费少 {cost}%，隐藏检查全部通过。',
   navInstall: '安装', navMeasured: '实测', navDemo: '演示',
-  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 的意思是“第二控制台”。', nameTag: '在你输入框上方的第二个控制台。', install: '开始安装', star: '在 GitHub 点星',
+  h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 就是“二当家”。', nameTag: '在你输入框上方的第二个控制台。', install: '开始安装', star: '在 GitHub 点星',
   off: '停用', turnOn: '启用', hindsight: '马后炮', reuse: '不造车', pushback: '唱反调', scout: '找对标',
   tipOff: '本对话停用规则，AI 照常写代码', tipOn: '启用规则，恢复停用前的档位',
   tipHindsight: 'AI 执行完工作后，再提建议', tipReuse: '优先复用现成代码，必要时才会写新代码', tipPushback: '开工前，先指出没必要的，其余同不造车', tipScout: '先找外部借鉴，你选好再开工（需联网搜索）',
@@ -32,10 +32,18 @@
     uses: { panel: '面板 · /2cmd', enhanced: '/2cmd · 增强版面板', cmd: '/2cmd' },
   },
   mLines: '代码行数', mTokens: '输出 Token', mCost: '花费', mTime: '用时', mSafe: '准确率 / 安全性',
-  method: '同一模型，44 个任务，对比不装插件。隐藏检查：第一轮 100% 对 96%，最新一轮两组都是 100%。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
+  method: '同一模型，44 个任务，对比不装插件。隐藏检查：2Cmd 三轮全部通过；不装插件三轮分别是 96%、100%、96%。', methodLink: '实测详情 →', installGuide: '详细安装教程 →',
   credits: '2Cmd 源自 Ponytail 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！',
   // Only in the READMEs that build.js writes.
   readme: {
+    tagline: "让 AI 编程少写 {lines}% 的代码、少花 {cost}% 的钱，结果一样对。",
+    installTitle: "安装",
+    installSplit: "两条命令分开发送",
+    exampleTitle: "一个例子",
+    noPlugin: "不装插件",
+    exNone: "6 个文件，569 行：自己画日历、弹出层，还加了一个依赖包",
+    ex2cmd: "1 个文件，10 行：用项目里现成的 `Input` 和浏览器自带的日期控件",
+    exMore: "更多例子 →",
     worksWith: "适用于",
     modes: "四个模式",
     mode: "模式",

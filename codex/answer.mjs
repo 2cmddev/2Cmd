@@ -7,7 +7,7 @@ import { basename, dirname } from 'node:path'
 import { boardHtml, buttonKinds, buttonText, normalizeButtons } from '../dsh/board.js'
 import { readTasks, saveTask } from '../dsh/ledger.js'
 import { money, refreshWhenDue } from '../dsh/market.js'
-import { changeSettings, settingsFor } from '../dsh/settings.js'
+import { changeSettings, chosenLanguage, settingsFor } from '../dsh/settings.js'
 import { statsOf } from '../dsh/stats.js'
 import { pathOf, readJson, readSettings } from '../dsh/store.js'
 import { checkUpdate, siteUrl } from '../dsh/update.js'
@@ -120,7 +120,8 @@ export function createAnswer({ host, app, waiting, idPattern, eventsOf, liveOf =
   /** One request from the panel. Anything that is not exactly one of these is refused. */
   return async function answer(request, { system = run } = {}) {
     const { op, id } = request ?? {}
-    const pack = packFor(request?.language)
+    const chosen = chosenLanguage()
+    const pack = packFor(chosen === 'auto' ? request?.language : chosen)
     const t = STRINGS[pack]
     if (op === 'start') return { t: { ...t, waiting: waiting[pack] ?? waiting.en }, pack }
     // With each button kind's own text, which the settings fill in when a kind is chosen.
