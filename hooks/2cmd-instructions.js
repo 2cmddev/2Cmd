@@ -77,6 +77,7 @@ function getFallbackInstructions(mode) {
     "- Between options of equal size, take the one that is correct on edge cases.\n" +
     "- Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.\n" +
     "- A shortcut with a known limit gets a code comment in this form: `shortcut: <the limit>, <when to upgrade>`.\n" +
+    "- A subagent may not see these rules: when you hand it coding work, put them in its brief: the smallest complete change, reuse what the codebase has, nothing nobody asked for.\n" +
     "\n" +
     "Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.\n";
 }

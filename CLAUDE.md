@@ -122,6 +122,7 @@ node site/build.js                     # 改了 site/ 下的 page.html、texts/�
 - [x] 2026-12-02 第一次测了 2Cmd 本身（Opus 5.5，3 遍，44 个任务，含下载 FastAPI 模板后补测的 12 个模板任务）：代码 38%、输出 Token 46%、花费 65%、用时 52%，隐藏检查 100%（不装插件 96%）。结果在 `benchmarks/results/2026-12-02-agentic-2cmd.md`，`2cmd-gain` 和它的几份副本已换成新数字。vibe-md2html 没算（不装插件那组在这台机器上会卡住）。真实使用的前后对比用 `scripts/measure.mjs`，用一两周后再跑。
 - [x] 2026-12-04 改模式名、加开场快照后重测（同样 44 个任务）：代码 37%、输出 Token 45%、花费 65%、用时 48%，隐藏检查两组都 54/54。结果在 `benchmarks/results/2026-12-04-agentic-2cmd.md`；首页、README、`docs/showcase.md` 和 `2cmd-gain` 各副本已换成这组数字，第 5 个指标用户 2026-12-04 定为 +4%（来自 12-02 那轮 100% 对 96%），说明文字里写明“第一轮 100% 对 96%，最新一轮两组都是 100%”，不能删掉这句出处；用户提过 +5%，数据不支持，没用。showcase 里的例子仍出自 12-02。
 - [ ] 2026-12-04 规则加了一段“省来回”（开场快照有了就别再 `ls`/`git status`；互不依赖的读和搜索放一轮），没跑基准测试，用户定先用本机数据看。过一两周跑 `node scripts/round-trips.mjs`（默认以 2026-12-05 分前后）：加规则前开了 2Cmd 的会话是一轮多个工具 25%、单独读完又读 9%、开头三轮里看目录 74%（不开 2Cmd：15%、13%、75%）。只统计 Claude Code，任务不同，只能看趋势；没变化就把这段规则删掉。
+- [ ] 2026-12-04 子代理拿规则：规则里加了兜底一句（派写代码的活给子代理时，把最小改动、先复用、不做没要求的写进交代）。实测：Claude Code 的 general-purpose 子代理有规则（web-fetch 子代理不跑钩子，不写代码，无所谓）；Codex 0.173.0-alpha 子代理继承主对话上下文，`SubagentStart` 又注入一遍，看会话记录确认。Antigravity 没测成（agy 额度用完，约 2026-12-09 恢复），恢复后用 `agy -p` 让它派一个子代理，再查 `~/.gemini/antigravity*/brain/*/.system_generated/logs/transcript_full.jsonl`。Cursor 确定拿不到（`docs/cursor-hooks.md`）。验证时别让提示词里带要找的那句话，以记录为准。
 - [x] 桌面端面板外的 promptBorder 边框：2026-12-02 用户在真机上看到和宿主自己的框叠成两层，不好看，已去掉。
 - [ ] 除 Claude、Pi、DSH、Hermes 以外的工具，2cmd 这个命名还没在真机上验证。
 - [ ] README（开发阶段先不做）：现在是简短版，以后按 2Cmd 的定位写完整版。正式发布前，安装、DSH 和语音说明要补回来。
