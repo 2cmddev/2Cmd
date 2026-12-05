@@ -7,7 +7,7 @@
 // all read one source of truth.
 //
 // OpenCode loads this as a server plugin — add it to your opencode.json:
-//   { "plugins": ["@twocmd/2cmd"] }
+//   { "plugins": ["2cmd"] }
 //
 // One default export serves both plugin APIs: V2 reads `id` + `setup`, V1 calls
 // `server()`.
