@@ -30,13 +30,18 @@ const VERSION_FILES = [
   'gemini-extension.json',       // Gemini CLI extension
   'package.json',                // pi-package / repo root
   'dsh/package.json',            // DeepSeek Harness plugin
+  'paseo/package.json',          // Paseo plugin
+  'plugin.yaml',                 // Hermes plugin
+  'antigravity/panel.html',      // Antigravity side panel
+  'antigravity/server.mjs',      // Antigravity MCP server
 ];
 
 function readVersion(relPath) {
   try {
     // Strip a UTF-8 BOM some Windows editors prepend (breaks JSON.parse).
     const raw = fs.readFileSync(path.join(root, relPath), 'utf8').replace(/^\uFEFF/, '');
-    return JSON.parse(raw).version;
+    if (relPath.endsWith('.json')) return JSON.parse(raw).version;
+    return (raw.match(/\bversion:\s*'?(\d+\.\d+\.\d+)'?/) || [])[1];
   } catch (e) {
     throw new Error(`${relPath}: ${e.message}`);
   }
@@ -71,6 +76,12 @@ if (shared && process.env.GITHUB_REF_TYPE === 'tag') {
     console.error(`release tag ${tag} does not match version ${shared}; bump the version files before tagging`);
     failed = true;
   }
+}
+
+// Each version has its line in CHANGELOG.md, so a bump never ships without one.
+if (shared && !fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8').includes(`## ${shared} `)) {
+  console.error(`CHANGELOG.md has no "## ${shared}" entry; add one for this version`);
+  failed = true;
 }
 
 if (failed) {
