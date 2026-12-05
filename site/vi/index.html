@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2Cmd: plugin cho Claude Code và Codex, ít code, ít token hơn</title>
-<meta name="description" content="2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 64% code, 54% token đầu ra, 32% chi phí, mọi bài kiểm tra ẩn đều đạt.">
+<title>2Cmd: plugin cho Claude Code và Codex, bớt đường vòng, code đúng hơn</title>
+<meta name="description" content="2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. AI bớt đi đường vòng và không phát minh lại bánh xe: tốn ít hơn 51% thời gian, vượt qua mọi bài kiểm tra ẩn, và đổi chế độ ngay trên bảng trực tiếp phía trên ô nhập tin nhắn.">
 <link rel="canonical" href="https://2cmd.dev/vi/">
 <link rel="alternate" hreflang="en" href="https://2cmd.dev/">
 <link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/">
@@ -23,10 +23,10 @@
 <meta property="og:site_name" content="2Cmd">
 <meta property="og:url" content="https://2cmd.dev/vi/">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="2Cmd: plugin cho Claude Code và Codex, ít code, ít token hơn">
-<meta property="og:description" content="2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 64% code, 54% token đầu ra, 32% chi phí, mọi bài kiểm tra ẩn đều đạt.">
+<meta property="og:title" content="2Cmd: plugin cho Claude Code và Codex, bớt đường vòng, code đúng hơn">
+<meta property="og:description" content="2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. AI bớt đi đường vòng và không phát minh lại bánh xe: tốn ít hơn 51% thời gian, vượt qua mọi bài kiểm tra ẩn, và đổi chế độ ngay trên bảng trực tiếp phía trên ô nhập tin nhắn.">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2Cmd","url":"https://2cmd.dev/vi/","inLanguage":"vi","description":"2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 64% code, 54% token đầu ra, 32% chi phí, mọi bài kiểm tra ẩn đều đạt.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","sameAs":"https://github.com/2cmddev/2Cmd","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2Cmd","url":"https://2cmd.dev/vi/","inLanguage":"vi","description":"2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. AI bớt đi đường vòng và không phát minh lại bánh xe: tốn ít hơn 51% thời gian, vượt qua mọi bài kiểm tra ẩn, và đổi chế độ ngay trên bảng trực tiếp phía trên ô nhập tin nhắn.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","sameAs":"https://github.com/2cmddev/2Cmd","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>
 // The English root opens the visitor's chosen language, or else the first browser language we have.
 try {
@@ -295,11 +295,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <section class="hero">
     <h1 data-t="h1" data-html><b>2Cmd</b></h1>
     <div class="measured" id="measured">
-      <div><b>−64%</b><span data-t="mLines">Số dòng code</span></div>
-      <div><b>−32%</b><span data-t="mCost">Chi phí</span></div>
-      <div><b>−54%</b><span data-t="mTokens">Token đầu ra</span></div>
       <div><b>−51%</b><span data-t="mTime">Thời gian</span></div>
       <div><b>+4%</b><span data-t="mSafe">Đúng và an toàn</span></div>
+      <div><b>−64%</b><span data-t="mLines">Số dòng code</span></div>
+      <div><b>−54%</b><span data-t="mTokens">Token đầu ra</span></div>
+      <div><b>−32%</b><span data-t="mCost">Chi phí</span></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="#support" data-t="install">Bắt đầu</a>

@@ -1,6 +1,6 @@
 {
   "name": "2cmd",
-  "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
+  "description": "2Cmd: AI coding that takes fewer detours and stops reinventing the wheel.",
   "owner": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"
@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "2cmd",
-      "description": "Forces the laziest solution that works. YAGNI, stdlib first, one line over fifty.",
+      "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes and review commands.",
       "source": "./",
       "category": "productivity",
       "tags": ["yagni", "minimalism", "code-review", "productivity"],

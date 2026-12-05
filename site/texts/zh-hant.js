@@ -1,7 +1,7 @@
 // Every word on the Traditional Chinese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['zh-hant'] = {
-  seoTitle: '2Cmd：Claude Code、Codex 外掛，少寫程式、省 Token、省錢',
-  seoDescription: '2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 {lines}%、輸出 Token 少 {tokens}%、花費少 {cost}%，隱藏檢查全部通過。',
+  seoTitle: '2Cmd：Claude Code、Codex 外掛，讓 AI 少走彎路、不重複造車',
+  seoDescription: '2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。讓 AI 少走彎路、少繞圈子、不重複造車：實測省 {time}% 的時間，隱藏檢查全部通過；輸入框上方的即時面板，一鍵切換模式。',
   navInstall: '安裝', navMeasured: '實測', navDemo: '展示',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 就是「二當家」。', nameTag: '在你輸入框上方的第二個控制台。', install: '開始安裝', star: '在 GitHub 按星',
   off: '停用', turnOn: '啟用', hindsight: '馬後炮', reuse: '不造輪子', pushback: '唱反調', scout: '找參考',

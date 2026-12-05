@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>コード行数</sub></td>
-    <td align="center"><b>−32%</b><br><sub>コスト</sub></td>
-    <td align="center"><b>−54%</b><br><sub>出力トークン</sub></td>
     <td align="center"><b>−51%</b><br><sub>時間</sub></td>
+    <td align="center"><b>+4%</b><br><sub>正確性 / 安全性</sub></td>
+    <td align="center"><b>−64%</b><br><sub>コード行数</sub></td>
+    <td align="center"><b>−54%</b><br><sub>出力トークン</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="../../INSTALL.md">ほか 20 以上 →</a></sub>
 </div>
 
-2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 64% 減、出力トークン 54% 減、コスト 32% 減、隠しチェックはすべて合格。
+2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。AI の回り道と車輪の再発明を減らします：実測で時間 51% 短縮、隠しチェックはすべて合格。入力欄の上のライブパネルでモードをすぐ切り替えられます。
 
 ## インストール
 
@@ -119,11 +119,11 @@ codex plugin add 2cmd@2cmd
 
 | 指標 | 2Cmd とプラグインなしの比較 |
 |---|--:|
-| コード行数 | **−64%** |
-| コスト | **−32%** |
-| 出力トークン | **−54%** |
 | 時間 | **−51%** |
 | 正確性 / 安全性 | **+4%** |
+| コード行数 | **−64%** |
+| 出力トークン | **−54%** |
+| コスト | **−32%** |
 
 同じモデル、44 タスク、プラグインなしと比較。隠しチェック：2Cmd は 3 回とも全部合格、プラグインなしは 96%、100%、96%。 [テストの詳細 →](../../docs/showcase.md)
 

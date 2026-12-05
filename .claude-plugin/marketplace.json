@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "2cmd",
-  "description": "2Cmd: AI coding that writes less code and reuses what your project already has.",
+  "description": "2Cmd: AI coding that takes fewer detours and stops reinventing the wheel.",
   "owner": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "2cmd",
-      "description": "Makes your AI coding agent write less code: it reuses what your project already has. Four modes and a panel above the prompt, in 11 languages.",
+      "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes and a live panel above the prompt, in 11 languages.",
       "source": "./",
       "category": "productivity"
     }

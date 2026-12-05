@@ -1,7 +1,7 @@
 // Every word on the German page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['de'] = {
-  seoTitle: '2Cmd: Plugin für Claude Code und Codex, weniger Code und Tokens',
-  seoDescription: '2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Vier Modi lassen die KI vorhandenen Projektcode nachnutzen: {lines} % weniger Code, {tokens} % weniger Output-Tokens, {cost} % geringere Kosten, alle versteckten Prüfungen bestanden.',
+  seoTitle: '2Cmd: Plugin für Claude Code und Codex, weniger Umwege, korrekterer Code',
+  seoDescription: '2Cmd ist ein kostenloses Open-Source-Plugin für Claude Code, Codex, ZCode, DeepSeek Harness und über 20 KI-Coding-Tools. Deine KI macht weniger Umwege und erfindet das Rad nicht neu: {time} % weniger Zeit, alle versteckten Prüfungen bestanden, und Modi wechselst du live in einem Panel über dem Eingabefeld.',
   navInstall: 'Installieren', navMeasured: 'Gemessen', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd steht für „zweite Kommandokonsole“.', nameTag: 'Eine zweite Konsole direkt über deinem Eingabefeld.', install: 'Loslegen', star: 'Stern auf GitHub',
   off: 'Aus', turnOn: 'An', hindsight: 'Rückblick', reuse: 'Nachnutzen', pushback: 'Einspruch', scout: 'Vorbilder',

@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>代码行数</sub></td>
-    <td align="center"><b>−32%</b><br><sub>花费</sub></td>
-    <td align="center"><b>−54%</b><br><sub>输出 Token</sub></td>
     <td align="center"><b>−51%</b><br><sub>用时</sub></td>
+    <td align="center"><b>+4%</b><br><sub>准确率 / 安全性</sub></td>
+    <td align="center"><b>−64%</b><br><sub>代码行数</sub></td>
+    <td align="center"><b>−54%</b><br><sub>输出 Token</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="../../INSTALL.md">其他 20 多个 →</a></sub>
 </div>
 
-2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 64%、输出 Token 少 54%、花费少 32%，隐藏检查全部通过。
+2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。让 AI 少走弯路、少绕圈子、不重复造车：实测省 51% 的时间，隐藏检查全部通过；输入框上方的实时面板，一键切换模式。
 
 ## 安装
 
@@ -119,11 +119,11 @@ codex plugin add 2cmd@2cmd
 
 | 指标 | 2Cmd 对比不装插件 |
 |---|--:|
-| 代码行数 | **−64%** |
-| 花费 | **−32%** |
-| 输出 Token | **−54%** |
 | 用时 | **−51%** |
 | 准确率 / 安全性 | **+4%** |
+| 代码行数 | **−64%** |
+| 输出 Token | **−54%** |
+| 花费 | **−32%** |
 
 同一模型，44 个任务，对比不装插件。隐藏检查：2Cmd 三轮全部通过；不装插件三轮分别是 96%、100%、96%。 [实测详情 →](../../docs/showcase.md)
 

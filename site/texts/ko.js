@@ -1,7 +1,7 @@
 // Every word on the Korean page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ko'] = {
-  seoTitle: '2Cmd: Claude Code·Codex 플러그인, 코드와 토큰 절약',
-  seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 {lines}% 감소, 출력 토큰 {tokens}% 감소, 비용 {cost}% 절감, 숨은 검사 모두 통과.',
+  seoTitle: '2Cmd: Claude Code·Codex 플러그인, 돌아가지 않고 더 정확하게',
+  seoDescription: '2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개가 넘는 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. AI가 돌아가지 않고 바퀴를 다시 만들지 않습니다: 실측 시간 {time}% 단축, 숨은 검사 모두 통과. 입력창 위 실시간 패널에서 모드를 바로 바꿉니다.',
   navInstall: '설치', navMeasured: '실측', navDemo: '데모',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd는 “두 번째 콘솔”이라는 뜻입니다.', nameTag: '입력창 바로 위에 있는 두 번째 콘솔입니다.', install: '시작하기', star: 'GitHub에서 스타',
   off: '꺼짐', turnOn: '켜기', hindsight: '뒷북', reuse: '재사용 우선', pushback: '딴지', scout: '참고 찾기',

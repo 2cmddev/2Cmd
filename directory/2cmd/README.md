@@ -1,6 +1,6 @@
 # 2Cmd
 
-Makes your AI coding agent write less code: it reuses what your project already has, and keeps each change to the smallest one that fully solves the task.
+Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. It reuses what your project already has and keeps each change to the smallest one that fully solves the task.
 
 This is the skills-only edition for the Claude plugin directory. It has the same rules and commands as the full plugin:
 

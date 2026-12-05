@@ -1,6 +1,6 @@
 name: 2cmd
-version: 0.1.3
-description: Lazy senior dev mode for Hermes Agent, always-on context, bundled skills, and slash commands.
+version: 0.1.4
+description: For Hermes Agent, your AI takes fewer detours and stops reinventing the wheel. Always-on rules, bundled skills and slash commands.
 author: 2cmddev
 provides_hooks:
   - pre_llm_call

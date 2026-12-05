@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>Số dòng code</sub></td>
-    <td align="center"><b>−32%</b><br><sub>Chi phí</sub></td>
-    <td align="center"><b>−54%</b><br><sub>Token đầu ra</sub></td>
     <td align="center"><b>−51%</b><br><sub>Thời gian</sub></td>
+    <td align="center"><b>+4%</b><br><sub>Đúng và an toàn</sub></td>
+    <td align="center"><b>−64%</b><br><sub>Số dòng code</sub></td>
+    <td align="center"><b>−54%</b><br><sub>Token đầu ra</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="../../INSTALL.md">Hơn 20 công cụ khác →</a></sub>
 </div>
 
-2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. Bốn chế độ giúp AI dùng lại code sẵn có trong dự án: ít hơn 64% code, 54% token đầu ra, 32% chi phí, mọi bài kiểm tra ẩn đều đạt.
+2Cmd là plugin miễn phí, mã nguồn mở cho Claude Code, Codex, ZCode, DeepSeek Harness và hơn 20 công cụ lập trình AI. AI bớt đi đường vòng và không phát minh lại bánh xe: tốn ít hơn 51% thời gian, vượt qua mọi bài kiểm tra ẩn, và đổi chế độ ngay trên bảng trực tiếp phía trên ô nhập tin nhắn.
 
 ## Cài đặt
 
@@ -119,11 +119,11 @@ Công cụ có bảng điều khiển hiện nó phía trên ô nhập; các cô
 
 | Chỉ số | 2Cmd so với không cài plugin |
 |---|--:|
-| Số dòng code | **−64%** |
-| Chi phí | **−32%** |
-| Token đầu ra | **−54%** |
 | Thời gian | **−51%** |
 | Đúng và an toàn | **+4%** |
+| Số dòng code | **−64%** |
+| Token đầu ra | **−54%** |
+| Chi phí | **−32%** |
 
 Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: 2Cmd đạt hết trong cả ba lần chạy; không plugin đạt 96%, 100% và 96%. [Xem chi tiết →](../../docs/showcase.md)
 

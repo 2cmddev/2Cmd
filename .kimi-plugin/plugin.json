@@ -1,6 +1,6 @@
 {
   "name": "2cmd",
-  "description": "Makes your AI coding agent write less code: it reuses what your project already has. Four modes and review commands.",
+  "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes and review commands.",
   "author": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"
@@ -9,7 +9,7 @@
   "license": "MIT",
   "interface": {
     "displayName": "2Cmd",
-    "shortDescription": "Lazy senior dev mode: YAGNI, stdlib first, the least code that works."
+    "shortDescription": "Fewer detours, no reinventing the wheel: faster, more correct and safer."
   },
   "skills": "./skills/",
   "systemPromptPath": "./AGENTS.md"

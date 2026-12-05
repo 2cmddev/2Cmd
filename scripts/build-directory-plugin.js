@@ -21,7 +21,7 @@ function files() {
     name: main.name,
     displayName: main.displayName,
     version: pkg.version,
-    description: 'Makes your AI coding agent write less code: it reuses what your project already has. Four modes, a change review and a repo audit.',
+    description: 'Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes, a change review and a repo audit.',
     author: main.author,
     homepage: 'https://2cmd.dev',
     repository: 'https://github.com/2cmddev/2Cmd',
@@ -43,7 +43,7 @@ function files() {
 
 const README = `# 2Cmd
 
-Makes your AI coding agent write less code: it reuses what your project already has, and keeps each change to the smallest one that fully solves the task.
+Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. It reuses what your project already has and keeps each change to the smallest one that fully solves the task.
 
 This is the skills-only edition for the Claude plugin directory. It has the same rules and commands as the full plugin:
 

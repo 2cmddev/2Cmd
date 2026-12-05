@@ -38,7 +38,7 @@ const M = sandbox.window.MEASURED
 const withNumbers = value => typeof value === 'string' ? value.replace(/\{(lines|tokens|cost|time)\}/g, (all, key) => M[key])
   : value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withNumbers(v)])) : value
 for (const lang of Object.keys(T)) T[lang] = withNumbers(T[lang])
-const MEASURED_ROWS = [['mLines', `−${M.lines}%`], ['mCost', `−${M.cost}%`], ['mTokens', `−${M.tokens}%`], ['mTime', `−${M.time}%`], ['mSafe', M.safe]]
+const MEASURED_ROWS = [['mTime', `−${M.time}%`], ['mSafe', M.safe], ['mLines', `−${M.lines}%`], ['mTokens', `−${M.tokens}%`], ['mCost', `−${M.cost}%`]]
 
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const url = lang => ORIGIN + LANGS[lang].dir

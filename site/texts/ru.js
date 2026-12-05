@@ -1,7 +1,7 @@
 // Every word on the Russian page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ru'] = {
-  seoTitle: '2Cmd: плагин для Claude Code и Codex — меньше кода и токенов',
-  seoDescription: '2Cmd — бесплатный плагин с открытым кодом для Claude Code, Codex, ZCode, DeepSeek Harness и ещё 20 с лишним ИИ-инструментов для программирования. Четыре режима заставляют ИИ брать готовый код проекта: на {lines} % меньше кода, на {tokens} % меньше выходных токенов, на {cost} % дешевле, все скрытые проверки пройдены.',
+  seoTitle: '2Cmd: плагин для Claude Code и Codex — меньше кругов, точнее код',
+  seoDescription: '2Cmd — бесплатный плагин с открытым кодом для Claude Code, Codex, ZCode, DeepSeek Harness и более 20 инструментов ИИ-программирования. ИИ меньше ходит кругами и не изобретает велосипед: на {time} % меньше времени, все скрытые проверки пройдены, а режимы переключаются на живой панели над полем ввода.',
   navInstall: 'Установка', navMeasured: 'Замеры', navDemo: 'Демо',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd значит «вторая командная консоль».', nameTag: 'Вторая консоль прямо над полем ввода.', install: 'Начать', star: 'Звезда на GitHub',
   off: 'Выкл.', turnOn: 'Вкл.', hindsight: 'Итог', reuse: 'Готовое', pushback: 'Спор', scout: 'Примеры',

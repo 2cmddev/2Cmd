@@ -1,7 +1,7 @@
 {
   "name": "@2cmddev/2cmd",
-  "version": "0.1.3",
-  "description": "Makes your AI coding agent write less code: it reuses what your project already has. Four modes and review commands.",
+  "version": "0.1.4",
+  "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes and review commands.",
   "keywords": ["opencode-plugin", "opencode", "2cmd", "pi-package", "pi", "skills", "qoder"],
   "license": "MIT",
   "author": {

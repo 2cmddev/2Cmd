@@ -1,7 +1,7 @@
 // Every word on the Simplified Chinese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['zh'] = {
-  seoTitle: '2Cmd：Claude Code、Codex 插件，少写代码、省 Token、省钱',
-  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。四个模式让 AI 优先复用项目里现成的代码：实测代码少 {lines}%、输出 Token 少 {tokens}%、花费少 {cost}%，隐藏检查全部通过。',
+  seoTitle: '2Cmd：Claude Code、Codex 插件，让 AI 少走弯路、不重复造车',
+  seoDescription: '2Cmd 是免费开源的 AI 编程插件，支持 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多个工具。让 AI 少走弯路、少绕圈子、不重复造车：实测省 {time}% 的时间，隐藏检查全部通过；输入框上方的实时面板，一键切换模式。',
   navInstall: '安装', navMeasured: '实测', navDemo: '演示',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd 就是“二当家”。', nameTag: '在你输入框上方的第二个控制台。', install: '开始安装', star: '在 GitHub 点星',
   off: '停用', turnOn: '启用', hindsight: '马后炮', reuse: '不造车', pushback: '唱反调', scout: '找对标',

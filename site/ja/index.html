@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2Cmd：Claude Code・Codex 用プラグイン、コードもトークンも節約</title>
-<meta name="description" content="2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 64% 減、出力トークン 54% 減、コスト 32% 減、隠しチェックはすべて合格。">
+<title>2Cmd：Claude Code・Codex 用プラグイン、回り道を減らし正確に</title>
+<meta name="description" content="2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。AI の回り道と車輪の再発明を減らします：実測で時間 51% 短縮、隠しチェックはすべて合格。入力欄の上のライブパネルでモードをすぐ切り替えられます。">
 <link rel="canonical" href="https://2cmd.dev/ja/">
 <link rel="alternate" hreflang="en" href="https://2cmd.dev/">
 <link rel="alternate" hreflang="zh-CN" href="https://2cmd.dev/zh/">
@@ -23,10 +23,10 @@
 <meta property="og:site_name" content="2Cmd">
 <meta property="og:url" content="https://2cmd.dev/ja/">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="2Cmd：Claude Code・Codex 用プラグイン、コードもトークンも節約">
-<meta property="og:description" content="2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 64% 減、出力トークン 54% 減、コスト 32% 減、隠しチェックはすべて合格。">
+<meta property="og:title" content="2Cmd：Claude Code・Codex 用プラグイン、回り道を減らし正確に">
+<meta property="og:description" content="2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。AI の回り道と車輪の再発明を減らします：実測で時間 51% 短縮、隠しチェックはすべて合格。入力欄の上のライブパネルでモードをすぐ切り替えられます。">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2Cmd","url":"https://2cmd.dev/ja/","inLanguage":"ja","description":"2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード 64% 減、出力トークン 54% 減、コスト 32% 減、隠しチェックはすべて合格。","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","sameAs":"https://github.com/2cmddev/2Cmd","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2Cmd","url":"https://2cmd.dev/ja/","inLanguage":"ja","description":"2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。AI の回り道と車輪の再発明を減らします：実測で時間 51% 短縮、隠しチェックはすべて合格。入力欄の上のライブパネルでモードをすぐ切り替えられます。","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","sameAs":"https://github.com/2cmddev/2Cmd","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>
 // The English root opens the visitor's chosen language, or else the first browser language we have.
 try {
@@ -295,11 +295,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <section class="hero">
     <h1 data-t="h1" data-html><b>2Cmd</b></h1>
     <div class="measured" id="measured">
-      <div><b>−64%</b><span data-t="mLines">コード行数</span></div>
-      <div><b>−32%</b><span data-t="mCost">コスト</span></div>
-      <div><b>−54%</b><span data-t="mTokens">出力トークン</span></div>
       <div><b>−51%</b><span data-t="mTime">時間</span></div>
       <div><b>+4%</b><span data-t="mSafe">正確性 / 安全性</span></div>
+      <div><b>−64%</b><span data-t="mLines">コード行数</span></div>
+      <div><b>−54%</b><span data-t="mTokens">出力トークン</span></div>
+      <div><b>−32%</b><span data-t="mCost">コスト</span></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="#support" data-t="install">はじめる</a>

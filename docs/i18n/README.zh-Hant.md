@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>程式碼行數</sub></td>
-    <td align="center"><b>−32%</b><br><sub>花費</sub></td>
-    <td align="center"><b>−54%</b><br><sub>輸出 Token</sub></td>
     <td align="center"><b>−51%</b><br><sub>用時</sub></td>
+    <td align="center"><b>+4%</b><br><sub>準確率 / 安全性</sub></td>
+    <td align="center"><b>−64%</b><br><sub>程式碼行數</sub></td>
+    <td align="center"><b>−54%</b><br><sub>輸出 Token</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="../../INSTALL.md">其他 20 多個 →</a></sub>
 </div>
 
-2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。四個模式讓 AI 優先重用專案裡現有的程式碼：實測程式碼少 64%、輸出 Token 少 54%、花費少 32%，隱藏檢查全部通過。
+2Cmd 是免費開源的 AI 程式設計外掛，支援 Claude Code、Codex、ZCode、DeepSeek Harness 等 20 多個工具。讓 AI 少走彎路、少繞圈子、不重複造車：實測省 51% 的時間，隱藏檢查全部通過；輸入框上方的即時面板，一鍵切換模式。
 
 ## 安裝
 
@@ -119,11 +119,11 @@ codex plugin add 2cmd@2cmd
 
 | 指標 | 2Cmd 對比不裝外掛 |
 |---|--:|
-| 程式碼行數 | **−64%** |
-| 花費 | **−32%** |
-| 輸出 Token | **−54%** |
 | 用時 | **−51%** |
 | 準確率 / 安全性 | **+4%** |
+| 程式碼行數 | **−64%** |
+| 輸出 Token | **−54%** |
+| 花費 | **−32%** |
 
 同一模型，44 個任務，對比不裝外掛。隱藏檢查：2Cmd 三輪全部通過；不裝外掛三輪分別是 96%、100%、96%。 [實測詳情 →](../../docs/showcase.md)
 

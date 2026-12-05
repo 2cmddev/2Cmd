@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>Lines of code</sub></td>
-    <td align="center"><b>−32%</b><br><sub>Cost</sub></td>
-    <td align="center"><b>−54%</b><br><sub>Output tokens</sub></td>
     <td align="center"><b>−51%</b><br><sub>Time</sub></td>
+    <td align="center"><b>+4%</b><br><sub>Correct & safe</sub></td>
+    <td align="center"><b>−64%</b><br><sub>Lines of code</sub></td>
+    <td align="center"><b>−54%</b><br><sub>Output tokens</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="INSTALL.md">20-odd more →</a></sub>
 </div>
 
-2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project's own code: 64% less code, 54% fewer output tokens, 32% lower cost, every hidden check passed.
+2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Your AI takes fewer detours and stops reinventing the wheel: 51% less time, every hidden check passed, and modes you switch live from a panel above the message box.
 
 ## Install
 
@@ -119,11 +119,11 @@ Tools with a panel show it above the message box; the others get the four modes 
 
 | Measure | 2Cmd vs no plugin |
 |---|--:|
-| Lines of code | **−64%** |
-| Cost | **−32%** |
-| Output tokens | **−54%** |
 | Time | **−51%** |
 | Correct & safe | **+4%** |
+| Lines of code | **−64%** |
+| Output tokens | **−54%** |
+| Cost | **−32%** |
 
 Same model, 44 tasks, against no plugin. Hidden checks: 2Cmd passed all of them in each of the three runs; no plugin passed 96%, 100% and 96%. [See the tests →](docs/showcase.md)
 

@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>코드 줄 수</sub></td>
-    <td align="center"><b>−32%</b><br><sub>비용</sub></td>
-    <td align="center"><b>−54%</b><br><sub>출력 토큰</sub></td>
     <td align="center"><b>−51%</b><br><sub>시간</sub></td>
+    <td align="center"><b>+4%</b><br><sub>정확성 / 안전성</sub></td>
+    <td align="center"><b>−64%</b><br><sub>코드 줄 수</sub></td>
+    <td align="center"><b>−54%</b><br><sub>출력 토큰</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="../../INSTALL.md">그 밖에 20여 개 →</a></sub>
 </div>
 
-2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개 이상의 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. 네 가지 모드로 AI가 프로젝트의 기존 코드를 재사용합니다: 실측 코드 64% 감소, 출력 토큰 54% 감소, 비용 32% 절감, 숨은 검사 모두 통과.
+2Cmd는 Claude Code, Codex, ZCode, DeepSeek Harness 등 20개가 넘는 AI 코딩 도구를 지원하는 무료 오픈소스 플러그인입니다. AI가 돌아가지 않고 바퀴를 다시 만들지 않습니다: 실측 시간 51% 단축, 숨은 검사 모두 통과. 입력창 위 실시간 패널에서 모드를 바로 바꿉니다.
 
 ## 설치
 
@@ -119,11 +119,11 @@ codex plugin add 2cmd@2cmd
 
 | 항목 | 2Cmd vs 플러그인 없음 |
 |---|--:|
-| 코드 줄 수 | **−64%** |
-| 비용 | **−32%** |
-| 출력 토큰 | **−54%** |
 | 시간 | **−51%** |
 | 정확성 / 안전성 | **+4%** |
+| 코드 줄 수 | **−64%** |
+| 출력 토큰 | **−54%** |
+| 비용 | **−32%** |
 
 같은 모델, 44개 작업, 플러그인 없음과 비교. 숨은 검사: 2Cmd는 세 번 모두 전부 통과, 플러그인 없음은 96%, 100%, 96%. [테스트 자세히 →](../../docs/showcase.md)
 

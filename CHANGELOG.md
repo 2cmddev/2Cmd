@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 · 2026-12-05
+
+- **New description:** every listing (Claude, Codex, Copilot, Gemini, Grok, Kimi, Qoder, Devin, Hermes, npm and the Chinese-market hosts) now says what 2Cmd is for: your AI coding agent takes fewer detours and stops reinventing the wheel, so it is faster, more correct and safer.
+- **README and site:** the headline leads with the same idea and the live panel; the measured numbers now start with time and correctness.
+
 ## 0.1.3 · 2026-12-05
 
 - **One description everywhere:** the Copilot, Codex, Gemini, Kimi, Qoder and Devin listings and the npm package now use the same description as the Claude listing.

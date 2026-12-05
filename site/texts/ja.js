@@ -1,7 +1,7 @@
 // Every word on the Japanese page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['ja'] = {
-  seoTitle: '2Cmd：Claude Code・Codex 用プラグイン、コードもトークンも節約',
-  seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。4 つのモードで AI がプロジェクトの既存コードを再利用：実測でコード {lines}% 減、出力トークン {tokens}% 減、コスト {cost}% 減、隠しチェックはすべて合格。',
+  seoTitle: '2Cmd：Claude Code・Codex 用プラグイン、回り道を減らし正確に',
+  seoDescription: '2Cmd は Claude Code、Codex、ZCode、DeepSeek Harness など 20 以上の AI コーディングツールに対応した無料・オープンソースのプラグイン。AI の回り道と車輪の再発明を減らします：実測で時間 {time}% 短縮、隠しチェックはすべて合格。入力欄の上のライブパネルでモードをすぐ切り替えられます。',
   navInstall: 'インストール', navMeasured: '実測', navDemo: 'デモ',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd は「第二のコンソール」の意味です。', nameTag: '入力欄のすぐ上にある、もう一つのコンソール。', install: 'はじめる', star: 'GitHub でスター',
   off: 'オフ', turnOn: '有効化', hindsight: '後出し', reuse: '再利用優先', pushback: 'ツッコミ', scout: '参考探し',

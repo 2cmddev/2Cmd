@@ -1,7 +1,7 @@
 // Every word on the English page. build.js writes them into the page; the page script reads them for the demo.
 (window.T = window.T || {})['en'] = {
-  seoTitle: '2Cmd: Claude Code & Codex plugin for less code and fewer tokens',
-  seoDescription: '2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Four modes make the AI reuse your project\'s own code: {lines}% less code, {tokens}% fewer output tokens, {cost}% lower cost, every hidden check passed.',
+  seoTitle: '2Cmd: Claude Code & Codex plugin for fewer detours and more correct code',
+  seoDescription: '2Cmd is a free, open-source plugin for Claude Code, Codex, ZCode, DeepSeek Harness and 20-odd AI coding tools. Your AI takes fewer detours and stops reinventing the wheel: {time}% less time, every hidden check passed, and modes you switch live from a panel above the message box.',
   navInstall: 'Install', navMeasured: 'Measured', navDemo: 'Demo',
   h1: '<b>2Cmd</b>', nameMeaning: '2Cmd means “second command console”.', nameTag: 'A second console right above your message box.', install: 'Get started', star: 'Star on GitHub',
   off: 'Off', turnOn: 'On', hindsight: 'Hindsight', reuse: 'Reuse First', pushback: 'Pushback', scout: 'Scout',

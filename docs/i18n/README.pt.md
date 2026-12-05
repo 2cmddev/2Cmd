@@ -10,10 +10,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>−64%</b><br><sub>Linhas de código</sub></td>
-    <td align="center"><b>−32%</b><br><sub>Custo</sub></td>
-    <td align="center"><b>−54%</b><br><sub>Tokens de saída</sub></td>
     <td align="center"><b>−51%</b><br><sub>Tempo</sub></td>
+    <td align="center"><b>+4%</b><br><sub>Correto e seguro</sub></td>
+    <td align="center"><b>−64%</b><br><sub>Linhas de código</sub></td>
+    <td align="center"><b>−54%</b><br><sub>Tokens de saída</sub></td>
   </tr>
 </table>
 </div>
@@ -53,7 +53,7 @@
 <sub><a href="../../INSTALL.md">Mais de 20 outras →</a></sub>
 </div>
 
-2Cmd é um plugin gratuito e de código aberto para Claude Code, Codex, ZCode, DeepSeek Harness e mais de 20 ferramentas de programação com IA. Quatro modos fazem a IA reutilizar o código do seu projeto: 64% menos código, 54% menos tokens de saída, 32% menos custo e todos os testes ocultos aprovados.
+2Cmd é um plugin gratuito e de código aberto para Claude Code, Codex, ZCode, DeepSeek Harness e mais de 20 ferramentas de programação com IA. Sua IA faz menos desvios e para de reinventar a roda: 51% menos tempo, todos os testes ocultos aprovados e modos que você troca ao vivo num painel acima da caixa de mensagem.
 
 ## Instalação
 
@@ -119,11 +119,11 @@ As que têm painel o mostram acima da caixa de mensagem; as outras têm os quatr
 
 | Medida | 2Cmd contra sem plugin |
 |---|--:|
-| Linhas de código | **−64%** |
-| Custo | **−32%** |
-| Tokens de saída | **−54%** |
 | Tempo | **−51%** |
 | Correto e seguro | **+4%** |
+| Linhas de código | **−64%** |
+| Tokens de saída | **−54%** |
+| Custo | **−32%** |
 
 Mesmo modelo, 44 tarefas, contra sem plugin. Testes ocultos: o 2Cmd passou em todos nas três rodadas; sem plugin, 96%, 100% e 96%. [Ver os testes →](../../docs/showcase.md)
 
