@@ -35,6 +35,8 @@ instruction matches 2cmd, the benchmark should show it.
 
 `2cmd2` loads a candidate plugin from `TWOCMD2_PLUGIN_DIR`, next to the released `2cmd`. That is how
 2Cmd 5 was measured against the previous 2Cmd (v4.13) and no skill in one run.
+`2cmd3` loads a second candidate from `TWOCMD3_PLUGIN_DIR`, so two rule variants and the current rules run
+in the same batch.
 
 ## Tasks
 

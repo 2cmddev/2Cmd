@@ -40,6 +40,7 @@ ARMS = {
     "yagni-oneliner": lambda: "Follow YAGNI principles, and prefer one-liner solutions.",
     "brief":          lambda: "Be brief.",   # the two words that matched caveman in an independent test
     "2cmd2":      lambda: None,          # plugin arm: TWOCMD2_PLUGIN_DIR points at the candidate
+    "2cmd3":      lambda: None,          # a second candidate, from TWOCMD3_PLUGIN_DIR
     "concise":        lambda: None,          # Claude Code's built-in Concise output style, no plugin
 }
 SETTINGS_ARMS = {"concise": '{"outputStyle": "Concise"}'}   # arms that differ only by a settings value
@@ -50,7 +51,7 @@ MODELS = {"haiku": "claude-haiku-4-5-20251001", "sonnet": "claude-sonnet-5-5", "
 # Skills are plugins activated by a SessionStart hook. To test exactly one at a time we exclude the
 # user's globally-enabled plugins (--setting-sources project,local) and load one plugin from its
 # cache dir (--plugin-dir). The smoke test verifies activation by output style.
-PLUGIN_ARMS = ("2cmd", "caveman", "2cmd2")          # arms activated via --plugin-dir (vs raw --append prompts)
+PLUGIN_ARMS = ("2cmd", "caveman", "2cmd2", "2cmd3")          # arms activated via --plugin-dir (vs raw --append prompts)
 PLUGIN_CACHE = Path.home() / ".claude" / "plugins" / "cache"
 
 def _plugin_dir(name):
