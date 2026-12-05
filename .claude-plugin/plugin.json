@@ -1,7 +1,7 @@
 {
   "name": "2cmd",
   "displayName": "2Cmd",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes and a live panel above the prompt, in 11 languages.",
   "author": {
     "name": "2cmddev",

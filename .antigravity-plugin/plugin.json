@@ -2,7 +2,7 @@
   "name": "2cmd",
   "displayName": "2Cmd",
   "description": "2Cmd: fewer detours, no reinventing the wheel. 让 AI 少走弯路、不重复造车。",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "logo": "assets/logo.png",
   "homepage": "https://github.com/2cmddev/2Cmd",
   "license": "MIT"

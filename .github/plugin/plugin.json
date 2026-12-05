@@ -1,7 +1,7 @@
 {
   "name": "2cmd",
   "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes and review commands.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "author": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 · 2026-12-05
+
+- **Scout looks in the app first:** before searching outside, Scout now checks the app's own plugin, skill or connector marketplace when it has one. Something ready to install may mean nothing needs building; the user installs it.
+
 ## 0.1.4 · 2026-12-05
 
 - **New description:** every listing (Claude, Codex, Copilot, Gemini, Grok, Kimi, Qoder, Devin, Hermes, npm and the Chinese-market hosts) now says what 2Cmd is for: your AI coding agent takes fewer detours and stops reinventing the wheel, so it is faster, more correct and safer.

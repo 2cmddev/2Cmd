@@ -112,7 +112,7 @@ async function handle(method, params = {}) {
     return { protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
       // The MCP Apps extension, declared as the spec's capability negotiation describes.
       capabilities: { tools: {}, resources: {}, extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: [MIME] } } },
-      serverInfo: { name: '2cmd', title: '2Cmd', version: '0.1.4' } }
+      serverInfo: { name: '2cmd', title: '2Cmd', version: '0.1.5' } }
   }
   if (method === 'ping') return {}
   if (method === 'tools/list') return { tools: uiClient ? TOOLS : [] }
