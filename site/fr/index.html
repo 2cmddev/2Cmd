@@ -233,7 +233,7 @@ html{scroll-behavior:smooth}
 .support h2{font-family:var(--mono),var(--sans);font-size:28px;letter-spacing:-.03em;margin:0 0 6px;font-weight:500}
 .support>p{margin:0 0 22px;color:var(--muted)}
 .rows{border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(220px,1.3fr) 1.2fr 1.1fr 1.5fr;gap:16px;align-items:center;padding:14px 22px;border-top:1px solid var(--line);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(220px,1.2fr) 1.3fr 1.1fr minmax(120px,auto);gap:32px;align-items:center;padding:14px 32px;border-top:1px solid var(--line);font-size:14px}
 .row:first-child{border-top:0}
 .row.head{color:var(--muted);font-size:12px;padding-top:12px;padding-bottom:12px;background:rgba(255,255,255,.02)}
 .row .tool{display:flex;align-items:center;gap:10px;min-width:0}
@@ -270,7 +270,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   .app{min-height:300px}
   .feats{position:relative;inset:auto;width:auto;grid-template-rows:auto auto}
   nav .links{display:none}
-  .row{grid-template-columns:1fr;gap:6px}
+  .row{grid-template-columns:1fr;gap:6px;padding:14px 22px}
   .row.head{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
