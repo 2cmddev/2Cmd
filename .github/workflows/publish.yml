@@ -1,8 +1,7 @@
 name: publish
 
+# Manual only for now: tags no longer publish to npm.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
 
 permissions:

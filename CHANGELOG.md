@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 · 2026-12-04
+
+The first release.
+
+- **Four modes:** Hindsight, Reuse First (default), Pushback and Scout. `/2cmd <mode>` switches; the mode stays for the session.
+- **Commands:** `2cmd-review` (with `fix`, `commit`, `push`), `2cmd-audit`, `2cmd-debt`, `2cmd-gain`, `2cmd-help`.
+- **The panel above the prompt** in Claude, Claude Code, DeepSeek Harness and Paseo, and an enhanced panel in Codex, Codex CLI, ZCode, Antigravity, WorkBuddy, Orca and T3 Code: modes, live numbers, quick buttons, a board and settings.
+- **11 languages** for the panel, site and README, with a language setting that can differ from the app's.
+- **Commands only** in Copilot CLI, Gemini CLI, OpenCode, Cursor, Kimi Code and others: see [INSTALL.md](INSTALL.md).
+- **Measured** with the same model on 44 tasks against no plugin: 64% less code, 54% fewer output tokens, 32% lower cost, 51% less time, and hidden checks 54/54 against 52/54. Details in [docs/showcase.md](docs/showcase.md).

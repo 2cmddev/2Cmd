@@ -1,6 +1,6 @@
 {
   "name": "2cmd",
-  "version": "0.0.8",
+  "version": "0.1.0",
   "description": "2Cmd: less unnecessary code, reuse first. 让 AI 少写多余代码，优先复用。",
   "author": {
     "name": "2cmddev",

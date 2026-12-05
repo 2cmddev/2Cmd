@@ -24,13 +24,12 @@
 - 借鉴任何项目的代码前，先看许可证：没有许可证的代码不能用；MIT 代码要保留版权和许可声明；GPL、AGPL 等有开源要求的，先问用户。只参考思路、自己重新写的，不算借用代码。
 - 仓库里还有来自 ponytail 的代码，所以 `LICENSE` 和 `dsh/LICENSE` 里的版权声明不能删。“独立产品”说的是定位，不影响这项许可要求。
 
-## 当前阶段：纯开发
+## 当前阶段：已发布 0.1.0
 
-现在先打磨产品，不急着展示，等用户说可以了再进入下一阶段。
+2026-12-04 正式发布 v0.1.0（tag 和 GitHub Release，更新写在 `CHANGELOG.md`）。npm 先不发：`publish.yml` 只能手动触发，推 tag 不会发布。
 
-- 不发版本：不打标签，不建 Release，不发布 npm。但规则、hook 或插件代码改了，推送前把补丁号加 1（2026-12-04 起，0.0.1 → 0.0.2），否则各应用和面板的“检查更新”都认不出新代码：版本号在 `scripts/check-versions.js` 列的 11 个文件，外加 `plugin.yaml`、`paseo/package.json`、`antigravity/panel.html`、`antigravity/server.mjs`，改完跑 `node scripts/check-versions.js`、`node site/build.js`。本机各应用里的副本是否过期：`node scripts/doctor.js`。
-- 仓库保持私有。
-- README 由 `node site/build.js` 生成，不要直接改 README.md：英文 `README.md` 为主，其他 10 种语言在 `docs/i18n/README.<语言>.md`，顶部有语言切换。文字来自 `site/texts/<语言>.js`（网站共用，README 专用的在 `readme` 里），工具表来自 `site/support.js`，工具图标会生成到 `assets/tools/`。内容是简短版：开头是带图标的桌面端和终端工具、介绍、四个模式、命令、支持的工具表、实测、开发状态、致谢和许可证。以后和用户慢慢写，不要自己加长。旧版的安装、DSH 和语音说明可以用 `git show d0337d5:README.md` 查看。
+- 下一次打 tag、建 Release 或发 npm，都要先问用户。规则、hook 或插件代码改了，推送前把补丁号加 1（0.1.0 → 0.1.1），并在 `CHANGELOG.md` 记一行，否则各应用和面板的“检查更新”都认不出新代码：版本号在 `scripts/check-versions.js` 列的 11 个文件，外加 `plugin.yaml`、`paseo/package.json`、`antigravity/panel.html`、`antigravity/server.mjs`，改完跑 `node scripts/check-versions.js`、`node site/build.js`。本机各应用里的副本是否过期：`node scripts/doctor.js`。
+- README 由 `node site/build.js` 生成，不要直接改 README.md：英文 `README.md` 为主，其他 10 种语言在 `docs/i18n/README.<语言>.md`，顶部有语言切换。文字来自 `site/texts/<语言>.js`（网站共用，README 专用的在 `readme` 里），工具表来自 `site/support.js`，工具图标会生成到 `assets/tools/`。内容是简短版：开头是带图标的桌面端和终端工具、介绍、四个模式、命令、支持的工具表、实测、致谢和许可证。以后和用户慢慢写，不要自己加长。旧版的安装、DSH 和语音说明可以用 `git show d0337d5:README.md` 查看。
 - 正式 logo 是用户 2026-12-01 选定的 A：深色圆角方块里一个白色的 2 加一个彩色（琥珀、珊瑚到紫）的 `>`，线条圆头，意思是“2 号指挥官”加命令行提示符。没有用户同意不要再换。
 
 ## 命名规则（不能出现 ponytail）

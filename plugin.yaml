@@ -1,5 +1,5 @@
 name: 2cmd
-version: 0.0.8
+version: 0.1.0
 description: Lazy senior dev mode for Hermes Agent, always-on context, bundled skills, and slash commands.
 author: 2cmddev
 provides_hooks:
