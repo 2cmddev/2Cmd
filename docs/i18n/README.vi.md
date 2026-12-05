@@ -3,9 +3,9 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center"><b>AI viết ít hơn 64% code và tốn ít hơn 32% chi phí, kết quả vẫn đúng như vậy.</b></p>
+<p align="center"><b>AI bớt đi đường vòng và không phát minh lại bánh xe: tốn ít hơn 51% thời gian, đúng hơn và an toàn hơn. Đổi chế độ ngay trên bảng trực tiếp phía trên ô nhập tin nhắn.</b></p>
 
-<p align="center">2Cmd nghĩa là “bảng điều khiển thứ hai”.Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.</p>
+<p align="center">2Cmd nghĩa là “bảng điều khiển thứ hai”. Một bảng điều khiển nữa ngay phía trên ô nhập tin nhắn.</p>
 
 <div align="center">
 <table>

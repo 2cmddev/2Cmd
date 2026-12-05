@@ -3,9 +3,9 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center"><b>Your AI writes 64% less code and costs 32% less, with the same correct result.</b></p>
+<p align="center"><b>Your AI takes fewer detours and stops reinventing the wheel: 51% less time, more correct and safer. Switch modes live from a panel above your message box.</b></p>
 
-<p align="center">2Cmd means “second command console”.A second console right above your message box.</p>
+<p align="center">2Cmd means “second command console”. A second console right above your message box.</p>
 
 <div align="center">
 <table>

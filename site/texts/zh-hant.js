@@ -35,7 +35,7 @@
   credits: '2Cmd 源自 Ponytail 的自用改版，因支援更多桌面版、多語言並重做操作體驗，獨立成新品牌。感謝原作者！',
   // Only in the READMEs that build.js writes.
   readme: {
-    tagline: "讓 AI 寫程式少寫 {lines}% 的程式碼、少花 {cost}% 的錢，結果一樣正確。",
+    tagline: "讓 AI 少走彎路、少繞圈子、不重複造車：省 {time}% 的時間，更正確，更安全。輸入框上方的即時面板，一鍵切換模式。",
     installTitle: "安裝",
     installSplit: "兩條指令分開傳送",
     exampleTitle: "一個例子",

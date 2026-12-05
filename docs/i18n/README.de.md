@@ -3,9 +3,9 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center"><b>Deine KI schreibt 64 % weniger Code und kostet 32 % weniger, bei gleich korrektem Ergebnis.</b></p>
+<p align="center"><b>Deine KI macht weniger Umwege und erfindet das Rad nicht neu: 51 % weniger Zeit, korrekter und sicherer. Modi wechselst du live in einem Panel über dem Eingabefeld.</b></p>
 
-<p align="center">2Cmd steht für „zweite Kommandokonsole“.Eine zweite Konsole direkt über deinem Eingabefeld.</p>
+<p align="center">2Cmd steht für „zweite Kommandokonsole“. Eine zweite Konsole direkt über deinem Eingabefeld.</p>
 
 <div align="center">
 <table>

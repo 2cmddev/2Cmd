@@ -3,9 +3,9 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center"><b>Sua IA escreve 64% menos código e custa 32% menos, com o mesmo resultado correto.</b></p>
+<p align="center"><b>Sua IA faz menos desvios e para de reinventar a roda: 51% menos tempo, mais correta e mais segura. Troque de modo ao vivo num painel acima da caixa de mensagem.</b></p>
 
-<p align="center">2Cmd significa “segundo console de comandos”.Um segundo console logo acima da sua caixa de mensagem.</p>
+<p align="center">2Cmd significa “segundo console de comandos”. Um segundo console logo acima da sua caixa de mensagem.</p>
 
 <div align="center">
 <table>

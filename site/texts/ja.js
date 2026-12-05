@@ -35,7 +35,7 @@
   credits: '2Cmd は Ponytail を自分たち用に改良したものから始まりました。より多くのデスクトップアプリ、多言語、作り直した操作性に対応し、独立したブランドになりました。原作者に感謝します！',
   // Only in the READMEs that build.js writes.
   readme: {
-    tagline: "AI が書くコードを {lines}% 減らし、費用を {cost}% 下げる。結果は同じく正確。",
+    tagline: "AI の回り道と車輪の再発明を減らします。時間は {time}% 短く、より正確で安全に。入力欄の上のライブパネルでモードをすぐ切り替えられます。",
     installTitle: "インストール",
     installSplit: "2 つのコマンドは別々に送信",
     exampleTitle: "一つの例",

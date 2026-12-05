@@ -132,7 +132,7 @@ function readme(lang) {
 
 <p align="center"><b>${R.tagline}</b></p>
 
-<p align="center">${L.nameMeaning}${L.nameTag}</p>
+<p align="center">${L.nameMeaning}${/[。！？]$/.test(L.nameMeaning) ? '' : ' '}${L.nameTag}</p>
 
 <div align="center">
 <table>

@@ -35,7 +35,7 @@
   credits: '2Cmd est né de notre propre réglage de Ponytail. Après de profonds changements, plus d’apps de bureau, plus de langues et un meilleur flux de travail, il est devenu une marque à part. Merci à son auteur !',
   // Only in the READMEs that build.js writes.
   readme: {
-    tagline: "Votre IA écrit {lines} % de code en moins et coûte {cost} % de moins, avec un résultat tout aussi juste.",
+    tagline: "Votre IA fait moins de détours et ne réinvente plus la roue : {time} % de temps en moins, plus juste et plus sûre. Changez de mode en direct depuis un panneau au-dessus de la zone de saisie.",
     installTitle: "Installation",
     installSplit: "envoyez les deux commandes séparément",
     exampleTitle: "Un exemple",

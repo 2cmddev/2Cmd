@@ -3,9 +3,9 @@
 
 <h1 align="center">2Cmd</h1>
 
-<p align="center"><b>Votre IA écrit 64 % de code en moins et coûte 32 % de moins, avec un résultat tout aussi juste.</b></p>
+<p align="center"><b>Votre IA fait moins de détours et ne réinvente plus la roue : 51 % de temps en moins, plus juste et plus sûre. Changez de mode en direct depuis un panneau au-dessus de la zone de saisie.</b></p>
 
-<p align="center">2Cmd signifie « seconde console de commande ».Une deuxième console juste au-dessus de votre zone de saisie.</p>
+<p align="center">2Cmd signifie « seconde console de commande ». Une deuxième console juste au-dessus de votre zone de saisie.</p>
 
 <div align="center">
 <table>

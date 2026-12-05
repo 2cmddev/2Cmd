@@ -35,7 +35,7 @@
   credits: '2Cmd bắt đầu từ bản Ponytail chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả!',
   // Only in the READMEs that build.js writes.
   readme: {
-    tagline: "AI viết ít hơn {lines}% code và tốn ít hơn {cost}% chi phí, kết quả vẫn đúng như vậy.",
+    tagline: "AI bớt đi đường vòng và không phát minh lại bánh xe: tốn ít hơn {time}% thời gian, đúng hơn và an toàn hơn. Đổi chế độ ngay trên bảng trực tiếp phía trên ô nhập tin nhắn.",
     installTitle: "Cài đặt",
     installSplit: "gửi hai lệnh riêng",
     exampleTitle: "Một ví dụ",
