@@ -127,8 +127,6 @@ Tools mit Panel werden voll unterstützt; die anderen haben die vier Modi und di
 
 Gleiches Modell, 44 Aufgaben, gegen ohne Plugin. Versteckte Prüfungen: 2Cmd bestand in allen drei Läufen alle; ohne Plugin 96 %, 100 % und 96 %. [Zu den Tests →](../../docs/showcase.md)
 
-In Entwicklung, noch nicht veröffentlicht.
-
 ## Danksagung
 
 2Cmd begann als unsere eigene Anpassung von [Ponytail](https://github.com/DietrichGebert/ponytail). Nach tiefen Änderungen, Unterstützung für mehr Desktop-Apps und Sprachen und einem besseren Ablauf wurde daraus eine eigene Marke. Danke an den Autor! Ponytail stammt von DietrichGebert (MIT-Lizenz); der Urheberrechtshinweis steht weiter in [LICENSE](../../LICENSE).

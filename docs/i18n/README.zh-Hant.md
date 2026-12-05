@@ -127,8 +127,6 @@ codex plugin add 2cmd@2cmd
 
 同一模型，44 個任務，對比不裝外掛。隱藏檢查：2Cmd 三輪全部通過；不裝外掛三輪分別是 96%、100%、96%。 [實測詳情 →](../../docs/showcase.md)
 
-正在開發，還沒有正式發布。
-
 ## 致謝
 
 2Cmd 源自 [Ponytail](https://github.com/DietrichGebert/ponytail) 的自用改版，因支援更多桌面版、多語言並重做操作體驗，獨立成新品牌。感謝原作者！ Ponytail 是 DietrichGebert 的作品，採用 MIT 授權，原作者的版權聲明保留在 [LICENSE](../../LICENSE) 裡。

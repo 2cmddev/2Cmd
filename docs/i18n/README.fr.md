@@ -127,8 +127,6 @@ Les outils avec panneau sont pris en charge complètement ; les autres ont les q
 
 Même modèle, 44 tâches, contre sans plugin. Tests cachés : 2Cmd les a tous réussis lors des trois passages ; sans plugin, 96 %, 100 % et 96 %. [Voir les tests →](../../docs/showcase.md)
 
-En développement, pas encore publié.
-
 ## Remerciements
 
 2Cmd est né de notre propre réglage de [Ponytail](https://github.com/DietrichGebert/ponytail). Après de profonds changements, plus d’apps de bureau, plus de langues et un meilleur flux de travail, il est devenu une marque à part. Merci à son auteur ! Ponytail est l’œuvre de DietrichGebert sous licence MIT ; sa mention de copyright est conservée dans [LICENSE](../../LICENSE).

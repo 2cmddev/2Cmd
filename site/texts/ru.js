@@ -54,7 +54,6 @@
     cmdAudit: "ревью всего проекта",
     metric: "Метрика",
     vsNone: "2Cmd против работы без плагина",
-    devNote: "В разработке, ещё не выпущен.",
     creditsTitle: "Благодарности",
     licenseNote: "Ponytail — работа DietrichGebert под лицензией MIT; его уведомление об авторских правах сохранено в {LICENSE}.",
   },

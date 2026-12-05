@@ -54,7 +54,6 @@
     cmdAudit: "prüft das ganze Projekt",
     metric: "Messgröße",
     vsNone: "2Cmd gegen ohne Plugin",
-    devNote: "In Entwicklung, noch nicht veröffentlicht.",
     creditsTitle: "Danksagung",
     licenseNote: "Ponytail stammt von DietrichGebert (MIT-Lizenz); der Urheberrechtshinweis steht weiter in {LICENSE}.",
   },

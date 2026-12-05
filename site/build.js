@@ -209,8 +209,6 @@ ${measured.map(([k, v]) => `| ${k} | **${v}** |`).join('\n')}
 
 ${L.method} [${L.methodLink}](${up}docs/showcase.md)
 
-${R.devNote}
-
 ## ${R.creditsTitle}
 
 ${L.credits.replace('Ponytail', '[Ponytail](https://github.com/DietrichGebert/ponytail)')} ${R.licenseNote.replace('{LICENSE}', `[LICENSE](${up}LICENSE)`)}

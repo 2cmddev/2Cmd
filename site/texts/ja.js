@@ -54,7 +54,6 @@
     cmdAudit: "プロジェクト全体をレビュー",
     metric: "指標",
     vsNone: "2Cmd とプラグインなしの比較",
-    devNote: "開発中で、まだ正式リリースしていません。",
     creditsTitle: "謝辞",
     licenseNote: "Ponytail は DietrichGebert の作品（MIT ライセンス）で、原作者の著作権表示は {LICENSE} に残しています。",
   },

@@ -127,8 +127,6 @@ Tools with the panel have full support; the others get the four modes and the re
 
 Same model, 44 tasks, against no plugin. Hidden checks: 2Cmd passed all of them in each of the three runs; no plugin passed 96%, 100% and 96%. [See the tests →](docs/showcase.md)
 
-In development, not released yet.
-
 ## Credits
 
 2Cmd began as our own tuning of [Ponytail](https://github.com/DietrichGebert/ponytail). After deep changes, support for more desktop apps, more languages and a better workflow, it became its own brand. Thanks to its author! Ponytail is by DietrichGebert under the MIT license; its copyright notice is kept in [LICENSE](LICENSE).

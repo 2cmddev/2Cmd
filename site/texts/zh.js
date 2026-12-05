@@ -55,7 +55,6 @@
     cmdAudit: "审查整个项目",
     metric: "指标",
     vsNone: "2Cmd 对比不装插件",
-    devNote: "正在开发，还没有正式发布。",
     creditsTitle: "致谢",
     licenseNote: "Ponytail 是 DietrichGebert 的作品，采用 MIT 许可，原作者的版权声明保留在 {LICENSE} 里。",
   },

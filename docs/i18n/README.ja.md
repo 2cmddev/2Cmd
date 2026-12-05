@@ -127,8 +127,6 @@ codex plugin add 2cmd@2cmd
 
 同じモデル、44 タスク、プラグインなしと比較。隠しチェック：2Cmd は 3 回とも全部合格、プラグインなしは 96%、100%、96%。 [テストの詳細 →](../../docs/showcase.md)
 
-開発中で、まだ正式リリースしていません。
-
 ## 謝辞
 
 2Cmd は [Ponytail](https://github.com/DietrichGebert/ponytail) を自分たち用に改良したものから始まりました。より多くのデスクトップアプリ、多言語、作り直した操作性に対応し、独立したブランドになりました。原作者に感謝します！ Ponytail は DietrichGebert の作品（MIT ライセンス）で、原作者の著作権表示は [LICENSE](../../LICENSE) に残しています。

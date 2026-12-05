@@ -127,8 +127,6 @@ codex plugin add 2cmd@2cmd
 
 同一模型，44 个任务，对比不装插件。隐藏检查：2Cmd 三轮全部通过；不装插件三轮分别是 96%、100%、96%。 [实测详情 →](../../docs/showcase.md)
 
-正在开发，还没有正式发布。
-
 ## 致谢
 
 2Cmd 源自 [Ponytail](https://github.com/DietrichGebert/ponytail) 的自用改版，因支持更多桌面端、多语言并重做操作体验，独立成新品牌。感谢原作者！ Ponytail 是 DietrichGebert 的作品，采用 MIT 许可，原作者的版权声明保留在 [LICENSE](../../LICENSE) 里。

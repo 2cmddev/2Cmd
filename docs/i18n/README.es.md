@@ -127,8 +127,6 @@ Las que tienen panel son compatibles del todo; las demás tienen los cuatro modo
 
 Mismo modelo, 44 tareas, frente a sin plugin. Pruebas ocultas: 2Cmd las superó todas en las tres rondas; sin plugin, 96 %, 100 % y 96 %. [Ver las pruebas →](../../docs/showcase.md)
 
-En desarrollo, aún sin publicar.
-
 ## Créditos
 
 2Cmd nació como nuestra versión ajustada de [Ponytail](https://github.com/DietrichGebert/ponytail). Tras cambios profundos, más apps de escritorio, más idiomas y un mejor flujo de trabajo, se convirtió en su propia marca. ¡Gracias a su autor! Ponytail es de DietrichGebert con licencia MIT; su aviso de copyright se conserva en [LICENSE](../../LICENSE).

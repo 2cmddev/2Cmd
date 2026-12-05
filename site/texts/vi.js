@@ -54,7 +54,6 @@
     cmdAudit: "duyệt toàn bộ dự án",
     metric: "Chỉ số",
     vsNone: "2Cmd so với không cài plugin",
-    devNote: "Đang phát triển, chưa phát hành.",
     creditsTitle: "Lời cảm ơn",
     licenseNote: "Ponytail là tác phẩm của DietrichGebert theo giấy phép MIT; thông báo bản quyền gốc được giữ trong {LICENSE}.",
   },

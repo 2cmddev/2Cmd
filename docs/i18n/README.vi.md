@@ -127,8 +127,6 @@ Công cụ có bảng điều khiển được hỗ trợ đầy đủ; các cô
 
 Cùng mô hình, 44 tác vụ, so với không cài plugin. Kiểm tra ẩn: 2Cmd đạt hết trong cả ba lần chạy; không plugin đạt 96%, 100% và 96%. [Xem chi tiết →](../../docs/showcase.md)
 
-Đang phát triển, chưa phát hành.
-
 ## Lời cảm ơn
 
 2Cmd bắt đầu từ bản [Ponytail](https://github.com/DietrichGebert/ponytail) chúng tôi tự tinh chỉnh để dùng. Sau nhiều thay đổi sâu, hỗ trợ thêm ứng dụng máy tính, thêm ngôn ngữ và quy trình tốt hơn, nó trở thành thương hiệu riêng. Cảm ơn tác giả! Ponytail là tác phẩm của DietrichGebert theo giấy phép MIT; thông báo bản quyền gốc được giữ trong [LICENSE](../../LICENSE).

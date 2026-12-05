@@ -54,7 +54,6 @@
     cmdAudit: "revoit tout le projet",
     metric: "Mesure",
     vsNone: "2Cmd contre sans plugin",
-    devNote: "En développement, pas encore publié.",
     creditsTitle: "Remerciements",
     licenseNote: "Ponytail est l’œuvre de DietrichGebert sous licence MIT ; sa mention de copyright est conservée dans {LICENSE}.",
   },

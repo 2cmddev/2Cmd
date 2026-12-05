@@ -127,8 +127,6 @@ As que têm painel têm suporte completo; as outras têm os quatro modos e os co
 
 Mesmo modelo, 44 tarefas, contra sem plugin. Testes ocultos: o 2Cmd passou em todos nas três rodadas; sem plugin, 96%, 100% e 96%. [Ver os testes →](../../docs/showcase.md)
 
-Em desenvolvimento, ainda não lançado.
-
 ## Créditos
 
 2Cmd começou como nossa versão ajustada do [Ponytail](https://github.com/DietrichGebert/ponytail). Depois de mudanças profundas, mais apps desktop, mais idiomas e um fluxo melhor, virou uma marca própria. Obrigado ao autor! Ponytail é de DietrichGebert sob a licença MIT; o aviso de copyright está mantido em [LICENSE](../../LICENSE).
