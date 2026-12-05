@@ -96,19 +96,19 @@ codex plugin add 2cmd@2cmd
 
 ## 対応ツール
 
-パネルがあるツールは完全対応。その他は 4 つのモードとレビューコマンドが使えます。
+パネルがあるツールは入力欄の上にパネルを表示します。その他は 4 つのモードとレビューコマンドが使えます。
 
 | ツール | 追加 | 使い方 | 対応 |
 |---|---|---|---|
-| <img src="../../assets/tools/claude-desktop.svg" width="20" height="20" alt="">&nbsp;[Claude](../../INSTALL.md#claude-code)&nbsp;<sub>デスクトップ</sub> | `/plugin install` | パネル · /2cmd | 完全対応 |
-| <img src="../../assets/tools/claude-code.svg" width="20" height="20" alt="">&nbsp;[Claude&nbsp;Code](../../INSTALL.md#claude-code)&nbsp;<sub>CLI</sub> | `/plugin install` | パネル · /2cmd | 完全対応 |
+| <img src="../../assets/tools/claude-desktop.svg" width="20" height="20" alt="">&nbsp;[Claude](../../INSTALL.md#claude-code)&nbsp;<sub>デスクトップ</sub> | `/plugin install` | パネル · /2cmd | 拡張パネル |
+| <img src="../../assets/tools/claude-code.svg" width="20" height="20" alt="">&nbsp;[Claude&nbsp;Code](../../INSTALL.md#claude-code)&nbsp;<sub>CLI</sub> | `/plugin install` | パネル · /2cmd | 拡張パネル |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex](../../INSTALL.md#codex)&nbsp;<sub>デスクトップ</sub> | `codex plugin add` | /2cmd · 拡張パネル | 拡張パネル |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/codex-dark.svg"><img src="../../assets/tools/codex.svg" width="20" height="20" alt=""></picture>&nbsp;[Codex&nbsp;CLI](../../INSTALL.md#codex)&nbsp;<sub>CLI</sub> | `codex plugin add` | /2cmd · 拡張パネル | 拡張パネル |
 | <img src="../../assets/tools/zcode.svg" width="20" height="20" alt="">&nbsp;[ZCode](../../INSTALL.md#zcode)&nbsp;<sub>デスクトップ</sub> | プラグイン → マーケットプレイス追加 | /2cmd · 拡張パネル | 拡張パネル |
-| <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>デスクトップ</sub> | `dsh plugin add` | パネル · /2cmd | 完全対応 |
+| <img src="../../assets/tools/dsh.svg" width="20" height="20" alt="">&nbsp;[DeepSeek&nbsp;Harness](../../INSTALL.md#deepseek-harness-dsh)&nbsp;<sub>デスクトップ</sub> | `dsh plugin add` | パネル · /2cmd | 拡張パネル |
 | <img src="../../assets/tools/orca.svg" width="20" height="20" alt="">&nbsp;[Orca](../../INSTALL.md#orca)&nbsp;<sub>ADE</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 拡張パネル |
 | <img src="../../assets/tools/t3.svg" width="20" height="20" alt="">&nbsp;[T3&nbsp;Code](../../INSTALL.md#t3-code)&nbsp;<sub>ADE</sub> | リポジトリを clone して起動スクリプトを実行 | /2cmd · 拡張パネル | 拡張パネル |
-| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | パネル · /2cmd | 完全対応 |
+| <img src="../../assets/tools/paseo.svg" width="20" height="20" alt="">&nbsp;[Paseo](../../INSTALL.md#paseo)&nbsp;<sub>ADE</sub> | `paseo plugin install` | パネル · /2cmd | 拡張パネル |
 | <img src="../../assets/tools/antigravity.svg" width="20" height="20" alt="">&nbsp;[Antigravity](../../INSTALL.md#antigravity)&nbsp;<sub>デスクトップ</sub> | `agy plugin install` | /2cmd · 拡張パネル | 拡張パネル |
 | <img src="../../assets/tools/workbuddy.svg" width="20" height="20" alt="">&nbsp;[WorkBuddy](../../INSTALL.md#workbuddy)&nbsp;<sub>デスクトップ</sub> | スキル → セット → + | /2cmd · 拡張パネル | 拡張パネル |
 | <img src="../../assets/tools/copilot.svg" width="20" height="20" alt=""> <img src="../../assets/tools/gemini.svg" width="20" height="20" alt=""> <img src="../../assets/tools/opencode.svg" width="20" height="20" alt=""> <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/tools/cursor-dark.svg"><img src="../../assets/tools/cursor.svg" width="20" height="20" alt=""></picture> <img src="../../assets/tools/kimi.svg" width="20" height="20" alt="">&nbsp;[ほか 20 以上](../../INSTALL.md)<br><sub>Copilot CLI、Gemini CLI、OpenCode、Cursor、Kimi Code など</sub> | ツールごとの方法はインストール手順へ | /2cmd | コマンド対応 |

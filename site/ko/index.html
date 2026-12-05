@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
 
   <section class="support" id="support">
     <h2 data-t="supportTitle">지원 도구</h2>
-    <p><span data-t="supportSub">패널이 있는 도구는 완전 지원, 나머지는 네 가지 모드와 리뷰 명령을 쓸 수 있습니다.</span> <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="installGuide" target="_blank" rel="noopener">자세한 설치 안내 →</a></p>
+    <p><span data-t="supportSub">패널이 있는 도구는 입력창 위에 패널을 보여 주고, 나머지는 네 가지 모드와 리뷰 명령을 쓸 수 있습니다.</span> <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="installGuide" target="_blank" rel="noopener">자세한 설치 안내 →</a></p>
     <div class="rows" id="rows"></div>
   </section>
 
@@ -433,7 +433,7 @@ function rows() {
     h('div', { className: 'tool', title: r.name === 'more' ? S.moreTip : '' }, h('span', {}, r.icons.map(f => icon(f))), h('b', {}, r.name === 'more' ? S.more : r.name), h('i', {}, { desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind])),
     h('div', {}, r.add.includes(' ') ? h('code', {}, r.add) : S.adds[r.add]),
     h('div', {}, S.uses[r.use]),
-    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.use === 'enhanced' ? S.enhanced : r.full ? S.full : S.part)))))
+    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.full ? S.enhanced : S.part)))))
 }
 
 function chat(fresh) {

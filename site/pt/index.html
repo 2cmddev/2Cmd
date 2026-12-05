@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
 
   <section class="support" id="support">
     <h2 data-t="supportTitle">Ferramentas compatíveis</h2>
-    <p><span data-t="supportSub">As que têm painel têm suporte completo; as outras têm os quatro modos e os comandos de revisão.</span> <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="installGuide" target="_blank" rel="noopener">Guia de instalação completo →</a></p>
+    <p><span data-t="supportSub">As que têm painel o mostram acima da caixa de mensagem; as outras têm os quatro modos e os comandos de revisão.</span> <a href="https://github.com/2cmddev/2Cmd/blob/main/INSTALL.md" data-t="installGuide" target="_blank" rel="noopener">Guia de instalação completo →</a></p>
     <div class="rows" id="rows"></div>
   </section>
 
@@ -433,7 +433,7 @@ function rows() {
     h('div', { className: 'tool', title: r.name === 'more' ? S.moreTip : '' }, h('span', {}, r.icons.map(f => icon(f))), h('b', {}, r.name === 'more' ? S.more : r.name), h('i', {}, { desktop: L.desktopGroup, shell: L.shellGroup, cli: 'CLI' }[r.kind])),
     h('div', {}, r.add.includes(' ') ? h('code', {}, r.add) : S.adds[r.add]),
     h('div', {}, S.uses[r.use]),
-    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.use === 'enhanced' ? S.enhanced : r.full ? S.full : S.part)))))
+    h('div', { className: 'lv' }, h('em', { className: r.full ? 'full' : 'part' }, r.full ? S.enhanced : S.part)))))
 }
 
 function chat(fresh) {
