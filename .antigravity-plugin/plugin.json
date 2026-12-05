@@ -2,7 +2,7 @@
   "name": "2cmd",
   "displayName": "2Cmd",
   "description": "2Cmd: less unnecessary code, reuse first. 让 AI 少写多余代码，优先复用。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "logo": "assets/logo.png",
   "homepage": "https://github.com/2cmddev/2Cmd",
   "license": "MIT"

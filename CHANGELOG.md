@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 · 2026-12-05
+
+- **Shorter rules:** four rule lines that no longer changed the result are gone (finish every part the task needs, grep every caller before a bug fix, moved code keeps its checks, pick the option correct on edge cases). Measured on 12 tasks, 5 runs each, against the full rules: no hidden check failed, code 8% smaller, cost and time the same. The "Before you write" step still asks for every place a change must reach.
+
 ## 0.1.0 · 2026-12-04
 
 The first release.
