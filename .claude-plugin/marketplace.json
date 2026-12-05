@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "2cmd",
-      "description": "2Cmd: less unnecessary code, reuse first, with a panel above the prompt in 11 languages. 让 AI 少写多余代码，优先复用，输入框上方的面板支持 11 种语言。",
+      "description": "Makes your AI coding agent write less code: it reuses what your project already has. Four modes and a panel above the prompt, in 11 languages.",
       "source": "./",
       "category": "productivity"
     }

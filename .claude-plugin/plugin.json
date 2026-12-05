@@ -1,7 +1,8 @@
 {
   "name": "2cmd",
-  "version": "0.1.1",
-  "description": "2Cmd: less unnecessary code, reuse first, with a panel above the prompt in 11 languages. 让 AI 少写多余代码，优先复用，输入框上方的面板支持 11 种语言。",
+  "displayName": "2Cmd",
+  "version": "0.1.2",
+  "description": "Makes your AI coding agent write less code: it reuses what your project already has. Four modes and a panel above the prompt, in 11 languages.",
   "author": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"
