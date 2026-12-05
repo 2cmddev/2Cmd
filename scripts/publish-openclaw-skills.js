@@ -12,7 +12,7 @@
 //     if you changed a skill (CI fails if the committed copies are stale)
 //
 // Usage:
-//   node scripts/publish-openclaw-skills.js            # publish all as latest
+//   node scripts/publish-openclaw-skills.js --owner 2cmd   # publish all as latest under @2cmd
 //   node scripts/publish-openclaw-skills.js --dry-run  # preview, upload nothing
 //   (any extra args are passed through to `clawhub skill publish`)
 
