@@ -20,13 +20,14 @@ test('directory/2cmd matches the generator', () => {
   const want = files();
   assert.deepEqual(onDisk(OUT).sort(), Object.keys(want).sort(), 'stale — run: node scripts/build-directory-plugin.js');
   for (const [rel, text] of Object.entries(want)) {
-    assert.equal(fs.readFileSync(path.join(OUT, rel), 'utf8'), text, `${rel} stale — run: node scripts/build-directory-plugin.js`);
+    const disk = fs.readFileSync(path.join(OUT, rel), Buffer.isBuffer(text) ? null : 'utf8');
+    assert.deepEqual(disk, text, `${rel} stale — run: node scripts/build-directory-plugin.js`);
   }
 });
 
-test('directory/2cmd holds only Markdown, JSON and the license', () => {
+test('directory/2cmd holds only Markdown, JSON, the license and the icon', () => {
   for (const rel of onDisk(OUT)) {
-    assert.ok(/\.(md|json)$/.test(rel) || rel === 'LICENSE', `${rel} is not allowed for an unverified organization`);
+    assert.ok(/\.(md|json)$/.test(rel) || rel === 'LICENSE' || rel === '.claude-plugin/icon.png', `${rel} is not allowed for an unverified organization`);
     assert.ok(!/hooks|AGENTS\.md|CLAUDE\.md/i.test(rel), `${rel} is not allowed for an unverified organization`);
   }
 });

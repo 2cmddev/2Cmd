@@ -31,6 +31,8 @@ function files() {
     '.claude-plugin/plugin.json': JSON.stringify(manifest, null, 2) + '\n',
     'LICENSE': fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8'),
     'README.md': README,
+    // Listing icon: the directory takes it only on the first save or submission.
+    '.claude-plugin/icon.png': fs.readFileSync(path.join(ROOT, 'assets', 'logo.png')),
   };
   for (const name of fs.readdirSync(path.join(ROOT, 'skills')).sort()) {
     const skill = path.join(ROOT, 'skills', name, 'SKILL.md');
