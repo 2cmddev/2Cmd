@@ -1,5 +1,5 @@
 {
-  "name": "2cmd",
+  "name": "@2cmddev/2cmd",
   "version": "0.1.2",
   "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
   "keywords": ["opencode-plugin", "opencode", "2cmd", "pi-package", "pi", "skills", "qoder"],

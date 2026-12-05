@@ -112,13 +112,13 @@ omp runs 2cmd's Pi extension unchanged, so the ruleset is injected every turn as
 ## OpenCode
 
 ```bash
-opencode plugin add 2cmd
+opencode plugin add @2cmddev/2cmd
 ```
 
 Or add it to a project's `opencode.json`:
 
 ```json
-{ "plugins": ["2cmd"] }
+{ "plugins": ["@2cmddev/2cmd"] }
 ```
 
 Run from a checkout instead (the plugin reuses `hooks/` and `skills/`):
@@ -131,9 +131,9 @@ Injects the ruleset every turn at the active level; adds the `/2cmd` commands (s
 
 The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of the checkout's `.opencode/plugins` directory. A `plugins` entry must name a **directory**, not a file: OpenCode 2 rejects a path to `2cmd.mjs` with `configured plugin path must be a directory`. Opening this repo in OpenCode 2 needs no entry at all: it loads `.opencode/plugins/index.js` on its own.
 
-Kilo Code is built on OpenCode and runs the same plugin through its `plugin` key: add `{ "plugin": ["2cmd"] }` to `kilo.jsonc` (or `~/.config/kilo/kilo.jsonc` for every project).
+Kilo Code is built on OpenCode and runs the same plugin through its `plugin` key: add `{ "plugin": ["@2cmddev/2cmd"] }` to `kilo.jsonc` (or `~/.config/kilo/kilo.jsonc` for every project).
 
-OpenCode 1 has no `plugin add` and uses the older `plugin` key: `{ "plugin": ["2cmd"] }`, or from a checkout the file path: `{ "plugin": ["./.opencode/plugins/2cmd.mjs"] }`.
+OpenCode 1 has no `plugin add` and uses the older `plugin` key: `{ "plugin": ["@2cmddev/2cmd"] }`, or from a checkout the file path: `{ "plugin": ["./.opencode/plugins/2cmd.mjs"] }`.
 
 ## Gemini CLI
 
@@ -323,7 +323,7 @@ To see which apps on this machine hold a copy of 2Cmd and whether each copy is c
 | Kimi Code | `/plugins` in Kimi Code, then remove 2cmd |
 | Skills CLI | `npx skills remove 2cmd 2cmd-audit 2cmd-debt 2cmd-gain 2cmd-help 2cmd-review` (same `--agent` / `--global` flags as the install) |
 | Oh My Pi (omp) | `omp plugin uninstall 2cmd@2cmd`, then `omp plugin marketplace remove 2cmd` |
-| OpenCode | `opencode plugin remove 2cmd` |
+| OpenCode | `opencode plugin remove @2cmddev/2cmd` |
 | Cursor hooks | `node scripts/cursor-hooks.js uninstall` (add `--project` for a project-level install); removes only 2cmd's entries from `hooks.json` |
 | Cursor rule / Windsurf / Cline / Qoder / etc. | Delete the copied rule file |
 
