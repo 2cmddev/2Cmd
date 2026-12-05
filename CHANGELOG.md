@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 · 2026-12-05
+
+- **One description everywhere:** the Copilot, Codex, Gemini, Kimi, Qoder and Devin listings and the npm package now use the same description as the Claude listing.
+- **npm:** the package is [`@2cmddev/2cmd`](https://www.npmjs.com/package/@2cmddev/2cmd).
+- **OpenClaw:** install by copying `.openclaw/skills/` until the ClawHub listing is up.
+
 ## 0.1.2 · 2026-12-05
 
 - **Claude plugin listing:** the plugin now shows as "2Cmd" with a one-line English description, ready for the Claude plugin directory.

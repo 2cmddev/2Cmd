@@ -1,6 +1,6 @@
 {
   "name": "2cmd",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "description": "Makes your AI coding agent write less code: it reuses what your project already has. Four modes and review commands.",
   "author": {
     "name": "2cmddev",
     "url": "https://github.com/2cmddev"

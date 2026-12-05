@@ -230,11 +230,13 @@ Installs 2cmd as a Devin plugin; skills are available as `/2cmd:2cmd`, `/2cmd:2c
 
 ## OpenClaw
 
+Copy the six skill folders in [`.openclaw/skills/`](.openclaw/skills/) into `~/.openclaw/skills/`:
+
 ```bash
-clawhub install 2cmd
+git clone https://github.com/2cmddev/2Cmd && cp -R 2Cmd/.openclaw/skills/* ~/.openclaw/skills/
 ```
 
-Installs 2cmd as an OpenClaw skill from ClawHub; the review, audit, debt, gain, and help skills install the same way (`clawhub install 2cmd-review`, and so on). OpenClaw applies it on coding tasks and also exposes it as a `/2cmd` command. Without ClawHub, copy [`.openclaw/skills/2cmd`](.openclaw/skills/) into `~/.openclaw/skills/`.
+OpenClaw applies 2cmd on coding tasks and also exposes it as a `/2cmd` command. A ClawHub listing (`clawhub install 2cmd`) is coming.
 
 ## Grok Build
 
