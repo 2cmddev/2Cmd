@@ -49,7 +49,7 @@ import {
 
 const LEVELS = ['off', 'hindsight', 'reuse', 'pushback', 'scout']
 const MODES = LEVELS.slice(1)
-// 主题色，只在支持按钮文字颜色的界面生效，桌面端的颜色画在 switchSvg 里；pushback 用橙色（claude），红色会让人以为出错。
+// 主题色，只用在终端等界面；桌面端文字和悬停用软件默认色，模式颜色只画在 switchSvg 的滑块里；pushback 用橙色（claude），红色会让人以为出错。
 const LEVEL_COLORS: Record<string, string> = { off: 'inactive', hindsight: 'success', reuse: 'suggestion', pushback: 'claude', scout: 'autoAccept' }
 const EMPTY: Band = {
   level: 'off',
@@ -559,7 +559,7 @@ export const register: Register = (on, options) => {
           <Box key="chip" flexDirection="row" alignItems="center">
             {mode >= 0 && behind(chipSvg(widths, mode, live), chipWidth(widths, mode))}
             {tip('level', <Button key="level" plain onPress={toggle}>
-              <Text color={LEVEL_COLORS[shown]}>{e.surface === 'desktop' ? '' : '● '}{names[shown] ?? shown}</Text>
+              <Text color={e.surface === 'desktop' ? undefined : LEVEL_COLORS[shown]}>{e.surface === 'desktop' ? '' : '● '}{names[shown] ?? shown}</Text>
             </Button>)}
           </Box>
           {/* 数字不换行：这一组不被挤窄，每项只占一行；位置不够时由右边的空白让出。 */}
@@ -663,7 +663,7 @@ export const register: Register = (on, options) => {
                   : { plain: true as const, dimColor: true })}
                 onPress={() => setLevel(level)}
               >
-                <Text color={LEVEL_COLORS[level]} bold={level === shown}>{names[level] ?? level}</Text>
+                <Text color={e.surface === 'desktop' ? undefined : LEVEL_COLORS[level]} bold={level === shown}>{names[level] ?? level}</Text>
               </Button>)
             ))}
           </Box>
