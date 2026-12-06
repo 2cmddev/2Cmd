@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 · 2026-12-06
+
+- **Copilot plugin list:** the skills-only edition in `directory/2cmd/` now has a standard `plugin.json` (Agent Plugins 1.0.0), so it can be submitted to the awesome-copilot plugin list.
+- **Desktop panel:** the mode buttons use the app's own text and hover colours; the mode colour stays on the slider.
+
 ## 0.1.5 · 2026-12-05
 
 - **Scout looks in the app first:** before searching outside, Scout now checks the app's own plugin, skill or connector marketplace when it has one. Something ready to install may mean nothing needs building; the user installs it.

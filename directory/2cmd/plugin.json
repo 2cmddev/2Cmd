@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "2cmd",
+  "version": "0.1.6",
+  "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes, a change review and a repo audit.",
+  "author": {
+    "name": "2cmddev",
+    "url": "https://github.com/2cmddev"
+  },
+  "homepage": "https://2cmd.dev",
+  "repository": "https://github.com/2cmddev/2Cmd",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "yagni",
+    "minimalism",
+    "productivity"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "2cmd-dsh",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "2Cmd panel for DeepSeek Harness: modes, stats, a one-line composer and optional voice input.",
   "license": "MIT",
   "type": "module",

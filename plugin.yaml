@@ -1,5 +1,5 @@
 name: 2cmd
-version: 0.1.5
+version: 0.1.6
 description: For Hermes Agent, your AI takes fewer detours and stops reinventing the wheel. Always-on rules, bundled skills and slash commands.
 author: 2cmddev
 provides_hooks:

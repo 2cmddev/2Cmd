@@ -27,8 +27,17 @@ function files() {
     repository: 'https://github.com/2cmddev/2Cmd',
     license: 'MIT',
   };
+  // Agent Plugins 1.0.0 manifest: awesome-copilot's intake checks plugin.json at the
+  // plugin root and refuses fields outside that schema (skills/ is found by convention).
+  const agentPlugin = {
+    $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+    ...manifest,
+    keywords: ['code-review', 'yagni', 'minimalism', 'productivity'],
+  };
+  delete agentPlugin.displayName;
   const out = {
     '.claude-plugin/plugin.json': JSON.stringify(manifest, null, 2) + '\n',
+    'plugin.json': JSON.stringify(agentPlugin, null, 2) + '\n',
     'LICENSE': fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8'),
     'README.md': README,
     // Listing icon: the directory takes it only on the first save or submission.
