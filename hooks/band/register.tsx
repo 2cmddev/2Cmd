@@ -47,10 +47,10 @@ import {
   webhookRequest,
 } from './metrics'
 
-const LEVELS = ['off', 'hindsight', 'reuse', 'pushback', 'scout']
+const LEVELS = ['off', 'hindsight', 'reuse', 'pushback', 'scout', 'hifi']
 const MODES = LEVELS.slice(1)
 // 主题色，只用在终端等界面；桌面端文字和悬停用软件默认色，模式颜色只画在 switchSvg 的滑块里；pushback 用橙色（claude），红色会让人以为出错。
-const LEVEL_COLORS: Record<string, string> = { off: 'inactive', hindsight: 'success', reuse: 'suggestion', pushback: 'claude', scout: 'autoAccept' }
+const LEVEL_COLORS: Record<string, string> = { off: 'inactive', hindsight: 'success', reuse: 'suggestion', pushback: 'claude', scout: 'autoAccept', hifi: 'warning' }
 const EMPTY: Band = {
   level: 'off',
   pending: '',
@@ -257,7 +257,7 @@ async function start($: EngineInterface): Promise<Map<string, string>> {
 export const register: Register = (on, options) => {
   const loc = locale(options.language)
   const { t, widths } = loc
-  const names: Record<string, string> = { off: t.modeOff, hindsight: t.hindsight, reuse: t.reuse, pushback: t.pushback, scout: t.scout }
+  const names: Record<string, string> = { off: t.modeOff, hindsight: t.hindsight, reuse: t.reuse, pushback: t.pushback, scout: t.scout, hifi: t.hifi }
   const tips: Record<string, string> = {
     on: t.tipOn,
     off: t.tipOff,
@@ -265,6 +265,7 @@ export const register: Register = (on, options) => {
     reuse: t.tipReuse,
     pushback: t.tipPushback,
     scout: t.tipScout,
+    hifi: t.tipHifi,
     level: t.tipLevel,
     fix: t.tipFix,
     commit: t.tipCommit,

@@ -14,7 +14,7 @@ const path = require('path');
 const os = require('os');
 
 const DEFAULT_MODE = 'reuse';
-const RUNTIME_MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout'];
+const RUNTIME_MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout', 'hifi'];
 const VALID_MODES = [...RUNTIME_MODES, 'review'];
 
 function normalizeMode(mode) {
@@ -79,7 +79,7 @@ function getQoderDir() {
 
 function getDefaultMode() {
   // 1. Environment variable (highest priority)
-  // 2cmd: a default must be a runtime level (off/hindsight/reuse/pushback/scout); review is
+  // 2cmd: a default must be a runtime level (off/hindsight/reuse/pushback/scout/hifi); review is
   // a session-only mode, never a valid default (#377). Normalize here so values
   // with whitespace or mixed casing still resolve correctly.
   const envMode = normalizeMode(process.env.TWOCMD_DEFAULT_MODE);

@@ -73,7 +73,7 @@ codex plugin add 2cmd@2cmd
 
 [Hướng dẫn cài đặt chi tiết →](../../INSTALL.md)
 
-## Bốn chế độ
+## Năm chế độ
 
 | Chế độ | Lệnh | Làm gì |
 |---|---|---|
@@ -81,6 +81,7 @@ codex plugin add 2cmd@2cmd
 | **Tái sử dụng** (mặc định) | `/2cmd reuse` | Ưu tiên dùng lại, chỉ viết mới khi cần |
 | **Phản biện** | `/2cmd pushback` | Chỉ ra phần thừa, rồi như Tái sử dụng |
 | **Tham khảo** | `/2cmd scout` | Chọn ý tưởng bên ngoài (cần tìm kiếm web) |
+| **Bản mẫu** | `/2cmd hifi` | Cho xem bản thiết kế hoàn chỉnh trước khi code |
 
 `/2cmd off` tắt · `/2cmd-review` duyệt thay đổi; thêm fix, commit hoặc push để làm tiếp (các nút Sửa · Commit · Push trên bảng đưa chúng vào ô nhập) · `/2cmd-audit` duyệt toàn bộ dự án
 
@@ -96,7 +97,7 @@ codex plugin add 2cmd@2cmd
 
 ## Công cụ hỗ trợ
 
-Công cụ có bảng điều khiển hiện nó phía trên ô nhập; các công cụ khác có bốn chế độ và lệnh duyệt code.
+Công cụ có bảng điều khiển hiện nó phía trên ô nhập; các công cụ khác có năm chế độ và lệnh duyệt code.
 
 | Công cụ | Thêm | Dùng | Hỗ trợ |
 |---|---|---|---|

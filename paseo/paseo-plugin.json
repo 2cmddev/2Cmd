@@ -1,7 +1,7 @@
 {
   "id": "twocmd",
   "name": "2Cmd",
-  "description": "2Cmd's four modes, usage stats and review buttons above each Claude Code and Codex agent's message box.",
+  "description": "2Cmd's five modes, usage stats and review buttons above each Claude Code and Codex agent's message box.",
   "icon": "assets/icon.png",
   "media": [],
   "requirements": {

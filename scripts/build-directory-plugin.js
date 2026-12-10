@@ -56,7 +56,7 @@ Your AI coding agent takes fewer detours and stops reinventing the wheel: faster
 
 This is the skills-only edition for the Claude plugin directory. It has the same rules and commands as the full plugin:
 
-- \`/2cmd\` turns the rules on, with four modes: \`reuse\` (default), \`pushback\`, \`scout\` and \`hindsight\`.
+- \`/2cmd\` turns the rules on, with five modes: \`reuse\` (default), \`pushback\`, \`scout\`, \`hifi\` and \`hindsight\`.
 - \`/2cmd-review\` reviews a change, \`/2cmd-audit\` audits the whole repository.
 - \`/2cmd-debt\` lists deferred shortcuts, \`/2cmd-gain\` shows measured savings, \`/2cmd-help\` is a quick reference.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "2cmd",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Your AI coding agent takes fewer detours and stops reinventing the wheel: faster, more correct and safer. Four modes, a change review and a repo audit.",
   "author": {
     "name": "2cmddev",

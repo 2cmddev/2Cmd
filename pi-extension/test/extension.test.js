@@ -353,12 +353,12 @@ test("/2cmd autocompletes modes, commands and default <mode>", () => {
   const complete = (prefix) => commands.get("2cmd").getArgumentCompletions(prefix);
 
   assert.deepEqual(complete("").map((item) => item.value),
-    ["off", "hindsight", "reuse", "pushback", "scout", "status", "default off", "default hindsight", "default reuse", "default pushback", "default scout"]);
+    ["off", "hindsight", "reuse", "pushback", "scout", "hifi", "status", "default off", "default hindsight", "default reuse", "default pushback", "default scout", "default hifi"]);
   assert.deepEqual(complete("re").map((item) => item.value), ["reuse"]);
-  assert.deepEqual(complete("default ").map((item) => item.value), ["default off", "default hindsight", "default reuse", "default pushback", "default scout"]);
-  assert.deepEqual(complete("default h").map((item) => item.value), ["default hindsight"]);
+  assert.deepEqual(complete("default ").map((item) => item.value), ["default off", "default hindsight", "default reuse", "default pushback", "default scout", "default hifi"]);
+  assert.deepEqual(complete("default h").map((item) => item.value), ["default hindsight", "default hifi"]);
   assert.deepEqual(complete("default").map((item) => item.value),
-    ["default off", "default hindsight", "default reuse", "default pushback", "default scout"], "never a bare default: Enter would submit it without a mode");
+    ["default off", "default hindsight", "default reuse", "default pushback", "default scout", "default hifi"], "never a bare default: Enter would submit it without a mode");
   assert.equal(complete("status x"), null, "no command takes a second word after status");
   assert.equal(complete("hindsight x"), null);
   assert.equal(complete("bogus"), null, "nothing matches an unknown prefix");

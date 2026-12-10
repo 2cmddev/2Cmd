@@ -73,7 +73,7 @@ codex plugin add 2cmd@2cmd
 
 [Full install guide →](INSTALL.md)
 
-## Four modes
+## Five modes
 
 | Mode | Command | What it does |
 |---|---|---|
@@ -81,6 +81,7 @@ codex plugin add 2cmd@2cmd
 | **Reuse First** (default) | `/2cmd reuse` | Reuses what the project has; new code only when needed |
 | **Pushback** | `/2cmd pushback` | Questions needless work first, then builds |
 | **Scout** | `/2cmd scout` | Finds outside references for you to pick (needs web search) |
+| **Hi-Fi** | `/2cmd hifi` | Shows a hi-fi design before any code |
 
 `/2cmd off` turns it off · `/2cmd-review` reviews a change; add fix, commit or push to go on (the panel's Fix · Commit · Push buttons put these in the box) · `/2cmd-audit` reviews the whole project
 
@@ -96,7 +97,7 @@ codex plugin add 2cmd@2cmd
 
 ## Supported tools
 
-Tools with a panel show it above the message box; the others get the four modes and the review commands.
+Tools with a panel show it above the message box; the others get the five modes and the review commands.
 
 | Tool | Add | Use | Support |
 |---|---|---|---|

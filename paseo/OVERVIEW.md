@@ -2,7 +2,7 @@
 
 Above each Claude Code or Codex agent's message box, a pill shows the agent's 2Cmd mode and what the session has cost so far. Press it to open the panel:
 
-- Turn 2Cmd on or off for the agent and pick one of its four modes. A change applies from the next message.
+- Turn 2Cmd on or off for the agent and pick one of its five modes. A change applies from the next message.
 - See the session's cost, tokens, cache hit rate and AI time, read from the agent's own session records on the daemon machine.
 - Three buttons put a review command into the message box without sending it. The board button opens a page of past sessions in the default browser on the daemon machine (macOS).
 

@@ -40,9 +40,9 @@ test('every copy of the logo draws the same shapes as assets/icon.svg', () => {
   }
 });
 
-test('every list of modes has the four modes', () => {
+test('every list of modes has the five modes', () => {
   const modes = read('hooks/2cmd-config.js').match(/RUNTIME_MODES = \[([^\]]+)\]/)[1].match(/[a-z]+/g).filter(m => m !== 'off');
-  assert.deepEqual(modes, ['hindsight', 'reuse', 'pushback', 'scout']);
+  assert.deepEqual(modes, ['hindsight', 'reuse', 'pushback', 'scout', 'hifi']);
   for (const file of ['__init__.py', 'dsh/index.js', 'dsh/build.mjs', 'dsh/client.js', 'hooks/band/register.tsx', 'pi-extension/names.js']) {
     for (const mode of modes) assert.match(read(file), new RegExp(`\\b${mode}\\b`), `${file} has no ${mode}`);
   }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 · 2026-12-09
+
+- **New mode, Hi-Fi (`/2cmd hifi`):** before writing code for a new feature, a new page or a visible UI change, the agent makes a high-fidelity HTML design of the result, opens it full screen in your browser and waits for your approval. It saves designs in `designs/` by default and then builds to match. Fixes, small edits and work with nothing to see skip the design.
+
 ## 0.1.6 · 2026-12-06
 
 - **Copilot plugin list:** the skills-only edition in `directory/2cmd/` now has a standard `plugin.json` (Agent Plugins 1.0.0), so it can be submitted to the awesome-copilot plugin list.

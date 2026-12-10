@@ -70,7 +70,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await ui.find({ key: 'level' }))?.text).toBe('停用')
   expect(await ui.find({ key: 'track' })).toBeUndefined()
   await ui.press({ key: 'details' })
-  await check(['on', 'hindsight', 'reuse', 'pushback', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
+  await check(['on', 'hindsight', 'reuse', 'pushback', 'scout', 'hifi', 'fix', 'commit', 'push', 'board', 'collapse'])
   for (const [key, label] of [['fix', '审改'], ['commit', '审提'], ['push', '审提推'], ['board', '看板'], ['details', '收起']]) {
     expect((await ui.find({ key }))?.props.label).toBe(label)
   }
@@ -98,7 +98,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   expect((await track())?.alt).toBe('下条消息生效: 不造车')
   expect(await power()).toBe('停用')
   expect(await waiting()).toBe(true)
-  await check(['off', 'hindsight', 'reuse', 'pushback', 'scout', 'fix', 'commit', 'push', 'board', 'collapse'])
+  await check(['off', 'hindsight', 'reuse', 'pushback', 'scout', 'hifi', 'fix', 'commit', 'push', 'board', 'collapse'])
 
   // AI 完成当前这一轮，不会让面板跳回旧档位。
   await $.turn.complete({ answer: '', durationMs: 1000 } as never)
@@ -125,7 +125,7 @@ test('收起和展开时，每个按钮都有对应的悬停说明', { options: 
   await ui.redraw(props)
   expect((await track())?.source).toBe(switchSvg(1, 1))
   await ui.press({ key: 'level-pushback' })
-  for (const [level, color] of [['hindsight', 'success'], ['reuse', 'suggestion'], ['pushback', 'claude'], ['scout', 'autoAccept']]) {
+  for (const [level, color] of [['hindsight', 'success'], ['reuse', 'suggestion'], ['pushback', 'claude'], ['scout', 'autoAccept'], ['hifi', 'warning']]) {
     const button = await ui.find({ key: `level-${level}` })
     const text = button?.children[0] as any
     expect(text.props.color).toBe(color)
@@ -179,7 +179,7 @@ test('11 种语言的文字和占位符齐全，未知语言显示英文', () =>
   for (const language of LANGUAGES) {
     const { t, widths } = locale(language)
     expect(Object.keys(t)).toEqual(Object.keys(en))
-    expect(widths.length).toBe(4)
+    expect(widths.length).toBe(5)
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
       expect(t[key].trim().length > 0).toBe(true)
       expect(holes(t[key])).toEqual(holes(en[key]))
@@ -204,7 +204,7 @@ for (const language of [undefined, ...LANGUAGES]) {
     const ui = await $.ui.mount({ plugin: '2cmd', surface: 'desktop', component: 'AbovePrompt', props })
     expect((await ui.find({ key: 'level' }))?.text).toBe(t.modeOff)
     await ui.press({ key: 'details' })
-    for (const [key, label] of [['power', t.turnOn], ['level-hindsight', t.hindsight], ['level-reuse', t.reuse], ['level-pushback', t.pushback], ['level-scout', t.scout], ['fix', t.reviewFix], ['commit', t.reviewCommit], ['push', t.reviewPush], ['board', t.board], ['details', t.collapse]]) {
+    for (const [key, label] of [['power', t.turnOn], ['level-hindsight', t.hindsight], ['level-reuse', t.reuse], ['level-pushback', t.pushback], ['level-scout', t.scout], ['level-hifi', t.hifi], ['fix', t.reviewFix], ['commit', t.reviewCommit], ['push', t.reviewPush], ['board', t.board], ['details', t.collapse]]) {
       expect((await ui.find({ key }))?.props.label).toBe(label)
     }
     const svgs = (await ui.findAll({ type: 'Svg' })).map(x => x.props)

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const LANGUAGES = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'vi']
-const KEYS = ['board', 'turnOff', 'hindsight', 'reuse', 'pushback', 'scout', 'tipOff', 'tipHindsight', 'tipReuse', 'tipPushback', 'tipScout',
+const KEYS = ['board', 'turnOff', 'hindsight', 'reuse', 'pushback', 'scout', 'hifi', 'tipOff', 'tipHindsight', 'tipReuse', 'tipPushback', 'tipScout', 'tipHifi',
   'reviewFix', 'reviewCommit', 'reviewPush', 'tipFix', 'tipCommit', 'tipPush', 'current']
 
 // Only Orca needs these: the panel sits beside the agents' terminals, not in one.

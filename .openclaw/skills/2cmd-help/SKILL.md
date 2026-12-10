@@ -20,6 +20,7 @@ Reply in the user's language, including reports and their headings. Keep code, c
 | **Reuse First** | `/2cmd` | The smallest complete change, a check where the logic needs one, and a reply that names what was skipped and any risk. Default. |
 | **Pushback** | `/2cmd pushback` | Also questions the request and pushes back before building. |
 | **Scout** | `/2cmd scout` | For new features, pages and technology choices: shows up to 3 outside references and waits for the user to choose. Needs web search. |
+| **Hi-Fi** | `/2cmd hifi` | For new features, pages and UI changes: shows a high-fidelity HTML design in the browser and waits for you to approve it before coding. |
 
 Level sticks until changed or session end.
 

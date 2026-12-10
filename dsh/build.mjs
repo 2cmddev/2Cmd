@@ -33,7 +33,7 @@ export async function build() {
     strings[language] = { ...shared, ...SETTINGS[language], measured, footer }
   }
   const { get2CmdInstructions } = createRequire(import.meta.url)('../hooks/2cmd-instructions.js')
-  const rules = Object.fromEntries(['hindsight', 'reuse', 'pushback', 'scout'].map(mode => [mode, get2CmdInstructions(mode)]))
+  const rules = Object.fromEntries(['hindsight', 'reuse', 'pushback', 'scout', 'hifi'].map(mode => [mode, get2CmdInstructions(mode)]))
   const skills = Object.fromEntries(['review', 'audit'].map(id => [id, read(`skills/2cmd-${id}/SKILL.md`).replace(/^---[\s\S]*?---\s*/, '')]))
 
   const plain = file => stripTypeScriptTypes(read(`hooks/band/${file}.ts`)).replace(/^import .*\n/gm, '')

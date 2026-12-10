@@ -5,7 +5,7 @@
   "id": "2cmd",
   "name": "2Cmd",
   "version": "0.1.0",
-  "description": "Switch 2Cmd's four modes and send review, commit and push to the coding agents in your terminals, from the right sidebar.",
+  "description": "Switch 2Cmd's five modes and send review, commit and push to the coding agents in your terminals, from the right sidebar.",
   "author": {
     "name": "2Cmd",
     "url": "https://2cmd.dev"

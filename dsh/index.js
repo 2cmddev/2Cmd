@@ -15,7 +15,7 @@ const { version: VERSION } = JSON.parse(readFileSync(new URL('./package.json', i
 
 export const name = '2cmd'
 export const inject = ['agents', 'connection']
-export const MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout']
+export const MODES = ['off', 'hindsight', 'reuse', 'pushback', 'scout', 'hifi']
 const KIND = 'plugin:2cmd'
 const OFF = 'TWOCMD MODE OFF\n\nFrom this message on, do not use any 2Cmd rules loaded earlier in this session.'
 

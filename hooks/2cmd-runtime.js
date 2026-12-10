@@ -153,7 +153,7 @@ function cursorRulePath() {
 function cursorRuleNotice(rule) {
   return 'TWOCMD: the always-on Cursor rule ' + rule + ' is active in this workspace and ' +
     'already carries the 2cmd ruleset, so the 2cmd hooks injected nothing further. ' +
-    'Mode switching (/2cmd hindsight|reuse|pushback|scout|off, "stop 2cmd") is unavailable while ' +
+    'Mode switching (/2cmd hindsight|reuse|pushback|scout|hifi|off, "stop 2cmd") is unavailable while ' +
     'that rule exists. When the user tries to switch or turn off 2cmd, tell them to ' +
     'delete that rule so hooks.json can manage the level.';
 }

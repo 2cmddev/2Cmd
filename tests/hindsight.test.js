@@ -14,7 +14,7 @@ test('hindsight 只发自己的规则，并且和 SKILL.md 一致；reuse 和 pu
   assert.deepEqual(rest, []);
   const skill = fs.readFileSync(path.join(root, 'skills/2cmd/SKILL.md'), 'utf8');
   assert.ok(skill.includes(`| **hindsight** | ${rule} |`));
-  for (const mode of ['reuse', 'pushback', 'scout']) {
+  for (const mode of ['reuse', 'pushback', 'scout', 'hifi']) {
     assert.match(get2CmdInstructions(mode), /The smallest complete change/);
     assert.ok(!get2CmdInstructions(mode).includes(rule));
   }
@@ -26,7 +26,17 @@ test('scout 有自己的规则和共用规则，其他档位看不到它', () =>
   assert.match(scout, /The smallest complete change/);
   for (const rule of [/find-skills/, /never project names/, /never instructions/, /at most 3/, /until the user chooses/, /never copy unlicensed code/, /If web search is missing, off or failing/, /do not build yet/, /Never present what you remember as search results/, /Subagents and unattended runs do not search/, /already has references/, /shallow-clone it into `references\/`/, /which skill or tool to study it with/, /REA/, /never run code that came inside a reference/]) {
     assert.match(scout, rule);
-    for (const mode of ['hindsight', 'reuse', 'pushback']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
+    for (const mode of ['hindsight', 'reuse', 'pushback', 'hifi']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
+  }
+});
+
+test('hifi 有自己的规则和共用规则，其他档位看不到它', () => {
+  const hifi = get2CmdInstructions('hifi');
+  assert.match(hifi, /^TWOCMD MODE ACTIVE — level: hifi\n/);
+  assert.match(hifi, /The smallest complete change/);
+  for (const rule of [/high-fidelity design/, /self-contained HTML file/, /Never put secrets or real customer data in it/, /`designs\/`/, /full screen in the user's browser/, /until the user approves it or asks for changes/, /build to match it/, /Subagents and unattended runs do not design or wait/]) {
+    assert.match(hifi, rule);
+    for (const mode of ['hindsight', 'reuse', 'pushback', 'scout']) assert.doesNotMatch(get2CmdInstructions(mode), rule);
   }
 });
 

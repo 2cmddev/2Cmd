@@ -73,7 +73,7 @@ codex plugin add 2cmd@2cmd
 
 [Guía de instalación completa →](../../INSTALL.md)
 
-## Cuatro modos
+## Cinco modos
 
 | Modo | Comando | Qué hace |
 |---|---|---|
@@ -81,6 +81,7 @@ codex plugin add 2cmd@2cmd
 | **Reutilizar** (predeterminado) | `/2cmd reuse` | Reutiliza primero, código nuevo si hace falta |
 | **Réplica** | `/2cmd pushback` | Cuestiona lo innecesario; luego, Reutilizar |
 | **Explorar** | `/2cmd scout` | Busca ideas fuera (requiere búsqueda web) |
+| **Maqueta** | `/2cmd hifi` | Muestra el diseño final antes de programar |
 
 `/2cmd off` lo desactiva · `/2cmd-review` revisa un cambio; añade fix, commit o push para seguir (los botones Corregir · Commit · Push del panel los ponen en el cuadro) · `/2cmd-audit` revisa todo el proyecto
 
@@ -96,7 +97,7 @@ codex plugin add 2cmd@2cmd
 
 ## Herramientas compatibles
 
-Las que tienen panel lo muestran sobre el cuadro de mensaje; las demás tienen los cuatro modos y los comandos de revisión.
+Las que tienen panel lo muestran sobre el cuadro de mensaje; las demás tienen los cinco modos y los comandos de revisión.
 
 | Herramienta | Añadir | Uso | Soporte |
 |---|---|---|---|
